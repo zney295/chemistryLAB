@@ -43,7 +43,7 @@ namespace ChemistryLab.Desktop
         public static readonly Color Floor = FromHex("#87989E");
         public static readonly Color FloorRule = FromHex("#677A82");
         public static readonly Color Coat = FromHex("#E7EEEC");
-        public static readonly Color Glove = FromHex("#63BEB7");
+        public static readonly Color Glove = FromHex("#476D95");
 
         // UI Presentation Tokens (Swiss Precision Lab — Deep Obsidian & Technical Amber)
         public static readonly Color UiBackground = FromHex("#0C0F14");
@@ -98,6 +98,11 @@ namespace ChemistryLab.Desktop
             return CreateFont(
                 new[] { "Bahnschrift", "Aptos Display", "Segoe UI Semibold", "Arial" },
                 size);
+        }
+
+        public static Font CreateDocumentFont(int size = 24)
+        {
+            return CreateFont(new[] { "Georgia", "Cambria", "Times New Roman" }, size);
         }
 
         public static Font CreateMonoFont(int size = 14)

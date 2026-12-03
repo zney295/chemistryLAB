@@ -129,6 +129,9 @@ namespace ChemistryLab.Desktop
                         "E · Inspect reaction vessel");
                 }
 
+                if (Game.Catastrophes.Broken(Station))
+                    return LabLocalization.Text("Cần dọn và thay bình tại bồn rửa.", "Clean up and replace the vessel at the sink.");
+
                 if (Game.SelectedChemical != null)
                 {
                     if (Game.HasStagedSample(Station))
@@ -260,7 +263,7 @@ namespace ChemistryLab.Desktop
         {
             if (Game != null)
             {
-                Game.AdjustVesselTemperature(Station, 25f);
+                Game.OperateThermalAppliance(Station);
             }
         }
     }
@@ -271,6 +274,8 @@ namespace ChemistryLab.Desktop
         {
             get
             {
+                if (Game != null && (Game.Catastrophes.Broken(LabStation.Workbench) || Game.Catastrophes.Broken(LabStation.FumeHood)))
+                    return LabLocalization.Text("E · Dọn dẹp và thay thiết bị", "E · Clean up and replace equipment");
                 return LabLocalization.Text(
                     "E · Rửa sạch toàn bộ cốc phản ứng",
                     "E · Wash all reaction vessels");
@@ -293,8 +298,8 @@ namespace ChemistryLab.Desktop
             get
             {
                 return LabLocalization.Text(
-                    "E · Mở bảng dữ liệu vật lý và hóa học",
-                    "E · Open physical and chemical data");
+                    "E / B · Mở bàn đặt hàng và giao dịch",
+                    "E / B · Open supply and brokerage");
             }
         }
 
@@ -302,7 +307,7 @@ namespace ChemistryLab.Desktop
         {
             if (Game != null)
             {
-                Game.ToggleInspector(true);
+                Game.OpenOperations(LabOperationsPage.Store);
             }
         }
     }
@@ -460,6 +465,7 @@ namespace ChemistryLab.Desktop
         private float verticalVelocity;
         private float pitch;
         private float bobPhase;
+        private float accidentTrauma, accidentPhase;
         private float stepTimer;
         private bool paused;
         private bool cinematic;
@@ -744,6 +750,15 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
+            var operationsShortcut = Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.Q);
+            var storeShortcut = Input.GetKeyDown(KeyCode.B);
+            if (game.Hud.OperationsVisible)
+            {
+                if (storeShortcut && !game.Hud.OperationsEditingText) game.OpenOperations(LabOperationsPage.Store);
+                else if (operationsShortcut && !game.Hud.OperationsEditingText) game.CloseOperations();
+                return;
+            }
+
             // Gated strictly when paused or when menus are active!
             if (paused || (game.Hud != null && (game.Hud.MainMenuVisible || game.Hud.SettingsVisible || game.Hud.PauseMenuVisible)))
             {
@@ -781,8 +796,11 @@ namespace ChemistryLab.Desktop
 
             if (Input.GetKeyDown(KeyCode.V)) DispatchInspect();
             if (Input.GetKeyDown(KeyCode.R)) DispatchHeatAction();
-            if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.Q))
-                game.Hud.ToggleMissionBoard();
+            if (operationsShortcut || storeShortcut)
+            {
+                game.OpenOperations(storeShortcut ? LabOperationsPage.Store : LabOperationsPage.Missions);
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.Backspace)) DispatchPutAway();
             for (var slot = 0; slot < 9; slot++)
             {
@@ -1008,10 +1026,12 @@ namespace ChemistryLab.Desktop
                 && ((Cursor.lockState == CursorLockMode.Locked && Input.GetMouseButton(1))
                     || Input.GetKey(KeyCode.Z));
             var targetFov = holdingZoom ? Mathf.Min(zoomFieldOfView, 40f) : zoomFieldOfView;
-            if (paused || LabAccessibility.ReducedMotion)
+            if (paused) return;
+            if (LabAccessibility.ReducedMotion)
             {
+                ClearAccidentTrauma();
                 viewCamera.transform.localPosition = cameraBasePosition;
-                viewCamera.fieldOfView = paused ? NormalFieldOfView : targetFov;
+                viewCamera.fieldOfView = targetFov;
                 return;
             }
 
@@ -1029,6 +1049,14 @@ namespace ChemistryLab.Desktop
                 Mathf.Cos(bobPhase * 0.5f) * 0.008f,
                 Mathf.Sin(bobPhase) * 0.017f,
                 0f) * bobStrength;
+            if (accidentTrauma > 0f)
+            {
+                accidentPhase += Time.deltaTime * 21f;
+                var strength = accidentTrauma * accidentTrauma * .023f;
+                bob += new Vector3(Mathf.PerlinNoise(accidentPhase, 4f) - .5f,
+                    Mathf.PerlinNoise(7f, accidentPhase) - .5f, 0f) * strength;
+                accidentTrauma = Mathf.Max(0f, accidentTrauma - Time.deltaTime * 1.9f);
+            }
             viewCamera.transform.localPosition = Vector3.Lerp(
                 viewCamera.transform.localPosition,
                 cameraBasePosition + bob,
@@ -1038,6 +1066,13 @@ namespace ChemistryLab.Desktop
                 holdingZoom || zoomFieldOfView < NormalFieldOfView ? targetFov : running ? 70f : NormalFieldOfView,
                 1f - Mathf.Exp(-10f * Time.deltaTime));
         }
+
+        public void AddAccidentTrauma(float amount)
+        {
+            if (!LabAccessibility.ReducedMotion) accidentTrauma = Mathf.Clamp01(accidentTrauma + amount);
+        }
+
+        public void ClearAccidentTrauma() => accidentTrauma = 0f;
 
         public void SetPausedFromUi(bool value)
         {

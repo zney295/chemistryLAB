@@ -18,7 +18,6 @@ namespace ChemistryLab.Desktop
         private Text temperatureText;
         private Text safetyText;
         private Text missionText;
-        private Text missionBoardText;
         private Text quickSelectionText;
         private Text promptText;
         private Text selectedFormulaText;
@@ -37,9 +36,8 @@ namespace ChemistryLab.Desktop
         private Text playerSafetyText;
         private Text respiratorButtonText;
         private Text gasTrapButtonText;
-        private Text reactionTitleText;
-        private Text reactionEquationText;
-        private Text reactionDetailsText;
+        private LabEquationBoard reactionBoard;
+        private Text reactionSkipText;
         private Text languageButtonText;
         private GameObject inspectorPanel;
         private CanvasGroup inspectorGroup;
@@ -49,11 +47,12 @@ namespace ChemistryLab.Desktop
         private GameObject settingsOverlay;
         private GameObject reactionOverlay;
         private GameObject debugPanel;
-        private GameObject missionBoard;
+        private LabOperationsConsole operations;
+        private Text stationWarningText;
+        private readonly LabWarningStage[] warningStages = new LabWarningStage[2];
+        private readonly CatastropheTrigger[] warningCauses = new CatastropheTrigger[2];
         private static Sprite roundedSprite;
         private static Sprite roundedBorderSprite;
-        private string missionTitle = string.Empty;
-        private bool missionCompleted;
         private Button resumeButton;
         private Button mainMenuStartButton;
         private Button settingsBackButton;
@@ -192,8 +191,7 @@ namespace ChemistryLab.Desktop
                     && mainMenuStartButton != null
                     && settingsBackButton != null
                     && playerSafetyText != null
-                    && missionBoard != null
-                    && missionBoardText != null
+                    && operations != null
                     && quickSelectionText != null
                     && reactionOverlay != null
                     && LanguageUiReady
@@ -331,19 +329,8 @@ namespace ChemistryLab.Desktop
             var incident = state.LastIncident;
             var warning = state.Health < 50f
                 || incident != null && !incident.Controlled && incident.Severity >= HazardSeverity.Dangerous;
-            playerSafetyText.text = LabLocalization.IsEnglish
-                ? "HEALTH  " + state.Health.ToString("0.0") + " / 100"
-                  + "     CREDITS  " + state.Credits + "\n"
-                  + "RESPIRATOR  " + (state.RespiratorEquipped ? "WORN" : state.RespiratorOwned ? "REMOVED" : "NOT OWNED")
-                  + "     GAS TRAP  " + (state.GasTrapConnected ? "CONNECTED" : "DISCONNECTED") + "\n"
-                  + "HOOD FAN  " + (state.FumeHoodFanOn ? "ON" : "OFF") + "\n"
-                  + (incident == null ? "No incident recorded." : "Safety incident · review the warning and controls.")
-                : "SỨC KHỎE  " + state.Health.ToString("0.0") + " / 100"
-                  + "     TÍN DỤNG  " + state.Credits + "\n"
-                  + "MẶT NẠ  " + (state.RespiratorEquipped ? "ĐANG ĐEO" : state.RespiratorOwned ? "ĐÃ THÁO" : "CHƯA MUA")
-                  + "     BÌNH CÁCH LY  " + (state.GasTrapConnected ? "ĐÃ NỐI" : "CHƯA NỐI") + "\n"
-                  + "QUẠT TỦ HÚT  " + (state.FumeHoodFanOn ? "BẬT" : "TẮT") + "\n"
-                  + (incident == null ? "Chưa ghi nhận sự cố." : incident.Title + " · " + incident.Message);
+            playerSafetyText.text = LabLocalization.Text("S?C KH?E  ", "HEALTH  ") + state.Health.ToString("0.0")
+                + "/100     " + LabLocalization.Text("T?N D?NG  ", "CREDITS  ") + state.Credits;
             playerSafetyText.color = warning ? LabTheme.UiHazard : LabTheme.UiTextDim;
 
             if (respiratorButtonText != null)
@@ -373,8 +360,6 @@ namespace ChemistryLab.Desktop
 
         public void SetMission(string title, bool completed)
         {
-            missionTitle = title;
-            missionCompleted = completed;
             if (missionText == null)
             {
                 return;
@@ -384,46 +369,62 @@ namespace ChemistryLab.Desktop
                 ? LabLocalization.Text("NHIỆM VỤ HOÀN THÀNH\n", "MISSION COMPLETE\n") + title
                 : LabLocalization.Text("NHIỆM VỤ ĐANG GHIM\n", "PINNED MISSION\n") + title;
             missionText.color = completed ? LabTheme.UiSuccess : LabTheme.UiText;
-            RefreshMissionBoard();
+            operations?.Refresh(false);
         }
 
-        public void ToggleMissionBoard()
+        public bool OperationsVisible => operations != null && operations.Visible;
+        public LabOperationsPage OperationsPage => operations.Page;
+        public bool OperationsEditingText => LabOperationsConsole.EditingText;
+
+        public void ToggleMissionBoard() => game.OpenOperations(LabOperationsPage.Missions);
+        public void ShowOperations(LabOperationsPage page) => operations.Show(page);
+        public void HideOperations() => operations.Hide();
+        public void SetOperationsNotice(string message, bool error) => operations.SetNotice(message, error);
+
+        public void SetStationWarning(LabStation station, LabWarningStage stage, CatastropheTrigger trigger)
         {
-            if (missionBoard != null)
+            var index = station == LabStation.FumeHood ? 1 : 0;
+            warningStages[index] = stage;
+            warningCauses[index] = trigger;
+            RefreshStationWarnings();
+        }
+
+        public void TickStationWarning(bool reduced, float visualClock)
+        {
+            if (stationWarningText == null || !stationWarningText.gameObject.activeSelf) return;
+            var urgent = warningStages[0] == LabWarningStage.Critical || warningStages[1] == LabWarningStage.Critical;
+            stationWarningText.color = !urgent || reduced ? LabTheme.UiHazard
+                : Color.Lerp(LabTheme.UiHazard, new Color(1f, .48f, .26f),
+                    .20f + .20f * Mathf.Sin(visualClock * 6.3f));
+        }
+
+        private void RefreshStationWarnings()
+        {
+            if (stationWarningText == null) return;
+            var display = new StringBuilder();
+            for (var i = 0; i < warningStages.Length; i++)
             {
-                missionBoard.SetActive(!missionBoard.activeSelf);
-                if (game != null && game.AudioSystem != null)
+                var stage = warningStages[i];
+                if (stage == LabWarningStage.Clear) continue;
+                if (display.Length > 0) display.Append("  |  ");
+                display.Append(LabOperationsConsole.Station(i == 0 ? LabStation.Workbench : LabStation.FumeHood)).Append(" ? ");
+                if (stage == LabWarningStage.Damaged) display.Append(LabLocalization.Text("C?n d?n v? thay b?nh", "Clean up and replace vessel"));
+                else
                 {
-                    game.AudioSystem.PlayUiClick();
+                    display.Append(stage == LabWarningStage.Critical
+                        ? LabLocalization.Text("NGUY C?P", "CRITICAL")
+                        : LabLocalization.Text("C?NH B?O NHI?T / KH?", "HEAT / AIR WARNING"));
+                    display.Append(" ? ").Append(LabCatastropheSystem.TriggerName(warningCauses[i]));
                 }
             }
+            stationWarningText.text = display.ToString();
+            stationWarningText.gameObject.SetActive(display.Length > 0);
         }
 
         public void SetQuickSelection(int slot, string formula)
         {
             if (quickSelectionText != null)
                 quickSelectionText.text = (slot + 1) + "  " + formula;
-        }
-
-        private void RefreshMissionBoard()
-        {
-            if (missionBoardText == null) return;
-            missionBoardText.text = LabLocalization.Text("NHIỆM VỤ HIỆN TẠI", "CURRENT MISSION")
-                + "\n\n" + missionTitle + "\n\n"
-                + (missionCompleted
-                    ? LabLocalization.Text("Đã hoàn thành. Có thể thu sản phẩm và rửa bình.",
-                        "Complete. Collect the product and clean the vessel.")
-                    : LabLocalization.Text("1  Chọn hoặc lấy CuSO₄·5H₂O và NaOH\n"
-                        + "2  Đặt từng mẫu lên khay bằng E\n"
-                        + "3  Ngắm bình, nhấn F hoặc E để nạp\n"
-                        + "4  Gia nhiệt bằng R nếu điều kiện yêu cầu",
-                        "1  Select or pick up CuSO₄·5H₂O and NaOH\n"
-                        + "2  Stage each sample on the tray with E\n"
-                        + "3  Aim at the vessel; press F or E to load\n"
-                        + "4  Heat with R if conditions require"))
-                + "\n\n" + LabLocalization.Text("MẪU NHANH", "QUICK SAMPLES")
-                + "\n" + (game == null ? string.Empty : game.QuickChemicalLegend())
-                + "\n\n" + LabLocalization.Text("Tab / Q  Đóng bảng", "Tab / Q  Close board");
         }
 
         public void SetInteractionPrompt(string prompt)
@@ -455,25 +456,22 @@ namespace ChemistryLab.Desktop
             if (moveTouchZone != null) moveTouchZone.ResetPointer();
             if (lookTouchZone != null) lookTouchZone.ResetPointer();
 
-            reactionTitleText.text = LabLocalization.IsEnglish
-                ? "REACTION · " + DesktopLabGame.ZoneLabel(station)
-                : outcome.Title + " · " + DesktopLabGame.ZoneLabel(station);
-            reactionEquationText.text = string.IsNullOrWhiteSpace(outcome.Equation)
-                ? LabLocalization.Text("Chưa xác định phương trình", "Equation not identified")
-                : outcome.Equation;
-            reactionDetailsText.text =
-                LabLocalization.Text("ĐIỀU KIỆN  ", "CONDITIONS  ") + LocalizeCondition(outcome) + "\n"
-                + LabLocalization.Text("XÚC TÁC  ", "CATALYST  ") + LocalizeCatalyst(outcome.CatalystSummary) + "\n"
-                + LabLocalization.Text("HIỆN TƯỢNG  ", "OBSERVATION  ") + LocalizeObservation(outcome) + "\n"
-                + LabLocalization.Text("SPACE / E · BỎ QUA GÓC CẬN", "SPACE / E · SKIP CLOSE-UP");
+            reactionBoard.Write(LabLocalization.Text("Phương trình phản ứng", "Reaction equation") + "   ·   "
+                + DesktopLabGame.ZoneLabel(station), outcome.Equation,
+                LabLocalization.Text("Điều kiện  ", "Conditions  ") + LocalizeCondition(outcome) + "\n"
+                + LabLocalization.Text("Xúc tác  ", "Catalyst  ") + LocalizeCatalyst(outcome.CatalystSummary) + "\n"
+                + LabLocalization.Text("Hiện tượng  ", "Observation  ") + LocalizeObservation(outcome));
+            reactionSkipText.text = LabLocalization.Text("Bỏ qua  ·  Space / E", "Skip  ·  Space / E");
             reactionOverlay.SetActive(true);
+            SetInspectorVisible(inspectorVisible, true);
         }
 
         public void HideReactionPresentation()
         {
-            if (reactionOverlay != null)
+            if (ReactionPresentationVisible)
             {
                 reactionOverlay.SetActive(false);
+                SetInspectorVisible(inspectorVisible, true);
             }
 
             if (touchControlsRoot != null && !MainMenuVisible && !PauseMenuVisible && !SettingsVisible)
@@ -745,6 +743,7 @@ namespace ChemistryLab.Desktop
         public void SetInspectorVisible(bool visible, bool immediate = false)
         {
             inspectorVisible = visible;
+            visible = visible && !ReactionPresentationVisible;
             if (inspectorGroup == null || inspectorRect == null)
             {
                 return;
@@ -876,7 +875,8 @@ namespace ChemistryLab.Desktop
             if (quickSelectionText != null && (quickSelectionText.text.Contains("CHỌN MẪU")
                 || quickSelectionText.text.Contains("SELECT SAMPLE")))
                 quickSelectionText.text = LabLocalization.Text("1–9  CHỌN MẪU", "1–9  SELECT SAMPLE");
-            RefreshMissionBoard();
+            operations?.Refresh(false);
+            RefreshStationWarnings();
             SetButtonLabel("Help Button", "HƯỚNG DẪN · ESC", "GUIDE · ESC");
             SetButtonLabel("Resume Button", "BẮT ĐẦU / TIẾP TỤC THỰC HÀNH", "START / RESUME PRACTICAL");
             SetButtonLabel("Settings Button", "CÀI ĐẶT", "SETTINGS");
@@ -1208,67 +1208,21 @@ namespace ChemistryLab.Desktop
 
         private void CreateReactionPresentation(Transform parent)
         {
-            reactionOverlay = CreatePanel(
-                "Reaction Presentation",
-                parent,
-                new Vector2(0.22f, 0.64f),
-                new Vector2(0.78f, 0.94f),
-                new Vector2(0.5f, 0.5f),
-                Vector2.zero,
-                Vector2.zero,
-                LabTheme.WithAlpha(LabTheme.UiCard, 0.96f));
-            reactionOverlay.GetComponent<Image>().raycastTarget = false;
-            AddOutline(reactionOverlay, LabTheme.WithAlpha(Color.white, 0.12f), new Vector2(1f, -1f));
-
-            reactionTitleText = CreateText(
-                "Reaction Presentation Title",
-                reactionOverlay.transform,
-                "PHẢN ỨNG",
-                displayFont,
-                20,
-                FontStyle.Bold,
-                LabTheme.UiAccent,
-                TextAnchor.UpperLeft,
-                new Vector2(0f, 1f),
-                Vector2.one,
-                new Vector2(26f, -48f),
-                new Vector2(-26f, -14f));
-            reactionEquationText = CreateText(
-                "Reaction Presentation Equation",
-                reactionOverlay.transform,
-                "—",
-                monoFont,
-                27,
-                FontStyle.Bold,
-                LabTheme.UiEquation,
-                TextAnchor.MiddleCenter,
-                new Vector2(0f, 0.38f),
-                new Vector2(1f, 0.78f),
-                new Vector2(24f, 0f),
-                new Vector2(-24f, 0f));
-            reactionDetailsText = CreateText(
-                "Reaction Presentation Details",
-                reactionOverlay.transform,
-                string.Empty,
-                bodyFont,
-                15,
-                FontStyle.Normal,
-                LabTheme.UiTextDim,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                new Vector2(1f, 0.38f),
-                new Vector2(26f, 10f),
-                new Vector2(-26f, -8f));
-
-            reactionTitleText.raycastTarget = false;
-            reactionEquationText.raycastTarget = false;
-            reactionDetailsText.raycastTarget = false;
+            reactionBoard = new LabEquationBoard(parent, "Reaction Presentation", bodyFont, monoFont, 57, closeUp: true);
+            var rect = reactionBoard.Root;
+            rect.anchorMin = new Vector2(0f, .643f);
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(435f, 0f);
+            rect.offsetMax = new Vector2(-74f, -87f);
+            reactionOverlay = rect.gameObject;
             var skipButton = CreateButton("Reaction Skip Button", reactionOverlay.transform,
-                LabLocalization.Text("BỎ QUA", "SKIP"), new Vector2(-172f, 8f), new Vector2(-8f, 60f),
+                "", Vector2.zero, Vector2.zero,
                 () => { if (game != null) game.SkipReactionCamera(); });
             var skipRect = skipButton.GetComponent<RectTransform>();
-            skipRect.anchorMin = new Vector2(1f, 0f);
-            skipRect.anchorMax = new Vector2(1f, 0f);
+            skipRect.anchorMin = new Vector2(.839f, .079f);
+            skipRect.anchorMax = new Vector2(.969f, .225f);
+            skipRect.offsetMin = skipRect.offsetMax = Vector2.zero;
+            reactionSkipText = skipButton.GetComponentInChildren<Text>();
             reactionOverlay.SetActive(false);
         }
 
@@ -1366,16 +1320,11 @@ namespace ChemistryLab.Desktop
 
         private void CreateMissionBoard(Transform parent)
         {
-            missionBoard = CreatePanel("Mission Board", parent,
-                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(20f, -752f), new Vector2(450f, -350f),
-                LabTheme.WithAlpha(LabTheme.UiCard, 0.91f));
-            AddOutline(missionBoard, LabTheme.WithAlpha(LabTheme.UiBorderGlow, 0.5f), new Vector2(2f, -2f));
-            missionBoardText = CreateText("Mission Board Text", missionBoard.transform,
-                string.Empty, bodyFont, 16, FontStyle.Normal, LabTheme.UiText,
-                TextAnchor.UpperLeft, Vector2.zero, Vector2.one,
-                new Vector2(24f, 20f), new Vector2(-24f, -20f));
-            missionBoard.SetActive(false);
+            operations = new LabOperationsConsole(parent, game, bodyFont);
+            stationWarningText = CreateText("Station instability warning", parent, "", bodyFont, 18, FontStyle.Bold,
+                LabTheme.UiHazard, TextAnchor.MiddleCenter, new Vector2(.18f, .86f), new Vector2(.82f, .925f),
+                Vector2.zero, Vector2.zero);
+            stationWarningText.gameObject.SetActive(false);
         }
 
         private void CreateDebugPanel(Transform parent)
@@ -2330,6 +2279,8 @@ namespace ChemistryLab.Desktop
 
         private static string LocalizeObservation(ReactionOutcome outcome)
         {
+            var extension = outcome?.Reaction == null ? null : ExtendedSynthesisEngine.EnglishObservation(outcome.Reaction.Id);
+            if (LabLocalization.IsEnglish && extension != null) return extension;
             if (outcome == null || !LabLocalization.IsEnglish)
             {
                 return outcome == null ? "—" : outcome.Message;

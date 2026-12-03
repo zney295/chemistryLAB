@@ -40,12 +40,12 @@ namespace ChemistryLab.Desktop
                 return null;
             }
 
-            var normalised = NormaliseFormula(formula);
+            var normalised = ChemicalOpticalCatalog.FormulaKey(formula);
             var curated = DesktopChemistryDatabase.AllChemicals;
             for (var index = 0; index < curated.Count; index++)
             {
                 if (string.Equals(
-                        NormaliseFormula(curated[index].Formula),
+                        ChemicalOpticalCatalog.FormulaKey(curated[index].Formula),
                         normalised,
                         StringComparison.Ordinal))
                 {
@@ -56,7 +56,7 @@ namespace ChemistryLab.Desktop
             foreach (var pair in RuntimeById)
             {
                 if (string.Equals(
-                        NormaliseFormula(pair.Value.Formula),
+                        ChemicalOpticalCatalog.FormulaKey(pair.Value.Formula),
                         normalised,
                         StringComparison.Ordinal))
                 {
@@ -98,8 +98,9 @@ namespace ChemistryLab.Desktop
             }
 
             GeneratedCompoundDefinition generated;
-            var hasGenerated = CompoundGenerationMatrix.TryFindByFormula(formula, out generated);
+            var hasGenerated = CompoundGenerationMatrix.TryFindNormalised(formula, out generated);
             var id = "synth-" + Slug(formula);
+            if (RuntimeById.ContainsKey(id)) id += "-" + Uri.EscapeDataString(ChemicalOpticalCatalog.FormulaKey(formula));
             ChemicalDefinition chemical;
             if (hasGenerated)
             {
@@ -166,6 +167,7 @@ namespace ChemistryLab.Desktop
 
         public static void ClearRuntime()
         {
+            foreach (var id in RuntimeById.Keys) DynamicReactionEngine.UnregisterGeneratedSpecies(id);
             RuntimeById.Clear();
         }
 
@@ -227,7 +229,7 @@ namespace ChemistryLab.Desktop
         {
             GeneratedCompoundDefinition generated;
             if (chemical != null
-                && CompoundGenerationMatrix.TryFindByFormula(formula, out generated))
+                && CompoundGenerationMatrix.TryFindNormalised(formula, out generated))
             {
                 DynamicReactionEngine.RegisterGeneratedSpecies(chemical.Id, generated);
             }
@@ -291,7 +293,7 @@ namespace ChemistryLab.Desktop
                 : "Cờ nguy hại: " + hazards + ".";
         }
 
-        private static string CanonicalProductFormula(string formula)
+        internal static string CanonicalProductFormula(string formula)
         {
             if (string.IsNullOrWhiteSpace(formula))
             {
@@ -336,6 +338,46 @@ namespace ChemistryLab.Desktop
         public string SourceReactionId;
         public string SourceEquation;
         public string CreatedUtc;
+        public string CationId, AnionId;
+        public GeneratedCompoundFamily Family;
+        public CompoundSolubility Solubility;
+        public ChemicalHazardFlags Hazards;
+        public CompoundConfidence Confidence;
+        public bool MatrixBacked;
+        public LabStation Station;
+        public bool ExtractionVerified, ProtectiveEquipmentVerified, Controlled, HealthSafe;
+        public List<SynthesisStep> Lineage = new List<SynthesisStep>();
+        public int SynthesisDepth;
+
+        internal void RestoreMetadata()
+        {
+            Lineage ??= new List<SynthesisStep>();
+            SynthesisDepth = Math.Max(1, SynthesisDepth);
+            PurityFraction = float.IsNaN(PurityFraction) ? 0f : Mathf.Clamp01(PurityFraction);
+            if (!CompoundGenerationMatrix.TryFindNormalised(Formula, out var matrix)) return;
+            MatrixBacked = true;
+            CationId = matrix.CationId;
+            AnionId = matrix.AnionId;
+            Family = matrix.Family;
+            Solubility = matrix.Solubility;
+            Hazards = matrix.Hazards;
+            Confidence = matrix.Confidence;
+        }
+
+        public bool HasAncestor(string formula)
+        {
+            var key = ChemicalOpticalCatalog.FormulaKey(formula);
+            if (Lineage == null) return false;
+            foreach (var step in Lineage)
+                if (step.BatchId != BatchId && ChemicalOpticalCatalog.FormulaKey(step.Formula) == key) return true;
+            return false;
+        }
+    }
+
+    [Serializable]
+    public sealed class SynthesisStep
+    {
+        public string BatchId, Formula, Equation, ReactionId;
     }
 
     [Serializable]
@@ -352,13 +394,42 @@ namespace ChemistryLab.Desktop
     public sealed class SynthesizedInventory
     {
         private readonly string savePath;
-        private readonly List<SynthesizedBatch> batches = new List<SynthesizedBatch>();
+        private readonly List<SynthesizedBatch> batches;
+        private readonly LabProfileStore profile;
 
         public SynthesizedInventory(string customSavePath = null)
         {
+            batches = new List<SynthesizedBatch>();
             savePath = string.IsNullOrWhiteSpace(customSavePath)
                 ? Path.Combine(Application.persistentDataPath, "chemistry-inventory.json")
                 : customSavePath;
+        }
+
+        public SynthesizedInventory(LabProfileStore profile)
+        {
+            this.profile = profile;
+            batches = profile.Data.Batches;
+        }
+
+        public void RestoreProfile(string legacyFile)
+        {
+            if (!profile.Data.InventoryMigrated)
+            {
+                if (legacyFile != null && File.Exists(legacyFile))
+                {
+                    var legacy = new SynthesizedInventory(legacyFile);
+                    legacy.Load();
+                    foreach (var batch in legacy.Batches)
+                        if (Find(batch.BatchId) == null) batches.Add(batch);
+                }
+                profile.Data.InventoryMigrated = true;
+            }
+            batches.RemoveAll(batch => !ValidBatch(batch));
+            foreach (var batch in batches)
+            {
+                batch.RestoreMetadata();
+                RuntimeChemicalRegistry.RegisterProduct(null, batch);
+            }
         }
 
         public IReadOnlyList<SynthesizedBatch> Batches
@@ -396,15 +467,12 @@ namespace ChemistryLab.Desktop
                 for (var index = 0; index < document.Batches.Count; index++)
                 {
                     var batch = document.Batches[index];
-                    if (batch == null
-                        || string.IsNullOrWhiteSpace(batch.BatchId)
-                        || string.IsNullOrWhiteSpace(batch.ChemicalId)
-                        || string.IsNullOrWhiteSpace(batch.Formula)
-                        || batch.AvailableGrams <= .0001d)
+                    if (!ValidBatch(batch))
                     {
                         continue;
                     }
 
+                    batch.RestoreMetadata();
                     batches.Add(batch);
                     RuntimeChemicalRegistry.RegisterProduct(null, batch);
                 }
@@ -417,13 +485,19 @@ namespace ChemistryLab.Desktop
             }
         }
 
-        public SynthesizedBatch AddProduct(ReactionOutcome outcome)
+        private static bool ValidBatch(SynthesizedBatch batch) => batch != null
+            && !string.IsNullOrWhiteSpace(batch.BatchId) && !string.IsNullOrWhiteSpace(batch.ChemicalId)
+            && !string.IsNullOrWhiteSpace(batch.Formula) && batch.AvailableGrams > .0001d
+            && !double.IsInfinity(batch.AvailableGrams);
+
+        public SynthesizedBatch AddProduct(ReactionOutcome outcome, IReadOnlyList<VesselAddition> inputs = null,
+            int capacity = int.MaxValue, float recovery = 0f, bool persist = true)
         {
             if (outcome == null
                 || outcome.Status != ReactionStatus.Reaction
                 || outcome.Reaction == null
                 || !outcome.CanCollectProduct
-                || outcome.EstimatedProductGrams <= .0001d)
+                || outcome.EstimatedProductGrams <= .0001d || Count >= capacity)
             {
                 return null;
             }
@@ -439,29 +513,56 @@ namespace ChemistryLab.Desktop
                 BatchId = Guid.NewGuid().ToString("N"),
                 ChemicalId = chemical.Id,
                 Name = chemical.Name,
-                Formula = chemical.Formula,
+                Formula = RuntimeChemicalRegistry.CanonicalProductFormula(outcome.Reaction.ProductFormula),
                 Phase = chemical.Phase.ToString(),
                 MolarMass = chemical.MolarMass,
-                AvailableGrams = outcome.EstimatedProductGrams,
-                PurityFraction = outcome.ProductPurity,
+                AvailableGrams = outcome.EstimatedProductGrams + Math.Max(0d,
+                    Math.Min(outcome.TheoreticalProductGrams - outcome.EstimatedProductGrams, outcome.EstimatedProductGrams * recovery)),
+                PurityFraction = Mathf.Clamp01(outcome.ProductPurity + recovery),
                 Colour = "#" + ColorUtility.ToHtmlStringRGB(chemical.ModelColour),
                 Appearance = chemical.Appearance,
                 HazardText = chemical.Hazards,
                 SourceReactionId = outcome.Reaction.Id,
                 SourceEquation = outcome.Equation,
-                CreatedUtc = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture)
+                CreatedUtc = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture),
+                Station = outcome.Station, Controlled = outcome.Controlled, HealthSafe = outcome.HealthSafe,
+                ExtractionVerified = outcome.ExtractionVerified, ProtectiveEquipmentVerified = outcome.ProtectiveEquipmentVerified,
+                Confidence = outcome.GeneratedByRule && !outcome.IsRedox ? CompoundConfidence.RuleDerived : CompoundConfidence.Reviewed,
+                SynthesisDepth = 1
             };
+            batch.RestoreMetadata();
+            if (inputs != null)
+            {
+                var copied = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var input in inputs)
+                {
+                    if (input.Source == null) continue;
+                    if (input.ChemicalId != outcome.Reaction.ReactantA && input.ChemicalId != outcome.Reaction.ReactantB) continue;
+                    var source = input.Source;
+                    batch.SynthesisDepth = Math.Max(batch.SynthesisDepth, source.SynthesisDepth + 1);
+                    foreach (var step in source.Lineage)
+                        if (copied.Add(step.BatchId)) batch.Lineage.Add(step);
+                    if (copied.Add(source.BatchId)) batch.Lineage.Add(StepFor(source));
+                }
+            }
+            batch.Lineage.Add(StepFor(batch));
             batches.Add(batch);
-            Save();
+            if (persist) Save();
             return batch;
         }
 
-        public bool TryConsume(string batchId, double requestedGrams, out double consumedGrams)
+        private static SynthesisStep StepFor(SynthesizedBatch batch) => new SynthesisStep
+        {
+            BatchId = batch.BatchId, Formula = batch.Formula, Equation = batch.SourceEquation, ReactionId = batch.SourceReactionId
+        };
+
+        public bool TryConsume(string batchId, double requestedGrams, out double consumedGrams,
+            bool exact = false, bool persist = true)
         {
             consumedGrams = 0d;
             var batch = Find(batchId);
             if (batch == null || double.IsNaN(requestedGrams) || double.IsInfinity(requestedGrams)
-                || requestedGrams <= 0d || batch.AvailableGrams <= 0d)
+                || requestedGrams <= 0d || batch.AvailableGrams <= 0d || exact && requestedGrams > batch.AvailableGrams + .000001d)
             {
                 return false;
             }
@@ -473,7 +574,7 @@ namespace ChemistryLab.Desktop
                 batches.Remove(batch);
             }
 
-            Save();
+            if (persist) Save();
             return consumedGrams > 0d;
         }
 
@@ -492,6 +593,7 @@ namespace ChemistryLab.Desktop
 
         public void Save()
         {
+            if (profile != null) { profile.Save(); return; }
             try
             {
                 var directory = Path.GetDirectoryName(savePath);

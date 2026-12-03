@@ -167,6 +167,13 @@ namespace ChemistryLab.Desktop
                     gramsById,
                     environment.VolumeLitres);
             var blockers = new List<string>();
+            if (reaction != null && ExtendedSynthesisEngine.RequiresExcessBase(reaction))
+            {
+                var unitA = RuntimeChemicalRegistry.GetChemical(reaction.ReactantA).MolarMass;
+                var unitB = RuntimeChemicalRegistry.GetChemical(reaction.ReactantB).MolarMass;
+                if (gramsById[reaction.ReactantB] / unitB <= gramsById[reaction.ReactantA] / unitA * reaction.CoefficientB * 1.15d)
+                    blockers.Add(LabLocalization.Text("cần kiềm dư để hòa tan kết tủa", "excess base is required to dissolve the precipitate"));
+            }
             var catalystPresent = profile == null
                 || string.IsNullOrWhiteSpace(profile.RequiredCatalystId)
                 || HasPositiveMass(profile.RequiredCatalystId, gramsById);
@@ -408,7 +415,7 @@ namespace ChemistryLab.Desktop
             }
 
             ReactionConditionProfile profile;
-            return Profiles.TryGetValue(reaction.Id, out profile) ? profile : null;
+            return Profiles.TryGetValue(reaction.Id, out profile) ? profile : ExtendedSynthesisEngine.ConditionsFor(reaction);
         }
 
         private static Dictionary<string, ReactionConditionProfile> BuildProfiles()

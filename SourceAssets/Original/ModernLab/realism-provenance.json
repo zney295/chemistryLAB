@@ -1,0 +1,33 @@
+{
+  "purpose": "Original material imagery for the laboratory interior and printed work surfaces",
+  "assets": [
+    {
+      "asset": "Assets/ChemistryLab/Resources/Art/Studio/PaperStock.png",
+      "sha256": "4a998d66d45f24bc0309a95a1ce86c01ade530b03d3a124f9b3a7353ed7d8e9a",
+      "sourceFile": "exec-ad19a117-7843-4a90-8820-b0c353f891c9.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Use case: product-mockup. Asset type: in-game flat material photograph for A4 research contracts and thermal receipts. Generate an edge-to-edge square macro photograph of warm neutral ivory office paper viewed straight down, even diffuse cross-polarized lighting with no baked light direction. Real, extremely fine uncoated cellulose tooth, restrained random organic fibres, tone almost uniform from corner to corner, matte. The paper must fill every pixel. It will have legible live black typesetting over it in Unity. No page edge, shadow, objects, ink, words, ruled lines, printed labels, markings, or decorative elements. Photographic PBR material color, quiet and understated, not aged parchment."
+    },
+    {
+      "asset": "Assets/ChemistryLab/Resources/Art/Studio/SlateBoard.png",
+      "sha256": "83578d0b1fa05482b2e3e645b3574fb69c7b267f67fa9612dfbc83bf2f7bfa8a",
+      "sourceFile": "exec-63375354-3c69-4e6d-9607-5e0f2f382fa0.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Use case: product-mockup. Asset type: fill-to-edge square material photograph for a real laboratory teaching chalkboard, photographed head-on. Deep green-black finely textured slate with very subtle neutral ghost residue from a freshly wiped board, a few very low contrast streaks from damp felt, fine stone grain. Even diffuse exposure, untinted shadow, low contrast texture for very clear warm-white formulas to be drawn on top later. Fill every pixel with the slate surface. No frame, cracks, edges, objects, typography, diagrams, chalk, hands, markings or highlights. Realistic slate material, photographic texture, not an illustration."
+    },
+    {
+      "asset": "Assets/ChemistryLab/Resources/Art/Studio/WindowDaylight.png",
+      "sha256": "4bc3fc95068417a6a4cc29e18af4cecf050ab9a93cd7d3c27a819fbb67c1df81",
+      "sourceFile": "exec-49f20e17-3f4e-44ed-b7c7-4b723acc75e0.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Use case: photorealistic-natural. Asset type: distant daylight view behind laboratory window glass in an original modern university building. Wide horizontal real architectural photograph from upper-floor indoor height looking out; middle-distance healthy ordinary trees, low nearby campus building in pale neutral stone in lower third, pale blue natural late-afternoon sky and soft cumulus in upper half. Subtle natural atmospheric depth and believable proportions. Calm daylight with fairly low contrast so game windows are not distracting. The glass and frame will be provided by separate game geometry. Absolutely no window frames, interior, letters, signs, watermark, fake painterly grass, mountains or people. 16:9 horizontal composition, edge-to-edge photographic exterior."
+    },
+    {
+      "asset": "Assets/ChemistryLab/Resources/Art/Studio/PaintedWall.png",
+      "sha256": "62993b62ceab1f1c3f5e0f06b5d1b62f74f03c98bb646811a16e6cda7c067f07",
+      "sourceFile": "exec-a7c95499-d940-4065-a2b4-6c7ab8c2f446.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Use case: photorealistic-natural. Asset type: square seamless PBR base-color reference photograph for the interior walls of a modern university chemistry laboratory. Edge-to-edge closeup of real very light muted warm gray painted mineral plaster, matte eggshell, fine random realistic roller stipple and extremely subtle natural variation from grain across the square. Seamless edges in both axes for repetition in metre-sized architectural materials. Camera square to the surface, cross-polarized diffuse light, no shadows or bright spots, uniform exposure and average tone across every quadrant. High fidelity actual manufactured finish. No text, cracks, seams, grout lines, corners, stains, objects or watermark."
+    }
+  ]
+}

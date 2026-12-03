@@ -152,6 +152,21 @@ namespace ChemistryLab.Desktop
             var hasCation = CompoundGenerationMatrix.TryGetIon(
                 generated.CationId,
                 out matrixCation);
+            if (!hasCation && generated.Family == GeneratedCompoundFamily.MetalOxide)
+            {
+                var separator = generated.CationId.IndexOf('+');
+                if (separator > 0 && int.TryParse(generated.CationId.Substring(separator + 1), out var oxidation))
+                {
+                    var symbol = generated.CationId.Substring(0, separator);
+                    foreach (var ion in CompoundGenerationMatrix.Ions)
+                    {
+                        if (ion.ElementSymbol != symbol || ion.Charge != oxidation) continue;
+                        matrixCation = ion;
+                        hasCation = true;
+                        break;
+                    }
+                }
+            }
             var hasAnion = CompoundGenerationMatrix.TryGetIon(
                 generated.AnionId,
                 out matrixAnion);

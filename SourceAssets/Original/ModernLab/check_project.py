@@ -26,12 +26,14 @@ for name,version in manifest.items():
     if name not in locked or locked[name]['version']!=version: errors.append(f'Package mismatch: {name}')
 docs=['README.md','docs/README.md','docs/gameplay/lab-scene-production-plan.md',
       'docs/gameplay/staged-sample-reaction-presentation.md','docs/gameplay/procedural-reference-props.md',
-      'docs/gameplay/modern-lab-visual-upgrade.md']
+      'docs/gameplay/modern-lab-visual-upgrade.md','docs/gameplay/player-guide-vi-en.md',
+      'docs/design/economy-and-progression.md','docs/design/inorganic-synthesis-tree.md']
 links=0
 for name in docs:
     path=root/name
     if not path.exists(): continue
-    for target in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf-8-sig')):
+    document=re.sub(r'\$\$[\s\S]*?\$\$', '', path.read_text(encoding='utf-8-sig'))
+    for target in re.findall(r'\]\(([^)]+)\)', document):
         if re.match(r'^(https?://|mailto:|#)',target): continue
         target=target.split('#')[0].strip('<>')
         if target and not (path.parent/target).exists(): errors.append(f'Broken Markdown link: {name} -> {target}')

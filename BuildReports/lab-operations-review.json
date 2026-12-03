@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.1",
+  "generatedAtUtc": "2026-11-30T00:19:56.910832Z",
+  "unityVersion": "6000.5.3f1",
+  "graphicsApi": "Direct3D 11",
+  "graphicsDevice": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "campaignMissions": 19,
+  "endlessContractTemplates": 203,
+  "matrixBatchRestoreCoverage": 541,
+  "checks": {
+    "validateOnly": "passed",
+    "strictWindowsSmokeBuild": "passed, 0 warnings and 0 errors",
+    "runSmokeTest": "passed",
+    "playModeAssertions": 72,
+    "sampledAccidentTickGcBytes": 0,
+    "sampledVesselTickGcBytes": 0,
+    "reactionOverdrawMaxLayers": 3,
+    "capturedFrames": 45
+  },
+  "capturesDirectory": "output/realism/visual-review",
+  "operationsCaptures": {
+    "16-supply-vi-1920x1080.png": [
+      1920,
+      1080
+    ],
+    "16b-supply-en-1920x1200.png": [
+      1920,
+      1200
+    ],
+    "17-contract-delivery.png": [
+      1920,
+      1080
+    ],
+    "17b-contract-fulfilled.png": [
+      2560,
+      1080
+    ],
+    "18-synthesis-journal.png": [
+      1920,
+      1080
+    ],
+    "19-brokerage.png": [
+      1920,
+      1080
+    ],
+    "20-warning.png": [
+      1920,
+      1080
+    ],
+    "21-vessel-failure.png": [
+      1920,
+      1080
+    ],
+    "21b-vessel-dust.png": [
+      1920,
+      1080
+    ],
+    "22-incident-journal.png": [
+      1920,
+      1080
+    ],
+    "23-station-recovered.png": [
+      1920,
+      1080
+    ],
+    "24-reduced-motion-failure.png": [
+      1920,
+      1080
+    ]
+  },
+  "dataReport": "BuildReports/desktop-validation-report.json",
+  "runtimeSmokeReport": "BuildReports/desktop-smoke-report.json",
+  "verifiedDesktopAspectRatios": [
+    "16:9",
+    "16:10",
+    "21:9"
+  ],
+  "visualUpgradeCaptures": {
+    "01-room.png": [
+      1920,
+      1080
+    ],
+    "05b-analysis-desk.png": [
+      1920,
+      1080
+    ],
+    "06-held.png": [
+      1920,
+      1080
+    ],
+    "07b-reaction-board.png": [
+      1920,
+      1080
+    ],
+    "16a-contracts-vi-1920x1080.png": [
+      1920,
+      1080
+    ],
+    "16b-supply-en-1920x1200.png": [
+      1920,
+      1200
+    ],
+    "16c-printed-receipt-3d.png": [
+      1920,
+      1080
+    ],
+    "17b-contract-fulfilled.png": [
+      2560,
+      1080
+    ],
+    "18b-journal-board.png": [
+      2560,
+      1080
+    ],
+    "18c-journal-board-16x10.png": [
+      1920,
+      1200
+    ],
+    "19b-sale-receipt.png": [
+      1920,
+      1200
+    ]
+  },
+  "editorNote": "Unity Editor Search startup indexing logged a nonfatal ArgumentOutOfRangeException during Capture. Validation and the standalone build and smoke test returned exit code 0."
+}

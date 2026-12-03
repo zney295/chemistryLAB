@@ -19,14 +19,20 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _EdgeOpacity: 0.42
+    - _Condensation: 0
+    - _EdgeOpacity: 0.64
+    - _NeckWorldY: 0
+    - _ReflectionBoost: 0.65
+    - _SolutionSurfaceWorldY: 0
+    - _SpecPower: 180
     m_Colors:
-    - _Color: {r: 0.46, g: 0.26, b: 0.1, a: 0.18}
+    - _Color: {r: 0.56, g: 0.25, b: 0.06, a: 0.24}
+    - _EdgeTint: {r: 0.78, g: 0.38, b: 0.08, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

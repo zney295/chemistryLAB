@@ -119,6 +119,25 @@ namespace ChemistryLab.Desktop
             return formula != null && generatedByFormula.TryGetValue(formula, out compound);
         }
 
+        private static readonly Lazy<Dictionary<string, GeneratedCompoundDefinition>> NormalisedFormulaIndex =
+            new Lazy<Dictionary<string, GeneratedCompoundDefinition>>(() =>
+            {
+                var index = new Dictionary<string, GeneratedCompoundDefinition>(StringComparer.Ordinal);
+                foreach (var compound in GeneratedCompounds)
+                {
+                    var key = ChemicalOpticalCatalog.FormulaKey(compound.Formula);
+                    if (!index.TryGetValue(key, out var current) || compound.Confidence < current.Confidence)
+                        index[key] = compound;
+                }
+                return index;
+            });
+
+        public static bool TryFindNormalised(string formula, out GeneratedCompoundDefinition compound)
+        {
+            if (TryFindByFormula(formula, out compound)) return true;
+            return NormalisedFormulaIndex.Value.TryGetValue(ChemicalOpticalCatalog.FormulaKey(formula), out compound);
+        }
+
         public static bool TryGenerateIonicCompound(
             string cationId,
             string anionId,

@@ -232,10 +232,11 @@ namespace ChemistryLab.Desktop
         public const int RespiratorPrice = 250;
         public const int StartingCredits = 1200;
 
-        public LabSafetySystem()
+        private readonly LabProfile profile;
+
+        public LabSafetySystem(LabProfile profile = null)
         {
-            Health = 100f;
-            Credits = StartingCredits;
+            this.profile = profile ?? new LabProfile();
             LastIncident = new SafetyIncident
             {
                 Severity = HazardSeverity.None,
@@ -245,43 +246,64 @@ namespace ChemistryLab.Desktop
             };
         }
 
-        public float Health { get; private set; }
-        public int Credits { get; private set; }
-        public bool RespiratorOwned { get; private set; }
-        public bool RespiratorEquipped { get; private set; }
-        public bool GasTrapConnected { get; private set; }
-        public bool FumeHoodFanOn { get; private set; } = true;
-        public int IncidentCount { get; private set; }
-        public float TotalExposure { get; private set; }
+        public float Health { get => profile.Health; private set => profile.Health = value; }
+        public int Credits => profile.Credits;
+        public bool RespiratorOwned { get => profile.RespiratorOwned; private set => profile.RespiratorOwned = value; }
+        public bool RespiratorEquipped { get => profile.RespiratorEquipped; private set => profile.RespiratorEquipped = value; }
+        public bool GasTrapConnected { get => profile.GasTrapConnected; private set => profile.GasTrapConnected = value; }
+        public bool FumeHoodFanOn { get => profile.FanOn; private set => profile.FanOn = value; }
+        public int IncidentCount => profile.IncidentCount;
+        public float TotalExposure => profile.TotalExposure;
         public SafetyIncident LastIncident { get; private set; }
+
+        public bool TrySpend(int amount)
+        {
+            if (amount < 0 || amount > Credits) return false;
+            profile.Credits -= amount;
+            return true;
+        }
+
+        public void Credit(int amount)
+        {
+            if (amount > 0) profile.Credits = (int)Math.Min(int.MaxValue, (long)Credits + amount);
+        }
+
+        private int Charge(int amount)
+        {
+            var actual = Math.Min(Credits, amount);
+            TrySpend(actual);
+            return actual;
+        }
+
+        public bool BuyRespirator()
+        {
+            if (RespiratorOwned || !TrySpend(RespiratorPrice)) return false;
+            RespiratorOwned = true;
+            RespiratorEquipped = true;
+            return true;
+        }
 
         public string BuyOrToggleRespirator()
         {
             if (!RespiratorOwned)
             {
-                if (Credits < RespiratorPrice)
-                {
-                    return "Không đủ tín dụng để mua mặt nạ lọc độc.";
-                }
-
-                Credits -= RespiratorPrice;
-                RespiratorOwned = true;
-                RespiratorEquipped = true;
-                return "Đã mua và đeo mặt nạ lọc độc. Bộ lọc không thay thế tủ hút.";
+                return BuyRespirator()
+                    ? LabLocalization.Text("Đã mua và đeo mặt nạ lọc độc.", "Respirator purchased and equipped.")
+                    : LabLocalization.Text("Không đủ tín dụng để mua mặt nạ.", "Insufficient credits for a respirator.");
             }
 
             RespiratorEquipped = !RespiratorEquipped;
             return RespiratorEquipped
-                ? "Đã đeo mặt nạ lọc độc."
-                : "Đã tháo mặt nạ lọc độc.";
+                ? LabLocalization.Text("Đã đeo mặt nạ lọc độc.", "Respirator equipped.")
+                : LabLocalization.Text("Đã tháo mặt nạ lọc độc.", "Respirator removed.");
         }
 
         public string ToggleGasTrap()
         {
             GasTrapConnected = !GasTrapConnected;
             return GasTrapConnected
-                ? "Đã nối bình cách ly khí vào cốc trong tủ hút."
-                : "Đã tháo bình cách ly khí.";
+                ? LabLocalization.Text("Đã nối bình cách ly khí.", "Gas trap connected.")
+                : LabLocalization.Text("Đã tháo bình cách ly khí.", "Gas trap disconnected.");
         }
 
         public bool ToggleFumeHoodFan()
@@ -326,19 +348,17 @@ namespace ChemistryLab.Desktop
                 : (int)Math.Ceiling(healthLost * 7f + (int)outcome.Hazard.Severity * 18f);
 
             Health = Clamp(Health - healthLost, 0f, 100f);
-            Credits = Math.Max(0, Credits - creditsLost);
-            TotalExposure += exposure * quantityScale;
+            creditsLost = Charge(creditsLost);
+            profile.TotalExposure += exposure * quantityScale;
             if (!controlled)
             {
-                IncidentCount++;
+                profile.IncidentCount++;
             }
 
             var emergency = Health <= 0.01f;
             if (emergency)
             {
-                var evacuationCost = Math.Min(Credits, 300);
-                Credits -= evacuationCost;
-                creditsLost += evacuationCost;
+                creditsLost += Charge(300);
                 Health = 35f;
             }
 
@@ -346,8 +366,9 @@ namespace ChemistryLab.Desktop
             {
                 Severity = outcome.Hazard.Severity,
                 Title = controlled
-                    ? "Khí đã được kiểm soát"
-                    : emergency ? "Bất tỉnh · sơ tán khẩn cấp" : "Phơi nhiễm " + outcome.Hazard.Formula,
+                    ? LabLocalization.Text("Khí đã được kiểm soát", "Gas contained")
+                    : emergency ? LabLocalization.Text("Sơ tán khẩn cấp", "Emergency evacuation")
+                        : LabLocalization.Text("Phơi nhiễm ", "Exposure ") + outcome.Hazard.Formula,
                 Message = BuildIncidentMessage(
                     outcome,
                     station,
@@ -363,7 +384,40 @@ namespace ChemistryLab.Desktop
                 EmergencyEvacuation = emergency,
                 Controlled = controlled
             };
+            Record(station, outcome.Hazard.Formula, CatastropheTrigger.None, LastIncident, controlled);
             return LastIncident;
+        }
+
+        public SafetyIncident ApplyCatastrophe(LabStation station, CatastropheTrigger trigger, bool shield)
+        {
+            var protectedStation = station == LabStation.FumeHood && shield && FumeHoodFanOn;
+            var damage = protectedStation ? 20f : trigger == CatastropheTrigger.FlammableGasIgnition ? 68f : 55f;
+            var healthLost = Math.Min(Health, damage);
+            Health = Math.Max(0f, Health - damage);
+            var evacuated = Health <= .01f;
+            var charged = Charge(protectedStation ? 160 : 420);
+            if (evacuated) Health = 35f;
+            profile.IncidentCount++;
+            LastIncident = new SafetyIncident
+            {
+                Severity = HazardSeverity.Critical,
+                Title = LabLocalization.Text("S? c? v? b?nh", "Vessel failure"),
+                Message = LabCatastropheSystem.Lesson(trigger),
+                HealthLost = healthLost, CreditsLost = charged, Controlled = false, EmergencyEvacuation = evacuated
+            };
+            Record(station, "", trigger, LastIncident, protectedStation);
+            return LastIncident;
+        }
+
+        private void Record(LabStation station, string formula, CatastropheTrigger trigger, SafetyIncident incident, bool protection)
+        {
+            if (profile.Incidents.Count >= 120) profile.Incidents.RemoveAt(0);
+            profile.Incidents.Add(new LabIncidentRecord
+            {
+                Utc = DateTime.UtcNow.ToString("o"), Formula = formula, Station = station, Catastrophe = trigger,
+                HealthLost = incident.HealthLost, CreditsLost = incident.CreditsLost,
+                Evacuated = incident.EmergencyEvacuation, Protected = protection
+            });
         }
 
         public static void ValidateOrThrow()
@@ -411,6 +465,12 @@ namespace ChemistryLab.Desktop
             bool emergency,
             bool controlled)
         {
+            if (LabLocalization.IsEnglish)
+            {
+                if (controlled) return outcome.Hazard.Formula + " was contained by the gas isolation system.";
+                return "Check hood extraction, isolation and protective equipment. Health −"
+                    + healthLost.ToString("0.0") + ", credits −" + creditsLost + (emergency ? ". Emergency evacuation." : ".");
+            }
             if (controlled)
             {
                 return outcome.Hazard.Formula + " đã được giữ trong hệ cách ly; liều tồn dư "

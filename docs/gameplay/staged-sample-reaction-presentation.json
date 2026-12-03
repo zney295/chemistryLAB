@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.1",
+  "schemaVersion": "2.2",
   "feature": "staged-sample-reaction-presentation",
   "stations": [
     "workbench",
@@ -26,6 +26,10 @@
   "reactionPresentation": {
     "targetFieldOfViewDegrees": 42,
     "showsBalancedEquation": true,
+    "equationSurface": "photographic slate board with adaptive type",
+    "closeViewEquationMaxReferencePixels": 57,
+    "journalEquationMaxReferencePixels": 66,
+    "inspectorTemporarilyHiddenWhileBoardOpen": true,
     "showsConditionSummary": true,
     "showsCatalystSummary": true,
     "showsObservation": true,
@@ -46,7 +50,7 @@
     "midViewReducedMotionRestoresCamera": true
   },
   "vesselVisuals": {
-    "colourSource": "measured-input-colours-then-committed-outcome-display-colour",
+    "colourSource": "ReactionOutcome.VisualProfile.Solution.EndColor for completed liquid; independent optics for sediment, solids and gas",
     "concentrationAffectsOpacity": true,
     "precipitateCloudsLiquidAndSettles": true,
     "gasBubblesRiseAndDisappearAtSurface": true,
@@ -57,20 +61,24 @@
     "hazardAloneEmitsFumes": false,
     "gasColourRequiresReviewedOutcomeData": true,
     "colourlessGasUsesBubblesAndSafetyHud": true,
-    "thermalHazeMinimumTemperatureC": 90,
-    "thermalHazeDuringGasOutcome": false,
-    "meshShape": "inner-envelope-of-approved-0.18m-flask-with-static-meniscus",
+    "thermalHazeMinimumTemperatureC": 75,
+    "thermalHazeDuringGasOutcome": "separate faint water haze for sufficiently hot/exothermic contents",
+    "meshShape": "inner envelope of the 0.18m flask with a narrow meniscus",
     "fillSource": "outcome-volume-integrated-against-inner-profile",
     "colourDurationSource": "estimated-completion-seconds-minimum-0.75",
     "bubbleDiameterMetres": [
-      0.0015,
-      0.004
+      0.001,
+      0.0087
     ],
-    "particleContainment": "liquid-surface-bottom-and-vessel-radius",
+    "particleContainment": "internal bubbles/grains clamped to liquid; fizz at the surface; gas plume in headspace or exterior",
     "sedimentPersistsAfterCollection": true,
     "independentMeshesMaterialsTimersAndBuffers": true,
     "pauseUsesScaledTime": true,
-    "fireOrExplosionAuthorizedByCurrentOutcomes": false
+    "fireOrExplosionAuthorizedByCurrentOutcomes": false,
+    "initialSwirlSeconds": 1.53,
+    "reactionVisualProfile": true,
+    "solidCoatingUsesProductOptics": true,
+    "glassCondensationAboveMeniscus": true
   },
   "runtimeAssertions": [
     "handOnlyReactionBlocked",

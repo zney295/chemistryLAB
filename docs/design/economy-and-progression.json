@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.1",
+  "platform": "Unity 6 desktop",
+  "save": {
+    "file": "lab-progression.json",
+    "legacyInventory": "chemistry-inventory.json",
+    "atomicReplacement": true,
+    "backup": ".bak"
+  },
+  "controls": {
+    "operations": [
+      "Tab",
+      "Q"
+    ],
+    "store": [
+      "B",
+      "E at analysis bench"
+    ],
+    "inventoryBatch": "I",
+    "deskPapers": {
+      "researchClipboard": "E opens campaign and contracts",
+      "receiptTray": "E opens store and current receipt"
+    },
+    "close": "Escape"
+  },
+  "campaign": {
+    "chapters": 5,
+    "missions": 19,
+    "missionCounts": [
+      4,
+      5,
+      4,
+      3,
+      3
+    ],
+    "firstReactionId": "copper-hydroxide",
+    "minimumMatrixGrams": 1,
+    "minimumMatrixPurity": 0.85
+  },
+  "endless": {
+    "simultaneous": 3,
+    "curatedInputs": 38,
+    "redoxInputs": 8,
+    "dynamicPairInputs": 155,
+    "multistepInputs": 2,
+    "refreshCredits": 25,
+    "brokeragePremium": [
+      0.35,
+      0.55,
+      0.8
+    ]
+  },
+  "discovery": {
+    "matrixUniqueFormulas": 541,
+    "matrixCoordinates": 565,
+    "awardMilestones": [
+      5,
+      15,
+      30,
+      50
+    ],
+    "progressPrestigeFromRank": 11
+  },
+  "economy": {
+    "startingCredits": 1200,
+    "packageGrams": [
+      25,
+      100,
+      250
+    ],
+    "distilledWaterCredits": 0,
+    "baseBatchCapacity": 28,
+    "expandedBatchCapacity": 44,
+    "recoveryPurityAndMassFraction": [
+      0.02,
+      0.04,
+      0.06
+    ],
+    "recoveryGrantCredits": 150,
+    "recoveryCreditThreshold": 100,
+    "bulkDiscountUpgrade": 0.15
+  },
+  "documents": {
+    "contractLayout": "three interactive paper sheets with live objectives and terms",
+    "tradeReceipts": {
+      "sameSaveAsTransaction": true,
+      "retainedRecentCount": 50,
+      "transactionKinds": ["reagent purchase", "batch sale", "spare vessel", "respirator", "equipment upgrade"],
+      "fields": ["number", "utc", "item", "mass or quantity", "credit change", "balance", "batch and purity on sale"]
+    },
+    "equationBoard": "Discovery journal opens the balanced equations from recorded reactions"
+  },
+  "synthesis": {
+    "resolutionOrder": [
+      "curated",
+      "redox",
+      "dynamic",
+      "extended"
+    ],
+    "batchLineage": true,
+    "matrixMetadata": [
+      "cation",
+      "anion",
+      "family",
+      "solubility",
+      "phase",
+      "hazards",
+      "confidence"
+    ]
+  },
+  "safety": {
+    "warningStages": 2,
+    "warningSeconds": 2.1,
+    "repairWaitSeconds": 8,
+    "protectedHoodDamage": 20,
+    "protectedHoodCharge": 160,
+    "otherStationDamage": [
+      55,
+      68
+    ],
+    "otherStationCharge": 420,
+    "emergencyRecoveryHealth": 35,
+    "pausedUsesScaledTime": true,
+    "reducedMotionDisablesFlashShakeAndShockwave": true
+  },
+  "validation": {
+    "command": "DesktopLabBuild.ValidateOnly",
+    "playerCommand": "RunSmokeTest",
+    "captureCommand": "LabVisualReview.Capture",
+    "staticCommand": "python SourceAssets/Original/ModernLab/check_project.py",
+    "reviewReport": "BuildReports/lab-operations-review.json"
+  }
+}

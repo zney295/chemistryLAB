@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace ChemistryLab.Desktop
 {
-    public sealed class DesktopLabGame : MonoBehaviour
+    public sealed partial class DesktopLabGame : MonoBehaviour
     {
         private static readonly string[] QuickChemicalIds = {
             "water", "copper-sulfate", "sodium-hydroxide", "hydrochloric-acid",
@@ -27,8 +27,8 @@ namespace ChemistryLab.Desktop
             new Dictionary<LabStation, List<VesselAddition>>();
         private readonly Dictionary<LabStation, ReactionEnvironment> vesselEnvironments =
             new Dictionary<LabStation, ReactionEnvironment>();
-        private readonly Dictionary<LabStation, VesselVisual> vesselVisuals =
-            new Dictionary<LabStation, VesselVisual>();
+        private readonly Dictionary<LabStation, VesselReactionVisual> vesselVisuals =
+            new Dictionary<LabStation, VesselReactionVisual>();
         private readonly Dictionary<LabStation, StagedSample> stagedSamples =
             new Dictionary<LabStation, StagedSample>();
         private readonly Dictionary<LabStation, VesselReactionLifecycle> vesselLifecycles =
@@ -38,10 +38,10 @@ namespace ChemistryLab.Desktop
 
         private readonly Dictionary<string, Material> materials =
             new Dictionary<string, Material>(StringComparer.Ordinal);
-        private readonly Dictionary<string, Texture2D> particleTextures =
-            new Dictionary<string, Texture2D>(StringComparer.Ordinal);
 
         private Transform worldRoot;
+        private Font worldLabelFont;
+        private Material worldLabelInk;
         private Transform heldSampleRoot;
         private DesktopLabHud hud;
         private FirstPersonChemistController player;
@@ -166,7 +166,7 @@ namespace ChemistryLab.Desktop
 
         public bool CanOperateVesselStation(LabStation station)
         {
-            VesselVisual visual;
+            VesselReactionVisual visual;
             if (!vesselVisuals.TryGetValue(station, out visual) || visual.Root == null)
             {
                 return false;
@@ -212,19 +212,17 @@ namespace ChemistryLab.Desktop
             vesselEnvironments[LabStation.FumeHood] =
                 new ReactionEnvironment(BaselineTemperatureC, .100d);
 
-            labSafety = new LabSafetySystem();
-            RuntimeChemicalRegistry.ClearRuntime();
-            synthesizedInventory = new SynthesizedInventory();
-            synthesizedInventory.Load();
+            InitialiseLabOperations();
             CreateHud();
             BuildWorld();
             BuildAudio();
             BuildPlayer();
             BuildDiagnostics();
+            BuildAccidentVisuals();
             RefreshOutcome(LabStation.Workbench);
 
             hud.SetSelectedChemical(null, selectedAmountGrams, null, SynthesizedBatchCount);
-            hud.SetMission(MissionTitle(), false);
+            RefreshGuidance();
             hud.SetZone(ZoneLabel(currentZone));
             hud.SetAudioState(audioSystem != null && !audioSystem.IsMuted);
             hud.SetFullscreenState(Screen.fullScreenMode != FullScreenMode.Windowed);
@@ -233,6 +231,7 @@ namespace ChemistryLab.Desktop
                 LabLocalization.Text(
                     "Quy trình: lấy hóa chất → đặt xuống khay cạnh bình bằng E → nhấn E tại bình để nạp.",
                     "Workflow: take a chemical → press E to stage it on the tray → press E at the vessel to load it."));
+            GrantRecoveryIfNeeded();
 
             if (HasCommandLineFlag("-profileLab"))
             {
@@ -263,88 +262,36 @@ namespace ChemistryLab.Desktop
 
         private void Update()
         {
-            if (Time.timeScale <= 0f) return;
-            foreach (var visual in vesselVisuals.Values) UpdateVesselPresentation(visual);
+            var paused = Time.timeScale <= 0f;
+            UpdateVesselPause(paused);
+            var dt = Time.deltaTime;
+            if (paused || dt <= 0f) return;
+            var reduced = LabAccessibility.ReducedMotion;
+            foreach (var visual in vesselVisuals.Values)
+                visual.Tick(dt, reduced, labSafety.FumeHoodFanOn);
+            TickLabOperations(dt, reduced);
         }
 
-        private void UpdateVesselPresentation(VesselVisual visual)
-        {
-            var active = visual.EffectUntil > 0f;
-            var progress = active ? Mathf.Clamp01((Time.time - visual.EffectStarted) / visual.EffectDuration) : 1f;
-            if (active)
-            {
-                visual.LiquidMaterial.color = LabAccessibility.ReducedMotion ? visual.TargetColour
-                    : Color.Lerp(visual.StartColour, visual.TargetColour, Mathf.SmoothStep(0f, 1f, progress));
-            }
-            else
-            {
-                var blend = LabAccessibility.ReducedMotion ? 1f : 1f - Mathf.Exp(-4.5f * Time.deltaTime);
-                visual.LiquidMaterial.color = Color.Lerp(visual.LiquidMaterial.color, visual.TargetColour, blend);
-            }
-            if (visual.Sediment.activeSelf)
-                visual.Geometry.SetSediment(visual.TargetSedimentHeight *
-                    (LabAccessibility.ReducedMotion ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .9f, progress))));
-            if (active)
-            {
-                var motionScale = LabAccessibility.ReducedMotion ? .23f : 1f;
-                var envelope = Mathf.Min(1f, progress * 7f + .12f) * Mathf.Clamp01((1f - progress) * 4f);
-                SetVesselParticleRate(visual.Bubbles, visual.BubbleRate * envelope * motionScale);
-                SetVesselParticleRate(visual.Precipitate, visual.PrecipitateRate * envelope * motionScale);
-                SetVesselParticleRate(visual.Fumes, visual.FumeRate * envelope * motionScale);
-                var fumeVelocity = visual.Fumes.velocityOverLifetime;
-                fumeVelocity.z = new ParticleSystem.MinMaxCurve(visual.InHood && labSafety.FumeHoodFanOn ? -.035f : 0f);
-                fumeVelocity.y = new ParticleSystem.MinMaxCurve(LabAccessibility.ReducedMotion ? .022f : .065f);
-                if (progress >= 1f)
-                {
-                    StopVesselParticles(visual, false);
-                    visual.EffectUntil = 0f;
-                    visual.LiquidMaterial.color = visual.TargetColour;
-                }
-            }
-            var bubbleVelocity=visual.Bubbles.velocityOverLifetime;
-            bubbleVelocity.y=new ParticleSystem.MinMaxCurve(LabAccessibility.ReducedMotion ? .012f : .035f,
-                LabAccessibility.ReducedMotion ? .022f : .060f);
-            var precipitateVelocity=visual.Precipitate.velocityOverLifetime;
-            precipitateVelocity.y=new ParticleSystem.MinMaxCurve(LabAccessibility.ReducedMotion ? -.009f : -.020f,
-                LabAccessibility.ReducedMotion ? -.004f : -.009f);
-            ConstrainParticles(visual, visual.Bubbles);
-            ConstrainParticles(visual, visual.Precipitate);
-        }
+        private bool vesselPresentationPaused;
 
-        private static void ConstrainParticles(VesselVisual visual, ParticleSystem particles)
+        private void UpdateVesselPause(bool paused)
         {
-            var count = particles.GetParticles(visual.ParticleBuffer);
-            var origin = particles.transform.localPosition;
-            for (var i = 0; i < count; i++)
-            {
-                var particle = visual.ParticleBuffer[i];
-                var position = particle.position + origin;
-                var halfSize = particle.GetCurrentSize(particles) * .5f;
-                if (position.y > visual.Geometry.Surface - halfSize || position.y < VesselContentsGeometry.Bottom + halfSize)
-                    particle.remainingLifetime = 0f;
-                var radius = Mathf.Max(.001f, VesselContentsGeometry.RadiusAt(position.y) - halfSize - .001f);
-                var radial = new Vector2(position.x, position.z);
-                if (radial.sqrMagnitude > radius * radius)
-                {
-                    radial = radial.normalized * radius;
-                    position.x = radial.x; position.z = radial.y;
-                    particle.position = position - origin;
-                }
-                visual.ParticleBuffer[i] = particle;
-            }
-            particles.SetParticles(visual.ParticleBuffer, count);
+            if (vesselPresentationPaused == paused) return;
+            vesselPresentationPaused = paused;
+            foreach (var visual in vesselVisuals.Values) visual.SetPaused(paused);
         }
 
         private void OnDestroy()
         {
-            foreach (var visual in vesselVisuals.Values)
+            if (labProfile != null && labProfile.SavePending) labProfile.Save();
+            if (worldLabelInk != null)
             {
-                visual.Geometry?.Dispose();
-                if (visual.LiquidMaterial != null) Destroy(visual.LiquidMaterial);
-                if (visual.SedimentMaterial != null) Destroy(visual.SedimentMaterial);
+                Font.textureRebuilt -= UpdateWorldLabelAtlas;
+                Destroy(worldLabelInk);
             }
+            foreach (var visual in vesselVisuals.Values) visual.Dispose();
+            foreach (var visual in accidentVisuals.Values) visual.Dispose();
             foreach (var material in materials.Values) if (material != null) Destroy(material);
-            foreach (var texture in particleTextures.Values) if (texture != null) Destroy(texture);
         }
 
         public void SelectChemical(string chemicalId)
@@ -602,14 +549,21 @@ namespace ChemistryLab.Desktop
             if (sourceBatch != null)
             {
                 double consumed;
-                if (!synthesizedInventory.TryConsume(sourceBatch.BatchId, additionGrams, out consumed))
+                if (!synthesizedInventory.TryConsume(sourceBatch.BatchId, additionGrams, out consumed, persist: false))
                 {
                     hud.ShowTransient(LabLocalization.Text(
                         "Không thể lấy mẫu từ lô này; khay được giữ nguyên.",
                         "This batch could not be withdrawn; the tray is unchanged."), true);
                     return;
                 }
-                candidate[candidate.Count - 1] = new VesselAddition(stagedChemical.Id, consumed);
+                candidate[candidate.Count - 1] = new VesselAddition(stagedChemical.Id, consumed, sourceBatch);
+            }
+            else if (!economy.TryWithdraw(stagedChemical.Id, additionGrams))
+            {
+                if (!GrantRecoveryIfNeeded())
+                    hud.ShowTransient(LabLocalization.Text("Tồn kho chưa đủ. Mẫu vẫn ở khay.",
+                        "Insufficient stock. The sample remains on the tray."), true);
+                return;
             }
             additions.Add(candidate[candidate.Count - 1]);
             stagedSamples.Remove(station);
@@ -619,6 +573,7 @@ namespace ChemistryLab.Desktop
             currentVesselStation = station;
             currentOutcome = nextOutcome;
             UpdateVesselVisual(station, additions, nextOutcome);
+            AssessStationRisk(station, nextOutcome, additions, environment);
             audioSystem.PlayPour(GetVesselPosition(station));
             hud.SetVessel(additions, nextOutcome, station);
             hud.SetTemperature(nextOutcome.TemperatureC);
@@ -638,6 +593,7 @@ namespace ChemistryLab.Desktop
                     + " g " + stagedChemical.Formula
                     + LabLocalization.Text(" từ khay.", " from the tray."),
                     nextOutcome.Status == ReactionStatus.Blocked);
+                SaveOperations();
             }
         }
 
@@ -651,7 +607,7 @@ namespace ChemistryLab.Desktop
                 return false;
             }
 
-            return GetVesselLifecycle(station).CanCollect;
+            return catastrophes.Stage(station) == LabWarningStage.Clear && GetVesselLifecycle(station).CanCollect;
         }
 
         public void CollectProduct(LabStation station)
@@ -675,6 +631,12 @@ namespace ChemistryLab.Desktop
 
             var lifecycle = GetVesselLifecycle(station);
             var outcome = lifecycle.CommittedOutcome;
+            if (catastrophes.Stage(station) != LabWarningStage.Clear)
+            {
+                hud.ShowTransient(LabLocalization.Text("Ổn định trạm trước khi thu mẫu.",
+                    "Stabilize the station before collection."), true);
+                return;
+            }
             if (!lifecycle.CanCollect)
             {
                 hud.ShowTransient(LabLocalization.Text(
@@ -699,7 +661,16 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
-            var batch = synthesizedInventory.AddProduct(outcome);
+            if (synthesizedInventory.Count >= economy.Capacity)
+            {
+                hud.ShowTransient(LabLocalization.Text("Kho lô đã đầy. Bán hoặc dùng bớt lô trong bảng B.",
+                    "Batch storage is full. Sell or reuse batches from the B console."), true);
+                return;
+            }
+            outcome.HealthSafe &= outcome.SafetyCheckpoint == labSafety.IncidentCount && labSafety.Health >= outcome.HealthCheckpoint;
+            if (outcome.Effect == ReactionEffect.Gas) outcome.ProtectiveEquipmentVerified &= labSafety.RespiratorEquipped;
+            var batch = synthesizedInventory.AddProduct(outcome, vesselAdditions[station],
+                economy.Capacity, economy.RecoveryBonus, persist: false);
             if (batch == null)
             {
                 hud.ShowTransient(LabLocalization.Text(
@@ -709,12 +680,13 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
-            lifecycle.MarkCollected();
+            lifecycle.MarkCollected(batch.AvailableGrams);
+            progression.RecordCollection(batch);
+            SaveOperations();
             selectedBatchId = batch.BatchId;
             selectedChemical = RuntimeChemicalRegistry.GetChemical(batch.ChemicalId);
             currentVesselStation = station;
             UpdateHeldSample();
-            RefreshVesselVisual(station);
             RefreshOutcome(station);
             hud.SetSelectedChemical(
                 selectedChemical,
@@ -737,6 +709,7 @@ namespace ChemistryLab.Desktop
 
         public void AdjustVesselTemperature(float deltaC)
         {
+            if (deltaC < 0f && TryCoolPendingStation(currentVesselStation, deltaC)) return;
             if (!EnsureVesselAcceptsChanges(currentVesselStation))
             {
                 return;
@@ -753,7 +726,6 @@ namespace ChemistryLab.Desktop
             }
 
             environment.ChangeTemperature(deltaC);
-            RefreshVesselVisual(currentVesselStation);
             var committedNow = RefreshOutcome(currentVesselStation);
             hud.ShowVesselSection();
             if (!committedNow)
@@ -791,7 +763,6 @@ namespace ChemistryLab.Desktop
             }
 
             environment.Dilute(Math.Max(0d, addedMillilitres) / 1000d);
-            RefreshVesselVisual(currentVesselStation);
             var committedNow = RefreshOutcome(currentVesselStation);
             hud.ShowVesselSection();
             if (!committedNow)
@@ -873,7 +844,9 @@ namespace ChemistryLab.Desktop
                 {
                     environment.Reset(BaselineTemperatureC, .100d);
                 }
-                RefreshVesselVisual(pair.Key);
+                UpdateVesselVisual(pair.Key, pair.Value, null);
+                catastrophes.ResetVessel(pair.Key);
+                RepairStation(pair.Key);
             }
 
             currentVesselStation = LabStation.Workbench;
@@ -887,6 +860,7 @@ namespace ChemistryLab.Desktop
                 + lastCleanupUnallocatedGrams.ToString("0.000")
                 + LabLocalization.Text(" g (chưa mô hình hóa dung môi/sản phẩm phụ).", " g (solvent/byproducts are not modelled)."));
             RefreshGuidance();
+            SaveOperations();
             audioSystem.PlayWash(new Vector3(-5.75f, 1.1f, 3.9f));
         }
 
@@ -921,7 +895,8 @@ namespace ChemistryLab.Desktop
         public void SetPaused(bool paused)
         {
             Time.timeScale = paused ? 0f : 1f;
-            if (hud != null)
+            UpdateVesselPause(paused);
+            if (hud != null && !hud.OperationsVisible)
             {
                 hud.SetPaused(paused);
             }
@@ -962,6 +937,11 @@ namespace ChemistryLab.Desktop
 
         public void HandleEscape()
         {
+            if (hud.OperationsVisible)
+            {
+                CloseOperations();
+                return;
+            }
             if (hud == null || player == null)
             {
                 return;
@@ -1036,13 +1016,13 @@ namespace ChemistryLab.Desktop
         {
             QualitySettings.vSyncCount = 1;
             Application.targetFrameRate = -1;
-            QualitySettings.pixelLightCount = 3;
+            QualitySettings.pixelLightCount = 4;
             QualitySettings.antiAliasing = 4;
             QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
             QualitySettings.shadows = ShadowQuality.All;
             QualitySettings.shadowResolution = ShadowResolution.High;
             QualitySettings.shadowProjection = ShadowProjection.StableFit;
-            QualitySettings.shadowDistance = 28f;
+            QualitySettings.shadowDistance = 22f;
             QualitySettings.shadowCascades = 2;
             QualitySettings.softParticles = false;
             QualitySettings.realtimeReflectionProbes = true;
@@ -1087,7 +1067,12 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
-            var message = labSafety.BuyOrToggleRespirator();
+            var message = labSafety.RespiratorOwned ? labSafety.BuyOrToggleRespirator()
+                : economy.BuyRespirator()
+                    ? LabLocalization.Text("Đã mua và đeo mặt nạ lọc độc.", "Respirator purchased and equipped.")
+                    : LabLocalization.Text("Không đủ tín dụng để mua mặt nạ.", "Insufficient credits for a respirator.");
+            deskDocuments?.Refresh(progression.PinnedObjective, economy.Receipts);
+            SaveOperations();
             hud.SetSafetySystem(labSafety);
             hud.ShowTransient(message, !labSafety.RespiratorOwned);
             if (labSafety.RespiratorOwned)
@@ -1108,6 +1093,7 @@ namespace ChemistryLab.Desktop
             }
 
             var message = labSafety.ToggleGasTrap();
+            SaveOperations();
             hud.SetSafetySystem(labSafety);
             hud.ShowTransient(message);
             audioSystem.PlayUiClick();
@@ -1117,6 +1103,7 @@ namespace ChemistryLab.Desktop
         {
             if (labSafety == null) return;
             var enabled = labSafety.ToggleFumeHoodFan();
+            SaveOperations();
             hud.SetSafetySystem(labSafety);
             hud.ShowTransient(enabled
                 ? LabLocalization.Text("Quạt tủ hút khí đã bật.", "Fume hood fan is on.")
@@ -1262,6 +1249,7 @@ namespace ChemistryLab.Desktop
             BuildSafetyEquipment();
             BuildCeilingLights();
             ModernLabArt.Install(worldRoot);
+            foreach (var visual in vesselVisuals.Values) visual.BindGlass();
         }
 
         private void ConfigureEnvironment()
@@ -1272,10 +1260,12 @@ namespace ChemistryLab.Desktop
             RenderSettings.fogStartDistance = 14f;
             RenderSettings.fogEndDistance = 32f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.65f, 0.69f, 0.72f);
-            RenderSettings.ambientEquatorColor = new Color(0.42f, 0.44f, 0.45f);
-            RenderSettings.ambientGroundColor = new Color(0.24f, 0.25f, 0.26f);
-            RenderSettings.ambientIntensity = 0.82f;
+            // Balanced bright architectural daylight bounce for Linear Color Space + ACES
+            RenderSettings.ambientSkyColor = new Color(0.56f, 0.64f, 0.74f);
+            RenderSettings.ambientEquatorColor = new Color(0.44f, 0.45f, 0.44f);
+            RenderSettings.ambientGroundColor = new Color(0.24f, 0.25f, 0.25f);
+            RenderSettings.ambientIntensity = 0.92f;
+            RenderSettings.reflectionIntensity = 1.05f;
         }
 
         private void BuildRoomShell()
@@ -1772,30 +1762,31 @@ namespace ChemistryLab.Desktop
 
             ModernLabArt.ReplaceBottle(bottle.transform,chemical.ModelKind);
             var labelOffset = facePlayer
-                ? new Vector3(0f, 0.135f, 0.047f)
-                : new Vector3(-wallSide * 0.047f, 0.135f, 0f);
+                ? new Vector3(0f, 0.135f, 0.0472f)
+                : new Vector3(-wallSide * 0.0472f, 0.135f, 0f);
             var labelRotation = facePlayer
                 ? Quaternion.Euler(0f, 180f, 0f)
                 : Quaternion.Euler(0f, wallSide < 0 ? -90f : 90f, 0f);
+            var curvedFacing = facePlayer
+                ? Quaternion.identity
+                : Quaternion.Euler(0f, wallSide < 0 ? 90f : -90f, 0f);
             var labelPlate = CreatePrimitive(
                 PrimitiveType.Cube,
                 "Bottle Label Plate",
                 bottle.transform,
-                labelOffset - (facePlayer
-                    ? new Vector3(0f, 0f, 0.003f)
-                    : new Vector3(-wallSide * 0.003f, 0f, 0f)),
-                new Vector3(0.077f, 0.078f, 0.002f),
-                GetMaterial("BottleLabel", LabTheme.PaperRaised, 0f, 0.24f),
+                new Vector3(0f, 0.135f, 0f),
+                Vector3.one,
+                GetMaterial("BottleLabel", LabTheme.PaperRaised, 0f, 0.22f),
                 false);
-            labelPlate.transform.localRotation = labelRotation;
+            ModernLabArt.ApplyCurvedLabelMesh(labelPlate, curvedFacing);
             var bottleLabel = CreateWorldLabel(
                 chemical.Formula,
                 bottle.transform,
                 labelOffset,
                 labelRotation,
                 LabTheme.Ink,
-                facePlayer ? 0.010f : 0.011f);
-            FitFormulaLabel(bottleLabel, .074f);
+                facePlayer ? 0.0095f : 0.0105f);
+            FitFormulaLabel(bottleLabel, .068f);
         }
 
         private void BuildAnalysisBench()
@@ -1887,6 +1878,8 @@ namespace ChemistryLab.Desktop
                 false);
             var interactable = interaction.AddComponent<AnalysisInteractable>();
             interactable.Initialise(this, highlight);
+            deskDocuments = analysis.gameObject.AddComponent<LabDeskDocuments>();
+            deskDocuments.Build(this);
         }
 
         private void BuildSink()
@@ -2036,12 +2029,12 @@ namespace ChemistryLab.Desktop
                         false);
                     var pointObject = new GameObject("Ceiling Point Light");
                     pointObject.transform.SetParent(worldRoot, false);
-                    pointObject.transform.position = position + Vector3.down * 0.2f;
+                    pointObject.transform.position = position + Vector3.down * 0.22f;
                     var point = pointObject.AddComponent<Light>();
                     point.type = LightType.Point;
-                    point.color = LabTheme.PaperRaised;
-                    point.intensity = 0.35f;
-                    point.range = 5.5f;
+                    point.color = new Color(0.98f, 0.99f, 1.0f);
+                    point.intensity = 0.34f;
+                    point.range = 6.0f;
                     point.shadows = LightShadows.None;
                     point.renderMode = LightRenderMode.ForceVertex;
                 }
@@ -2049,13 +2042,15 @@ namespace ChemistryLab.Desktop
 
             var sunObject = new GameObject("Laboratory Sun");
             sunObject.transform.SetParent(worldRoot, false);
-            sunObject.transform.rotation = Quaternion.Euler(42f, -32f, 0f);
+            sunObject.transform.rotation = Quaternion.Euler(44f, -34f, 0f);
             var sun = sunObject.AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.color = LabTheme.PaperRaised;
-            sun.intensity = 0.72f;
+            sun.color = new Color(1.0f, 0.96f, 0.90f);
+            sun.intensity = 1.05f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = 0.65f;
+            sun.shadowStrength = 0.58f;
+            sun.shadowBias = 0.018f;
+            sun.shadowNormalBias = 0.25f;
         }
 
         private void BuildTestTubeRack(Transform parent, Vector3 position)
@@ -2173,40 +2168,6 @@ namespace ChemistryLab.Desktop
                     false);
             }
 
-            var geometry = new VesselContentsGeometry();
-            geometry.SetVolume(.1f);
-            geometry.SetSediment(.0002f);
-            var liquid = CreatePrimitive(
-                PrimitiveType.Cylinder,
-                "Vessel Contents",
-                vessel.transform,
-                new Vector3(0f, 0.052f, 0f),
-                new Vector3(0.052f, 0.028f, 0.052f),
-                GetMaterial("EmptyLiquid", LabTheme.WithAlpha(LabTheme.Glass, 0.16f), 0f, 0.74f, true),
-                false);
-            var liquidMaterial = CreateMaterial(
-                "Vessel Liquid " + station,
-                LabTheme.WithAlpha(LabTheme.Glass, 0.16f), 0f, 0.78f, true);
-            liquid.GetComponent<Renderer>().sharedMaterial = liquidMaterial;
-            liquid.GetComponent<MeshFilter>().sharedMesh = geometry.Liquid;
-            liquid.transform.localPosition = Vector3.zero;
-            liquid.transform.localScale = Vector3.one;
-            liquid.SetActive(false);
-            var sediment = CreatePrimitive(
-                PrimitiveType.Cylinder,
-                "Settled Precipitate",
-                vessel.transform,
-                new Vector3(0f, 0.024f, 0f),
-                new Vector3(0.049f, 0.001f, 0.049f),
-                GetMaterial("SedimentBase", LabTheme.Glass, 0f, 0.28f),
-                false);
-            var sedimentMaterial = CreateMaterial(
-                "Vessel Sediment " + station, Color.white, 0f, 0.22f, false);
-            sediment.GetComponent<Renderer>().sharedMaterial = sedimentMaterial;
-            sediment.GetComponent<MeshFilter>().sharedMesh = geometry.Sediment;
-            sediment.transform.localPosition = Vector3.zero;
-            sediment.transform.localScale = Vector3.one;
-            sediment.SetActive(false);
             var highlight = CreatePrimitive(
                 PrimitiveType.Cylinder,
                 "Vessel Focus",
@@ -2215,37 +2176,11 @@ namespace ChemistryLab.Desktop
                 new Vector3(0.17f, 0.005f, 0.17f),
                 GetMaterial("Focus", LabTheme.Focus, 0f, 0.66f),
                 false);
-            var bubbles = CreateVesselParticles(
-                vessel.transform, "Rising Gas Bubbles", new Vector3(0f, 0.034f, 0f),
-                0.042f, 0.0015f, 0.004f, 0.035f, 0.060f, 1f, 2f, 120,
-                GetMaterial("BubbleParticle", new Color(0.88f, 0.95f, 1f, 0.72f), 0f, 0.85f, true));
-            var precipitate = CreateVesselParticles(
-                vessel.transform, "Suspended Precipitate", new Vector3(0f, 0.087f, 0f),
-                0.041f, 0.001f, 0.0028f, -0.020f, -0.009f, 1f, 2f, 90,
-                GetMaterial("PrecipitateParticle", Color.white, 0f, 0.24f, true));
-            var fumes = CreateVesselParticles(
-                vessel.transform, "Thermal Haze And Fumes", new Vector3(0f, 0.19f, 0f),
-                0.019f, 0.023f, 0.052f, 0.04f, 0.09f, 0.85f, 1.45f, 55,
-                GetMaterial("FumeParticle", new Color(1f, 1f, 1f, 0.13f), 0f, 0.15f, true));
-
             var interactable = vessel.AddComponent<VesselInteractable>();
             interactable.Station = station;
             interactable.Initialise(this, highlight);
 
-            vesselVisuals[station] = new VesselVisual
-            {
-                Root = vessel.transform,
-                Geometry = geometry,
-                InHood = station == LabStation.FumeHood,
-                LiquidRenderer = liquid.GetComponent<Renderer>(),
-                LiquidMaterial = liquidMaterial,
-                Sediment = sediment,
-                SedimentMaterial = sedimentMaterial,
-                Bubbles = bubbles,
-                Precipitate = precipitate,
-                Fumes = fumes,
-                TargetColour = liquidMaterial.color
-            };
+            vesselVisuals[station] = new VesselReactionVisual(vessel.transform, station == LabStation.FumeHood);
         }
 
         private void BuildSamplePreparationSurface(
@@ -2335,92 +2270,6 @@ namespace ChemistryLab.Desktop
             }
         }
 
-        private ParticleSystem CreateVesselParticles(
-            Transform parent, string name, Vector3 position, float radius,
-            float minSize, float maxSize, float minSpeed, float maxSpeed,
-            float minLifetime, float maxLifetime, int maxParticles, Material material)
-        {
-            var particleObject = new GameObject(name);
-            particleObject.transform.SetParent(parent, false);
-            particleObject.transform.localPosition = position;
-            particleObject.transform.localRotation = Quaternion.identity;
-            var particles = particleObject.AddComponent<ParticleSystem>();
-            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-
-            var main = particles.main;
-            main.loop = true;
-            main.duration = 2f;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(minLifetime, maxLifetime);
-            main.startSpeed = 0f;
-            main.startSize = new ParticleSystem.MinMaxCurve(minSize, maxSize);
-            main.maxParticles = maxParticles;
-            main.simulationSpace = ParticleSystemSimulationSpace.Local;
-            main.playOnAwake = false;
-
-            var emission = particles.emission;
-            emission.rateOverTime = 0f;
-
-            var shape = particles.shape;
-            shape.shapeType = ParticleSystemShapeType.Circle;
-            shape.radius = radius;
-            shape.rotation = new Vector3(-90f, 0f, 0f);
-
-            var velocity = particles.velocityOverLifetime;
-            velocity.enabled = true;
-            velocity.x = new ParticleSystem.MinMaxCurve(0f, 0f);
-            velocity.y = new ParticleSystem.MinMaxCurve(minSpeed, maxSpeed);
-            velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
-
-            var sizeOverLifetime = particles.sizeOverLifetime;
-            sizeOverLifetime.enabled = true;
-            sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f,
-                new AnimationCurve(
-                    new Keyframe(0f, 0.45f),
-                    new Keyframe(0.75f, 1f),
-                    new Keyframe(1f, 0f)));
-
-            var particleRenderer = particleObject.GetComponent<ParticleSystemRenderer>();
-            material.mainTexture = GetParticleTexture(name);
-            particleRenderer.sharedMaterial = material;
-            return particles;
-        }
-
-        private Texture2D GetParticleTexture(string name)
-        {
-            Texture2D texture;
-            if (particleTextures.TryGetValue(name, out texture))
-            {
-                return texture;
-            }
-
-            const int size = 128;
-            texture = new Texture2D(size, size, TextureFormat.RGBA32, false, true);
-            texture.name = name + " Mask";
-            texture.filterMode = FilterMode.Bilinear;
-            texture.wrapMode = TextureWrapMode.Clamp;
-            var bubble = name == "Rising Gas Bubbles";
-            var fume = name == "Thermal Haze And Fumes";
-            for (var y = 0; y < size; y++)
-            {
-                for (var x = 0; x < size; x++)
-                {
-                    var dx = (x + 0.5f) * 2f / size - 1f;
-                    var dy = (y + 0.5f) * 2f / size - 1f;
-                    var distance = Mathf.Sqrt(dx * dx + dy * dy);
-                    var edge = Mathf.Clamp01((1f - distance) * 8f);
-                    var alpha = bubble
-                        ? Mathf.Exp(-Mathf.Pow((distance - 0.67f) / 0.17f, 2f)) * edge
-                        : fume
-                            ? Mathf.Pow(Mathf.Clamp01(1f - distance), 1.8f)
-                            : Mathf.Pow(Mathf.Clamp01(1f - distance), 0.7f);
-                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
-                }
-            }
-            texture.Apply(false, true);
-            particleTextures[name] = texture;
-            return texture;
-        }
-
         private void BuildPlayer()
         {
             var playerObject = new GameObject("First Person Chemist");
@@ -2443,11 +2292,12 @@ namespace ChemistryLab.Desktop
             camera.nearClipPlane = 0.03f;
             camera.farClipPlane = 70f;
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = LabTheme.Wall;
-            camera.allowHDR = false;
+            camera.backgroundColor = new Color(0.76f, 0.85f, 0.92f);
+            camera.allowHDR = true;
             camera.allowMSAA = true;
             camera.allowDynamicResolution = false;
-            camera.depthTextureMode = DepthTextureMode.None;
+            camera.depthTextureMode = DepthTextureMode.DepthNormals;
+            cameraObject.AddComponent<LabPostProcessing>();
             cameraObject.AddComponent<AudioListener>();
 
             var hands = BuildChemistHands(cameraObject.transform);
@@ -2462,15 +2312,15 @@ namespace ChemistryLab.Desktop
             root.localPosition = new Vector3(0f, -0.43f, 0.72f);
 
             var coat = GetMaterial("Coat", LabTheme.Coat, 0f, 0.32f);
-            var glove = GetMaterial("Glove", LabTheme.Glove, 0f, 0.44f);
+            var glove = GetMaterial("Glove", LabTheme.Glove, 0f, 0.29f);
 
-            BuildArm(root, "Left Arm", new Vector3(-0.34f, -0.02f, 0f), -13f, coat, glove);
-            var right = BuildArm(root, "Right Arm", new Vector3(0.34f, -0.02f, 0f), 13f, coat, glove);
+            BuildArm(root, "Left Arm", new Vector3(-0.36f, -0.07f, -0.03f), -16f, coat, glove);
+            var right = BuildArm(root, "Right Arm", new Vector3(0.32f, -0.03f, 0f), 14f, coat, glove);
 
             heldSampleRoot = new GameObject("Held Sample").transform;
             heldSampleRoot.SetParent(right, false);
-            heldSampleRoot.localPosition = new Vector3(-0.09f, 0.34f, 0.02f);
-            heldSampleRoot.localRotation = Quaternion.Euler(6f, 0f, -8f);
+            heldSampleRoot.localPosition = new Vector3(-0.045f, 0.275f, 0.048f);
+            heldSampleRoot.localRotation = Quaternion.Euler(4f, 0f, -6f);
             heldSampleRoot.gameObject.SetActive(false);
             return root;
         }
@@ -2486,7 +2336,8 @@ namespace ChemistryLab.Desktop
             var arm = new GameObject(name).transform;
             arm.SetParent(parent, false);
             arm.localPosition = localPosition;
-            arm.localRotation = Quaternion.Euler(8f, 0f, roll);
+            // Subtle ergonomic inward wrist rotation so gloved palms cradle equipment naturally
+            arm.localRotation = Quaternion.Euler(14f, roll < 0f ? 26f : -32f, roll);
 
             var sleeve = CreatePrimitive(
                 PrimitiveType.Capsule,
@@ -2513,6 +2364,7 @@ namespace ChemistryLab.Desktop
                 new Vector3(0.055f, 0.045f, 0.09f),
                 glove,
                 false);
+            ModernLabArt.InstallChemistArm(arm, roll < 0f);
             return arm;
         }
 
@@ -2553,12 +2405,13 @@ namespace ChemistryLab.Desktop
         private void CreateSampleLabel(Transform bottle,ChemicalDefinition chemical,bool held = false)
         {
             var side=held ? -1f : 1f;
-            CreatePrimitive(PrimitiveType.Cube,"Sample formula label",bottle,
-                new Vector3(0f,.135f,side*.043f),new Vector3(.077f,.072f,.002f),
-                GetMaterial("BottleLabel",LabTheme.PaperRaised,0f,.24f),false);
-            var label=CreateWorldLabel(chemical.Formula,bottle,new Vector3(0f,.135f,side*.045f),
-                Quaternion.Euler(0f,held ? 0f : 180f,0f),LabTheme.Ink,.009f);
-            FitFormulaLabel(label,.074f);
+            var labelPlate = CreatePrimitive(PrimitiveType.Cube,"Sample formula label",bottle,
+                new Vector3(0f,.135f,0f),Vector3.one,
+                GetMaterial("BottleLabel",LabTheme.PaperRaised,0f,.22f),false);
+            ModernLabArt.ApplyCurvedLabelMesh(labelPlate, held ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity);
+            var label=CreateWorldLabel(chemical.Formula,bottle,new Vector3(0f,.135f,side*.0472f),
+                Quaternion.Euler(0f,held ? 0f : 180f,0f),LabTheme.Ink,.0088f);
+            FitFormulaLabel(label,.068f);
         }
 
         private static void FitFormulaLabel(TextMesh label,float width)
@@ -2668,6 +2521,12 @@ namespace ChemistryLab.Desktop
 
         private bool EnsureVesselAcceptsChanges(LabStation station)
         {
+            if (catastrophes.Broken(station))
+            {
+                hud.ShowTransient(LabLocalization.Text("Trạm đã hỏng. Dùng bồn rửa để dọn và thay bình.",
+                    "Station damaged. Use the sink to clean up and replace the vessel."), true);
+                return false;
+            }
             if (!GetVesselLifecycle(station).RequiresCleanup)
             {
                 return true;
@@ -2683,6 +2542,17 @@ namespace ChemistryLab.Desktop
         {
             committedReactionCount++;
             var incident = labSafety.Apply(outcome, station);
+            outcome.Station = station;
+            outcome.ExtractionVerified = station == LabStation.FumeHood && labSafety.FumeHoodFanOn && labSafety.GasTrapConnected;
+            outcome.ProtectiveEquipmentVerified = labSafety.RespiratorEquipped;
+            outcome.Controlled = incident.Controlled && !outcome.SafetyViolation;
+            outcome.HealthSafe = incident.HealthLost <= .0001f && outcome.Controlled;
+            outcome.SafetyCheckpoint = labSafety.IncidentCount;
+            outcome.HealthCheckpoint = labSafety.Health;
+            if (outcome.Hazard != null)
+                catastrophes.ObserveAirRelease(station, outcome.Hazard.Kind, outcome.ExtractionVerified);
+            progression.RecordReaction(outcome);
+            SaveOperations();
             hud.SetSafetySystem(labSafety);
             PlayReactionEffect(station, outcome);
             StartReactionPresentation(station, outcome);
@@ -2706,19 +2576,17 @@ namespace ChemistryLab.Desktop
 
         private void RefreshGuidance()
         {
+            var task = progression?.PinnedObjective;
+            deskDocuments?.Refresh(task, economy.Receipts);
+            var title = task == null ? MissionTitle() : task.Name + " · " + task.Formula;
             var lifecycle = GetVesselLifecycle(currentVesselStation);
             if (lifecycle.RequiresCleanup)
             {
-                hud.SetMission(lifecycle.CanCollect
-                    ? LabLocalization.Text("Tiếp theo: thu sản phẩm tại bình (E / C).", "Next: collect the product at the vessel (E / C).")
-                    : LabLocalization.Text("Tiếp theo: dọn hỗn hợp còn lại ở bồn rửa.", "Next: clear the remaining mixture at the sink."), false);
+                title += "\n" + (lifecycle.CanCollect
+                    ? LabLocalization.Text("Thu sản phẩm (E / C)", "Collect product (E / C)")
+                    : LabLocalization.Text("Dọn ở bồn rửa", "Clear at the sink"));
             }
-            else
-            {
-                hud.SetMission(missionComplete
-                    ? LabLocalization.Text("Đã hoàn thành Cu(OH)₂. Lặp lại hoặc thử phản ứng khác.", "Cu(OH)₂ objective complete. Repeat or try another reaction.")
-                    : MissionTitle(), missionComplete);
-            }
+            hud.SetMission(title, false);
         }
 
         private bool RefreshOutcome(LabStation station)
@@ -2733,6 +2601,8 @@ namespace ChemistryLab.Desktop
 
             bool committedNow;
             currentOutcome = GetVesselLifecycle(station).Advance(additions, station, environment, out committedNow);
+            UpdateVesselVisual(station, additions, currentOutcome);
+            AssessStationRisk(station, currentOutcome, additions, environment);
             currentVesselStation = station;
             hud.SetVessel(additions, currentOutcome, station);
             hud.SetTemperature(currentOutcome.TemperatureC);
@@ -2745,169 +2615,20 @@ namespace ChemistryLab.Desktop
             return committedNow;
         }
 
-        private void RefreshVesselVisual(LabStation station)
-        {
-            List<VesselAddition> additions;
-            ReactionEnvironment environment;
-            if (!vesselAdditions.TryGetValue(station, out additions)
-                || !vesselEnvironments.TryGetValue(station, out environment))
-            {
-                return;
-            }
-
-            var outcome = GetVesselLifecycle(station).Preview(additions, station, environment);
-            UpdateVesselVisual(station, additions, outcome);
-        }
-
         private void UpdateVesselVisual(
-            LabStation station,
-            IReadOnlyList<VesselAddition> additions,
-            ReactionOutcome outcome)
+            LabStation station, IReadOnlyList<VesselAddition> additions, ReactionOutcome outcome)
         {
-            VesselVisual visual;
-            if (!vesselVisuals.TryGetValue(station, out visual) || visual.LiquidRenderer == null)
-            {
-                return;
-            }
-
-            var hasContents = additions != null && additions.Count > 0;
-            visual.LiquidRenderer.gameObject.SetActive(hasContents);
-            if (!hasContents)
-            {
-                visual.TargetColour = LabTheme.WithAlpha(LabTheme.Glass, 0.16f);
-                visual.Sediment.SetActive(false);
-                visual.TargetSedimentHeight = 0f;
-                visual.EffectUntil = 0f;
-                StopVesselParticles(visual);
-                visual.LiquidMaterial.color = visual.TargetColour;
-                visual.Geometry.SetSediment(.0002f);
-                visual.BubbleRate = visual.PrecipitateRate = visual.FumeRate = 0f;
-                return;
-            }
-
-            var colour = Color.clear;
-            var totalGrams = 0f;
-            for (var index = 0; index < additions.Count; index++)
-            {
-                var chemical = RuntimeChemicalRegistry.GetChemical(additions[index].ChemicalId);
-                if (chemical == null)
-                {
-                    continue;
-                }
-                var grams = Mathf.Max(0f, (float)additions[index].Grams);
-                colour += chemical.ModelColour * grams;
-                totalGrams += grams;
-            }
-            colour = totalGrams > 0f ? colour / totalGrams : LabTheme.Glass;
-            var concentration = outcome == null ? 0f
-                : Mathf.Clamp01((float)outcome.TotalConcentrationMolar / 2f);
-            colour = Color.Lerp(new Color(0.75f, 0.88f, 0.91f), colour,
-                Mathf.Lerp(0.58f, 0.95f, concentration));
-            var reacted = outcome != null && outcome.Status == ReactionStatus.Reaction;
-            var precipitated = reacted && outcome.Effect == ReactionEffect.Precipitate;
-            if (reacted)
-            {
-                colour = outcome.DisplayColour;
-            }
-            colour.a = precipitated ? 0.88f : Mathf.Lerp(0.46f, 0.73f, concentration);
-            visual.TargetColour = colour;
-            visual.LiquidMaterial.SetFloat("_Glossiness", precipitated ? 0.27f : 0.8f);
-            var volume = outcome == null ? 0.100f : (float)outcome.VolumeLitres;
-            visual.Geometry.SetVolume(volume);
-            visual.Bubbles.transform.localPosition = new Vector3(0f, VesselContentsGeometry.Bottom + .003f, 0f);
-            visual.Precipitate.transform.localPosition = new Vector3(0f, visual.Geometry.Surface - .002f, 0f);
-            var precipitateShape = visual.Precipitate.shape;
-            precipitateShape.radius = Mathf.Max(.006f, VesselContentsGeometry.RadiusAt(visual.Geometry.Surface) - .004f);
-
-            if (precipitated)
-            {
-                visual.SedimentMaterial.color = outcome.DisplayColour;
-                visual.Sediment.SetActive(true);
-                visual.TargetSedimentHeight = Mathf.Lerp(.0006f,.0035f,
-                    Mathf.Clamp01((float)outcome.EstimatedProductGrams / 10f));
-            }
-            else
-            {
-                visual.Sediment.SetActive(false);
-                visual.TargetSedimentHeight = 0f;
-            }
+            if (vesselVisuals.TryGetValue(station, out var visual))
+                visual.SetOutcome(outcome, additions.Count);
         }
 
         private void PlayReactionEffect(LabStation station, ReactionOutcome outcome)
         {
-            VesselVisual visual;
-            if (!vesselVisuals.TryGetValue(station, out visual))
+            if (audioSystem != null && vesselVisuals.TryGetValue(station, out var visual))
             {
-                return;
-            }
-
-            if (audioSystem != null)
-            {
-                audioSystem.PlayReaction(
-                    outcome.Effect,
-                    visual.Root == null ? Vector3.zero : visual.Root.position,
+                audioSystem.PlayReaction(outcome.Effect, visual.Root.position,
                     outcome.TemperatureC - BaselineTemperatureC);
             }
-
-            StopVesselParticles(visual);
-            var duration = Mathf.Max(.75f,outcome.EstimatedCompletionSeconds);
-            visual.EffectUntil = Time.time + duration;
-            visual.EffectStarted = Time.time;
-            visual.EffectDuration = duration;
-            visual.StartColour = visual.LiquidMaterial.color;
-            var gas = outcome.Effect == ReactionEffect.Gas || outcome.ReleasedGasGrams > 0d;
-            var precipitate = outcome.Effect == ReactionEffect.Precipitate;
-            // Hazard alone does not make a gas visible. The current outcomes do not
-            // carry a reviewed gas colour, so colourless gases use bubbles and HUD warnings.
-            var thermalHaze = outcome.TemperatureC >= 90f && !gas;
-            visual.BubbleRate = gas ? Mathf.Lerp(18f,60f,
-                Mathf.Clamp01((float)outcome.ReleasedGasGrams / 5f)) : 0f;
-            visual.PrecipitateRate = precipitate ? Mathf.Lerp(12f,42f,
-                Mathf.Clamp01((float)outcome.EstimatedProductGrams / 10f)) : 0f;
-            visual.FumeRate = thermalHaze ? 8f : 0f;
-            if (gas)
-            {
-                StartVesselParticles(visual.Bubbles,
-                    visual.BubbleRate);
-            }
-            if (precipitate)
-            {
-                var main = visual.Precipitate.main;
-                main.startColor = outcome.DisplayColour;
-                main.gravityModifier = 0f;
-                main.startSpeed = 0f;
-                var velocity = visual.Precipitate.velocityOverLifetime;
-                velocity.enabled = true;
-                velocity.y = new ParticleSystem.MinMaxCurve(-0.020f, -0.009f);
-                StartVesselParticles(visual.Precipitate,
-                    visual.PrecipitateRate);
-            }
-            if (thermalHaze)
-            {
-                StartVesselParticles(visual.Fumes, visual.FumeRate);
-            }
-        }
-
-        private static void StartVesselParticles(ParticleSystem particles, float rate)
-        {
-            SetVesselParticleRate(particles, rate);
-            particles.Play(true);
-        }
-
-        private static void SetVesselParticleRate(ParticleSystem particles, float rate)
-        {
-            var emission = particles.emission;
-            emission.rateOverTime = rate;
-        }
-
-        private static void StopVesselParticles(VesselVisual visual, bool clear = true)
-        {
-            var behavior = clear
-                ? ParticleSystemStopBehavior.StopEmittingAndClear
-                : ParticleSystemStopBehavior.StopEmitting;
-            visual.Bubbles.Stop(true, behavior);
-            visual.Precipitate.Stop(true, behavior);
-            visual.Fumes.Stop(true, behavior);
         }
 
         private void StartReactionPresentation(LabStation station, ReactionOutcome outcome)
@@ -2932,7 +2653,7 @@ namespace ChemistryLab.Desktop
             hud.ShowReactionPresentation(outcome, station);
 
             var camera = player == null ? null : player.ViewCamera;
-            VesselVisual visual;
+            VesselReactionVisual visual;
             if (camera == null || !vesselVisuals.TryGetValue(station, out visual) || visual.Root == null)
             {
                 yield return WaitForReactionPresentation(2.8f);
@@ -3054,7 +2775,7 @@ namespace ChemistryLab.Desktop
 
         private Vector3 GetVesselPosition(LabStation station)
         {
-            VesselVisual visual;
+            VesselReactionVisual visual;
             return vesselVisuals.TryGetValue(station, out visual) && visual.Root != null
                 ? visual.Root.position
                 : Vector3.zero;
@@ -3174,21 +2895,37 @@ namespace ChemistryLab.Desktop
             Color colour,
             float characterSize)
         {
+            if (worldLabelFont == null)
+            {
+                worldLabelFont = LabTheme.CreateMonoFont(24);
+                var ink = Resources.Load<Material>("Art/Studio/WorldInk");
+                if (ink != null)
+                {
+                    worldLabelInk = new Material(ink);
+                    UpdateWorldLabelAtlas(worldLabelFont);
+                    Font.textureRebuilt += UpdateWorldLabelAtlas;
+                }
+            }
             var label = new GameObject("Label " + content);
             label.transform.SetParent(parent, false);
             label.transform.localPosition = position;
             label.transform.localRotation = rotation;
             var text = label.AddComponent<TextMesh>();
             text.text = content;
-            text.font = LabTheme.CreateMonoFont(24);
+            text.font = worldLabelFont;
             text.fontSize = 48;
             text.characterSize = characterSize;
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
             text.color = colour;
             var renderer = label.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = text.font.material;
+            renderer.sharedMaterial = worldLabelInk != null ? worldLabelInk : worldLabelFont.material;
             return text;
+        }
+
+        private void UpdateWorldLabelAtlas(Font font)
+        {
+            if (font == worldLabelFont) worldLabelInk.mainTexture = font.material.mainTexture;
         }
 
         private Material GetChemicalMaterial(ChemicalDefinition chemical)
@@ -3229,7 +2966,6 @@ namespace ChemistryLab.Desktop
             material = authored == null
                 ? CreateMaterial(key, colour, metallic, smoothness, transparent)
                 : new Material(authored);
-            if (key.EndsWith("Particle", StringComparison.Ordinal)) material.color = colour;
             materials[key] = material;
             return material;
         }
@@ -3241,8 +2977,7 @@ namespace ChemistryLab.Desktop
             float smoothness,
             bool transparent)
         {
-            var template = Resources.Load<Material>(name.StartsWith("Vessel Liquid", StringComparison.Ordinal)
-                ? "Art/Liquid" : "DesktopLabStandard");
+            var template = Resources.Load<Material>("DesktopLabStandard");
             Material material;
             if (template != null)
             {
@@ -3393,7 +3128,7 @@ namespace ChemistryLab.Desktop
             else if (string.Equals(captureView, "hover", StringComparison.OrdinalIgnoreCase))
             {
                 player.SetPausedFromUi(false);
-                VesselVisual visual;
+                VesselReactionVisual visual;
                 if (vesselVisuals.TryGetValue(LabStation.Workbench, out visual))
                 {
                     player.transform.position = new Vector3(visual.Root.position.x, 0.02f,
@@ -3430,29 +3165,11 @@ namespace ChemistryLab.Desktop
             if (reactionCapture)
             {
                 yield return new WaitForSecondsRealtime(0.85f);
-                VesselVisual capturedVisual;
-                if (vesselVisuals.TryGetValue(LabStation.Workbench, out capturedVisual))
+                if (vesselVisuals.TryGetValue(LabStation.Workbench, out var visual))
                 {
-                    // Hidden standalone windows may advance particle time only a few frames.
-                    // Simulate a representative moment for deterministic visual captures.
-                    if (capturedVisual.Bubbles.isPlaying)
-                        capturedVisual.Bubbles.Simulate(0.8f, true, false, true);
-                    if (capturedVisual.Precipitate.isPlaying)
-                        capturedVisual.Precipitate.Simulate(0.8f, true, false, true);
-                    if (capturedVisual.Fumes.isPlaying)
-                        capturedVisual.Fumes.Simulate(0.8f, true, false, true);
-                    Debug.Log("DESKTOP_LAB_VFX_CAPTURE effect="
-                        + (currentOutcome == null ? "none" : currentOutcome.Effect.ToString())
-                        + " timeScale=" + Time.timeScale
-                        + " time=" + Time.time.ToString("0.00")
-                        + " until=" + capturedVisual.EffectUntil.ToString("0.00")
-                        + " frame=" + Time.frameCount
-                        + " particleTime=" + capturedVisual.Bubbles.time.ToString("0.00")
-                        + " emission=" + capturedVisual.Bubbles.emission.rateOverTime.constant
-                        + " playing=" + capturedVisual.Bubbles.isPlaying
-                        + " bubbles=" + capturedVisual.Bubbles.particleCount
-                        + " sediment=" + capturedVisual.Precipitate.particleCount
-                        + " fumes=" + capturedVisual.Fumes.particleCount);
+                    Debug.Log("DESKTOP_LAB_VFX_CAPTURE elapsed=" + visual.Elapsed.ToString("0.00")
+                        + " bubbles=" + visual.BubbleCount + " suspended=" + visual.GrainCount
+                        + " airborne=" + visual.CloudCount);
                 }
             }
             else
@@ -3461,7 +3178,7 @@ namespace ChemistryLab.Desktop
             }
             if (hoverCapture)
             {
-                VesselVisual visual;
+                VesselReactionVisual visual;
                 if (vesselVisuals.TryGetValue(LabStation.Workbench, out visual))
                 {
                     player.ViewCamera.transform.LookAt(visual.Root.position + Vector3.up * 0.12f);
@@ -3654,7 +3371,7 @@ namespace ChemistryLab.Desktop
                 && GetVesselAdditionCount(LabStation.Workbench) == workbenchAdditionsBeforeHandTest + 1
                 && !HasStagedSample(LabStation.Workbench);
             vesselAdditions[LabStation.Workbench].Clear();
-            RefreshVesselVisual(LabStation.Workbench);
+            UpdateVesselVisual(LabStation.Workbench, vesselAdditions[LabStation.Workbench], null);
             player.transform.position = playerPositionBeforePlacementTest;
 
             var additions = new List<VesselAddition>
@@ -3693,7 +3410,7 @@ namespace ChemistryLab.Desktop
                 || outcome.EstimatedProductGrams <= 0d
                 || audioSystem == null
                 || !audioSystem.Ready
-                || audioSystem.ClipCount != 15
+                || audioSystem.ClipCount != 18
                 || hud == null
                 || !hud.RuntimeUiReady
                 || labSafety == null
@@ -3961,30 +3678,6 @@ namespace ChemistryLab.Desktop
                 reportPath,
                 JsonUtility.ToJson(report, true) + Environment.NewLine);
             Debug.Log("DESKTOP_LAB_JSON_SMOKE_REPORT path=" + reportPath);
-        }
-
-        private sealed class VesselVisual
-        {
-            public Transform Root;
-            public VesselContentsGeometry Geometry;
-            public readonly ParticleSystem.Particle[] ParticleBuffer = new ParticleSystem.Particle[120];
-            public bool InHood;
-            public Renderer LiquidRenderer;
-            public Material LiquidMaterial;
-            public Color TargetColour;
-            public GameObject Sediment;
-            public Material SedimentMaterial;
-            public float TargetSedimentHeight;
-            public ParticleSystem Bubbles;
-            public ParticleSystem Precipitate;
-            public ParticleSystem Fumes;
-            public float EffectUntil;
-            public float EffectStarted;
-            public float EffectDuration;
-            public Color StartColour;
-            public float BubbleRate;
-            public float PrecipitateRate;
-            public float FumeRate;
         }
 
         private sealed class StagedSample

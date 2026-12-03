@@ -2,3 +2,7 @@
 # Keep the source/export pair deterministic across Windows and Linux CI.
 Assets/ChemistryLab/Resources/Chemistry/compound-generation-matrix.json text eol=lf
 docs/chemistry/compound-matrix-2d.json text eol=lf
+
+# Unity writes a trailing space for empty YAML values in these generated assets.
+Assets/ChemistryLab/Art/ModernLab/*.meta whitespace=-blank-at-eol
+Assets/ChemistryLab/Resources/Art/*.mat whitespace=-blank-at-eol

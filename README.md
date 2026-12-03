@@ -21,14 +21,16 @@ The game is built as an educational simulation, not as real laboratory operating
 - Reaction-condition engine with independent vessel temperature and volume, molar concentration, acid/base-equivalent pH, catalyst requirements, rate classes, completion-time estimates, condition-dependent yield, and explicit blocked outcomes.
 - 8 oxidation-reduction rules validated by electron least-common-multiple balancing, including acidic permanganate chemistry and concentration-dependent `Cu + HNO3` products.
 - Persistent synthesized-product inventory. Every collected batch records mass, purity, phase, color, hazards, and source equation in JSON; reused material is mass-accounted and generated ionic products re-enter the dynamic reaction engine.
+- Five campaign chapters, rotating research contracts on interactive sheets, a discovery journal, quantitative supplies and brokerage, and recoverable station failures. The analysis desk's clipboard and receipt tray open the bilingual operations console. Trade receipts share the same profile as credits and synthesized batches.
 - Safety system for toxic, corrosive, flammable, oxidising, and asphyxiant gas outcomes. Unsafe reactions are allowed to happen, but the player pays health and credit consequences if they do not use the fume hood, respirator, or gas trap correctly.
 - Runtime HUD with chemical inspector, vessel inspector, mission state, temperature, safety state, main menu, ESC pause menu, diagnostics, and persistent language, audio, reduced-motion, and window-mode settings.
 - Vessel visuals blend solution colour and opacity with concentration, show gas bubbles rising to the surface, let precipitate settle into a bottom layer, and add restrained thermal or hazardous fumes. Reduced motion lowers emissions and removes colour easing.
 - Physical sample staging: a held chemical must be placed on the preparation
   tray beside a vessel before it can be loaded; the staged bottle remains
   visible and remote loading is rejected.
-- Reaction close view with a balanced-equation card, live condition/catalyst
-  summary, observation text, skip controls, and reduced-motion fallback.
+- Reaction close view with a large slate equation board, live condition and
+  catalyst summary, observation text, skip controls, and reduced-motion fallback.
+  The discovery journal reopens any recorded equation on a larger board.
 - First-run onboarding with a visible help button and a four-bottle starter tray containing water, copper sulfate, sodium hydroxide, and hydrochloric acid.
 - Reviewed real-scale glassware assets: a 0.18 m Erlenmeyer reaction flask and 0.15 m test tubes, baked to lightweight native Unity meshes with simple physics colliders and recorded third-party provenance.
 - Four original procedural reference props: hotplate/stirrer, PPE suit display, reagent-bottle rack, and fume-hood gas-wash train. No unverified downloaded geometry is shipped.
@@ -198,7 +200,8 @@ F             Load a staged sample at the aimed vessel, or toggle the aimed hood
 R             Heat the aimed vessel or hotplate by 25 °C
 V             Open or close the inspector
 [ / ]         Decrease or increase selected sample mass
-Tab/Q         Open or close the mission board
+Tab/Q         Open or close the lab operations console
+B             Open supplies and brokerage
 Backspace     Put away the selected sample
 Space / E     Skip an active reaction close view
 Page Up/Down  Heat or cool the active vessel by 25 °C
@@ -217,6 +220,9 @@ The game opens on its main menu. During play, press `Esc` for Resume, Settings,
 or Back to Main Menu. Settings provides Vietnamese/English, audio,
 reduced-motion, and fullscreen/windowed controls and saves them for the next
 launch.
+
+See the [desktop progression and economy guide](docs/design/economy-and-progression.md)
+for the campaign, supply storage, contracts and station recovery.
 
 ## Windows Portable Build
 

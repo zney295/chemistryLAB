@@ -8,20 +8,19 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Liquid
-  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: 065fbb4a25120d544956e0bfcca299d2, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _ALPHABLEND_ON
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap:
-    RenderType: Transparent
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -64,23 +63,42 @@ Material:
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
+    - _Convection: 0
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
+    - _EffervescenceFoam: 0
     - _GlossMapScale: 1
-    - _Glossiness: 0.72
+    - _Glossiness: 0.84
     - _GlossyReflections: 1
+    - _MeniscusBoost: 0.44
     - _Metallic: 0
+    - _MixProgress: 1
     - _Mode: 2
+    - _Motion: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _SedimentGradient: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 5
+    - _Subsurface: 0.36
+    - _SurfaceOxidation: 0
+    - _Turbidity: 0
     - _UVSec: 0
+    - _Viscosity: 1
+    - _VisualTime: 0
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Absorbance: {r: 0, g: 0, b: 0, a: 0}
+    - _BeforePourAbsorbance: {r: 0, g: 0, b: 0, a: 0}
+    - _BeforePourColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.74, g: 0.89, b: 0.93, a: 0.62}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _LiquidBounds: {r: 0, g: 0, b: 0, a: 0}
+    - _SecondaryAbsorbance: {r: 0, g: 0, b: 0, a: 0}
+    - _SecondaryColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SedimentTint: {r: 1, g: 1, b: 1, a: 1}
+    - _SurfaceTint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -70,6 +70,11 @@ namespace ChemistryLab.Desktop
             get { return Rules.Count; }
         }
 
+        internal static IEnumerable<ReactionDefinition> StudyReactions()
+        {
+            foreach (var rule in Rules) yield return rule.ToReaction();
+        }
+
         public static bool TryResolve(
             IReadOnlyDictionary<string, double> gramsById,
             ReactionEnvironment environment,

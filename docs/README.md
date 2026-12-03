@@ -43,7 +43,8 @@ The repository root is the canonical Unity project. Start with the main
 ## Product Design
 
 - [`design/economy-and-progression.md`](design/economy-and-progression.md):
-  future economy, quest, unlock, and progression roadmap.
+  desktop campaign, contracts, supplies, brokerage and station recovery.
+  [Machine-readable companion](design/economy-and-progression.json)
 - [`design/inorganic-synthesis-tree.md`](design/inorganic-synthesis-tree.md):
   starter materials and inorganic synthesis progression.
 

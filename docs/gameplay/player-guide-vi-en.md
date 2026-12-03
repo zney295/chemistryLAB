@@ -91,7 +91,8 @@ The engine evaluates temperature, concentration, pH, catalyst, redox branch, lim
 | `F` | Nạp mẫu đã đặt khi ngắm bình; bật/tắt quạt tủ hút hoặc hệ rửa khí khi ngắm công tắc tương ứng | Load a staged sample at the aimed vessel; toggle the aimed hood fan or gas trap |
 | `R` | Gia nhiệt bình hoặc bếp đang ngắm thêm 25 °C; phản ứng được xét theo điều kiện hiện tại | Heat the aimed vessel or hotplate by 25 °C; reaction follows current conditions |
 | `V` | Mở / đóng bảng phân tích | Open / close inspector |
-| `Tab` / `Q` | Mở / đóng bảng nhiệm vụ | Open / close mission board |
+| `Tab` / `Q` | Mở / đóng bảng điều hành | Open / close lab operations |
+| `B` | Mở cửa hàng và sàn giao dịch | Open supplies and brokerage |
 | `Backspace` | Cất mẫu đang cầm | Put away held sample |
 | `C` | Thu sản phẩm | Collect product |
 | `I` | Chuyển lô trong kho điều chế | Cycle synthesized inventory |

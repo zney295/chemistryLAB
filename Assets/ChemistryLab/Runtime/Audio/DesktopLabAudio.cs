@@ -23,8 +23,10 @@ namespace ChemistryLab.Desktop
         private AudioSource uiSource;
         private AudioSource worldSource;
         private AudioSource footstepSource;
+        private AudioSource incidentSource;
         private bool paused;
         private float nextHoverAt;
+        private float incidentDuck;
 
         public bool IsMuted { get; private set; }
         public bool Ready { get; private set; }
@@ -53,6 +55,7 @@ namespace ChemistryLab.Desktop
             uiSource = CreateSource("UI Feedback", false, 0f);
             worldSource = CreateSource("Reaction Audio", true, 7.5f);
             footstepSource = CreateSource("Footsteps", false, 0f);
+            incidentSource = CreateSource("Incident response", true, 13f);
 
             musicSource.clip = clips["music"];
             musicSource.loop = true;
@@ -63,7 +66,7 @@ namespace ChemistryLab.Desktop
             ApplyMute();
             musicSource.Play();
             ambienceSource.Play();
-            Ready = clips.Count == 15;
+            Ready = clips.Count == 18;
         }
 
         private void Update()
@@ -73,7 +76,8 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
-            var musicTarget = paused ? MusicVolume * 0.42f : MusicVolume;
+            incidentDuck = Mathf.Max(0f, incidentDuck - Time.deltaTime);
+            var musicTarget = paused ? MusicVolume * .42f : incidentDuck > 0f ? MusicVolume * .26f : MusicVolume;
             var ambienceTarget = paused ? AmbienceVolume * 0.58f : AmbienceVolume;
             musicSource.volume = Mathf.MoveTowards(
                 musicSource.volume,
@@ -88,6 +92,24 @@ namespace ChemistryLab.Desktop
         public void SetPaused(bool value)
         {
             paused = value;
+            if (incidentSource == null) return;
+            if (paused) incidentSource.Pause();
+            else incidentSource.UnPause();
+        }
+
+        public void PlayInstabilityWarning(Vector3 position, bool critical)
+        {
+            PlayIncident(critical ? "instability-critical" : "instability-warning", position, critical ? .64f : .42f);
+        }
+
+        public void PlayLabExplosion(Vector3 position) => PlayIncident("vessel-failure", position, .78f);
+
+        private void PlayIncident(string id, Vector3 position, float volume)
+        {
+            if (!Ready || IsMuted || incidentSource == null) return;
+            incidentSource.transform.position = position;
+            incidentSource.PlayOneShot(clips[id], volume);
+            incidentDuck = 2.3f;
         }
 
         public void ToggleMuted()
@@ -185,7 +207,9 @@ namespace ChemistryLab.Desktop
                 GenerateAmbience(0.4f),
                 GenerateUiClick(),
                 GenerateReactionGas(),
-                GenerateHazardAlarm()
+                GenerateHazardAlarm(),
+                GenerateInstability(true),
+                GenerateFailure()
             };
 
             foreach (var samples in waveforms)
@@ -229,6 +253,44 @@ namespace ChemistryLab.Desktop
             AddClip("reaction-gas", GenerateReactionGas());
             AddClip("reaction-colour", GenerateReactionColour());
             AddClip("pause", GenerateChime(440f, 0.18f, 0.3f));
+            AddClip("instability-warning", GenerateInstability(false));
+            AddClip("instability-critical", GenerateInstability(true));
+            AddClip("vessel-failure", GenerateFailure());
+        }
+
+        private static float[] GenerateInstability(bool critical)
+        {
+            var samples = NewBuffer(critical ? .91f : .76f);
+            var previous = 0f;
+            for (var i = 0; i < samples.Length; i++)
+            {
+                var time = (float)i / SampleRate;
+                previous = Mathf.Lerp(previous, SignedNoise(i, 119), .15f);
+                var cadence = .38f + .62f * Mathf.Pow(Mathf.Abs(Mathf.Sin(time * (critical ? 28f : 16f))), 3f);
+                var envelope = Mathf.Min(1f, time * 24f) * Mathf.Clamp01((samples.Length - i) / (SampleRate * .12f));
+                samples[i] = SoftClip((previous * .55f + Mathf.Sin(time * (640f + time * 540f)) * .24f) * cadence * envelope);
+            }
+            return samples;
+        }
+
+        private static float[] GenerateFailure()
+        {
+            var samples = NewBuffer(2.35f);
+            var low = 0f;
+            for (var i = 0; i < samples.Length; i++)
+            {
+                var time = (float)i / SampleRate;
+                var noise = SignedNoise(i, 831);
+                low = Mathf.Lerp(low, noise, .08f);
+                var impact = (Mathf.Sin(2f * Mathf.PI * time * (64f - 14f * time)) * .66f + low * .49f)
+                    * Mathf.Exp(-time * 10f) * Mathf.Min(1f, time * 130f);
+                var glass = (noise - low) * (.38f + .25f * Mathf.Sin(time * 2900f)) * Mathf.Exp(-time * 15f);
+                var alarmTime = Mathf.Max(0f, time - .24f);
+                var alarm = Mathf.Sin(2f * Mathf.PI * (690f * alarmTime + 17f * Mathf.Sin(alarmTime * 4.2f)))
+                    * .23f * Mathf.Clamp01(alarmTime * 12f) * Mathf.Clamp01((2.3f - time) * 4f);
+                samples[i] = SoftClip(impact + glass + alarm);
+            }
+            return samples;
         }
 
         private void AddClip(string id, float[] samples)

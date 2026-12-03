@@ -67,6 +67,23 @@ namespace ChemistryLab.Desktop.Editor
                 + " reviewedGeneratedCompounds=" + CompoundGenerationMatrix.ReviewedCompoundCount);
         }
 
+        public static void BuildSmokePlayer()
+        {
+            ModernLabArtIntegration.ValidateAssetsOrThrow();
+            ValidateData();
+            var root = Directory.GetParent(Application.dataPath).FullName;
+            var path = Path.Combine(root, "output", "operations", "smoke-player", "ChemistryLab3D.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath }, locationPathName = path,
+                target = BuildTarget.StandaloneWindows64, options = BuildOptions.StrictMode
+            });
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new InvalidOperationException("Smoke player build failed: " + report.summary.totalErrors + " errors.");
+            Debug.Log("LAB_OPERATIONS_SMOKE_BUILD_PASS path=" + path + " warnings=" + report.summary.totalWarnings);
+        }
+
         [MenuItem("Chemistry Lab/Desktop/Build Windows x64 #&b")]
         public static void BuildWindows()
         {
@@ -143,6 +160,10 @@ namespace ChemistryLab.Desktop.Editor
             RedoxReactionEngine.ValidateOrThrow();
             SynthesizedInventory.ValidateOrThrow();
             LabSafetySystem.ValidateOrThrow();
+            ReactionOpticalValidation.ValidateCatalog();
+            ReactionOpticalValidation.ValidateRedox();
+            ReactionOpticalValidation.ValidatePhaseSeparation();
+            LabOperationsValidation.ValidateOrThrow();
             DesktopLabAudio.ValidateSignalGenerationOrThrow();
 
             var mission = ReactionSimulator.Evaluate(
@@ -305,7 +326,7 @@ namespace ChemistryLab.Desktop.Editor
                 + " generatedCompounds=" + CompoundGenerationMatrix.AcceptedCompoundCount
                 + " uniqueFormulas=" + CompoundGenerationMatrix.UniqueFormulaCount
                 + " effects=" + effects.Count
-                + " audioSignals=5");
+                + " audioSignals=7");
 
             return new ValidationSummary
             {
@@ -324,8 +345,12 @@ namespace ChemistryLab.Desktop.Editor
                 compoundMatrixIons = CompoundGenerationMatrix.Ions.Count,
                 fumeHoodRules = hoodReactionCount,
                 effectClasses = effects.Count,
-                proceduralAudioSignalClasses = 5,
-                reactantOrdersPerReaction = 2
+                proceduralAudioSignalClasses = 7,
+                reactantOrdersPerReaction = 2,
+                opticalProfiles = "catalogue, all matrix coordinates, curated both orders, all redox and dynamic catalogue pairs",
+                campaignChapters = 5,
+                campaignMissions = LabProgressionSystem.CampaignMissionCount,
+                endlessContractTemplates = EndlessContractGenerator.TemplateCount
             };
         }
 
@@ -349,12 +374,14 @@ namespace ChemistryLab.Desktop.Editor
                 throw new InvalidOperationException(
                     "Reaction matrix validation failed: " + expected.Id + " · " + order);
             }
+            ReactionOpticalValidation.ValidateOutcome(outcome.VisualProfile, expected.Id + " · " + order);
         }
 
         private static int ValidateDynamicMatrix()
         {
             var chemicals = DesktopChemistryDatabase.AllChemicals;
             var resolved = 0;
+            var families = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
             for (var left = 0; left < chemicals.Count - 1; left++)
             {
                 for (var right = left + 1; right < chemicals.Count; right++)
@@ -384,11 +411,13 @@ namespace ChemistryLab.Desktop.Editor
                             + chemicals[left].Id + " + " + chemicals[right].Id);
                     }
 
+                    ReactionOpticalValidation.ValidateDynamic(generated, mixture);
+                    families.Add(family);
                     resolved++;
                 }
             }
 
-            if (resolved < 100)
+            if (resolved < 100 || families.Count != DynamicReactionEngine.RuleFamilyCount)
             {
                 throw new InvalidOperationException(
                     "Dynamic reaction coverage is unexpectedly low: " + resolved + " pairs.");
@@ -502,6 +531,8 @@ namespace ChemistryLab.Desktop.Editor
             public int effectClasses;
             public int proceduralAudioSignalClasses;
             public int reactantOrdersPerReaction;
+            public string opticalProfiles;
+            public int campaignChapters, campaignMissions, endlessContractTemplates;
         }
     }
 }

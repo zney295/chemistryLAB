@@ -1,15 +1,28 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.2",
   "feature": "modern-lab-visual-upgrade",
   "renderPipeline": "Built-in",
+  "colorSpace": "Linear",
   "source": "SourceAssets/Original/ModernLab/ModernLab.blend",
   "export": "Assets/ChemistryLab/Art/ModernLab/ModernLabKit.fbx",
   "runtimePrefabs": "Assets/ChemistryLab/Resources/Art",
-  "modules": ["Workbench", "Hood", "StorageLeft", "StorageRight", "Sink", "RoomDetail", "PreparationTray", "BenchTools", "ReagentBottle"],
-  "sourceMeshCount": 43,
-  "sourceVertices": 22120,
+  "modules": [
+    "Workbench", "StarterTray", "Hood", "StorageLeft", "StorageRight", "Sink", "RoomDetail",
+    "CeilingFixture", "PreparationTray", "BenchTools", "ReagentBottle", "ReactionFlask", "Hotplate", "GasWashTrain",
+    "PpeLocker", "EmergencyShower", "AnalysisStation", "ReagentRack", "TestTubeRack", "ChemistArmLeft", "ChemistArmRight"
+  ],
+  "sourceMeshCount": 147,
+  "sourceVertices": 102377,
+  "sourcePolygons": 94441,
   "units": "metres",
   "originalTextureResolution": 1024,
+  "photographicSurfaces": {
+    "resources": "Assets/ChemistryLab/Resources/Art/Studio",
+    "provenance": "SourceAssets/Original/ModernLab/realism-provenance.json",
+    "surfaces": ["painted plaster", "continuous window panorama", "paper stock", "slate"],
+    "deskModels": ["research clipboard", "curled receipt and tray"],
+    "opaqueSceneOccludesWorldLabels": true
+  },
   "integration": {
     "editor": "ModernLabArtIntegration.Integrate",
     "runtime": "ModernLabArt.Install",
@@ -18,45 +31,123 @@
     "replacedPrimitiveRenderers": "disabled",
     "existingGameplayCollidersAndAnchors": "retained",
     "decorativeMeshColliders": false,
-    "approvedFlaskAndTubeGeometry": "retained"
+    "approvedFlaskAndTubeGeometry": "retained",
+    "curvedBottleLabels": true,
+    "gpuInstancingEnabled": true
   },
   "lighting": {
     "bakedRuntimeGeometry": false,
-    "reflectionProbe": "one bounded runtime capture, 128 pixels per face",
-    "workbenchAndHoodTaskLights": "unshadowed spot lights",
-    "directionalShadows": "soft",
+    "hdrCamera": true,
+    "reflectionProbes": "two bounded HDR runtime captures (512px main room, 256px fume hood)",
+    "workbenchAndHoodTaskLights": "unshadowed pixel spot lights plus architectural vertex fill lights",
+    "dynamicReactionGlow": "bounded point light scaled down in reduced motion",
+    "directionalShadows": "soft (2 cascades, 22m distance)",
     "msaaSamples": 4,
     "refraction": false,
-    "addedPostProcessing": false
+    "addedPostProcessing": true,
+    "postProcessingPasses": ["DepthNormals Contact SSAO", "Multi-Mip HDR Bloom", "ACES Filmic Tone Mapping", "Architectural Color Grading & Subtle Vignette"]
+  },
+  "shaders": {
+    "windowGlazing": "Assets/ChemistryLab/Art/ModernLab/LabWindowGlazing.shader",
+    "worldInk": "Assets/ChemistryLab/Art/ModernLab/LabWorldInk.shader",
+    "glass": "Assets/ChemistryLab/Art/ModernLab/LabGlass.shader",
+    "liquid": "Assets/ChemistryLab/Art/ModernLab/LabLiquid.shader",
+    "particle": "Assets/ChemistryLab/Art/ModernLab/LabParticle.shader",
+    "postProcess": "Assets/ChemistryLab/Art/ModernLab/LabPostProcess.shader",
+    "precipitate": "Assets/ChemistryLab/Art/ModernLab/LabPrecipitate.shader",
+    "gasPlume": "Assets/ChemistryLab/Art/ModernLab/LabGasPlume.shader"
   },
   "presentation": {
     "chemistryAuthority": "existing committed ReactionOutcome",
     "innerFlaskEnvelope": "integrated frustum volume",
-    "meniscus": "static narrow rim",
-    "bubbleDiameterMetres": [0.0015, 0.004],
-    "precipitateDiameterMetres": [0.001, 0.0028],
+    "meniscus": "conforming rim, submerging bubbles and scaled foam",
+    "bubbleDiameterMetres": [
+      0.001,
+      0.0087
+    ],
+    "precipitateDiameterMetres": [
+      0.00095,
+      0.00385
+    ],
     "particlesConstrainedToLiquid": true,
     "independentStatePerVessel": true,
     "finiteEmissionEnvelope": "ramp, development, taper",
     "persistentSediment": "retained after collection, cleared on cleaning",
-    "thermalHaze": "sparse white haze for nongas outcomes at or above 90 C",
+    "thermalHaze": "faint from 75 C or strong exotherm",
     "hazardAloneCreatesSmoke": false,
     "fireOrExplosionAdded": false,
-    "reducedMotion": "immediate colour/sediment, reduced emission/travel, stationary camera",
+    "reducedMotion": "immediate colour/sediment, reduced emission/bloom/glow/travel, stationary camera",
     "pause": "scaled visual timers and particle simulation freeze",
     "closeView": "skippable; exact camera restoration",
-    "appliesGameplayConsequences": false
+    "appliesGameplayConsequences": false,
+    "profile": "ReactionOutcome.VisualProfile",
+    "opticalCatalogue": "ChemicalOpticalCatalog / MatrixOpticalRules",
+    "coverage": {
+      "reviewedReagents": 40,
+      "curated": 38,
+      "redox": 8,
+      "dynamicFamilies": 9,
+      "matrixCoordinates": 565,
+      "uniqueMatrixFormulas": 541,
+      "reviewedMatrixRecords": 45
+    },
+    "profilePrecedence": [
+      "Reviewed",
+      "RuleDerived"
+    ],
+    "finalLiquidMaterialColour": "ReactionOutcome.VisualProfile.Solution.EndColor",
+    "mixingSeconds": 1.53,
+    "precipitateMorphologies": [
+      "Gelatinous",
+      "Flocculent",
+      "FinePowder",
+      "CrystallineSparkle"
+    ],
+    "particlePools": [
+      "NucleationBubbles",
+      "MeniscusFizz",
+      "PrecipitatePlume",
+      "GasPlume"
+    ],
+    "vapourPuffsPerVessel": 12,
+    "condensation": "one glass pass above the solution meniscus",
+    "colourlessGas": [
+      "H2",
+      "O2",
+      "CO",
+      "CO2",
+      "H2S",
+      "SO2",
+      "NH3",
+      "HCl",
+      "NO"
+    ],
+    "visibleAirborneOptics": {
+      "NO2": "#A63414",
+      "Cl2": "#B9CC52",
+      "Br2": "#9B3822",
+      "heatedI2": "#7A1FA2",
+      "NH4ClSolidAerosol": "#F4F4EF"
+    },
+    "airflow": "hood fan advects exterior puffs toward the rear extraction slot"
   },
   "review": {
-    "method": "actual Unity Play Mode camera captures and Windows player smoke test",
+    "method": "actual Unity Play Mode HDR camera captures and DesktopLabBuild.ValidateOnly",
     "before": "output/visual-upgrade/before",
-    "after": "output/visual-upgrade/after",
-    "video": "output/visual-upgrade/unity-reaction-review.mp4",
-    "videoFrames": 90,
-    "videoFps": 12,
+    "after": "output/visual-upgrade/reaction-optics",
     "hudLanguages": ["Vietnamese", "English"],
-    "hudResolutions": [[1920,1080], [1920,1200], [2560,1080]],
-    "evidence": "BuildReports/modern-lab-visual-review.json",
-    "gpuAndPresentedFrameCertification": "outstanding"
+    "hudResolutions": [[1920, 1080], [1920, 1200], [2560, 1080]],
+    "evidence": "BuildReports/desktop-validation-report.json",
+    "gpuAndPresentedFrameCertification": "outstanding",
+    "resolution": [1920, 1080],
+    "overdrawMaxAllowedLayers": 4,
+    "overdrawEvidence": "output/visual-upgrade/reaction-optics/overdraw.json",
+    "unityVersion": "6000.5.3f1",
+    "graphicsApi": "Direct3D 11",
+    "playModeAssertions": 40,
+    "overdrawMaxLayers": 3,
+    "overdrawViews": 8,
+    "sampledVesselTickGcBytes": 0,
+    "reviewChecks": "output/visual-upgrade/reaction-optics/play-mode-checks.txt"
   }
 }

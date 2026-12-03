@@ -1,20 +1,32 @@
 {
   "version": "5.2.1 LTS",
-  "scene": "ChemistryLab_ModernLab_Metres",
+  "scene": "ChemistryLab_ModernLab_HighDetail_Metres",
   "units": "metres",
   "unityUnitMetres": 1,
-  "author": "Chemistry Lab project original procedural artwork",
+  "author": "Chemistry Lab project original high-detail procedural artwork",
   "license": "Project-owned original work; no third-party geometry or textures",
   "modules": [
     "Workbench",
+    "StarterTray",
     "Hood",
     "StorageLeft",
     "StorageRight",
     "Sink",
     "RoomDetail",
+    "CeilingFixture",
     "PreparationTray",
     "BenchTools",
-    "ReagentBottle"
+    "ReagentBottle",
+    "ReactionFlask",
+    "Hotplate",
+    "GasWashTrain",
+    "PpeLocker",
+    "EmergencyShower",
+    "AnalysisStation",
+    "ReagentRack",
+    "TestTubeRack",
+    "ChemistArmLeft",
+    "ChemistArmRight"
   ],
   "meshAudit": [
     {
@@ -22,304 +34,1034 @@
       "material": "Worktop",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "Workbench",
       "material": "DarkSteel",
-      "vertices": 1288,
-      "polygons": 1242,
-      "uvSets": 2
-    },
-    {
-      "module": "Workbench",
-      "material": "Rubber",
-      "vertices": 672,
-      "polygons": 560,
-      "uvSets": 2
+      "vertices": 1904,
+      "polygons": 1836,
+      "uvSets": 1
     },
     {
       "module": "Workbench",
       "material": "Steel",
-      "vertices": 496,
-      "polygons": 324,
-      "uvSets": 2
+      "vertices": 3392,
+      "polygons": 2912,
+      "uvSets": 1
+    },
+    {
+      "module": "Workbench",
+      "material": "Chrome",
+      "vertices": 7632,
+      "polygons": 7688,
+      "uvSets": 1
+    },
+    {
+      "module": "Workbench",
+      "material": "Rubber",
+      "vertices": 768,
+      "polygons": 640,
+      "uvSets": 1
     },
     {
       "module": "Workbench",
       "material": "Ivory",
       "vertices": 1232,
       "polygons": 1188,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "Workbench",
       "material": "Teal",
       "vertices": 112,
       "polygons": 108,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "Workbench",
+      "material": "SafetyRed",
+      "vertices": 336,
+      "polygons": 324,
+      "uvSets": 1
+    },
+    {
+      "module": "Workbench",
+      "material": "Diffuser",
+      "vertices": 16,
+      "polygons": 12,
+      "uvSets": 1
+    },
+    {
+      "module": "StarterTray",
+      "material": "DarkSteel",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "StarterTray",
+      "material": "Steel",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "StarterTray",
+      "material": "Teal",
+      "vertices": 112,
+      "polygons": 108,
+      "uvSets": 1
+    },
+    {
+      "module": "StarterTray",
+      "material": "Chrome",
+      "vertices": 752,
+      "polygons": 588,
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "Worktop",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "Steel",
+      "vertices": 3516,
+      "polygons": 3106,
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "Ivory",
       "vertices": 840,
       "polygons": 810,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "DarkSteel",
-      "vertices": 1344,
-      "polygons": 1296,
-      "uvSets": 2
+      "vertices": 1704,
+      "polygons": 1578,
+      "uvSets": 1
     },
     {
       "module": "Hood",
-      "material": "Steel",
-      "vertices": 656,
-      "polygons": 504,
-      "uvSets": 2
+      "material": "Chrome",
+      "vertices": 7388,
+      "polygons": 7210,
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "Ceramic",
-      "vertices": 56,
-      "polygons": 54,
-      "uvSets": 2
+      "vertices": 224,
+      "polygons": 216,
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "Copper",
+      "vertices": 108,
+      "polygons": 60,
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "SafetyBlue",
+      "vertices": 176,
+      "polygons": 134,
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "SafetyYellow",
+      "vertices": 176,
+      "polygons": 134,
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "Teal",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "StatusGlow",
+      "vertices": 164,
+      "polygons": 146,
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "HoodPanel",
+      "vertices": 4,
+      "polygons": 1,
+      "uvSets": 1
+    },
+    {
+      "module": "Hood",
+      "material": "SafetyRed",
+      "vertices": 108,
+      "polygons": 92,
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "Glass",
       "vertices": 8,
       "polygons": 6,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "Hood",
       "material": "Diffuser",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "StorageLeft",
       "material": "Ivory",
       "vertices": 168,
       "polygons": 162,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "StorageLeft",
+      "material": "DarkSteel",
+      "vertices": 1792,
+      "polygons": 1728,
+      "uvSets": 1
     },
     {
       "module": "StorageLeft",
       "material": "Steel",
-      "vertices": 1736,
-      "polygons": 1674,
-      "uvSets": 2
+      "vertices": 224,
+      "polygons": 216,
+      "uvSets": 1
     },
     {
       "module": "StorageLeft",
       "material": "Teal",
       "vertices": 224,
       "polygons": 216,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "StorageLeft",
+      "material": "Chrome",
+      "vertices": 704,
+      "polygons": 408,
+      "uvSets": 1
+    },
+    {
+      "module": "StorageLeft",
+      "material": "Diffuser",
+      "vertices": 24,
+      "polygons": 18,
+      "uvSets": 1
     },
     {
       "module": "StorageRight",
       "material": "Ivory",
       "vertices": 168,
       "polygons": 162,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "StorageRight",
+      "material": "DarkSteel",
+      "vertices": 1792,
+      "polygons": 1728,
+      "uvSets": 1
     },
     {
       "module": "StorageRight",
       "material": "Steel",
-      "vertices": 1736,
-      "polygons": 1674,
-      "uvSets": 2
+      "vertices": 224,
+      "polygons": 216,
+      "uvSets": 1
     },
     {
       "module": "StorageRight",
       "material": "Teal",
       "vertices": 224,
       "polygons": 216,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "StorageRight",
+      "material": "Chrome",
+      "vertices": 704,
+      "polygons": 408,
+      "uvSets": 1
+    },
+    {
+      "module": "StorageRight",
+      "material": "Diffuser",
+      "vertices": 24,
+      "polygons": 18,
+      "uvSets": 1
     },
     {
       "module": "Sink",
       "material": "Ivory",
-      "vertices": 448,
-      "polygons": 432,
-      "uvSets": 2
+      "vertices": 628,
+      "polygons": 540,
+      "uvSets": 1
     },
     {
       "module": "Sink",
       "material": "DarkSteel",
-      "vertices": 624,
-      "polygons": 572,
-      "uvSets": 2
+      "vertices": 898,
+      "polygons": 866,
+      "uvSets": 1
+    },
+    {
+      "module": "Sink",
+      "material": "Chrome",
+      "vertices": 7500,
+      "polygons": 7394,
+      "uvSets": 1
     },
     {
       "module": "Sink",
       "material": "Steel",
-      "vertices": 824,
-      "polygons": 666,
-      "uvSets": 2
+      "vertices": 1576,
+      "polygons": 1374,
+      "uvSets": 1
     },
     {
       "module": "Sink",
       "material": "Worktop",
-      "vertices": 224,
-      "polygons": 216,
-      "uvSets": 2
+      "vertices": 280,
+      "polygons": 270,
+      "uvSets": 1
+    },
+    {
+      "module": "Sink",
+      "material": "SafetyRed",
+      "vertices": 120,
+      "polygons": 102,
+      "uvSets": 1
+    },
+    {
+      "module": "Sink",
+      "material": "SafetyBlue",
+      "vertices": 120,
+      "polygons": 102,
+      "uvSets": 1
     },
     {
       "module": "Sink",
       "material": "Ceramic",
+      "vertices": 252,
+      "polygons": 216,
+      "uvSets": 1
+    },
+    {
+      "module": "Sink",
+      "material": "Teal",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "RoomDetail",
       "material": "Steel",
-      "vertices": 2432,
-      "polygons": 2310,
-      "uvSets": 2
+      "vertices": 872,
+      "polygons": 670,
+      "uvSets": 1
     },
     {
       "module": "RoomDetail",
       "material": "Ivory",
       "vertices": 392,
       "polygons": 378,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "RoomDetail",
+      "material": "Teal",
+      "vertices": 168,
+      "polygons": 162,
+      "uvSets": 1
     },
     {
       "module": "RoomDetail",
       "material": "Window",
-      "vertices": 64,
-      "polygons": 48,
-      "uvSets": 2
+      "vertices": 28,
+      "polygons": 7,
+      "uvSets": 1
+    },
+    {
+      "module": "RoomDetail",
+      "material": "DarkSteel",
+      "vertices": 4744,
+      "polygons": 4410,
+      "uvSets": 1
     },
     {
       "module": "RoomDetail",
       "material": "Ceramic",
-      "vertices": 280,
-      "polygons": 270,
-      "uvSets": 2
+      "vertices": 392,
+      "polygons": 378,
+      "uvSets": 1
     },
     {
       "module": "RoomDetail",
-      "material": "Teal",
+      "material": "Rubber",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
     },
     {
       "module": "RoomDetail",
-      "material": "DarkSteel",
-      "vertices": 1008,
-      "polygons": 972,
-      "uvSets": 2
+      "material": "Glass",
+      "vertices": 8,
+      "polygons": 6,
+      "uvSets": 1
     },
     {
-      "module": "PreparationTray",
-      "material": "Teal",
+      "module": "RoomDetail",
+      "material": "Chrome",
+      "vertices": 848,
+      "polygons": 822,
+      "uvSets": 1
+    },
+    {
+      "module": "RoomDetail",
+      "material": "ExitSign",
+      "vertices": 4,
+      "polygons": 1,
+      "uvSets": 1
+    },
+    {
+      "module": "RoomDetail",
+      "material": "Copper",
+      "vertices": 44,
+      "polygons": 24,
+      "uvSets": 1
+    },
+    {
+      "module": "CeilingFixture",
+      "material": "Steel",
+      "vertices": 224,
+      "polygons": 216,
+      "uvSets": 1
+    },
+    {
+      "module": "CeilingFixture",
+      "material": "Ivory",
       "vertices": 56,
       "polygons": 54,
-      "uvSets": 2
+      "uvSets": 1
+    },
+    {
+      "module": "CeilingFixture",
+      "material": "Diffuser",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
     },
     {
       "module": "PreparationTray",
       "material": "Steel",
-      "vertices": 224,
-      "polygons": 216,
-      "uvSets": 2
+      "vertices": 280,
+      "polygons": 270,
+      "uvSets": 1
+    },
+    {
+      "module": "PreparationTray",
+      "material": "Teal",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "PreparationTray",
+      "material": "Chrome",
+      "vertices": 604,
+      "polygons": 576,
+      "uvSets": 1
     },
     {
       "module": "PreparationTray",
       "material": "Rubber",
-      "vertices": 168,
-      "polygons": 162,
-      "uvSets": 2
+      "vertices": 224,
+      "polygons": 216,
+      "uvSets": 1
     },
     {
       "module": "BenchTools",
       "material": "Glass",
-      "vertices": 776,
-      "polygons": 684,
-      "uvSets": 2
+      "vertices": 1303,
+      "polygons": 1128,
+      "uvSets": 1
     },
     {
       "module": "BenchTools",
       "material": "Label",
-      "vertices": 96,
-      "polygons": 72,
-      "uvSets": 2
-    },
-    {
-      "module": "BenchTools",
-      "material": "DarkSteel",
-      "vertices": 56,
-      "polygons": 54,
-      "uvSets": 2
-    },
-    {
-      "module": "BenchTools",
-      "material": "Steel",
-      "vertices": 64,
-      "polygons": 36,
-      "uvSets": 2
-    },
-    {
-      "module": "BenchTools",
-      "material": "Rubber",
-      "vertices": 144,
-      "polygons": 122,
-      "uvSets": 2
+      "vertices": 112,
+      "polygons": 84,
+      "uvSets": 1
     },
     {
       "module": "BenchTools",
       "material": "Teal",
-      "vertices": 704,
-      "polygons": 666,
-      "uvSets": 2
+      "vertices": 1052,
+      "polygons": 1046,
+      "uvSets": 1
+    },
+    {
+      "module": "BenchTools",
+      "material": "DarkSteel",
+      "vertices": 470,
+      "polygons": 474,
+      "uvSets": 1
+    },
+    {
+      "module": "BenchTools",
+      "material": "Chrome",
+      "vertices": 324,
+      "polygons": 264,
+      "uvSets": 1
+    },
+    {
+      "module": "BenchTools",
+      "material": "Rubber",
+      "vertices": 702,
+      "polygons": 714,
+      "uvSets": 1
+    },
+    {
+      "module": "BenchTools",
+      "material": "Ivory",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "BenchTools",
+      "material": "Glove",
+      "vertices": 344,
+      "polygons": 360,
+      "uvSets": 1
     },
     {
       "module": "ReagentBottle",
       "material": "Glass",
-      "vertices": 576,
-      "polygons": 528,
-      "uvSets": 2
+      "vertices": 396,
+      "polygons": 360,
+      "uvSets": 1
     },
     {
       "module": "ReagentBottle",
-      "material": "Rubber",
-      "vertices": 192,
-      "polygons": 162,
-      "uvSets": 2
+      "material": "SafetyBlue",
+      "vertices": 128,
+      "polygons": 96,
+      "uvSets": 1
     },
     {
       "module": "ReagentBottle",
       "material": "DarkSteel",
+      "vertices": 160,
+      "polygons": 128,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentBottle",
+      "material": "Rubber",
+      "vertices": 160,
+      "polygons": 120,
+      "uvSets": 1
+    },
+    {
+      "module": "ReactionFlask",
+      "material": "Glass",
+      "vertices": 1152,
+      "polygons": 1088,
+      "uvSets": 1
+    },
+    {
+      "module": "ReactionFlask",
+      "material": "Label",
+      "vertices": 110,
+      "polygons": 50,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "Ivory",
+      "vertices": 168,
+      "polygons": 162,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "DarkSteel",
+      "vertices": 1064,
+      "polygons": 986,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "Steel",
+      "vertices": 316,
+      "polygons": 258,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "Ceramic",
+      "vertices": 336,
+      "polygons": 282,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "HeatGlow",
+      "vertices": 416,
+      "polygons": 330,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "HotplateScreen",
+      "vertices": 4,
+      "polygons": 1,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "Chrome",
+      "vertices": 640,
+      "polygons": 534,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "StatusGlow",
+      "vertices": 192,
+      "polygons": 162,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "SafetyRed",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "Hotplate",
+      "material": "Rubber",
+      "vertices": 576,
+      "polygons": 488,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "DarkSteel",
+      "vertices": 312,
+      "polygons": 246,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Steel",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Chrome",
+      "vertices": 596,
+      "polygons": 490,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Teal",
+      "vertices": 1274,
+      "polygons": 1228,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Glass",
+      "vertices": 1854,
+      "polygons": 1698,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "ScrubberLiquid",
+      "vertices": 480,
+      "polygons": 384,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Rubber",
+      "vertices": 360,
+      "polygons": 288,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Ceramic",
+      "vertices": 240,
+      "polygons": 204,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "Label",
+      "vertices": 216,
+      "polygons": 182,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "SafetyRed",
+      "vertices": 20,
+      "polygons": 12,
+      "uvSets": 1
+    },
+    {
+      "module": "GasWashTrain",
+      "material": "StatusGlow",
+      "vertices": 96,
+      "polygons": 82,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "Ivory",
+      "vertices": 168,
+      "polygons": 162,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "DarkSteel",
+      "vertices": 1494,
+      "polygons": 1410,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "StatusGlow",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "Glass",
+      "vertices": 322,
+      "polygons": 342,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "Chrome",
+      "vertices": 896,
+      "polygons": 906,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "Steel",
+      "vertices": 384,
+      "polygons": 346,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "SafetyYellow",
+      "vertices": 1404,
+      "polygons": 1352,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "Rubber",
+      "vertices": 832,
+      "polygons": 718,
+      "uvSets": 1
+    },
+    {
+      "module": "PpeLocker",
+      "material": "Glove",
+      "vertices": 112,
+      "polygons": 108,
+      "uvSets": 1
+    },
+    {
+      "module": "EmergencyShower",
+      "material": "DarkSteel",
+      "vertices": 192,
+      "polygons": 162,
+      "uvSets": 1
+    },
+    {
+      "module": "EmergencyShower",
+      "material": "Chrome",
+      "vertices": 984,
+      "polygons": 814,
+      "uvSets": 1
+    },
+    {
+      "module": "EmergencyShower",
+      "material": "SafetyGreen",
+      "vertices": 1058,
+      "polygons": 1030,
+      "uvSets": 1
+    },
+    {
+      "module": "EmergencyShower",
+      "material": "SafetyYellow",
+      "vertices": 712,
+      "polygons": 640,
+      "uvSets": 1
+    },
+    {
+      "module": "EmergencyShower",
+      "material": "Ivory",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Worktop",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "DarkSteel",
+      "vertices": 1544,
+      "polygons": 1342,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Rubber",
+      "vertices": 920,
+      "polygons": 786,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Ivory",
+      "vertices": 1766,
+      "polygons": 1770,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Chrome",
+      "vertices": 1260,
+      "polygons": 988,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Teal",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Diffuser",
+      "vertices": 168,
+      "polygons": 142,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Glass",
+      "vertices": 32,
+      "polygons": 24,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "SafetyRed",
+      "vertices": 132,
+      "polygons": 112,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "SafetyYellow",
+      "vertices": 132,
+      "polygons": 112,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "SafetyBlue",
+      "vertices": 132,
+      "polygons": 112,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "Steel",
+      "vertices": 318,
+      "polygons": 334,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "AnalysisScreen",
+      "vertices": 4,
+      "polygons": 1,
+      "uvSets": 1
+    },
+    {
+      "module": "AnalysisStation",
+      "material": "StatusGlow",
+      "vertices": 64,
+      "polygons": 60,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentRack",
+      "material": "DarkSteel",
+      "vertices": 896,
+      "polygons": 764,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentRack",
+      "material": "Teal",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentRack",
+      "material": "Chrome",
+      "vertices": 236,
+      "polygons": 134,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentRack",
+      "material": "Amber",
+      "vertices": 960,
+      "polygons": 840,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentRack",
+      "material": "Label",
+      "vertices": 170,
+      "polygons": 80,
+      "uvSets": 1
+    },
+    {
+      "module": "ReagentRack",
+      "material": "Glass",
+      "vertices": 640,
+      "polygons": 560,
+      "uvSets": 1
+    },
+    {
+      "module": "TestTubeRack",
+      "material": "DarkSteel",
+      "vertices": 56,
+      "polygons": 54,
+      "uvSets": 1
+    },
+    {
+      "module": "TestTubeRack",
+      "material": "Chrome",
+      "vertices": 504,
+      "polygons": 396,
+      "uvSets": 1
+    },
+    {
+      "module": "TestTubeRack",
+      "material": "Rubber",
+      "vertices": 384,
+      "polygons": 328,
+      "uvSets": 1
+    },
+    {
+      "module": "TestTubeRack",
+      "material": "Steel",
       "vertices": 1472,
-      "polygons": 1392,
-      "uvSets": 2
+      "polygons": 1056,
+      "uvSets": 1
+    },
+    {
+      "module": "TestTubeRack",
+      "material": "Teal",
+      "vertices": 512,
+      "polygons": 384,
+      "uvSets": 1
+    },
+    {
+      "module": "ChemistArmLeft",
+      "material": "Coat",
+      "vertices": 704,
+      "polygons": 640,
+      "uvSets": 1
+    },
+    {
+      "module": "ChemistArmLeft",
+      "material": "Ivory",
+      "vertices": 96,
+      "polygons": 82,
+      "uvSets": 1
+    },
+    {
+      "module": "ChemistArmLeft",
+      "material": "Glove",
+      "vertices": 3065,
+      "polygons": 3140,
+      "uvSets": 1
+    },
+    {
+      "module": "ChemistArmRight",
+      "material": "Coat",
+      "vertices": 704,
+      "polygons": 640,
+      "uvSets": 1
+    },
+    {
+      "module": "ChemistArmRight",
+      "material": "Ivory",
+      "vertices": 96,
+      "polygons": 82,
+      "uvSets": 1
+    },
+    {
+      "module": "ChemistArmRight",
+      "material": "Glove",
+      "vertices": 3065,
+      "polygons": 3140,
+      "uvSets": 1
     }
   ],
-  "rendererCount": 43,
+  "rendererCount": 147,
+  "totalVertices": 102377,
+  "totalPolygons": 94441,
   "blenderFile": "SourceAssets/Original/ModernLab/ModernLab.blend",
   "runtimeFbx": "Assets/ChemistryLab/Art/ModernLab/ModernLabKit.fbx"
 }

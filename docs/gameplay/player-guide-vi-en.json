@@ -133,7 +133,12 @@
     {
       "key": "Tab/Q",
       "vi": "Mở/đóng bảng nhiệm vụ",
-      "en": "Open/close mission board"
+      "en": "Open/close lab operations"
+    },
+    {
+      "key": "B",
+      "vi": "Mở cửa hàng và sàn giao dịch",
+      "en": "Open supplies and brokerage"
     },
     {
       "key": "Backspace",

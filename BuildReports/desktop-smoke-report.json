@@ -1,6 +1,6 @@
 {
     "schemaVersion": "1.0",
-    "generatedAtUtc": "2026-09-26T15:32:04.8794039Z",
+    "generatedAtUtc": "2026-11-30T00:19:18.2789570Z",
     "unityVersion": "6000.5.3f1",
     "result": "succeeded",
     "failure": "",
@@ -11,7 +11,7 @@
     "uniqueGeneratedFormulas": 541,
     "reviewedGeneratedCompounds": 45,
     "estimatedProductGrams": 3.228857551585865,
-    "runtimeAudioClips": 15,
+    "runtimeAudioClips": 18,
     "pauseButtons": 3,
     "menuButtons": 11,
     "menuFlowVerified": true,

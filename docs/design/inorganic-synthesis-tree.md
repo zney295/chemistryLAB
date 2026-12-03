@@ -1,5 +1,14 @@
 # Inorganic Synthesis Tree
 
+## Tuyến đang chạy trong Unity desktop
+
+Chương 4 yêu cầu lô `Cu(OH)₂` tự điều chế, sau đó tái nạp bằng **I** để tạo
+`CuO`. Người chơi lại thu lô mới, rửa bình và dùng lô `CuO` để tạo
+`CuSO₄`. Inspector và Sổ tay hiển thị bậc lô và phương trình nguồn.
+Tầng mở rộng cũng xử lý một số tiền chất nhiệt phân và hiđroxit lưỡng tính.
+Phần còn lại của tài liệu là bản phác thảo cây tổng hợp.
+[Tiến trình và kinh tế desktop](economy-and-progression.md)
+
 Thay vì mở sẵn hàng trăm hóa chất gây loãng game, người chơi chỉ cần bắt đầu với **14 Nguyên Liệu Nền Tảng Cơ Bản**. Từ 14 chất này, người chơi có thể tự tay thực hiện phản ứng nhiều bước để điều chế **hơn 90% toàn bộ các chất vô cơ trong chương trình hóa học**!
 
 ---

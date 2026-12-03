@@ -47,7 +47,7 @@ namespace ChemistryLab.Desktop
             return outcome;
         }
 
-        public bool MarkCollected()
+        public bool MarkCollected(double? recoveredGrams = null)
         {
             if (!CanCollect)
             {
@@ -55,7 +55,7 @@ namespace ChemistryLab.Desktop
             }
             CommittedOutcome.ProductCollected = true;
             CommittedOutcome.CanCollectProduct = false;
-            CommittedOutcome.CollectedProductGrams = CommittedOutcome.EstimatedProductGrams;
+            CommittedOutcome.CollectedProductGrams = recoveredGrams ?? CommittedOutcome.EstimatedProductGrams;
             // Signed difference deliberately exposes an incomplete model instead of clamping
             // away a mass discrepancy. Initial solvent and product speciation are not tracked.
             CommittedOutcome.UnallocatedInputGrams = CommittedOutcome.RecordedInputGrams

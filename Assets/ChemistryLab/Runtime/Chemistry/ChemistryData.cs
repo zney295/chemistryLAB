@@ -247,6 +247,9 @@ namespace ChemistryLab.Desktop
         public bool RequiresFumeHood { get; private set; }
         public string Observation { get; private set; }
         public string Disposal { get; private set; }
+        public string AirborneByproductFormula { get; internal set; }
+        public double AirborneGramsPerExtent { get; internal set; }
+        public bool IsUnary => ReactantB == null;
 
         private static Color ParseColour(string value)
         {
@@ -257,14 +260,16 @@ namespace ChemistryLab.Desktop
 
     public sealed class VesselAddition
     {
-        public VesselAddition(string chemicalId, double grams)
+        public VesselAddition(string chemicalId, double grams, SynthesizedBatch source = null)
         {
             ChemicalId = chemicalId;
             Grams = grams;
+            Source = source;
         }
 
         public string ChemicalId { get; private set; }
         public double Grams { get; private set; }
+        public SynthesizedBatch Source { get; private set; }
     }
 
     public sealed class ReactionOutcome
@@ -306,6 +311,11 @@ namespace ChemistryLab.Desktop
         public float TemperatureC;
         public Color DisplayColour;
         public ReactionEffect Effect;
+        public ReactionVisualProfile VisualProfile { get; internal set; }
+        public LabStation Station { get; internal set; }
+        public bool ExtractionVerified, ProtectiveEquipmentVerified, Controlled, HealthSafe;
+        public int SafetyCheckpoint;
+        public float HealthCheckpoint;
     }
 
     public static class DesktopChemistryDatabase
@@ -677,7 +687,7 @@ namespace ChemistryLab.Desktop
 
             if (additions == null || additions.Count == 0)
             {
-                return idle;
+                return ReactionVisualResolver.Attach(idle, additions);
             }
 
             var gramsById = new Dictionary<string, double>(StringComparer.Ordinal);
@@ -689,20 +699,20 @@ namespace ChemistryLab.Desktop
                 gramsById[addition.ChemicalId] = current + Math.Max(0d, addition.Grams);
             }
 
-            if (additions.Count < 2)
+            ReactionDefinition match = null;
+            if (gramsById.Count == 1 && !ExtendedSynthesisEngine.TryResolve(gramsById, out match))
             {
                 var singleMixture = ReactionConditionEngine.Assess(null, gramsById, environment);
                 ApplyConditionFields(idle, singleMixture, environment);
-                return idle;
+                return ReactionVisualResolver.Attach(idle, additions);
             }
 
-            ReactionDefinition match = null;
-            var generatedByRule = false;
-            string ruleFamily = null;
+            var generatedByRule = match != null;
+            string ruleFamily = match != null ? "extended-synthesis" : null;
             var isRedox = false;
             var electronTransferCount = 0;
             var rules = DesktopChemistryDatabase.AllReactions;
-            for (var index = 0; index < rules.Count; index++)
+            for (var index = 0; match == null && index < rules.Count; index++)
             {
                 var rule = rules[index];
                 if (gramsById.ContainsKey(rule.ReactantA) && gramsById.ContainsKey(rule.ReactantB))
@@ -731,6 +741,12 @@ namespace ChemistryLab.Desktop
                     out ruleFamily);
             }
 
+            if (match == null && ExtendedSynthesisEngine.TryResolve(gramsById, out match))
+            {
+                generatedByRule = true;
+                ruleFamily = "extended-synthesis";
+            }
+
             if (match == null)
             {
                 idle.Status = ReactionStatus.NoMatch;
@@ -740,7 +756,7 @@ namespace ChemistryLab.Desktop
                 idle.Safety = "Hỗn hợp vẫn được giữ lại; không gia nhiệt nếu chưa có luật nhiệt phân.";
                 var mixture = ReactionConditionEngine.Assess(null, gramsById, environment);
                 ApplyConditionFields(idle, mixture, environment);
-                return idle;
+                return ReactionVisualResolver.Attach(idle, additions);
             }
 
             var conditions = ReactionConditionEngine.Assess(match, gramsById, environment);
@@ -758,23 +774,23 @@ namespace ChemistryLab.Desktop
                 idle.Safety = "Điều chỉnh nhiệt độ, nồng độ, pH hoặc xúc tác rồi đánh giá lại.";
                 idle.DisplayColour = match.ProductColour;
                 ApplyConditionFields(idle, conditions, environment);
-                return idle;
+                return ReactionVisualResolver.Attach(idle, additions);
             }
 
             var chemicalA = RuntimeChemicalRegistry.GetChemical(match.ReactantA);
             var chemicalB = RuntimeChemicalRegistry.GetChemical(match.ReactantB);
-            if (chemicalA == null || chemicalB == null)
+            if (chemicalA == null || !match.IsUnary && chemicalB == null)
             {
                 idle.Status = ReactionStatus.NoMatch;
                 idle.Title = "Thiếu dữ liệu chất phản ứng";
                 idle.Message = "Không thể tính số mol vì một chất chưa có khối lượng mol hợp lệ.";
                 ApplyConditionFields(idle, conditions, environment);
-                return idle;
+                return ReactionVisualResolver.Attach(idle, additions);
             }
             var molesA = gramsById[match.ReactantA] / chemicalA.MolarMass;
-            var molesB = gramsById[match.ReactantB] / chemicalB.MolarMass;
+            var molesB = match.IsUnary ? 0d : gramsById[match.ReactantB] / chemicalB.MolarMass;
             var extentA = molesA / match.CoefficientA;
-            var extentB = molesB / match.CoefficientB;
+            var extentB = match.IsUnary ? double.PositiveInfinity : molesB / match.CoefficientB;
             var catalystA = ReactionConditionEngine.IsCatalystParticipant(match, match.ReactantA);
             var catalystB = ReactionConditionEngine.IsCatalystParticipant(match, match.ReactantB);
             var extent = catalystA
@@ -791,7 +807,7 @@ namespace ChemistryLab.Desktop
             var estimatedMass = theoreticalMass * match.YieldFraction * conditions.YieldMultiplier;
             var hazard = match.Effect == ReactionEffect.Gas
                 ? AirborneHazardCatalog.Find(match.ProductFormula)
-                : null;
+                : AirborneHazardCatalog.Find(match.AirborneByproductFormula);
             var safetyViolation = match.RequiresFumeHood && station != LabStation.FumeHood;
             GeneratedCompoundDefinition generatedProduct = null;
             var hasGeneratedProduct = CompoundGenerationMatrix.TryFindByFormula(
@@ -836,7 +852,8 @@ namespace ChemistryLab.Desktop
                     : match.Disposal,
                 SafetyViolation = safetyViolation,
                 Hazard = hazard,
-                ReleasedGasGrams = hazard == null ? 0d : estimatedMass,
+                ReleasedGasGrams = hazard == null ? 0d : match.Effect == ReactionEffect.Gas
+                    ? estimatedMass : extent * match.AirborneGramsPerExtent * match.YieldFraction * conditions.YieldMultiplier,
                 LimitingChemicalId = limiting.Id,
                 TheoreticalProductGrams = theoreticalMass,
                 EstimatedProductGrams = estimatedMass,
@@ -844,10 +861,11 @@ namespace ChemistryLab.Desktop
                 CanCollectProduct = estimatedMass > .0001d,
                 TemperatureC = baselineTemperatureC + match.TemperatureDelta,
                 DisplayColour = match.ProductColour,
-                Effect = match.Effect
+                Effect = match.Effect,
+                Station = station
             };
             ApplyConditionFields(outcome, conditions, environment);
-            return outcome;
+            return ReactionVisualResolver.Attach(outcome, additions);
         }
 
         private static void ApplyConditionFields(

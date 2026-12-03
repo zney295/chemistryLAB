@@ -19,49 +19,51 @@ a sample staged at one station cannot be loaded remotely into the other.
 
 When the newly loaded ingredient resolves to a reaction:
 
-- the normal reaction audio, liquid colour, and particle effect begin;
-- solution colour blends from the measured ingredients toward the resolved
-  product colour; concentration changes opacity, while a precipitate makes the
-  liquid visibly cloudy;
-- gas outcomes show small bubbles rising inside the liquid and disappearing at
-  its surface; precipitate outcomes show suspended particles settling into a
-  coloured layer at the bottom of the vessel;
-- hot aqueous contents (at least 90 °C, without a gas outcome) can show faint
-  white thermal haze at the vessel mouth for the reaction duration;
-- hazard severity alone does not make gas visible: the current outcomes do
-  not carry reviewed gas colours, so colourless hazardous gas uses bubbles
-  and the existing safety HUD instead of invented coloured smoke;
+- reaction audio and the committed optical profile drive the presentation;
+- a 1.53-second pour disperses into the liquid, followed by concentration-
+  dependent attenuation and the colour of the dissolved products and excess
+  reagents;
+- undissolved reactants occupy the flask bottom and shrink as they are
+  consumed; displacement products can coat a remaining metal fragment;
+- suspended particles settle at a rate determined by their morphology and
+  effective density; the deposit has its own colour;
+- gas bubbles rise inside the liquid, nucleating at solid surfaces when
+  applicable, and break at the meniscus; reviewed coloured gases and solid
+  aerosols can appear in the headspace and follow the hood airflow;
+- hot or strongly exothermic contents can create condensation on the upper
+  glass and faint thermal haze above the mouth; colourless gases use bubbles
+  and the existing safety HUD;
 - the first-person arms are hidden temporarily;
 - the camera eases to a 42-degree close view about 0.51 m from the physical vessel;
-- a central card shows the balanced `ReactionOutcome.Equation`;
-- the same card shows temperature, concentration, pH, rate, catalyst, and
+- a framed slate board above the flask shows the balanced `ReactionOutcome.Equation`
+  in up to 57 reference pixels;
+- the inspector resumes its previous open or closed state when the board is dismissed;
+- the board shows temperature, concentration, pH, rate, catalyst, and
   observed phenomenon from the outcome that drove the simulation;
 - **Space**, **E**, or **Esc** skips the close view and restores the exact
   original local camera transform and field of view.
 
-Reduced-motion mode keeps the equation card but does not move the camera.
+Reduced-motion mode shows the equation board with the camera held stationary.
+Recorded reactions can be reopened on the larger board in the Discovery journal.
 It also changes liquid colour immediately and lowers VFX emission while keeping
 gas, precipitate, and fume states visible. Cleaning the vessel clears all
 particles and sediment. These visuals read the committed `ReactionOutcome` and
 do not change reaction or safety calculations.
 
-The solution mesh follows the inner envelope of the approved flask rather
-than a cylinder. Fill height is computed by integrating that shape against
-the existing outcome volume; a narrow static meniscus makes the surface
-readable. Colour development uses the committed completion-time estimate
-(minimum visual duration 0.75 seconds), and the final hue is the outcome hue.
-Emission ramps up and tapers off. Bubbles vary from 1.5–4 mm and are removed at
-the liquid surface; suspended particles stay in the solution and settle to a
-persistent bottom layer whose hue comes from the same outcome. Each vessel
-owns its mesh, material, effect timer and particle buffer. Cleanup destroys no
-gameplay anchor and clears both vessels' visible state.
+The solution mesh follows the inner envelope of the flask. Fill height
+integrates that shape against the outcome volume. A narrow meniscus makes the
+surface readable. Colour development uses the committed completion-time
+estimate with a 0.75-second minimum. The final `liquid.sharedMaterial.color`
+equals `ReactionOutcome.VisualProfile.Solution.EndColor`. Sediment persists
+after collection. Each vessel owns its mesh, material, timer and particle
+buffer. Cleanup clears the visible state in both vessels.
 
-Pause freezes particle simulation, colour development, sediment growth and
-camera easing through scaled time. Reduced motion lowers emission and travel
-speed, shows the final colour/sediment immediately and has no flash or shake.
-Enabling reduced motion during a close view restores the original camera
-state. No fire/explosion is added: the current outcome enum does not authorize
-such an effect.
+Pause freezes the shader clock, particles, colour development, sediment
+growth and camera easing through scaled time. Reduced Motion lowers emission
+and travel speed, holds the liquid surface still and shows the final
+solution and sediment colours immediately. Enabling it during a close view
+restores the original camera state. The phase data and shader details are
+described in the [modern lab visual upgrade](modern-lab-visual-upgrade.md).
 
 ## Runtime invariants
 
