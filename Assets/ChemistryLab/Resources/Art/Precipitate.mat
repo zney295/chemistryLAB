@@ -32,6 +32,7 @@ Material:
     - _Morphology: 3
     - _Opacity: 1
     - _Oxidation: 0
+    - _SurfaceEffect: 0
     - _ZWrite: 0
     m_Colors:
     - _CoatingColor: {r: 1, g: 1, b: 1, a: 1}

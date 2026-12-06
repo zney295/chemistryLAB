@@ -62,7 +62,7 @@ and byproduct composition are not a complete mass-balance model.
 
 ## Optional 3D Projection
 
-[![Actual Three.js view of the current chemistry compound matrix](docs/chemistry/compound-matrix-3d-preview.png)](https://psy-zney.github.io/chemistryLAB/docs/chemistry/compound-matrix-3d.html)
+[![Actual Three.js view of the current chemistry compound matrix](docs/chemistry/compound-matrix-3d-preview.png)](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-3d.html)
 
 This legacy Three.js projection rebuilds
 the same charge-balanced space as the Unity `CompoundGenerationMatrix`: **565
@@ -74,7 +74,7 @@ its physical properties and hazards, or press `Ctrl K` to find a formula such as
 
 For GitHub readers, open the live interactive viewer:
 
-`https://psy-zney.github.io/chemistryLAB/docs/chemistry/compound-matrix-3d.html`
+[Open the 3D matrix](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-3d.html).
 
 Repository maintainers must enable Pages once in GitHub:
 `Settings -> Pages -> Build and deployment -> Source -> GitHub Actions`.
