@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace ChemistryLab.Desktop
 {
-    public enum LabOperationsPage { Missions, Store, Journal, Safety }
+    public enum LabOperationsPage { Missions, Store, Journal, Safety, OrganicLab }
 
     internal sealed class LabOperationsConsole
     {
@@ -21,8 +21,8 @@ namespace ChemistryLab.Desktop
         private readonly Text title, balance, notice;
         private readonly Text receiptTitle, receiptDate, receiptType, receiptItem, receiptDetails, receiptChange, receiptBalance;
         private readonly Button olderReceipt, newerReceipt;
-        private readonly Text[] headers = new Text[4];
-        private readonly Image[] headerImages = new Image[4];
+        private readonly Text[] headers = new Text[5];
+        private readonly Image[] headerImages = new Image[5];
         private readonly InputField search;
         private readonly ScrollRect scroll;
         private readonly Button previousPage, nextPage;
@@ -34,7 +34,9 @@ namespace ChemistryLab.Desktop
         private bool selling;
         private bool journalReactions;
         private string selectedReactionId;
-        private string storeFilter = "", journalFilter = "";
+        private string storeFilter = "", journalFilter = "", organicFilter = "";
+        private bool organicFreeReady;
+        private float nextOrganicClockCheck;
         public bool Visible => overlay.gameObject.activeSelf;
         public LabOperationsPage Page { get; private set; }
 
@@ -91,6 +93,7 @@ namespace ChemistryLab.Desktop
             {
                 if (Page == LabOperationsPage.Store) storeFilter = value;
                 else if (Page == LabOperationsPage.Journal) journalFilter = value;
+                else if (Page == LabOperationsPage.OrganicLab) organicFilter = value;
                 pageNumber = 0;
                 Refresh(true);
             });
@@ -160,6 +163,8 @@ namespace ChemistryLab.Desktop
             pageNumber = 0;
             if (page == LabOperationsPage.Store || page == LabOperationsPage.Journal)
                 search.SetTextWithoutNotify(page == LabOperationsPage.Store ? storeFilter : journalFilter);
+            else if (page == LabOperationsPage.OrganicLab)
+                search.SetTextWithoutNotify(organicFilter);
             if (page == LabOperationsPage.Store) receiptOffset = 0;
             overlay.gameObject.SetActive(true);
             overlay.SetAsLastSibling();
@@ -168,6 +173,14 @@ namespace ChemistryLab.Desktop
         }
 
         public void Hide() => overlay.gameObject.SetActive(false);
+
+        public void TickOrganicAccess()
+        {
+            if (!Visible || Page != LabOperationsPage.OrganicLab || game.OrganicLab.IsOpen
+                || Time.unscaledTime < nextOrganicClockCheck) return;
+            nextOrganicClockCheck = Time.unscaledTime + 1f;
+            if (organicFreeReady != (DateTime.UtcNow >= game.OrganicLab.NextFreeUtc)) Refresh(false);
+        }
 
         public void SetNotice(string message, bool error)
         {
@@ -186,10 +199,15 @@ namespace ChemistryLab.Desktop
             headers[1].text = LabLocalization.Text("Mua & bán", "Supplies & brokerage");
             headers[2].text = LabLocalization.Text("Sổ tay khám phá", "Discovery journal");
             headers[3].text = LabLocalization.Text("An toàn & sự cố", "Safety & incidents");
+            headers[4].text = LabLocalization.Text("Lab tự do · O", "Free Lab · O");
             for (var i = 0; i < headers.Length; i++)
                 headerImages[i].color = (int)Page == i ? new Color(.37f, .28f, .16f) : new Color(.15f, .18f, .19f);
-            search.gameObject.SetActive(Page == LabOperationsPage.Journal || Page == LabOperationsPage.Store);
-            ((Text)search.placeholder).text = LabLocalization.Text("Tìm theo công thức", "Filter by formula");
+            var organic = Page == LabOperationsPage.OrganicLab;
+            search.gameObject.SetActive(Page == LabOperationsPage.Journal || Page == LabOperationsPage.Store
+                || organic && game.OrganicLab.IsOpen);
+            ((Text)search.placeholder).text = organic
+                ? LabLocalization.Text("Tìm theo tên, công thức hoặc nhóm", "Search by name, formula or family")
+                : LabLocalization.Text("Tìm theo công thức", "Filter by formula");
             var store = Page == LabOperationsPage.Store;
             var missions = Page == LabOperationsPage.Missions;
             Anchor(view, .023f, .107f, store ? .692f : .977f, missions ? .805f : .733f);
@@ -214,6 +232,7 @@ namespace ChemistryLab.Desktop
                 case LabOperationsPage.Store: BuildStore(); break;
                 case LabOperationsPage.Journal: BuildJournal(); break;
                 case LabOperationsPage.Safety: BuildSafety(); break;
+                case LabOperationsPage.OrganicLab: BuildOrganicLab(); break;
             }
             var pages = Math.Max(1, (matchingRows + PageSize - 1) / PageSize);
             if (pageNumber >= pages)
@@ -330,6 +349,61 @@ namespace ChemistryLab.Desktop
             if (!eligible && showWaiting)
                 Row(objective.Formula + LabLocalization.Text(" · Đang chờ lô đạt yêu cầu.", " · Awaiting an eligible batch."), 45f);
         }
+
+        private void BuildOrganicLab()
+        {
+            var access = game.OrganicLab;
+            if (!access.IsOpen)
+            {
+                organicFreeReady = DateTime.UtcNow >= access.NextFreeUtc;
+                Row(LabLocalization.Text(
+                    "Thử chất hữu cơ trong thực phẩm, mỹ phẩm và vật liệu quanh bạn. Mỗi lượt mở kéo dài đến khi thoát game.",
+                    "Explore organic compounds in food, cosmetics and everyday materials. A visit lasts until you quit the game."), 60f, true);
+                var freeLabel = organicFreeReady ? LabLocalization.Text("Có 1 lượt miễn phí mỗi 24 giờ", "One free visit every 24 hours")
+                    : LabLocalization.Text("Lượt miễn phí tiếp theo · ", "Next free visit · ")
+                        + DisplayTime(access.NextFreeUtc.ToString("O", CultureInfo.InvariantCulture));
+                AddAction(Row(freeLabel, 50f), LabLocalization.Text("Mở miễn phí", "Open for free"),
+                    () => OpenOrganicLab(true), 162f, organicFreeReady);
+                var tokens = Row(LabLocalization.Text("Số dư · ", "Balance · ") + access.Tokens + " Lab Token", 50f);
+                AddAction(tokens, LabLocalization.Text("Mở · 1 Lab Token", "Open · 1 Lab Token"),
+                    () => OpenOrganicLab(false), 162f, access.Tokens > 0);
+                var exchangePrice = OrganicLabAccess.TokenPriceCredits;
+                AddAction(Row(LabLocalization.Text("Đổi ", "Exchange ") + exchangePrice
+                        + LabLocalization.Text(" tín dụng trong game lấy 1 Lab Token", " in-game credits for 1 Lab Token"), 50f),
+                    LabLocalization.Text("Đổi 1 Lab Token", "Get 1 Lab Token"),
+                    () => OrganicAccessChanged(access.TryExchangeToken(), LabLocalization.Text("Đã đổi 1 Lab Token.", "Added 1 Lab Token.")),
+                    162f, game.SafetySystem.Credits >= exchangePrice && access.Tokens < int.MaxValue);
+                return;
+            }
+
+            Row(LabLocalization.Text(
+                "Lấy mẫu → E tại khay → E tại bình. Nhấn O để lấy mẫu tiếp theo. Dùng bình sạch khi chuyển kho.",
+                "Take a sample → E at the tray → E at the vessel. Press O for the next sample. Use a clean vessel when switching catalogues."), 53f, true);
+            Row(LabLocalization.Text(
+                "Thử axit citric + baking soda, hoặc saccarose + nước + sucrase. Các mẫu khác giúp khám phá họ chất và nguồn gặp.",
+                "Try citric acid + baking soda, or sucrose + water + sucrase. Use the catalogue to explore other chemical families and sources."), 53f);
+
+            var filter = search.text.Trim();
+            var language = CultureInfo.GetCultureInfo(LabLocalization.IsEnglish ? "en-US" : "vi-VN").CompareInfo;
+            foreach (var sample in OrganicLabChemistry.Samples)
+            {
+                if (filter.Length > 0 && !Matches(sample.Chemical.Formula)
+                    && language.IndexOf(sample.Name + " " + sample.Family + " " + sample.Source, filter,
+                        CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) < 0) continue;
+                if (!InPage()) continue;
+                var formula = sample.molarMass > 0d ? sample.Chemical.Formula + "  ·  " : "";
+                var row = Row(formula + sample.Name + "  ·  " + sample.Family + "\n" + sample.Source, 60f);
+                AddAction(row, LabLocalization.Text("Lấy mẫu", "Take sample"),
+                    () => game.TakeOrganicSample(sample.Chemical.Id), 130f);
+            }
+            if (matchingRows == 0) Row(LabLocalization.Text("Không tìm thấy mẫu.", "No matching samples."), 50f);
+        }
+
+        private void OpenOrganicLab(bool useFreeVisit) => OrganicAccessChanged(game.OrganicLab.TryOpen(useFreeVisit, DateTime.UtcNow),
+            LabLocalization.Text("Lab tự do đã mở. Chọn mẫu để bắt đầu.", "Free Lab is open. Choose a sample to begin."));
+
+        private void OrganicAccessChanged(bool success, string message) => game.OperationsChanged(success, success ? message
+            : LabLocalization.Text("Chưa mở được lượt hoặc chưa lưu được giao dịch.", "The visit or exchange could not be saved or completed."));
 
         private void BuildStore()
         {

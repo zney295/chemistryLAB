@@ -20,6 +20,8 @@ namespace ChemistryLab.Desktop
         public int Upgrades, SpareVessels, BrokenStations, CampaignIndex;
         public long ContractSerial;
         public long ReceiptSerial;
+        public int OrganicLabTokens;
+        public long OrganicLabLastFreeUtcTicks;
         public string PinnedContract;
         public bool InventoryMigrated, SuppliesInitialized;
         public List<LabStockEntry> Stock = new List<LabStockEntry>();
@@ -106,6 +108,7 @@ namespace ChemistryLab.Desktop
             this.path = path;
             Data = Read(path) ?? Read(path == null ? null : path + ".bak") ?? new LabProfile();
             Data.Credits = Math.Max(0, Data.Credits);
+            Data.OrganicLabTokens = Math.Max(0, Data.OrganicLabTokens);
             Data.Experience = Math.Max(0L, Data.Experience);
             Data.Health = Mathf.Clamp(Data.Health, 0f, 100f);
             if (!(Data.BrokerageRemainder >= 0d && Data.BrokerageRemainder < 1d)) Data.BrokerageRemainder = 0d;

@@ -22,6 +22,7 @@ The game is built as an educational simulation, not as real laboratory operating
 - 8 oxidation-reduction rules validated by electron least-common-multiple balancing, including acidic permanganate chemistry and concentration-dependent `Cu + HNO3` products.
 - Persistent synthesized-product inventory. Every collected batch records mass, purity, phase, color, hazards, and source equation in JSON; reused material is mass-accounted and generated ionic products re-enter the dynamic reaction engine.
 - Five campaign chapters, rotating research contracts on interactive sheets, a discovery journal, quantitative supplies and brokerage, and recoverable station failures. The analysis desk's clipboard and receipt tray open the bilingual operations console. Trade receipts share the same profile as credits and synthesized batches.
+- Free Lab (**O**) offers 64 everyday organic compounds, six reagents and catalysts, and 19 modelled combinations. A free visit is available every 24 hours. Extra visits use Lab Tokens exchanged for in-game credits.
 - Safety system for toxic, corrosive, flammable, oxidising, and asphyxiant gas outcomes. Unsafe reactions are allowed to happen, but the player pays health and credit consequences if they do not use the fume hood, respirator, or gas trap correctly.
 - Runtime HUD with chemical inspector, vessel inspector, mission state, temperature, safety state, main menu, ESC pause menu, diagnostics, and persistent language, audio, reduced-motion, and window-mode settings.
 - Vessel visuals blend solution colour and opacity with concentration, show gas bubbles rising to the surface, let precipitate settle into a bottom layer, and add restrained thermal or hazardous fumes. Reduced motion lowers emissions and removes colour easing.
@@ -202,6 +203,7 @@ V             Open or close the inspector
 [ / ]         Decrease or increase selected sample mass
 Tab/Q         Open or close the lab operations console
 B             Open supplies and brokerage
+O             Open Free Lab
 Backspace     Put away the selected sample
 Space / E     Skip an active reaction close view
 Page Up/Down  Heat or cool the active vessel by 25 °C

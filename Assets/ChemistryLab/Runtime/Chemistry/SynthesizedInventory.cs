@@ -30,7 +30,8 @@ namespace ChemistryLab.Desktop
             }
 
             ChemicalDefinition runtime;
-            return id != null && RuntimeById.TryGetValue(id, out runtime) ? runtime : null;
+            return id != null && RuntimeById.TryGetValue(id, out runtime)
+                ? runtime : OrganicLabChemistry.GetSample(id)?.Chemical;
         }
 
         public static ChemicalDefinition FindByFormula(string formula)

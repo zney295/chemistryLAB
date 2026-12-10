@@ -89,15 +89,13 @@ namespace ChemistryLab.Desktop
         public static Font CreateBodyFont(int size = 16)
         {
             return CreateFont(
-                new[] { "Segoe UI Variable Text", "Segoe UI", "Arial" },
+                new[] { "Segoe UI", "Arial" },
                 size);
         }
 
         public static Font CreateDisplayFont(int size = 20)
         {
-            return CreateFont(
-                new[] { "Bahnschrift", "Aptos Display", "Segoe UI Semibold", "Arial" },
-                size);
+            return CreateBodyFont(size);
         }
 
         public static Font CreateDocumentFont(int size = 24)

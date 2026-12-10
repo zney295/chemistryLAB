@@ -275,6 +275,7 @@ namespace ChemistryLab.Desktop
     public sealed class ReactionOutcome
     {
         public ReactionStatus Status;
+        public bool OrganicLab;
         public ReactionDefinition Reaction;
         public bool GeneratedByRule;
         public string RuleFamily;
@@ -699,6 +700,8 @@ namespace ChemistryLab.Desktop
                 gramsById[addition.ChemicalId] = current + Math.Max(0d, addition.Grams);
             }
 
+            var organicLab = OrganicLabChemistry.IsSampleId(additions[0].ChemicalId);
+            idle.OrganicLab = organicLab;
             ReactionDefinition match = null;
             if (gramsById.Count == 1 && !ExtendedSynthesisEngine.TryResolve(gramsById, out match))
             {
@@ -746,6 +749,9 @@ namespace ChemistryLab.Desktop
                 generatedByRule = true;
                 ruleFamily = "extended-synthesis";
             }
+
+            if (match == null && organicLab)
+                OrganicLabChemistry.TryResolve(gramsById, out match);
 
             if (match == null)
             {
@@ -810,7 +816,7 @@ namespace ChemistryLab.Desktop
                 : AirborneHazardCatalog.Find(match.AirborneByproductFormula);
             var safetyViolation = match.RequiresFumeHood && station != LabStation.FumeHood;
             GeneratedCompoundDefinition generatedProduct = null;
-            var hasGeneratedProduct = CompoundGenerationMatrix.TryFindByFormula(
+            var hasGeneratedProduct = !organicLab && CompoundGenerationMatrix.TryFindByFormula(
                     match.ProductFormula,
                     out generatedProduct);
             var purity = Mathf.Clamp(
@@ -822,6 +828,7 @@ namespace ChemistryLab.Desktop
             var outcome = new ReactionOutcome
             {
                 Status = ReactionStatus.Reaction,
+                OrganicLab = organicLab,
                 Reaction = match,
                 GeneratedByRule = generatedByRule,
                 RuleFamily = ruleFamily,
@@ -858,7 +865,7 @@ namespace ChemistryLab.Desktop
                 TheoreticalProductGrams = theoreticalMass,
                 EstimatedProductGrams = estimatedMass,
                 ProductPurity = purity,
-                CanCollectProduct = estimatedMass > .0001d,
+                CanCollectProduct = !organicLab && estimatedMass > .0001d,
                 TemperatureC = baselineTemperatureC + match.TemperatureDelta,
                 DisplayColour = match.ProductColour,
                 Effect = match.Effect,

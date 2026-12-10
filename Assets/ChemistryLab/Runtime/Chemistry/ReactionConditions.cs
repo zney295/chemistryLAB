@@ -365,7 +365,7 @@ namespace ChemistryLab.Desktop
             foreach (var pair in gramsById)
             {
                 var chemical = RuntimeChemicalRegistry.GetChemical(pair.Key);
-                if (chemical != null && chemical.MolarMass > 0d)
+                if (chemical != null && chemical.MolarMass > 0d && !OrganicLabChemistry.IsWater(pair.Key))
                 {
                     moles += Math.Max(0d, pair.Value) / chemical.MolarMass;
                 }
@@ -415,7 +415,8 @@ namespace ChemistryLab.Desktop
             }
 
             ReactionConditionProfile profile;
-            return Profiles.TryGetValue(reaction.Id, out profile) ? profile : ExtendedSynthesisEngine.ConditionsFor(reaction);
+            return Profiles.TryGetValue(reaction.Id, out profile) ? profile
+                : ExtendedSynthesisEngine.ConditionsFor(reaction) ?? OrganicLabChemistry.ConditionsFor(reaction.Id);
         }
 
         private static Dictionary<string, ReactionConditionProfile> BuildProfiles()

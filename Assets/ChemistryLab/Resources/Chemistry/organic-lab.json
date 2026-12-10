@@ -1,0 +1,119 @@
+{
+  "groups": [
+    {
+      "vi": "Carbohydrate", "en": "Carbohydrate", "phase": "Solid",
+      "samples": [
+        {"id": "glucose", "nameVi": "Glucose", "nameEn": "Glucose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Trái cây và mật ong", "sourceEn": "Fruit and honey"},
+        {"id": "fructose", "nameVi": "Fructose", "nameEn": "Fructose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Trái cây và mật ong", "sourceEn": "Fruit and honey"},
+        {"id": "galactose", "nameVi": "Galactose", "nameEn": "Galactose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Đơn vị cấu tạo lactose", "sourceEn": "Building block of lactose"},
+        {"id": "sucrose", "nameVi": "Saccarose", "nameEn": "Sucrose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Đường mía, củ cải đường", "sourceEn": "Cane and beet sugar"},
+        {"id": "lactose", "nameVi": "Lactose", "nameEn": "Lactose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Sữa", "sourceEn": "Milk"},
+        {"id": "maltose", "nameVi": "Maltose", "nameEn": "Maltose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Mạch nha", "sourceEn": "Malt"},
+        {"id": "ribose", "nameVi": "Ribose", "nameEn": "Ribose", "formula": "C5H10O5", "molarMass": 150.13, "sourceVi": "Thành phần cấu tạo RNA", "sourceEn": "Building block of RNA"},
+        {"id": "xylose", "nameVi": "Xylose", "nameEn": "Xylose", "formula": "C5H10O5", "molarMass": 150.13, "sourceVi": "Hemicellulose trong thực vật", "sourceEn": "Plant hemicellulose"},
+        {"id": "arabinose", "nameVi": "Arabinose", "nameEn": "Arabinose", "formula": "C5H10O5", "molarMass": 150.13, "sourceVi": "Polysaccharide thực vật", "sourceEn": "Plant polysaccharides"},
+        {"id": "trehalose", "nameVi": "Trehalose", "nameEn": "Trehalose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Nấm và nấm men", "sourceEn": "Mushrooms and yeast"},
+        {"id": "raffinose", "nameVi": "Raffinose", "nameEn": "Raffinose", "formula": "C18H32O16", "molarMass": 504.438, "sourceVi": "Các loại đậu", "sourceEn": "Legumes"},
+        {"id": "mannose", "nameVi": "Mannose", "nameEn": "Mannose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Polysaccharide mannan", "sourceEn": "Mannan polysaccharides"}
+      ]
+    },
+    {
+      "vi": "Axit cacboxylic", "en": "Carboxylic acid", "phase": "Solid",
+      "samples": [
+        {"id": "acetic", "nameVi": "Axit axetic", "nameEn": "Acetic acid", "formula": "C2H4O2", "molarMass": 60.052, "sourceVi": "Giấm", "sourceEn": "Vinegar", "phase": "Aqueous", "salt": "C2H3NaO2", "protons": 1},
+        {"id": "lactic", "nameVi": "Axit lactic", "nameEn": "Lactic acid", "formula": "C3H6O3", "molarMass": 90.078, "sourceVi": "Sữa chua và rau lên men", "sourceEn": "Yogurt and fermented vegetables", "phase": "Aqueous", "salt": "C3H5NaO3", "protons": 1},
+        {"id": "citric", "nameVi": "Axit citric", "nameEn": "Citric acid", "formula": "C6H8O7", "molarMass": 192.124, "sourceVi": "Cam, chanh", "sourceEn": "Citrus fruit", "salt": "C6H5Na3O7", "protons": 3},
+        {"id": "malic", "nameVi": "Axit malic", "nameEn": "Malic acid", "formula": "C4H6O5", "molarMass": 134.087, "sourceVi": "Táo", "sourceEn": "Apples", "salt": "C4H4Na2O5", "protons": 2},
+        {"id": "tartaric", "nameVi": "Axit tartaric", "nameEn": "Tartaric acid", "formula": "C4H6O6", "molarMass": 150.086, "sourceVi": "Nho", "sourceEn": "Grapes", "salt": "C4H4Na2O6", "protons": 2},
+        {"id": "succinic", "nameVi": "Axit succinic", "nameEn": "Succinic acid", "formula": "C4H6O4", "molarMass": 118.088, "sourceVi": "Sản phẩm của quá trình lên men", "sourceEn": "Fermentation products", "salt": "C4H4Na2O4", "protons": 2},
+        {"id": "fumaric", "nameVi": "Axit fumaric", "nameEn": "Fumaric acid", "formula": "C4H4O4", "molarMass": 116.072, "sourceVi": "Chất điều chỉnh độ chua thực phẩm", "sourceEn": "Food acidity regulator", "salt": "C4H2Na2O4", "protons": 2},
+        {"id": "gluconic", "nameVi": "Axit gluconic", "nameEn": "Gluconic acid", "formula": "C6H12O7", "molarMass": 196.155, "sourceVi": "Mật ong", "sourceEn": "Honey", "phase": "Aqueous", "salt": "C6H11NaO7", "protons": 1}
+      ]
+    },
+    {
+      "vi": "Ancol và polyol", "en": "Alcohol and polyol", "phase": "Solid",
+      "samples": [
+        {"id": "ethanol", "nameVi": "Etanol", "nameEn": "Ethanol", "formula": "C2H6O", "molarMass": 46.069, "sourceVi": "Đồ uống lên men", "sourceEn": "Fermented beverages", "phase": "Liquid", "hazard": "Flammable"},
+        {"id": "isopropanol", "nameVi": "Isopropanol", "nameEn": "Isopropanol", "formula": "C3H8O", "molarMass": 60.096, "sourceVi": "Cồn sát khuẩn", "sourceEn": "Rubbing alcohol", "phase": "Liquid", "hazard": "Flammable"},
+        {"id": "glycerol", "nameVi": "Glixerol", "nameEn": "Glycerol", "formula": "C3H8O3", "molarMass": 92.094, "sourceVi": "Xà phòng và mỹ phẩm", "sourceEn": "Soap and cosmetics", "phase": "Liquid"},
+        {"id": "propylene-glycol", "nameVi": "Propylene glycol", "nameEn": "Propylene glycol", "formula": "C3H8O2", "molarMass": 76.095, "sourceVi": "Mỹ phẩm và hương liệu", "sourceEn": "Cosmetics and flavorings", "phase": "Liquid"},
+        {"id": "sorbitol", "nameVi": "Sorbitol", "nameEn": "Sorbitol", "formula": "C6H14O6", "molarMass": 182.172, "sourceVi": "Quả lê, chất tạo ngọt", "sourceEn": "Pears and sweeteners"},
+        {"id": "xylitol", "nameVi": "Xylitol", "nameEn": "Xylitol", "formula": "C5H12O5", "molarMass": 152.146, "sourceVi": "Kẹo cao su không đường", "sourceEn": "Sugar-free gum"},
+        {"id": "erythritol", "nameVi": "Erythritol", "nameEn": "Erythritol", "formula": "C4H10O4", "molarMass": 122.12, "sourceVi": "Chất tạo ngọt", "sourceEn": "Sweetener"},
+        {"id": "mannitol", "nameVi": "Mannitol", "nameEn": "Mannitol", "formula": "C6H14O6", "molarMass": 182.172, "sourceVi": "Nấm, chất tạo ngọt", "sourceEn": "Mushrooms and sweeteners"},
+        {"id": "menthol", "nameVi": "Menthol", "nameEn": "Menthol", "formula": "C10H20O", "molarMass": 156.269, "sourceVi": "Tinh dầu bạc hà", "sourceEn": "Peppermint oil"}
+      ]
+    },
+    {
+      "vi": "Axit amin", "en": "Amino acid", "phase": "Solid",
+      "samples": [
+        {"id": "glycine", "nameVi": "Glycine", "nameEn": "Glycine", "formula": "C2H5NO2", "molarMass": 75.067, "sourceVi": "Protein và gelatin", "sourceEn": "Protein and gelatin"},
+        {"id": "alanine", "nameVi": "Alanine", "nameEn": "Alanine", "formula": "C3H7NO2", "molarMass": 89.094, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
+        {"id": "valine", "nameVi": "Valine", "nameEn": "Valine", "formula": "C5H11NO2", "molarMass": 117.148, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
+        {"id": "leucine", "nameVi": "Leucine", "nameEn": "Leucine", "formula": "C6H13NO2", "molarMass": 131.175, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
+        {"id": "isoleucine", "nameVi": "Isoleucine", "nameEn": "Isoleucine", "formula": "C6H13NO2", "molarMass": 131.175, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
+        {"id": "proline", "nameVi": "Proline", "nameEn": "Proline", "formula": "C5H9NO2", "molarMass": 115.132, "sourceVi": "Collagen và gelatin", "sourceEn": "Collagen and gelatin"},
+        {"id": "glutamic", "nameVi": "Axit glutamic", "nameEn": "Glutamic acid", "formula": "C5H9NO4", "molarMass": 147.13, "sourceVi": "Cà chua và phô mai", "sourceEn": "Tomatoes and cheese"},
+        {"id": "aspartic", "nameVi": "Axit aspartic", "nameEn": "Aspartic acid", "formula": "C4H7NO4", "molarMass": 133.103, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
+        {"id": "lysine", "nameVi": "Lysine", "nameEn": "Lysine", "formula": "C6H14N2O2", "molarMass": 146.19, "sourceVi": "Các loại đậu", "sourceEn": "Legumes"},
+        {"id": "tryptophan", "nameVi": "Tryptophan", "nameEn": "Tryptophan", "formula": "C11H12N2O2", "molarMass": 204.229, "sourceVi": "Trứng và sữa", "sourceEn": "Eggs and dairy"},
+        {"id": "serine", "nameVi": "Serine", "nameEn": "Serine", "formula": "C3H7NO3", "molarMass": 105.093, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"}
+      ]
+    },
+    {
+      "vi": "Axit béo và lipid", "en": "Fatty acid and lipid", "phase": "Solid",
+      "samples": [
+        {"id": "palmitic", "nameVi": "Axit palmitic", "nameEn": "Palmitic acid", "formula": "C16H32O2", "molarMass": 256.424, "sourceVi": "Dầu cọ", "sourceEn": "Palm oil"},
+        {"id": "stearic", "nameVi": "Axit stearic", "nameEn": "Stearic acid", "formula": "C18H36O2", "molarMass": 284.478, "sourceVi": "Bơ cacao", "sourceEn": "Cocoa butter"},
+        {"id": "oleic", "nameVi": "Axit oleic", "nameEn": "Oleic acid", "formula": "C18H34O2", "molarMass": 282.462, "sourceVi": "Dầu ô liu", "sourceEn": "Olive oil", "phase": "Liquid"},
+        {"id": "linoleic", "nameVi": "Axit linoleic", "nameEn": "Linoleic acid", "formula": "C18H32O2", "molarMass": 280.446, "sourceVi": "Dầu hướng dương", "sourceEn": "Sunflower oil", "phase": "Liquid"},
+        {"id": "lauric", "nameVi": "Axit lauric", "nameEn": "Lauric acid", "formula": "C12H24O2", "molarMass": 200.32, "sourceVi": "Dầu dừa", "sourceEn": "Coconut oil"},
+        {"id": "myristic", "nameVi": "Axit myristic", "nameEn": "Myristic acid", "formula": "C14H28O2", "molarMass": 228.374, "sourceVi": "Nhục đậu khấu", "sourceEn": "Nutmeg"},
+        {"id": "cholesterol", "nameVi": "Cholesterol", "nameEn": "Cholesterol", "formula": "C27H46O", "molarMass": 386.664, "sourceVi": "Lòng đỏ trứng", "sourceEn": "Egg yolk"}
+      ]
+    },
+    {
+      "vi": "Hợp chất tạo hương", "en": "Aroma compound", "phase": "Liquid",
+      "samples": [
+        {"id": "limonene", "nameVi": "Limonene", "nameEn": "Limonene", "formula": "C10H16", "molarMass": 136.238, "sourceVi": "Vỏ cam, chanh", "sourceEn": "Citrus peel", "phase": "Liquid", "hazard": "Flammable"},
+        {"id": "linalool", "nameVi": "Linalool", "nameEn": "Linalool", "formula": "C10H18O", "molarMass": 154.253, "sourceVi": "Tinh dầu oải hương", "sourceEn": "Lavender oil"},
+        {"id": "eugenol", "nameVi": "Eugenol", "nameEn": "Eugenol", "formula": "C10H12O2", "molarMass": 164.204, "sourceVi": "Tinh dầu đinh hương", "sourceEn": "Clove oil"},
+        {"id": "citral", "nameVi": "Citral", "nameEn": "Citral", "formula": "C10H16O", "molarMass": 152.237, "sourceVi": "Tinh dầu sả", "sourceEn": "Lemongrass oil"},
+        {"id": "cinnamaldehyde", "nameVi": "Cinnamaldehyde", "nameEn": "Cinnamaldehyde", "formula": "C9H8O", "molarMass": 132.16, "sourceVi": "Tinh dầu quế", "sourceEn": "Cinnamon oil"},
+        {"id": "vanillin", "nameVi": "Vanillin", "nameEn": "Vanillin", "formula": "C8H8O3", "molarMass": 152.149, "sourceVi": "Quả vani", "sourceEn": "Vanilla pods", "phase": "Solid"},
+        {"id": "isoamyl-acetate", "nameVi": "Isoamyl axetat", "nameEn": "Isoamyl acetate", "formula": "C7H14O2", "molarMass": 130.187, "sourceVi": "Hương chuối", "sourceEn": "Banana aroma", "phase": "Liquid", "hazard": "Flammable"},
+        {"id": "ethyl-butyrate", "nameVi": "Etyl butyrat", "nameEn": "Ethyl butyrate", "formula": "C6H12O2", "molarMass": 116.16, "sourceVi": "Hương dứa", "sourceEn": "Pineapple aroma", "phase": "Liquid", "hazard": "Flammable"},
+        {"id": "ethyl-acetate", "nameVi": "Etyl axetat", "nameEn": "Ethyl acetate", "formula": "C4H8O2", "molarMass": 88.106, "sourceVi": "Dung môi và hương trái cây", "sourceEn": "Solvents and fruit aromas", "phase": "Liquid", "hazard": "Flammable"}
+      ]
+    },
+    {
+      "vi": "Vitamin và hợp chất thực vật", "en": "Vitamin and plant compound", "phase": "Solid",
+      "samples": [
+        {"id": "ascorbic", "nameVi": "Axit ascorbic", "nameEn": "Ascorbic acid", "formula": "C6H8O6", "molarMass": 176.124, "sourceVi": "Vitamin C trong trái cây", "sourceEn": "Vitamin C in fruit"},
+        {"id": "niacin", "nameVi": "Niacin", "nameEn": "Niacin", "formula": "C6H5NO2", "molarMass": 123.111, "sourceVi": "Vitamin B3 trong hạt và thịt", "sourceEn": "Vitamin B3 in grains and meat"},
+        {"id": "riboflavin", "nameVi": "Riboflavin", "nameEn": "Riboflavin", "formula": "C17H20N4O6", "molarMass": 376.369, "sourceVi": "Vitamin B2 trong sữa", "sourceEn": "Vitamin B2 in milk"},
+        {"id": "caffeine", "nameVi": "Caffeine", "nameEn": "Caffeine", "formula": "C8H10N4O2", "molarMass": 194.194, "sourceVi": "Cà phê và trà", "sourceEn": "Coffee and tea"},
+        {"id": "theobromine", "nameVi": "Theobromine", "nameEn": "Theobromine", "formula": "C7H8N4O2", "molarMass": 180.167, "sourceVi": "Cacao", "sourceEn": "Cocoa"},
+        {"id": "curcumin", "nameVi": "Curcumin", "nameEn": "Curcumin", "formula": "C21H20O6", "molarMass": 368.385, "sourceVi": "Nghệ", "sourceEn": "Turmeric"},
+        {"id": "beta-carotene", "nameVi": "Beta-carotene", "nameEn": "Beta-carotene", "formula": "C40H56", "molarMass": 536.888, "sourceVi": "Cà rốt", "sourceEn": "Carrots"},
+        {"id": "capsaicin", "nameVi": "Capsaicin", "nameEn": "Capsaicin", "formula": "C18H27NO3", "molarMass": 305.418, "sourceVi": "Ớt", "sourceEn": "Chili peppers", "phase": "Solid", "hazard": "Irritant"}
+      ]
+    },
+    {
+      "vi": "Thuốc thử và xúc tác", "en": "Reagents and catalysts", "phase": "Solid",
+      "samples": [
+        {"id": "bicarbonate", "nameVi": "Natri hiđrocacbonat", "nameEn": "Sodium bicarbonate", "formula": "NaHCO3", "molarMass": 84.007, "sourceVi": "Baking soda", "sourceEn": "Baking soda"},
+        {"id": "carbonate", "nameVi": "Natri cacbonat", "nameEn": "Sodium carbonate", "formula": "Na2CO3", "molarMass": 105.988, "sourceVi": "Soda giặt", "sourceEn": "Washing soda", "phase": "Solid", "hazard": "Irritant"},
+        {"id": "water", "nameVi": "Nước cất", "nameEn": "Distilled water", "formula": "H2O", "molarMass": 18.015, "sourceVi": "Chất tham gia thủy phân", "sourceEn": "Hydrolysis reactant", "phase": "Liquid"},
+        {"id": "sucrase", "nameVi": "Sucrase", "nameEn": "Sucrase", "sourceVi": "Xúc tác thủy phân saccarose", "sourceEn": "Catalyzes sucrose hydrolysis"},
+        {"id": "lactase", "nameVi": "Lactase", "nameEn": "Lactase", "sourceVi": "Xúc tác thủy phân lactose", "sourceEn": "Catalyzes lactose hydrolysis"},
+        {"id": "maltase", "nameVi": "Maltase", "nameEn": "Maltase", "sourceVi": "Xúc tác thủy phân maltose", "sourceEn": "Catalyzes maltose hydrolysis"}
+      ]
+    }
+  ],
+  "hydrolysis": [
+    {"sugar": "sucrose", "catalyst": "sucrase", "firstProduct": "glucose", "secondProduct": "fructose"},
+    {"sugar": "lactose", "catalyst": "lactase", "firstProduct": "glucose", "secondProduct": "galactose"},
+    {"sugar": "maltose", "catalyst": "maltase", "firstProduct": "glucose", "secondProduct": "glucose"}
+  ]
+}

@@ -49,7 +49,10 @@ namespace ChemistryLab.Desktop.Editor
             if (state == PlayModeStateChange.EnteredPlayMode)
             {
                 var game = UnityEngine.Object.FindAnyObjectByType<DesktopLabGame>();
-                game.StartCoroutine(Guard(Run(game)));
+                var args = Environment.GetCommandLineArgs();
+                var review = Array.IndexOf(args, "-hudReview") >= 0 ? VerifyHud(game)
+                    : Array.IndexOf(args, "-organicLabReview") >= 0 ? VerifyOrganicLab(game) : Run(game);
+                game.StartCoroutine(Guard(review));
             }
             if (state == PlayModeStateChange.EnteredEditMode)
             {
@@ -175,6 +178,152 @@ namespace ChemistryLab.Desktop.Editor
             yield return VerifyOperations(game, output, work);
             Time.captureDeltaTime = 0f;
             Debug.Log("VISUAL_REVIEW_PASS output=" + output + " play=" + Application.isPlaying);
+        }
+
+        private static IEnumerator VerifyHud(DesktopLabGame game)
+        {
+            yield return null;
+            game.ResumeFromUi();
+            if (LabLocalization.IsEnglish) game.ToggleLanguage();
+            yield return null;
+            yield return null;
+
+            var camera = game.Player.ViewCamera;
+            var viewPosition = camera.transform.position;
+            var viewRotation = camera.transform.rotation;
+            Require(Physics.Raycast(viewPosition, camera.transform.forward, out var hit, 3.4f)
+                && hit.collider.GetComponentInParent<ChemicalBottleInteractable>() != null,
+                "the starting view points to a reachable sample bottle");
+            Require(VisibleText(game, "Interaction Prompt").text.StartsWith("E ·", StringComparison.Ordinal),
+                "the starting bottle shows its interaction prompt");
+            var health = VisibleText(game, "Safety State");
+            var credits = VisibleText(game, "Credit Balance");
+            Require(health.text == "Sức khỏe  100/100" && credits.text.StartsWith("Tín dụng", StringComparison.Ordinal),
+                "Vietnamese health and credits use complete Unicode labels");
+            foreach (var glyph in "ăâđêôơưắẦẺỀỎỨỆỤ↑↓")
+                Require(health.font.HasCharacter(glyph), "HUD font contains U+" + ((int)glyph).ToString("X4"));
+            Require(ConsoleButton(game, "Help Button").GetComponentInChildren<UnityEngine.UI.Text>().text == "Hướng dẫn",
+                "guide button has its own label and Esc is reserved for the pause shortcut");
+            var output = SessionState.GetString(OutputKey, "output/visual-upgrade/after");
+            game.Player.enabled = false;
+            camera.transform.SetPositionAndRotation(viewPosition, viewRotation);
+            Save(game, output, "hud-01-start-vi-1920x1080");
+            Save(game, output, "hud-02-start-vi-1440x900", 1440, 900);
+            game.ToggleLanguage();
+            game.Player.enabled = true;
+            yield return null;
+            yield return null;
+            game.Player.enabled = false;
+            Require(VisibleText(game, "Wordmark").text == "Chemistry Lab 3D"
+                && VisibleText(game, "Temperature").text.StartsWith("Vessel temp", StringComparison.Ordinal)
+                && VisibleText(game, "Interaction Prompt").text.StartsWith("E · Pick up", StringComparison.Ordinal),
+                "HUD temperature, wordmark and interaction prompt refresh in English");
+            Save(game, output, "hud-03-start-en-2560x1080", 2560, 1080);
+            game.Hud.SetInteractionPrompt(string.Empty);
+            View(camera, new Vector3(0f, 1.78f, -.4f), new Vector3(0f, 1.83f, 5.75f), 62f);
+            var board = GameObject.Find("Interactive High School Periodic Table");
+            Require(board.GetComponentsInChildren<ElementTileInteractable>().Length == HighSchoolPeriodicTable.All.Count
+                && board.transform.Find("Periodic Table Backing") != null, "the backed periodic table retains all interactive tiles");
+            Save(game, output, "hud-04-periodic-table", includeHud: false);
+            View(camera, new Vector3(.1f, 1.66f, 1.75f), new Vector3(-6.55f, 2.54f, 2.2f), 68f);
+            Save(game, output, "hud-05-shelf-and-ppe-signs", includeHud: false);
+            Debug.Log("LAB_HUD_PLAY_MODE_PASS output=" + output);
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-organicLabReview") >= 0)
+                yield return VerifyOrganicLab(game);
+        }
+
+        private static IEnumerator VerifyOrganicLab(DesktopLabGame game)
+        {
+            yield return null;
+            game.ResumeFromUi();
+            game.Player.enabled = false;
+            game.Player.transform.position = new Vector3(0f, .02f, 2.1f);
+            var vessel = GameObject.Find("Workbench Vessel").GetComponent<VesselInteractable>();
+            var tray = GameObject.Find("Workbench Sample Preparation Tray").GetComponent<SamplePreparationInteractable>();
+            View(game.Player.ViewCamera, new Vector3(0f, 1.64f, 1.5f), vessel.transform.position, 66f);
+            LabAccessibility.ReducedMotion = false;
+            if (LabLocalization.IsEnglish) game.ToggleLanguage();
+
+            var output = SessionState.GetString(OutputKey, "output/visual-upgrade/after");
+            var field = typeof(DesktopLabGame).GetField("labProfile", BindingFlags.Instance | BindingFlags.NonPublic);
+            var profile = ((LabProfileStore)field.GetValue(game)).Data;
+            var freeTick = DateTime.UtcNow.AddHours(-1).Ticks;
+            profile.OrganicLabLastFreeUtcTicks = freeTick;
+
+            game.SelectChemical("organic-lab-citric");
+            Require(game.SelectedChemical == null, "organic catalogue rejects samples before opening");
+            game.OpenOperations(LabOperationsPage.OrganicLab);
+            Require(game.Hud.OperationsVisible && Time.timeScale == 0f, "Free Lab opens its paused console");
+            Require(!ConsoleButton(game, "Mở miễn phí").interactable
+                && !ConsoleButton(game, "Mở · 1 Lab Token").interactable, "free cooldown and empty token wallet are shown");
+            var credits = game.SafetySystem.Credits;
+            ConsoleButton(game, "Đổi 1 Lab Token").onClick.Invoke();
+            Require(profile.OrganicLabTokens == 1 && game.SafetySystem.Credits == credits - OrganicLabAccess.TokenPriceCredits,
+                "token exchange through the console spends 100 credits and grants one token");
+            yield return null;
+            Save(game, output, "organic-01-paid-unlock-vi", 1440, 900);
+            var paid = ConsoleButton(game, "Mở · 1 Lab Token");
+            Require(paid.interactable, "paid visit is enabled with a token");
+            paid.onClick.Invoke();
+            Require(profile.OrganicLabTokens == 0 && profile.OrganicLabLastFreeUtcTicks == freeTick,
+                "paid visit consumes one token and preserves the free cooldown");
+
+            TakeOrganicReviewSample(game, "C6H8O7", "citric");
+            vessel.Interact();
+            Require(game.SelectedChemical != null && game.GetVesselAdditionCount(LabStation.Workbench) == 0,
+                "held organic sample cannot load directly into the vessel");
+            tray.Interact();
+            Require(game.SelectedChemical == null && game.HasStagedSample(LabStation.Workbench), "organic sample stages on the tray");
+            vessel.Interact();
+            Require(!game.HasStagedSample(LabStation.Workbench) && game.GetVesselAdditionCount(LabStation.Workbench) == 1,
+                "vessel loads the staged organic sample exactly once");
+
+            game.ToggleLanguage();
+            game.OpenOperations(LabOperationsPage.OrganicLab);
+            var search = game.Hud.GetComponentInChildren<UnityEngine.UI.InputField>();
+            search.text = "sodium bicarbonate";
+            yield return null;
+            Save(game, output, "organic-02-catalogue-en");
+            TakeOrganicReviewSample(game, "sodium bicarbonate", "bicarbonate");
+            tray.Interact();
+            vessel.Interact();
+            var outcome = game.CurrentOutcome;
+            Require(outcome.ReactionCommitted && outcome.OrganicLab && outcome.Effect == ReactionEffect.Gas
+                && outcome.ReleasedGasGrams > 0d && !game.CanCollectProduct(LabStation.Workbench),
+                "citric acid and bicarbonate commit a CO₂ reaction without creating campaign stock");
+            Require(game.SafetySystem.LastIncident.CreditsLost > 0 && VisibleText(game, outcome.Safety).text == "WARNING",
+                "the safety indicator warns when CO₂ exposure costs credits");
+            yield return new WaitForSecondsRealtime(.4f);
+            Require(game.Hud.ReactionPresentationVisible && VisibleText(game, "Chalk equation").text == outcome.Equation,
+                "organic reaction presents its balanced equation on the close view");
+            Save(game, output, "organic-03-reaction-equation-en");
+            game.SkipReactionCamera();
+            for (var frame = 0; frame < 8 && game.ReactionCameraActive; frame++) yield return null;
+            Require(!game.ReactionCameraActive, "reaction close view can be skipped");
+
+            game.WashVessels();
+            TakeOrganicReviewSample(game, "sucrose", "sucrose");
+            tray.Interact();
+            vessel.Interact();
+            TakeOrganicReviewSample(game, "distilled water", "water");
+            tray.Interact();
+            vessel.Interact();
+            Require(game.CurrentOutcome.Status == ReactionStatus.Blocked, "hydrolysis waits for the required enzyme");
+            TakeOrganicReviewSample(game, "sucrase", "sucrase");
+            tray.Interact();
+            vessel.Interact();
+            Require(game.CurrentOutcome.ReactionCommitted && game.CurrentOutcome.Reaction.Id == "organic-lab-sucrose-hydrolysis"
+                && profile.OrganicLabTokens == 0, "sucrase completes hydrolysis inside the same paid visit");
+            Debug.Log("ORGANIC_LAB_PLAY_MODE_PASS output=" + output);
+        }
+
+        private static void TakeOrganicReviewSample(DesktopLabGame game, string filter, string id)
+        {
+            if (!game.Hud.OperationsVisible) game.OpenOperations(LabOperationsPage.OrganicLab);
+            game.Hud.GetComponentInChildren<UnityEngine.UI.InputField>().text = filter;
+            ConsoleButton(game, LabLocalization.Text("Lấy mẫu", "Take sample")).onClick.Invoke();
+            Require(!game.Hud.OperationsVisible && game.SelectedChemical?.Id == "organic-lab-" + id,
+                "catalogue search and take sample select " + id);
         }
 
         private static IEnumerator VerifyOperations(DesktopLabGame game, string output, Transform work)

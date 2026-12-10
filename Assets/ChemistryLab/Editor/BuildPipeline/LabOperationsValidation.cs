@@ -10,6 +10,7 @@ namespace ChemistryLab.Desktop.Editor
         public static void ValidateOrThrow()
         {
             LabCatastropheSystem.ValidateOrThrow();
+            ValidateOrganicLab();
             var path = Path.Combine(Application.temporaryCachePath, "lab-profile-validation-" + Guid.NewGuid().ToString("N") + ".json");
             RuntimeChemicalRegistry.ClearRuntime();
             try
@@ -115,6 +116,72 @@ namespace ChemistryLab.Desktop.Editor
                 foreach (var file in new[] { path, path + ".bak", path + ".tmp" })
                     if (File.Exists(file)) File.Delete(file);
             }
+        }
+
+        private static void ValidateOrganicLab()
+        {
+            var path = Path.Combine(Application.temporaryCachePath, "organic-lab-" + Guid.NewGuid() + ".json");
+            var now = new DateTime(2026, 1, 1, 23, 59, 0, DateTimeKind.Utc);
+            try
+            {
+                var profile = new LabProfileStore(path);
+                var access = new OrganicLabAccess(profile);
+                var credits = profile.Data.Credits;
+                Require(access.TryExchangeToken() && access.Tokens == 1
+                    && profile.Data.Credits == credits - OrganicLabAccess.TokenPriceCredits, "Lab Token exchange");
+                Require(access.TryOpen(true, now) && access.IsOpen && !access.TryOpen(false, now) && access.Tokens == 1,
+                    "free visit leaves token intact and cannot reopen in the same session");
+
+                access = new OrganicLabAccess(new LabProfileStore(path));
+                Require(!access.IsOpen && access.NextFreeUtc == now.AddHours(24)
+                    && !access.TryOpen(true, now.AddHours(24).AddTicks(-1)) && access.TryOpen(false, now.AddHours(2))
+                    && access.Tokens == 0, "persisted cooldown and paid visit across sessions");
+                access = new OrganicLabAccess(new LabProfileStore(path));
+                Require(access.Tokens == 0 && !access.TryOpen(false, now) && access.TryOpen(true, now.AddHours(24)),
+                    "paid visit leaves free timer intact and free visit opens at exactly 24 hours");
+            }
+            finally
+            {
+                File.Delete(path);
+                File.Delete(path + ".bak");
+                File.Delete(path + ".tmp");
+            }
+
+            const string prefix = "organic-lab-";
+            foreach (var acid in new[] { "acetic", "lactic", "citric", "malic", "tartaric", "succinic", "fumaric", "gluconic" })
+            {
+                foreach (var reagent in new[] { "bicarbonate", "carbonate" })
+                {
+                    var mixture = new[] { new VesselAddition(prefix + acid, 2d), new VesselAddition(prefix + reagent, 2d) };
+                    var result = ReactionSimulator.Evaluate(mixture, LabStation.FumeHood, 24f);
+                    Require(result.Status == ReactionStatus.Reaction && result.OrganicLab && !result.CanCollectProduct
+                        && result.Effect == ReactionEffect.Gas && result.ReleasedGasGrams > 0d,
+                        "organic neutralization " + acid + " / " + reagent);
+                }
+            }
+
+            var sugars = new[] { "sucrose", "lactose", "maltose" };
+            var enzymes = new[] { "sucrase", "lactase", "maltase" };
+            for (var i = 0; i < sugars.Length; i++)
+            {
+                var mixture = new List<VesselAddition>
+                {
+                    new VesselAddition(prefix + sugars[i], 2d), new VesselAddition(prefix + "water", 2d),
+                    new VesselAddition(prefix + enzymes[(i + 1) % enzymes.Length], 1d)
+                };
+                var lifecycle = new VesselReactionLifecycle();
+                var environment = new ReactionEnvironment(24f, .1d);
+                var blocked = lifecycle.Advance(mixture, LabStation.Workbench, environment, out var committed);
+                Require(blocked.Status == ReactionStatus.Blocked && !committed, "incorrect catalyst " + sugars[i]);
+                mixture.Add(new VesselAddition(prefix + enzymes[i], 1d));
+                var result = lifecycle.Advance(mixture, LabStation.Workbench, environment, out committed);
+                Require(result.Status == ReactionStatus.Reaction && committed && !lifecycle.CanCollect
+                    && lifecycle.RequiresCleanup && result.EstimatedProductGrams > 0d, "organic hydrolysis " + sugars[i]);
+            }
+
+            var unsupported = ReactionSimulator.Evaluate(new[] { new VesselAddition(prefix + "caffeine", 1d),
+                new VesselAddition(prefix + "glucose", 1d) }, LabStation.Workbench, 24f);
+            Require(unsupported.Status == ReactionStatus.NoMatch, "unsupported organic pairs stay unresolved");
         }
 
         private static List<VesselAddition> Ingredients(ResearchObjective objective, SynthesizedBatch intermediate)

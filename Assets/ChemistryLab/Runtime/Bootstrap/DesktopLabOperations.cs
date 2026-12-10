@@ -22,6 +22,7 @@ namespace ChemistryLab.Desktop
         public LabProgressionSystem Progression => progression;
         public LabCatastropheSystem Catastrophes => catastrophes;
         public IReadOnlyList<SynthesizedBatch> ProductBatches => synthesizedInventory.Batches;
+        internal OrganicLabAccess OrganicLab { get; private set; }
 
         private void InitialiseLabOperations()
         {
@@ -29,6 +30,7 @@ namespace ChemistryLab.Desktop
             var isolated = HasCommandLineFlag("-smokeTest") || HasCommandLineFlag("-profileLab") || HasCommandLineFlag("-captureTest")
                 || string.Equals(reviewMethod, "ChemistryLab.Desktop.Editor.LabVisualReview.Capture", StringComparison.Ordinal);
             labProfile = new LabProfileStore(isolated ? null : Path.Combine(Application.persistentDataPath, "lab-progression.json"));
+            OrganicLab = new OrganicLabAccess(labProfile);
             RuntimeChemicalRegistry.ClearRuntime();
             synthesizedInventory = new SynthesizedInventory(labProfile);
             synthesizedInventory.RestoreProfile(isolated ? null : Path.Combine(Application.persistentDataPath, "chemistry-inventory.json"));
@@ -64,6 +66,13 @@ namespace ChemistryLab.Desktop
             SelectChemical(id);
             if (economy.StockFor(id) < SelectedAmountGrams)
                 AdjustSelectedAmount((float)economy.StockFor(id) - SelectedAmountGrams);
+        }
+
+        internal void TakeOrganicSample(string id)
+        {
+            if (!OrganicLab.IsOpen || OrganicLabChemistry.GetSample(id) == null) return;
+            CloseOperations();
+            SelectChemical(id);
         }
 
         internal void OperationsChanged(bool success, string message)

@@ -1,6 +1,6 @@
 {
     "schemaVersion": "1.0",
-    "generatedAtUtc": "2026-12-06T11:34:11.4444013Z",
+    "generatedAtUtc": "2026-12-07T15:30:10.0363263Z",
     "unityVersion": "6000.5.3f1",
     "phase": "windows-portable-package",
     "result": "succeeded",
@@ -9,17 +9,17 @@
     "output": "Builds/ChemistryLab3D/Windows-x64/ChemistryLab3D.exe",
     "warnings": 0,
     "errors": 0,
-    "sizeBytes": 132153186,
+    "sizeBytes": 132184546,
     "package": {
         "distributionPath": "Builds/ChemistryLab3D/Windows-x64",
         "executablePath": "Builds/ChemistryLab3D/Windows-x64/ChemistryLab3D.exe",
         "dataDirectory": "Builds/ChemistryLab3D/Windows-x64/ChemistryLab3D_Data",
         "archivePath": "Builds/ChemistryLab3D/Packages/ChemistryLab3D-Windows-x64-v1.0.zip",
         "checksumPath": "Builds/ChemistryLab3D/Packages/ChemistryLab3D-Windows-x64-v1.0.zip.sha256",
-        "archiveSha256": "5ccf4f595d477f142349d2f76674a88628d20bfc4bb84048a98a133f6bd5cd45",
+        "archiveSha256": "2dbda36c2e874908e5c5cfec1c0db5d20f819591063b23d2494196f6d47e4d70",
         "runtimeFileCount": 157,
-        "runtimeSizeBytes": 132154125,
-        "archiveSizeBytes": 50960475
+        "runtimeSizeBytes": 132185485,
+        "archiveSizeBytes": 50970665
     },
     "validation": {
         "elements": 52,

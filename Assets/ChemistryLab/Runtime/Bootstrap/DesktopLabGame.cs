@@ -42,6 +42,9 @@ namespace ChemistryLab.Desktop
         private Transform worldRoot;
         private Font worldLabelFont;
         private Material worldLabelInk;
+        private readonly List<(TextMesh Label, string Vietnamese, string English)> roomSigns =
+            new List<(TextMesh Label, string Vietnamese, string English)>();
+        private Vector3 starterBottleAim;
         private Transform heldSampleRoot;
         private DesktopLabHud hud;
         private FirstPersonChemistController player;
@@ -227,10 +230,6 @@ namespace ChemistryLab.Desktop
             hud.SetAudioState(audioSystem != null && !audioSystem.IsMuted);
             hud.SetFullscreenState(Screen.fullScreenMode != FullScreenMode.Windowed);
             hud.SetSafetySystem(labSafety);
-            hud.ShowTransient(
-                LabLocalization.Text(
-                    "Quy trình: lấy hóa chất → đặt xuống khay cạnh bình bằng E → nhấn E tại bình để nạp.",
-                    "Workflow: take a chemical → press E to stage it on the tray → press E at the vessel to load it."));
             GrantRecoveryIfNeeded();
 
             if (HasCommandLineFlag("-profileLab"))
@@ -263,6 +262,7 @@ namespace ChemistryLab.Desktop
         private void Update()
         {
             var paused = Time.timeScale <= 0f;
+            if (paused) hud?.TickOperations();
             UpdateVesselPause(paused);
             var dt = Time.deltaTime;
             if (paused || dt <= 0f) return;
@@ -296,6 +296,7 @@ namespace ChemistryLab.Desktop
 
         public void SelectChemical(string chemicalId)
         {
+            if (OrganicLabChemistry.IsSampleId(chemicalId) && !OrganicLab.IsOpen) return;
             var next = RuntimeChemicalRegistry.GetChemical(chemicalId);
             if (next == null)
             {
@@ -332,7 +333,7 @@ namespace ChemistryLab.Desktop
             {
                 hud.ShowTransient(
                     LabLocalization.Text("Đã lấy ", "Picked up ")
-                    + next.Formula + " · " + next.Name);
+                    + next.Formula + " · " + (OrganicLabChemistry.GetSample(next.Id)?.Name ?? next.Name));
                 audioSystem.PlaySamplePickup();
             }
         }
@@ -510,6 +511,17 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
+            var organicSample = OrganicLabChemistry.IsSampleId(stagedChemical.Id);
+            if (organicSample && !OrganicLab.IsOpen) return;
+            if (additions.Count > 0 && OrganicLabChemistry.IsSampleId(additions[0].ChemicalId) != organicSample)
+            {
+                hud.ShowTransient(LabLocalization.Text(
+                    "Bình đang dùng kho mẫu khác. Dọn bình ở bồn rửa trước khi đổi kho.",
+                    "This vessel uses a different sample catalogue. Clean it at the sink before switching."), true);
+                audioSystem.PlayError();
+                return;
+            }
+
             var additionGrams = staged.Grams;
             var sourceBatch = synthesizedInventory == null || string.IsNullOrWhiteSpace(staged.BatchId)
                 ? null
@@ -558,7 +570,7 @@ namespace ChemistryLab.Desktop
                 }
                 candidate[candidate.Count - 1] = new VesselAddition(stagedChemical.Id, consumed, sourceBatch);
             }
-            else if (!economy.TryWithdraw(stagedChemical.Id, additionGrams))
+            else if (!organicSample && !economy.TryWithdraw(stagedChemical.Id, additionGrams))
             {
                 if (!GrantRecoveryIfNeeded())
                     hud.ShowTransient(LabLocalization.Text("Tồn kho chưa đủ. Mẫu vẫn ở khay.",
@@ -1179,6 +1191,8 @@ namespace ChemistryLab.Desktop
             }
 
             hud.RefreshLanguage();
+            foreach (var sign in roomSigns)
+                sign.Label.text = LabLocalization.Text(sign.Vietnamese, sign.English);
             RefreshGuidance();
             hud.SetZone(ZoneLabel(currentZone));
             hud.SetAudioState(audioSystem != null && !audioSystem.IsMuted);
@@ -1196,6 +1210,7 @@ namespace ChemistryLab.Desktop
                 && vesselAdditions.TryGetValue(currentVesselStation, out additions))
             {
                 hud.SetVessel(additions, currentOutcome, currentVesselStation);
+                hud.SetTemperature(currentOutcome.TemperatureC);
                 if (reactionCameraActive)
                 {
                     hud.ShowReactionPresentation(currentOutcome, currentVesselStation);
@@ -1443,12 +1458,9 @@ namespace ChemistryLab.Desktop
                     continue;
                 }
 
-                BuildChemicalBottle(
-                    bench,
-                    chemical,
-                    new Vector3(-0.72f + index * 0.48f, 1.075f, 0.78f),
-                    0,
-                    true);
+                var position = new Vector3(-0.72f + index * 0.48f, 1.075f, 0.78f);
+                BuildChemicalBottle(bench, chemical, position, 0, true);
+                if (chemical.Id == "copper-sulfate") starterBottleAim = position + Vector3.up * .17f;
                 starterChemicalCount++;
             }
 
@@ -1548,13 +1560,12 @@ namespace ChemistryLab.Desktop
                 GetMaterial("Focus", LabTheme.Focus, 0f, 0.66f), false);
             fanSwitch.AddComponent<HoodVentilationInteractable>().Initialise(this, fanLight);
             proceduralReferencePropCount++;
-            CreateWorldLabel(
-                "FUME HOOD · KHÍ / HƠI",
-                hood,
+            var hoodLabel = CreateWorldLabel("Fume hood", hood,
                 new Vector3(0f, 3.12f, -4.0f),
                 Quaternion.Euler(0f, 180f, 0f),
                 LabTheme.GraphiteInk,
                 0.04f);
+            LocalizeRoomSign(hoodLabel, "TỦ HÚT", "FUME HOOD");
         }
 
         private void BuildChemicalStorage(int side)
@@ -1612,13 +1623,13 @@ namespace ChemistryLab.Desktop
                 BuildChemicalBottle(storage, chemical, position, side);
             }
 
-            CreateWorldLabel(
-                side < 0 ? "KHO A · DUNG DỊCH / MUỐI" : "KHO B · KIM LOẠI / CHẤT OXI HÓA",
+            CreateRoomSign(
+                side < 0 ? "KHO A · DUNG DỊCH VÀ MUỐI" : "KHO B · KIM LOẠI VÀ CHẤT OXI HÓA",
+                side < 0 ? "SHELF A · SOLUTIONS AND SALTS" : "SHELF B · METALS AND OXIDIZERS",
                 storage,
-                new Vector3(x - side * 0.62f, 3.26f, -0.8f),
+                new Vector3(x - side * 1.02f, 3.22f, -0.65f),
                 Quaternion.Euler(0f, side < 0 ? -90f : 90f, 0f),
-                LabTheme.GraphiteInk,
-                0.032f);
+                new Vector2(4.95f, .38f), .030f);
         }
 
         private void BuildPeriodicTableWall()
@@ -1626,22 +1637,25 @@ namespace ChemistryLab.Desktop
             var table = new GameObject("Interactive High School Periodic Table").transform;
             table.SetParent(worldRoot, false);
             var elements = HighSchoolPeriodicTable.All;
-            CreateWorldLabel(
-                "BẢNG TUẦN HOÀN · " + elements.Count + " NGUYÊN TỐ THPT",
+            CreatePrimitive(PrimitiveType.Cube, "Periodic Table Backing", table,
+                new Vector3(0f, 1.80f, 5.61f), new Vector3(11.82f, 3.31f, .10f),
+                GetMaterial("Periodic Table Backing", LabTheme.Graphite, 0f, .16f), false);
+            CreateRoomSign(
+                "BẢNG TUẦN HOÀN · " + elements.Count + " NGUYÊN TỐ",
+                "PERIODIC TABLE · " + elements.Count + " ELEMENTS",
                 table,
-                new Vector3(0f, 3.22f, 5.76f),
+                new Vector3(0f, 3.24f, 5.52f),
                 Quaternion.identity,
-                LabTheme.GraphiteInk,
-                0.031f);
+                new Vector2(4.2f, .27f), .025f);
 
             for (var index = 0; index < elements.Count; index++)
             {
                 var element = elements[index];
-                var displayGroup = element.Group <= 0 ? 8 : element.Group;
+                var displayGroup = element.Group <= 0 ? 4 : element.Group;
                 var position = new Vector3(
                     -5.53f + (displayGroup - 1) * 0.65f,
                     2.88f - (element.Period - 1) * 0.43f,
-                    5.82f);
+                    5.50f);
                 var categoryColour = HighSchoolPeriodicTable.CategoryColour(element.Category);
                 var tile = CreatePrimitive(
                     PrimitiveType.Cube,
@@ -1651,30 +1665,21 @@ namespace ChemistryLab.Desktop
                     new Vector3(0.56f, 0.36f, 0.07f),
                     GetMaterial(
                         "ElementCategory_" + element.Category,
-                        categoryColour,
-                        0.08f,
-                        0.46f),
+                        Color.Lerp(categoryColour, LabTheme.PaperRaised, .40f),
+                        0f,
+                        0.22f),
                     true);
 
-                var focus = CreatePrimitive(
-                    PrimitiveType.Cube,
-                    "Element Focus",
-                    tile.transform,
-                    new Vector3(0f, 0f, -0.54f),
-                    new Vector3(1.10f, 1.11f, 0.13f),
-                    GetMaterial("Focus", LabTheme.Focus, 0f, 0.66f),
-                    false);
-                CreateWorldLabel(
-                    element.AtomicNumber + "\n" + element.Symbol,
-                    table,
-                    position + new Vector3(0f, 0f, -0.055f),
-                    Quaternion.identity,
-                    LabTheme.GraphiteInk,
-                    0.021f);
+                CreateWorldLabel(element.AtomicNumber.ToString(), table,
+                    position + new Vector3(-.177f, .104f, -.041f), Quaternion.identity, LabTheme.Ink, .013f)
+                    .fontStyle = FontStyle.Bold;
+                CreateWorldLabel(element.Symbol, table,
+                    position + new Vector3(0f, -.032f, -.041f), Quaternion.identity, LabTheme.Ink, .033f)
+                    .fontStyle = FontStyle.Bold;
 
                 var interaction = tile.AddComponent<ElementTileInteractable>();
                 interaction.AtomicNumber = element.AtomicNumber;
-                interaction.Initialise(this, focus);
+                interaction.Initialise(this);
             }
         }
 
@@ -1952,14 +1957,6 @@ namespace ChemistryLab.Desktop
                 new Vector3(0.28f, 0.06f, 0.28f),
                 safeMaterial,
                 false);
-            CreatePrimitive(
-                PrimitiveType.Cube,
-                "Safety Sign",
-                safety,
-                new Vector3(-6.82f, 2.55f, 5.42f),
-                new Vector3(0.05f, 0.52f, 0.52f),
-                safeMaterial,
-                false);
             var ppeDisplay = ProceduralLabPropFactory.CreatePpeDisplay(
                 safety,
                 new Vector3(-6.72f, 0.04f, 4.65f),
@@ -2002,13 +1999,17 @@ namespace ChemistryLab.Desktop
             respiratorStation = ppeDisplay.AddComponent<RespiratorStationInteractable>();
             respiratorStation.Initialise(this, ppeFocus);
             proceduralReferencePropCount++;
-            CreateWorldLabel(
-                "PPE / TẮM KHẨN CẤP",
+            CreateRoomSign(
+                "BẢO HỘ · VÒI TẮM KHẨN CẤP", "PPE · EMERGENCY SHOWER",
                 safety,
-                new Vector3(-6.75f, 2.55f, 5.42f),
+                new Vector3(-6.80f, 2.71f, 4.72f),
                 Quaternion.Euler(0f, -90f, 0f),
-                LabTheme.GraphiteInk,
-                0.018f);
+                new Vector2(2.30f, .38f), .025f);
+
+            // Center the text on the aisle-facing part of the baked plaque, ahead of the periodic table backing.
+            var showerSign = CreateWorldLabel("Safety shower", safety, new Vector3(-3.686f, 2.55f, 5.35f),
+                Quaternion.Euler(0f, -90f, 0f), Color.white, .018f);
+            LocalizeRoomSign(showerSign, "VÒI TẮM\nKHẨN CẤP", "SAFETY\nSHOWER");
         }
 
         private void BuildCeilingLights()
@@ -2274,7 +2275,7 @@ namespace ChemistryLab.Desktop
         {
             var playerObject = new GameObject("First Person Chemist");
             playerObject.transform.SetParent(transform, false);
-            playerObject.transform.position = new Vector3(0f, 0.02f, 4.7f);
+            playerObject.transform.position = new Vector3(starterBottleAim.x, 0.02f, 3.24f);
             playerObject.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
 
             var character = playerObject.AddComponent<CharacterController>();
@@ -2287,6 +2288,7 @@ namespace ChemistryLab.Desktop
             var cameraObject = new GameObject("Chemist Camera");
             cameraObject.transform.SetParent(playerObject.transform, false);
             cameraObject.transform.localPosition = new Vector3(0f, 1.63f, 0f);
+            cameraObject.transform.LookAt(starterBottleAim);
             var camera = cameraObject.AddComponent<Camera>();
             camera.fieldOfView = 66f;
             camera.nearClipPlane = 0.03f;
@@ -2309,12 +2311,12 @@ namespace ChemistryLab.Desktop
         {
             var root = new GameObject("POV Chemist Arms").transform;
             root.SetParent(cameraTransform, false);
-            root.localPosition = new Vector3(0f, -0.43f, 0.72f);
+            root.localPosition = new Vector3(0f, -0.48f, 0.83f);
 
             var coat = GetMaterial("Coat", LabTheme.Coat, 0f, 0.32f);
             var glove = GetMaterial("Glove", LabTheme.Glove, 0f, 0.29f);
 
-            BuildArm(root, "Left Arm", new Vector3(-0.36f, -0.07f, -0.03f), -16f, coat, glove);
+            BuildArm(root, "Left Arm", new Vector3(-0.31f, -0.045f, -0.03f), -16f, coat, glove);
             var right = BuildArm(root, "Right Arm", new Vector3(0.32f, -0.03f, 0f), 14f, coat, glove);
 
             heldSampleRoot = new GameObject("Held Sample").transform;
@@ -2551,7 +2553,7 @@ namespace ChemistryLab.Desktop
             outcome.HealthCheckpoint = labSafety.Health;
             if (outcome.Hazard != null)
                 catastrophes.ObserveAirRelease(station, outcome.Hazard.Kind, outcome.ExtractionVerified);
-            progression.RecordReaction(outcome);
+            if (!outcome.OrganicLab) progression.RecordReaction(outcome);
             SaveOperations();
             hud.SetSafetySystem(labSafety);
             PlayReactionEffect(station, outcome);
@@ -2579,6 +2581,10 @@ namespace ChemistryLab.Desktop
             var task = progression?.PinnedObjective;
             deskDocuments?.Refresh(task, economy.Receipts);
             var title = task == null ? MissionTitle() : task.Name + " · " + task.Formula;
+            var campaign = task != null && ReferenceEquals(task, progression.Current);
+            var status = campaign
+                ? LabLocalization.Text("Chiến dịch ", "Campaign ") + (progression.CampaignIndex + 1) + "/" + progression.CampaignLength
+                : LabLocalization.Text("Nhiệm vụ đang ghim", "Pinned objective");
             var lifecycle = GetVesselLifecycle(currentVesselStation);
             if (lifecycle.RequiresCleanup)
             {
@@ -2586,7 +2592,17 @@ namespace ChemistryLab.Desktop
                     ? LabLocalization.Text("Thu sản phẩm (E / C)", "Collect product (E / C)")
                     : LabLocalization.Text("Dọn ở bồn rửa", "Clear at the sink"));
             }
-            hud.SetMission(title, false);
+            else if (campaign && progression.CampaignIndex == 0)
+            {
+                status += " · " + ZoneLabel(LabStation.Workbench);
+                title += "\n" + LabLocalization.Text("Đặt từng mẫu lên khay rồi nạp vào bình.",
+                    "Stage each sample, then load it into the vessel.");
+            }
+            else if (task?.RequiresHood == true)
+            {
+                status += " · " + ZoneLabel(LabStation.FumeHood);
+            }
+            hud.SetMission(title, status, false);
         }
 
         private bool RefreshOutcome(LabStation station)
@@ -2887,6 +2903,26 @@ namespace ChemistryLab.Desktop
             return instance;
         }
 
+        private void CreateRoomSign(string vietnamese, string english, Transform parent,
+            Vector3 position, Quaternion rotation, Vector2 size, float textSize)
+        {
+            var sign = new GameObject("Room Sign " + english).transform;
+            sign.SetParent(parent, false);
+            sign.SetLocalPositionAndRotation(position, rotation);
+            CreatePrimitive(PrimitiveType.Cube, "Sign Backing", sign, Vector3.zero,
+                new Vector3(size.x, size.y, .06f), GetMaterial("Room Sign", LabTheme.Graphite, 0f, .16f), false);
+            var label = CreateWorldLabel(english, sign,
+                new Vector3(0f, 0f, -.036f), Quaternion.identity, LabTheme.GraphiteInk, textSize);
+            LocalizeRoomSign(label, vietnamese, english);
+        }
+
+        private void LocalizeRoomSign(TextMesh label, string vietnamese, string english)
+        {
+            label.text = LabLocalization.Text(vietnamese, english);
+            label.fontStyle = FontStyle.Bold;
+            roomSigns.Add((label, vietnamese, english));
+        }
+
         private TextMesh CreateWorldLabel(
             string content,
             Transform parent,
@@ -2897,7 +2933,7 @@ namespace ChemistryLab.Desktop
         {
             if (worldLabelFont == null)
             {
-                worldLabelFont = LabTheme.CreateMonoFont(24);
+                worldLabelFont = LabTheme.CreateBodyFont(24);
                 var ink = Resources.Load<Material>("Art/Studio/WorldInk");
                 if (ink != null)
                 {
@@ -3359,12 +3395,13 @@ namespace ChemistryLab.Desktop
             ToggleSampleOnPreparationSurface(LabStation.Workbench);
             var samplePlacedOnTable = SelectedChemical == null
                 && HasStagedSample(LabStation.Workbench);
+            var playerPositionBeforePlacementTest = player.transform.position;
+            player.transform.position = new Vector3(0f, 0.02f, 4.7f);
             AddSelectedToVessel(LabStation.Workbench);
             var remoteVesselOperationBlocked =
                 GetVesselAdditionCount(LabStation.Workbench) == workbenchAdditionsBeforeHandTest
                 && HasStagedSample(LabStation.Workbench);
 
-            var playerPositionBeforePlacementTest = player.transform.position;
             player.transform.position = new Vector3(0f, 0.02f, 2.1f);
             AddSelectedToVessel(LabStation.Workbench);
             var samplePlacementFlowVerified = samplePlacedOnTable

@@ -64,6 +64,29 @@ và cấp Uy tín.
 
 ## Điều chế và truy xuất nguồn
 
+### Lab tự do
+
+Nhấn **O** hoặc chọn thẻ **Lab tự do** trong bảng điều hành. Mỗi hồ sơ có một
+lượt đầu miễn phí và nhận lượt tiếp theo sau đúng 24 giờ kể từ lần mở miễn phí
+gần nhất, theo giờ UTC của máy. Đổi **100 tín dụng trong game** lấy **1 Lab Token**.
+Mở bằng token tốn một token và giữ nguyên mốc lượt miễn phí. Phiên mở kéo dài
+đến khi thoát game. Số token và mốc lượt miễn phí lưu trong hồ sơ cục bộ.
+
+Kho có 64 hợp chất hữu cơ thường gặp và 6 thuốc thử hoặc xúc tác. Tìm theo tên,
+công thức, họ chất hoặc nguồn gặp. Lấy lại mẫu bao nhiêu lần tùy ý trong phiên.
+Dùng **E** để đặt mẫu lên khay, rồi **E** tại bình để nạp. Dọn bình qua bồn rửa
+khi chuyển kho hoặc sau khi phản ứng. Mô hình dùng chung hiệu ứng và hậu quả
+an toàn. Kết quả dùng để quan sát, không tạo lô bán hay thưởng chiến dịch.
+
+Engine hỗ trợ 16 tổ hợp trung hòa của tám axit cacboxylic với bicarbonate
+hoặc carbonate, cùng ba phản ứng thủy phân saccarose, lactose và maltose cần
+đúng enzyme. Phương trình trung hòa biểu diễn sản phẩm khi phản ứng hoàn toàn.
+Hỗn hợp ngoài phạm vi luật sẽ hiện trạng thái chưa có mô hình. pH của kho hữu
+cơ chưa được mô phỏng. [Phản ứng axit cacboxylic với carbonat và bicarbonat](https://chem.libretexts.org/Courses/Taft_College/Introduction_to_Organic_and_Biochemistry/05%3A_Carboxylic_Acids_and_their_Derivatives/5.06%3A_Acidity_of_Carboxylic_Acids)
+[OpenStax, carbohydrate](https://openstax.org/books/biology-2e/pages/3-2-carbohydrates)
+
+### Phản ứng chiến dịch
+
 Thứ tự phân giải vẫn ưu tiên curated, redox và dynamic. Các quy tắc mở rộng
 chỉ thử sau những tầng hiện có. Mẫu từ ma trận giữ ion, họ hợp chất, độ tan,
 pha, cờ nguy hiểm và mức độ tin cậy từ dữ liệu chính thức. Bước tái nạp dựa

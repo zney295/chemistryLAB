@@ -100,8 +100,8 @@ namespace ChemistryLab.Desktop
                 var chemical = DesktopChemistryDatabase.GetChemical(ChemicalId);
                 return chemical == null
                     ? LabLocalization.Text("E · Kiểm tra chai", "E · Inspect bottle")
-                    : LabLocalization.Text("E · Lấy ", "E · Pick up ")
-                      + chemical.Formula + " — " + chemical.Name;
+                    : LabLocalization.Text("E · Lấy " + chemical.Formula + " — " + chemical.Name,
+                        "E · Pick up " + chemical.Formula);
             }
         }
 
@@ -709,6 +709,7 @@ namespace ChemistryLab.Desktop
             handsRoot = handRig;
             handsBasePosition = handRig == null ? Vector3.zero : handRig.localPosition;
             cameraBasePosition = camera.transform.localPosition;
+            pitch = Mathf.DeltaAngle(0f, camera.transform.localEulerAngles.x);
             controller = GetComponent<CharacterController>();
             SetPaused(false);
         }
@@ -752,10 +753,13 @@ namespace ChemistryLab.Desktop
 
             var operationsShortcut = Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.Q);
             var storeShortcut = Input.GetKeyDown(KeyCode.B);
+            var organicShortcut = Input.GetKeyDown(KeyCode.O);
             if (game.Hud.OperationsVisible)
             {
-                if (storeShortcut && !game.Hud.OperationsEditingText) game.OpenOperations(LabOperationsPage.Store);
-                else if (operationsShortcut && !game.Hud.OperationsEditingText) game.CloseOperations();
+                if (game.Hud.OperationsEditingText) return;
+                if (organicShortcut) game.OpenOperations(LabOperationsPage.OrganicLab);
+                else if (storeShortcut) game.OpenOperations(LabOperationsPage.Store);
+                else if (operationsShortcut) game.CloseOperations();
                 return;
             }
 
@@ -796,9 +800,10 @@ namespace ChemistryLab.Desktop
 
             if (Input.GetKeyDown(KeyCode.V)) DispatchInspect();
             if (Input.GetKeyDown(KeyCode.R)) DispatchHeatAction();
-            if (operationsShortcut || storeShortcut)
+            if (organicShortcut || operationsShortcut || storeShortcut)
             {
-                game.OpenOperations(storeShortcut ? LabOperationsPage.Store : LabOperationsPage.Missions);
+                game.OpenOperations(organicShortcut ? LabOperationsPage.OrganicLab
+                    : storeShortcut ? LabOperationsPage.Store : LabOperationsPage.Missions);
                 return;
             }
             if (Input.GetKeyDown(KeyCode.Backspace)) DispatchPutAway();

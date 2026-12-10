@@ -17,6 +17,7 @@
       "E at analysis bench"
     ],
     "inventoryBatch": "I",
+    "organicLab": "O",
     "deskPapers": {
       "researchClipboard": "E opens campaign and contracts",
       "receiptTray": "E opens store and current receipt"
@@ -89,6 +90,23 @@
       "fields": ["number", "utc", "item", "mass or quantity", "credit change", "balance", "batch and purity on sale"]
     },
     "equationBoard": "Discovery journal opens the balanced equations from recorded reactions"
+  },
+  "organicLab": {
+    "resource": "Chemistry/organic-lab",
+    "organicCompounds": 64,
+    "reagentsAndCatalysts": 6,
+    "neutralizationCombinations": 16,
+    "hydrolysisCombinations": 3,
+    "freeCooldownHours": 24,
+    "freeCooldownClock": "local UTC clock",
+    "freeCooldownField": "OrganicLabLastFreeUtcTicks",
+    "walletField": "OrganicLabTokens",
+    "creditsPerToken": 100,
+    "tokensPerPaidVisit": 1,
+    "visitEndsOnQuit": true,
+    "unlimitedSamplesPerVisit": true,
+    "productCollection": false,
+    "progressRewards": false
   },
   "synthesis": {
     "resolutionOrder": [
