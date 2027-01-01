@@ -11,6 +11,7 @@
 #include <numeric>
 #include <set>
 #include <sstream>
+#include <tuple>
 using namespace std;
 namespace {
 using RGB = array<float, 3>;
@@ -143,6 +144,8 @@ constexpr Mineral minerals[] = {
     {"","","malachite",0,0,55.28,{.015f,.57f,.22f},3,221.114},
     {"","","hematite",0,0,30.42,{.47f,.072f,.022f},3,159.687},
     {"","","charcoal",0,0,6.67,black,3,12.011},
+    {"","","Ag3PO4",0,0,65.8,{1,.84f,.05f},3,418.575},
+    {"","","Ca3(PO4)2",0,0,99.,white,3,310.174},
     {"Ag", "I", "AgI", 1, 8.3e-17, 41, {1, 1, .35f}, 4, 234.773},
     {"Ag", "Br", "AgBr", 1, 5e-13, 29, {1, 1, .8f}, 2, 187.772},
     {"Ag", "Cl", "AgCl", 1, 1.8e-10, 26, white, 2, 143.318},
@@ -252,7 +255,7 @@ struct Chemistry {
                  " -> " + formula + "(s)");
   }
   void run(double dt) {
-    if (v.temp > 100) {
+    if (v.temp >= 100) {
       double x = react("Cu(OH)2 -> CuO + H2O",
                        {{"blue", -1}, {"CuO", 1}, {"H2O", 1}}, -10000);
       if (!v.aqueous)
@@ -398,6 +401,12 @@ struct Chemistry {
   }
   void redox() {
     constexpr RGB brown{.68f, .22f, .055f};
+    // Net acidification and disproportionation. Only NO2 enters the trap,
+    // NO follows the same atmospheric oxidation path as dilute nitric acid.
+    if (v.get("nitrite") && v.get("H"))
+      emit(2 * react("2NO2- + 2H+ -> NO + NO2 + H2O",
+                     {{"nitrite",-2},{"H",-2},{"NO",1},{"NO2",1},{"H2O",1}}),
+           CHEM_TOXIC, brown);
     react("2MnO4- + 10I- + 16H+ -> 2Mn2+ + 5I2 + 8H2O", {{"MnO4", -2},
                                                          {"I", -10},
                                                          {"H", -16},
@@ -455,7 +464,20 @@ struct Chemistry {
           {{"ZnMetal", -1}, {"Cu", -1}, {"Zn", 1}, {"coating", 1}}, 218000);
   }
   void analytical(double dt);
+  void phosphate(const char *metal, const char *solid, int ratio, double ksp);
   void organic(double dt) {
+    // Idealized carbonization. Hydration dilutes the acid, limiting further
+    // dehydration. The acid is not itself consumed as a stoichiometric reagent.
+    if (v.get("sucrose") && v.get("H") >= 24 * v.aqueous &&
+        v.get("SO4") >= 12 * v.aqueous) {
+      const double bound = min(v.get("SO4"), v.get("H") / 2);
+      const double extent = react("C12H22O11 -> 12C(s) + 11H2O",
+          {{"sucrose",-1},{"charcoal",12},{"H2O",11}}, 0,
+          (2 * bound - v.get("H2O")) / 11);
+      const double hydrated = min(v.dilution, 11 * extent);
+      v.temp += hydrated * 90000 / v.capacity;
+      v.dilution -= hydrated;
+    }
     if (v.get("H") > 0 && v.get("SO4") && v.temp >= 50 && dt > 0) {
       double x =
           react("CH3COOH + C2H5OH -> CH3COOC2H5 + H2O",
@@ -467,14 +489,12 @@ struct Chemistry {
     double limit = (v.get("N") - v.get("boundN")) / 3;
     if (limit <= 0 || !v.get("Ag") || hydrogen(v) > 1e-8)
       return;
-    double x = react("C6H12O6 + 2Ag+ + 3NH3 + H2O -> C6H11O7- + 2Ag + 3NH4+",
-                     {{"glucose", -1},
-                      {"Ag", -2},
-                      {"H2O", -1},
-                      {"boundN", 3},
-                      {"mirror", 2},
-                      {"gluconate", 1}},
-                     0, limit);
+    // In alkaline solution fructose interconverts with aldoses. The net
+    // reducing-sugar pathway shares the silver and ammonia budgets.
+    for (const char *sugar : {"glucose", "fructose"})
+      limit -= react("C6H12O6 + 2Ag+ + 3NH3 + H2O -> C6H11O7- + 2Ag + 3NH4+",
+                     {{sugar,-1},{"Ag",-2},{"H2O",-1},{"boundN",3},
+                      {"mirror",2},{"gluconate",1}}, 0, limit);
     react("CH3CHO + 2Ag+ + 3NH3 + H2O -> CH3COO- + 2Ag + 3NH4+",
           {{"aldehyde", -1},
            {"Ag", -2},
@@ -483,7 +503,7 @@ struct Chemistry {
            {"mirror", 2},
            {"Ac", 1},
            {"boundAc", 1}},
-          0, limit - x);
+          0, limit);
   }
 };
 #include "analytical.inl"
@@ -699,12 +719,11 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
   if (v.hazard & CHEM_TOXIC)
     s.gas_plume_opacity = static_cast<float>(-expm1(-500 * v.gas));
   const int risks = ((n("hexane")+n("toluene")+n("methanol")+n("isopropanol")+n("acetone")+n("EtOH"))>0 ? CHEM_FLAMMABLE : 0) |
-      ((n("MnO4")+n("dichromate")+n("ClO"))>1e-12 ? CHEM_OXIDIZER : 0) |
+      ((n("MnO4")+n("dichromate")+n("ClO")+n("nitrite")+n("peroxide"))>1e-12 ? CHEM_OXIDIZER : 0) |
       ((n("Cd")+n("Pb")+n("Co")+n("Ni")+n("CoCl4")+n("phenol")+n("methanol")+n("dichromate")+n("nitrite"))>1e-9 ? CHEM_TOXIC : 0);
   s.hazard_flags = risks | v.hazard | gasHazards(v.trap.moles) | (v.temp > 60 ? CHEM_HOT : 0) |
                    (s.ph < 2 || s.ph > 12 ? CHEM_CORROSIVE : 0);
-  // The visible mist above hot water is a condensation cue. Do not invent
-  // reaction products, remove mass or turn dissolved hazards into toxic gas.
+  // Condensed steam is separate from the chemical gas and trap budgets.
   // Gas-specific colors and risk tracking take priority over steam.
   if (v.mist > 0 && v.aqueous > 0 && n("H2O") > 0 && v.temp > 92 && !(s.hazard_flags & CHEM_TOXIC)) {
     const float t = static_cast<float>(clamp((v.temp - 92.) / 8., 0., 1.));
@@ -718,6 +737,27 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
     s.bubble_rate_hz = max(s.bubble_rate_hz, static_cast<float>(v.mist) * 32.f * clamp((t - .75f) * 4.f, 0.f, 1.f));
   }
   return s;
+}
+
+// Atmospheric boiling approximation. Resolve glass stress and endothermic
+// reactions first, then spend only excess sensible heat on vaporization.
+// A sealed sample retains its condensate. Steam is never a collectible gas.
+void boil(Vessel &v) {
+  const double water = v.get("H2O") * 18.015;
+  if (v.temp <= 100 || v.aqueous <= 0 || water <= 0) return;
+  const double grams = min(water, (v.temp - 100.) * v.capacity / 2257.);
+  v.temp = 100.;
+  v.mist = 1;
+  if (v.sealed || grams <= 1e-12) return;
+  v.mol.at("H2O") = (water - grams) / 18.015;
+  v.capacity = max(12., v.capacity - 4.18 * grams);
+  // Keep non-water liquids (including concentrated acid) after the last
+  // drop. The nominal volume of dissolved salts vanishes at dry-down.
+  const double solvent = v.get("EtOH") + v.get("methanol") + v.get("isopropanol") +
+      v.get("acetone") + v.get("Ac") + v.get("peroxide") + v.dilution;
+  const double volatile_litres = solvent > 0 ? min(v.aqueous, water * .001) : v.aqueous;
+  v.aqueous = max(0., v.aqueous - volatile_litres * (grams / water));
+  if (grams == water) v.mist = 0;
 }
 
 template <typename F> int mutate(ChemLabSim *sim, int id, F action) try {
@@ -738,6 +778,7 @@ template <typename F> int mutate(ChemLabSim *sim, int id, F action) try {
     next.thermal_load+=abs(next.temp-original.temp);
     if (next.thermal_load>=85.) next.fracture|=CHEM_THERMAL_BREAK;
   }
+  boil(next);
   original = std::move(next);
   return 1;
 } catch (...) {
@@ -765,6 +806,7 @@ string speciesFormula(const string &id) {
     {"Prussian","Fe4[Fe(CN)6]3(s)"},{"NiDMG","Ni(DMG-H)2(s)"},{"Ni","Ni2+"},{"Cr","Cr3+"},
     {"Co","Co2+"},{"CoCl4","[CoCl4]2-"},{"dichromate","Cr2O7(2-)"},{"thio","S2O3(2-)"},
     {"tetrathionate","S4O6(2-)"},{"ClO","ClO-"},{"Mg","Mg2+"},{"Cd","Cd2+"},{"sulfur","S(s)"},
+    {"Ag3PO4","Ag3PO4(s)"},{"Ca3(PO4)2","Ca3(PO4)2(s)"},
     {"nitrite","NO2-"},{"sulfite","SO3(2-)"},{"Iorg","I2(org)"},{"starchI","(C6H10O5)n.I2"},
     {"starch","(C6H10O5)n"},{"oxalic","H2C2O4"},{"citric","C6H8O7"},{"salicylic","C7H6O3"},
     {"phenol","C6H5OH"},{"violet","[Fe(OC6H5)]2+"},{"FeSal","[Fe(C7H5O3)]2+"},
@@ -798,9 +840,11 @@ string speciesFormula(const string &id) {
 }
 
 void loadContracts(ChemLabSim &sim, const Json &data) {
+  size_t order = 0;
   for (const auto &row : data)
     try {
       Contract c;
+      c.order = order++;
       auto id = row.at("id").get<string>();
       row.at("type").get_to(c.type);
       c.chapter=row.value("chapter",1);
@@ -1016,6 +1060,7 @@ static int32_t transferLiquid(ChemLabSim *source, int32_t from, ChemLabSim *rece
   if (!fitsLiquid(b)) return 0;
   dissolveDry(*receiver,b,0,0);
   Chemistry{b}.run(0);
+  boil(b);
   if (!fitsLiquid(b) || !isfinite(b.temp) || b.temp<=-273.15 || b.aqueous<0) return 0;
   if (pipette) {
     // A transfer pipette cannot substitute for filtration of a suspension.
@@ -1303,7 +1348,15 @@ int32_t chemsim_contract_list_json_utf8(const ChemLabSim *s, char *buf,
   if (!s)
     return 1;
   Json list = Json::array();
-  for (const auto &[id, c] : s->contracts) {
+  vector<const decltype(s->contracts)::value_type *> rows;
+  rows.reserve(s->contracts.size());
+  for (const auto &row : s->contracts) rows.push_back(&row);
+  sort(rows.begin(), rows.end(), [](const auto *a, const auto *b) {
+    const auto &x = a->second, &y = b->second;
+    return tie(x.chapter, x.unlock, x.order) < tie(y.chapter, y.unlock, y.order);
+  });
+  for (const auto *row : rows) {
+    const auto &[id, c] = *row;
     Json entry = {{"id", id}, {"type", c.type}, {"title", c.title},{"chapter",c.chapter},{"unlock",c.unlock},{"required",c.required},{"multi",c.multi}};
     if (!c.reagents.empty()) entry["reagents"]=c.reagents;
     if (c.indicator) entry["indicator"]=c.indicator;
@@ -1448,20 +1501,13 @@ static int32_t evaluateContract(const ChemLabSim *s, int32_t id,
   if (c.type == "forensic") {
     if (!guess)
       return 1;
-    auto normalize = [](const string &input) {
-      string out;
-      for (unsigned char ch : input)
-        if (!isspace(ch))
-          out += static_cast<char>(tolower(ch));
-      return out;
-    };
     if (c.multi) {
       ChemEndlessGrade g{};
       if (identify(c.answers,guess,g) && g.exact) result=100;
     } else {
-      auto answer = normalize(guess);
-      for (auto &a : c.answers)
-        if (!answer.empty() && normalize(a) == answer) result=100;
+      const auto answer = ionKey(guess);
+      if (!answer.empty() && any_of(c.answers.begin(), c.answers.end(),
+          [&](const auto &a) { return ionKey(a) == answer; })) result=100;
     }
     if ((v.evidence & c.required)!=c.required) result=0;
     criterion(CHEM_IDENTIFICATION, result == 100);
@@ -1541,13 +1587,17 @@ uint32_t chemsim_equation_groups(const char *equation) {
   if (!equation) return 0;
   const std::string_view eq(equation);
   // Match the stable archive notation, including pre-metadata profiles.
-  const auto arrow = eq.find(" -> ");
+  auto arrow = eq.find(" -> ");
+  size_t width = 4;
+  if (arrow == eq.npos) { arrow = eq.find(" <=> "); width = 5; }
+  if (arrow == eq.npos) { arrow = eq.find(" ⇌ "); width = string_view(" ⇌ ").size(); }
+  if (arrow == eq.npos) { arrow = eq.find(" → "); width = string_view(" → ").size(); }
   if (arrow == eq.npos) return CHEM_OTHER;
-  const auto lhs = eq.substr(0, arrow), rhs = eq.substr(arrow + 4);
+  const auto lhs = eq.substr(0, arrow), rhs = eq.substr(arrow + width);
   uint32_t groups = 0;
   if (rhs.find("(s)")!=rhs.npos || rhs.starts_with("Al(OH)3 +") || rhs.starts_with("Zn(OH)2 +"))
     groups |= CHEM_PRECIPITATION;
-  if (lhs.starts_with("MnO4-") || lhs.starts_with("Cr2O7") || lhs.starts_with("ClO-") ||
+  if (lhs.starts_with("MnO4-") || lhs.starts_with("Cr2O7") || lhs.starts_with("ClO-") || lhs.starts_with("2NO2-") ||
       lhs.starts_with("I2 + 2S2O3") || lhs.starts_with("Mg +") || lhs.starts_with("Fe +") ||
       lhs.starts_with("2Al +") || lhs.starts_with("2MnO4-") || lhs.starts_with("Cu + ") || lhs.starts_with("3Cu + ") ||
       lhs.starts_with("Zn + ") || lhs.starts_with("2H2O2") || lhs.starts_with("2Na + ") ||
@@ -1556,10 +1606,21 @@ uint32_t chemsim_equation_groups(const char *equation) {
   if (!(groups & CHEM_REDOX) && !(groups & CHEM_PRECIPITATION) &&
       (lhs.find("H+") != lhs.npos || lhs.ends_with("OH-") || lhs.starts_with("CaO + ")))
     groups |= CHEM_ACID_BASE;
-  if (rhs.find("CO2")!=rhs.npos || rhs.find("O2 +")!=rhs.npos || rhs.ends_with(" + H2") || rhs.starts_with("CO2 +") || rhs.find(" + CO2 +") != rhs.npos ||
-      rhs == "H2S" || rhs == "NH3(g)" || rhs.find(" + O2") != rhs.npos ||
-      rhs.find("5Cl2") != rhs.npos || rhs.find("2NO") != rhs.npos || rhs.find("SO2 +") != rhs.npos)
-    groups |= CHEM_GAS_FORMATION;
+  // Match whole products after any coefficient. CaCl2, NO2- and H2O2
+  // must not masquerade as gases.
+  for (auto rest = rhs; !rest.empty();) {
+    const auto end = rest.find(" + ");
+    auto token = rest.substr(0,end);
+    while (!token.empty() && token.front()>='0' && token.front()<='9') token.remove_prefix(1);
+    token = token.substr(0,token.find(' '));
+    if (token.ends_with("(g)") || token == "H2" || token == "CO2" || token == "O2" ||
+        token == "H2S" || token == "Cl2" || token == "NO" || token == "NO2" || token == "SO2") {
+      groups |= CHEM_GAS_FORMATION;
+      break;
+    }
+    if (end == rest.npos) break;
+    rest.remove_prefix(end+3);
+  }
   return groups ? groups : static_cast<uint32_t>(CHEM_OTHER);
 }
 

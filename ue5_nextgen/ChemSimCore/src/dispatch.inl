@@ -40,14 +40,45 @@ Dispatch dispatch(uint64_t seed,int tier) {
   return d;
 }
 
-string ionKey(string s) {
-  static constexpr pair<string_view,string_view> substitutions[]={
-    {"⁺","+"},{"⁻","-"},{"²","2"},{"³","3"},{"^",""}};
-  for (auto [symbol,ascii]:substitutions)
-    for (auto at=s.find(symbol);at!=string::npos;at=s.find(symbol)) s.replace(at,symbol.size(),ascii);
-  erase_if(s,[](unsigned char c){return isspace(c);});
-  for (auto& c:s) c=char(tolower(static_cast<unsigned char>(c)));
-  return s;
+// Split UTF-8 only at scalar boundaries. The keys below point into static
+// literals. Never depend on the OS locale or case-convert individual bytes.
+string_view takeSymbol(string_view &text) {
+  size_t count = 1;
+  while (count < text.size() && (static_cast<unsigned char>(text[count]) & 0xc0) == 0x80) ++count;
+  const auto symbol = text.substr(0, count);
+  text.remove_prefix(count);
+  return symbol;
+}
+
+string ionKey(string_view input) {
+  static const auto fold = [] {
+    map<string_view,string_view> keys;
+    auto pairSymbols = [&](string_view from, string_view to) {
+      while (!from.empty() && !to.empty()) keys.emplace(takeSymbol(from),takeSymbol(to));
+    };
+    // Latin (including Polish, Turkish and Vietnamese), Russian and the
+    // compatibility forms used by CJK keyboards. Other scripts pass through.
+    pairSymbols("ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞĀĂĄĆĈĊČĎĐĒĔĖĘĚĜĞĠĢĤĦĨĪĬĮĲĴĶĹĻĽĿŁŃŅŇŊŌŎŐŒŔŖŘŚŜŞ"
+                "ŠŢŤŦŨŪŬŮŰŲŴŶŸŹŻŽƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ",
+                "abcdefghijklmnopqrstuvwxyzàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþāăąćĉċčďđēĕėęěĝğġģĥħĩīĭįĳĵķĺļľŀłńņňŋōŏőœŕŗřśŝş"
+                "šţťŧũūŭůűųŵŷÿźżžơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹабвгдеёжзийклмнопрстуфхцчшщъыьэюя");
+    pairSymbols("İı⁺⁻₊₋−⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉（）", "ii+-+--01234567890123456789()");
+    pairSymbols("ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ", "abcdefghijklmnopqrstuvwxyz");
+    pairSymbols("ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９＋－", "abcdefghijklmnopqrstuvwxyz0123456789+-");
+    keys["Ⅲ"] = keys["ⅲ"] = "iii";
+    keys["ß"] = keys["ẞ"] = "ss";
+    for (auto space : {"^"," ","\t","\n","\r","\f","\v","\u00a0","\u202f","\u2009","\u3000"})
+      keys[space] = "";
+    return keys;
+  }();
+  string result;
+  result.reserve(input.size());
+  while (!input.empty()) {
+    const auto symbol = takeSymbol(input);
+    const auto it = fold.find(symbol);
+    result += it == fold.end() ? symbol : it->second;
+  }
+  return result;
 }
 
 bool identify(const vector<string>& targets,const char *csv,ChemEndlessGrade& g) {
@@ -99,6 +130,14 @@ int32_t chemsim_endless_generate(ChemLabSim *s,uint64_t seed,int32_t tier,int32_
   s->vessels.insert_or_assign(id,std::move(v));
   return 0;
 } catch (...) { return 1; }
+
+int32_t chemsim_endless_reveal(ChemLabSim *s, int32_t id) {
+  if (!s) return 1;
+  auto it = s->vessels.find(id);
+  if (it == s->vessels.end() || it->second.contract != "@dispatch") return 1;
+  it->second.blind = false;
+  return 0;
+}
 
 int32_t chemsim_endless_evaluate(const ChemLabSim *s,uint64_t seed,int32_t tier,const char *guess,
     int32_t used,double elapsed,int32_t incident,ChemEndlessGrade *out) try {

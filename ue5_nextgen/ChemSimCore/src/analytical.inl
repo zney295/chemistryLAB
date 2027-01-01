@@ -3,8 +3,41 @@ double organicVolume(const Vessel& v) {
   return v.get("ester")*.09768 + v.get("hexane")*.086178/.659 + v.get("toluene")*.09214/.867;
 }
 
+// P is the total dissolved phosphate pool. Only its PO4(3-) fraction
+// contributes to Ksp. Rebalance pH at each trial extent so acid can
+// redissolve a precipitate and H3PO4 is not treated as Na3PO4.
+void Chemistry::phosphate(const char *metal, const char *solid, int ratio, double ksp) {
+  const double deposit = v.get(solid);
+  if (!deposit && (!v.get(metal) || !v.get("P"))) return;
+  const double a = v.get(metal), b = v.get("P");
+  double &cation = n(metal), &pool = n("P");
+  auto q = [&](double x) {
+    cation = max(0., a - 3*x);
+    pool = max(0., b - ratio*x);
+    const double h = hydrogen(v);
+    const double free = pool / (1 + h/4.5e-13 * (1 + h/6.32e-8 * (1 + h/.00711)));
+    return pow(cation/v.aqueous, 3) * pow(free/v.aqueous, ratio);
+  };
+  const double initial = q(0);
+  if ((!deposit && initial <= ksp) || abs(initial-ksp) < ksp*1e-6) return;
+  double lo = -deposit, hi = min(a/3, b/ratio);
+  for (int i=0; i<56; ++i) {
+    const double mid = (lo+hi)*.5;
+    if (q(mid) > ksp) lo = mid; else hi = mid;
+  }
+  const double change = abs(lo) < 1e-14 ? 0. : lo;
+  cation = max(0., a-3*change);
+  pool = max(0., b-ratio*change);
+  if (change == 0) return;
+  n(solid) = deposit + change;
+  v.record(ratio == 1 ? "3Ag+ + PO4(3-) <=> Ag3PO4(s)" :
+                        "3Ca2+ + 2PO4(3-) <=> Ca3(PO4)2(s)");
+}
+
 void Chemistry::analytical(double dt) {
   const double L = v.aqueous;
+  phosphate("Ag","Ag3PO4",1,1.8e-18);
+  phosphate("Ca","Ca3(PO4)2",2,2.0e-29);
   if (v.get("MnO4")) {
     emit(5*react("2MnO4- + 5H2O2 + 6H+ -> 2Mn2+ + 5O2 + 8H2O",
         {{"MnO4",-2},{"peroxide",-5},{"H",-6},{"Mn",2},{"O2",5},{"H2O",8}}),CHEM_OXIDIZER);

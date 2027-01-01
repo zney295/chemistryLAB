@@ -159,6 +159,8 @@ bool ULabSimSubsystem::FinishDispatch(const FString& Answer)
         return false;
     }
     Dispatch.Graded=bSubmitted=true;
+    if (!chemsim_endless_reveal(Vessels.FindRef(ContractVessel),0))
+        UnidentifiedSamples.Remove(ContractVessel);
     Dispatch.Guess=Answer;
     Dispatch.Exact=Grade.exact!=0;
     Dispatch.Score=Grade.score;

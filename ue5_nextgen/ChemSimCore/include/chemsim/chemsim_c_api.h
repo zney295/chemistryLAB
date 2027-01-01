@@ -268,6 +268,9 @@ CHEM_API int32_t chemsim_vessel_set_sealed(ChemLabSim *sim, int32_t vessel_id, i
 CHEM_API int32_t chemsim_gas_collect_step(ChemLabSim *sim, int32_t source_id, int32_t trap_id,
                                           int32_t method, double dt_seconds, ChemGasTrapState *out_state);
 CHEM_API int32_t chemsim_gas_test_splint(const ChemLabSim *sim, int32_t trap_id, int32_t glowing, int32_t *out_result);
+/* After a dispatch grade is committed, reveal only the contract vessel.
+   Aliquots and independent practice clones remain blind. Zero on success. */
+CHEM_API int32_t chemsim_endless_reveal(ChemLabSim *sim, int32_t vessel_id);
 #ifdef __cplusplus
 }
 #endif

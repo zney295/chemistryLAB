@@ -1102,6 +1102,209 @@ CASE("journal groups and reference colour are independent of UI locale") {
 
 #include "phase4a.inl"
 
+CASE("boiling spends only latent heat above 100 C and preserves nonvolatile solute") {
+  ml("water",100);
+  g("NaCl",.5844);
+  const double c=s->vessels.at(1).capacity, water=n("H2O"), salt=n("Na");
+  heat(75*c);
+  CHECK(n("H2O")==water);
+  for (int step=1;step<=10;++step) {
+    heat(225.7);
+    const auto a=snap();
+    CHECK(a.temperature_c==Approx(100));
+    CHECK(a.liquid_volume_litres==Approx(.100-.0001*step));
+    CHECK((water-n("H2O"))*18.015==Approx(.1*step));
+    CHECK(s->vessels.at(1).capacity==Approx(c-.418*step));
+    CHECK(n("Na")==salt);
+    CHECK(n("Cl")==salt);
+    CHECK(a.hazard_flags==CHEM_HOT);
+    CHECK(a.gas_plume_opacity>0);
+    CHECK(a.bubble_rate_hz>0);
+  }
+  REQUIRE(chemsim_vessel_set_sealed(s,1,1)==0);
+  const double sealed=n("H2O");
+  heat(5000);
+  CHECK(n("H2O")==sealed);
+  CHECK(snap().temperature_c==100);
+  REQUIRE(chemsim_vessel_set_sealed(s,1,0)==0);
+  heat(1e6);
+  CHECK(n("H2O")==0);
+  CHECK(n("Na")==salt);
+  CHECK(snap().liquid_volume_litres==0);
+  CHECK(snap().gas_plume_opacity==0);
+  CHECK(snap().bubble_rate_hz==0);
+  heat(100);
+  CHECK(snap().temperature_c>100);
+}
+CASE("continuous heating plateaus, fresh heat sustains steam and cooling stops it") {
+  ml("water",50);
+  REQUIRE(chemsim_vessel_tick_controlled(s,1,30,25,0,240,1000,0));
+  CHECK(snap().temperature_c==100);
+  CHECK(snap().liquid_volume_litres<.05);
+  const double initial=n("H2O");
+  for (int i=0;i<120;++i) {
+    REQUIRE(chemsim_vessel_apply_heat_watts(s,1,750,1./60));
+    CHECK(snap().temperature_c<=100);
+    tick(1./60,1);
+  }
+  CHECK(n("H2O")<initial);
+  CHECK(snap().bubble_rate_hz>0);
+  tick(30,1);
+  CHECK(snap().gas_plume_opacity==0);
+  CHECK(snap().bubble_rate_hz==0);
+  reset(); ml("CuSO4",10); ml("NaOH",20); heat(16000);
+  CHECK(n("CuO")==Approx(.01));
+  CHECK(snap().temperature_c==100);
+  CHECK(snap().liquid_volume_litres<.03);
+}
+CASE("career catalog keeps source order inside each chapter and unlock threshold") {
+  char buf[16384];
+  REQUIRE(!chemsim_contract_list_json_utf8(s,buf,sizeof buf));
+  auto rows=nlohmann::json::parse(buf);
+  nlohmann::json source;
+  std::ifstream("data/contracts.json")>>source;
+  REQUIRE(rows.size()==source.size());
+  CHECK(rows.front()["id"]=="unknown-acid");
+  CHECK(rows.back()["id"]=="case-06");
+  std::tuple<int,int,size_t> prior{0,0,0};
+  for (const auto& row:rows) {
+    const auto &c=s->contracts.at(row["id"].get<std::string>());
+    CHECK(source.at(c.order)["id"]==row["id"]);
+    const auto key=std::make_tuple(c.chapter,c.unlock,c.order);
+    CHECK(key>prior);
+    prior=key;
+  }
+}
+CASE("localized single answers fold the supported alphabets and still enforce evidence") {
+  auto check=[&](const char *id,const char *answer,int expected=100) {
+    CAPTURE(answer);
+    ChemContractGrade grade{};
+    REQUIRE(!chemsim_contract_grade(s,1,id,answer,0,&grade));
+    CHECK(grade.score==expected);
+  };
+  REQUIRE(!chemsim_contract_setup_vessel(s,1,"unknown-acid"));
+  for (auto a:{" SÄURE ","ÁCIDO","КИСЛОТА","ASİT","KWAS","ＨＣｌ"}) check("unknown-acid",a);
+  REQUIRE(!chemsim_contract_setup_vessel(s,1,"unknown-silver"));
+  for (auto a:{"BẠC","Ag⁺"," Ag ^ + ","GÜMÜŞ","СЕРЕБРО"}) check("unknown-silver",a);
+  check("unknown-silver","Ag⁻",0);
+  REQUIRE(!chemsim_contract_setup_vessel(s,1,"unknown-iron"));
+  for (auto a:{"IRON (III)","SẮT(III)","三价铁离子","鉄（Ⅲ）イオン","철(III) 이온","EISEN(III)",
+               "FER(III)","HIERRO(III)","FERRO(III)","ЖЕЛЕЗО(III)","ŻELAZO(III)","DEMİR(III)",
+               "Fe³⁺","Fe^3+","Fe₃⁺","Fe ³⁺"}) check("unknown-iron",a);
+  for (auto a:{"Fe²⁺","Fe","Fe³⁻","Fe3+,Ag+"," ","^"}) check("unknown-iron",a,0);
+  REQUIRE(!chemsim_contract_setup_vessel(s,1,"organic-unknown"));
+  check("organic-unknown","salicylic acid",0);
+  ml("FeCl3",1);
+  for (auto a:{"salicylic acid","AXIT SALICYLIC","水杨酸","サリチル酸","살리실산","SALICYLSÄURE",
+               "acide salicylique","ÁCIDO SALICÍLICO","САЛИЦИЛОВАЯ КИСЛОТА","kwas salicylowy",
+               "SALİSİLİK ASİT","C₇H6O₃","C7H6O3"}) check("organic-unknown",a);
+  check("organic-unknown","acetylsalicylic acid",0);
+}
+CASE("journal handles reversible ionic reactions without gas substring matches") {
+  CHECK(chemsim_equation_groups("ClO- + Cl- + 2H+ -> Cl2 + H2O")== (CHEM_REDOX|CHEM_GAS_FORMATION));
+  CHECK(chemsim_equation_groups("H+ + OH- <=> H2O")==CHEM_ACID_BASE);
+  CHECK(chemsim_equation_groups("3Ag+ + PO4(3-) ⇌ Ag3PO4(s)")==CHEM_PRECIPITATION);
+  CHECK(chemsim_equation_groups("NH3(aq) <=> NH3(g)")==CHEM_GAS_FORMATION);
+  CHECK(chemsim_equation_groups("Fe3+ + SCN- <=> [Fe(SCN)]2+")==CHEM_OTHER);
+  CHECK(chemsim_equation_groups("X -> CaCl2 + NO2- + H2O2")==CHEM_OTHER);
+}
+CASE("fructose shares the alkaline reducing-sugar mirror budget but sucrose does not") {
+  ml("AgNO3",10);
+  g("fructose",1.80156);
+  CHECK(n("mirror")==0);
+  ml("ammonia",5);
+  CHECK(n("mirror")==Approx(.01));
+  CHECK(n("fructose")==Approx(.005));
+  CHECK(n("gluconate")==Approx(.005));
+  CHECK(snap().silver_mirror_coverage>.9);
+  CHECK((chemsim_vessel_milestones(s,1)&CHEM_SILVER_MIRROR)!=0);
+  reset(); ml("AgNO3",10); ml("ammonia",5); g("sucrose",.5);
+  CHECK(n("mirror")==0);
+  g("glucose",.180156); g("fructose",.90078);
+  CHECK(n("mirror")==Approx(.01));
+  CHECK(n("fructose")==Approx(.001));
+}
+CASE("acid-limited nitrite disproportionation has balanced nitrogen and toxic gas") {
+  ml("NaNO2",10);
+  CHECK(n("NO")==0);
+  CHECK((snap().hazard_flags&CHEM_OXIDIZER)!=0);
+  ml("HCl-1M",4);
+  CHECK(n("nitrite")==Approx(.006));
+  CHECK(n("NO")==Approx(.002));
+  CHECK(n("NO2")==Approx(.002));
+  CHECK(n("airO2Used")==Approx(.001));
+  CHECK(n("NO")+n("NO2")+n("nitrite")==Approx(.01));
+  CHECK(snap().gas_plume_rgb[0]>snap().gas_plume_rgb[1]);
+  CHECK(chemsim_equation_groups(eq().c_str())==(CHEM_GAS_FORMATION|CHEM_REDOX));
+  ChemSurfaceState state{};
+  REQUIRE(chemsim_vessel_get_surface_state(s,1,&state));
+  CHECK((state.flags&CHEM_TOXIC_VAPOUR)!=0);
+  tick(10,1);
+  CHECK(snap().gas_plume_opacity==0);
+}
+CASE("phosphates use the free ion, conserve stoichiometry and redissolve in acid") {
+  for (bool silver:{true,false}) for (bool reverse:{false,true}) {
+    reset();
+    const char *stock=silver?"AgNO3":"CaCl2", *metal=silver?"Ag":"Ca", *solid=silver?"Ag3PO4":"Ca3(PO4)2";
+    const int ratio=silver?1:2;
+    if (reverse) ml("Na3PO4",2*ratio);
+    ml(stock,6);
+    if (!reverse) ml("Na3PO4",2*ratio);
+    CHECK(n(solid)>.00199);
+    CHECK(n(metal)+3*n(solid)==Approx(.006));
+    CHECK(n("P")+ratio*n(solid)==Approx(.002*ratio));
+    const auto a=snap();
+    CHECK(a.precipitate_height_m>0);
+    CHECK(a.precipitate_rgb[0]==1);
+    CHECK((a.precipitate_rgb[2]<.1f)==silver);
+    CHECK(chemsim_equation_groups(eq().c_str())==CHEM_PRECIPITATION);
+    ml("HNO3-1M",30); tick();
+    CHECK(n(solid)<1e-10);
+    CHECK(n(metal)==Approx(.006));
+    reset(); ml("H3PO4-1M",10); ml(stock,1);
+    CHECK(n(solid)==0);
+  }
+}
+CASE("concentrated sulfate dehydrates sucrose without consuming the acid") {
+  for (bool first:{false,true}) {
+    reset();
+    if (first) g("sucrose",.3423);
+    ml("sulfuric-acid",10);
+    if (!first) g("sucrose",.3423);
+    CHECK(n("sucrose")==0);
+    CHECK(n("charcoal")==Approx(.012));
+    CHECK(n("SO4")==Approx(18.4*.98/98.079));
+    CHECK(n("H2O")==Approx(18.4*.02/18.015+.011));
+    CHECK(snap().precipitate_rgb[0]<.1);
+    CHECK(snap().temperature_c>25);
+    CHECK((snap().hazard_flags&CHEM_CORROSIVE)!=0);
+  }
+  reset(); ml("H2SO4-1M",10); g("sucrose",.3423); tick();
+  CHECK(n("charcoal")==0);
+}
+CASE("dispatch reveal applies only to the owner and leaves aliquots blind") {
+  char buf[4096];
+  CHECK(chemsim_endless_reveal(nullptr,1)!=0);
+  CHECK(chemsim_endless_reveal(s,1)!=0);
+  REQUIRE(!chemsim_endless_generate(s,721054,3,1,buf,sizeof buf));
+  REQUIRE(chemsim_vessel_reset(s,2,25));
+  REQUIRE(chemsim_filter_ml(s,1,s,2,1));
+  ml("KI",10);
+  CHECK(chemsim_vessel_get_composition_json_utf8(s,1,buf,sizeof buf)!=0);
+  CHECK(chemsim_endless_reveal(s,2)!=0);
+  REQUIRE(!chemsim_endless_reveal(s,1));
+  CHECK(!chemsim_vessel_get_composition_json_utf8(s,1,buf,sizeof buf));
+  CHECK(chemsim_vessel_get_composition_json_utf8(s,2,buf,sizeof buf)!=0);
+  CHECK(!eq().empty());
+  CHECK(chemsim_vessel_discovery_utf8(s,1,0,buf,sizeof buf)==0);
+}
+CASE("copper reference explicitly marks the instrument upper limit") {
+  char buf[2048];
+  REQUIRE(!chemsim_uvvis_reference_json_utf8(s,buf,sizeof buf));
+  CHECK(std::strstr(buf,"Cu2+   >750 / 660")!=nullptr);
+  CHECK(std::strstr(buf,"780")==nullptr);
+}
+
 TEST_CASE("UFS memory and file catalogs are equivalent") {
   auto read = [](const char *path) {
     std::ifstream in(path);

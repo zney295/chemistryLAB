@@ -1,3 +1,4 @@
+static constexpr int scan_start_nm = 380, scan_end_nm = 750;
 int32_t chemsim_uvvis_reference_json_utf8(const ChemLabSim *sim,char *buf,size_t size) try {
   if (!sim) return 1;
   Json table=Json::array();
@@ -5,8 +6,15 @@ int32_t chemsim_uvvis_reference_json_utf8(const ChemLabSim *sim,char *buf,size_t
     auto entry=sim->optics.find(key);
     if (entry==sim->optics.end()) continue;
     string line=speciesFormula(key);
-    for (const auto& band : entry->second.bands)
-      line+=(line==speciesFormula(key) ? "   " : " / ")+to_string(int(band.nm));
+    bool first = true;
+    for (const auto& band : entry->second.bands) {
+      line += first ? "   " : " / ";
+      first = false;
+      // Edge-limited bands are bounds, not a fictitious peak at the edge.
+      if (band.nm > scan_end_nm) line += ">";
+      if (band.nm < scan_start_nm) line += "<";
+      line += to_string(clamp(int(band.nm),scan_start_nm,scan_end_nm));
+    }
     table.push_back(line);
   }
   return writeText(table.dump(),buf,size);
@@ -44,7 +52,7 @@ int32_t chemsim_vessel_get_uvvis_spectrum(const ChemLabSim *sim,int32_t id,int32
   }
   float peak=0,nm=0;
   for (int i=0;i<bins;++i) {
-    const double wavelength=380.+370.*i/(bins-1);
+    const double wavelength=scan_start_nm+double(scan_end_nm-scan_start_nm)*i/(bins-1);
     double total=0;
     for (const auto& [band,c] : active) {
       double z=(wavelength-band.nm)/band.sigma;

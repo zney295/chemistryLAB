@@ -62,6 +62,7 @@ struct Vessel {
 };
 struct Contract {
   std::string type, title, target, test_product, reagents;
+  size_t order = 0;
   int chapter = 1, unlock = 0, indicator = 0;
   uint32_t required = 0;
   double mass = 0;

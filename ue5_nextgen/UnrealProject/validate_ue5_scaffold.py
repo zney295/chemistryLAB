@@ -98,14 +98,15 @@ consumers = functions(bridge) | functions(read(sources["LabProgress.cpp"])) | fu
 # Existing C clients can prepare an isolated assay. UE always checks career
 # eligibility with chemsim_career_start before preparing a playable sample.
 simulation_only = {"chemsim_contract_setup_vessel"}
-assert functions(abi) == consumers | simulation_only and len(consumers) == 48
+assert functions(abi) == consumers | simulation_only and len(consumers) == 49
+assert "chemsim_endless_reveal" in consumers & functions(read(core / "tests/abi.c"))
 assert {"chemsim_vessel_set_sealed", "chemsim_gas_collect_step", "chemsim_gas_test_splint"} <= consumers
 assert not simulation_only & consumers
 assert simulation_only <= functions(read(core / "tests/abi.c"))
 body = re.search(r"struct ChemVesselVisualSnapshot\s*\{([^}]+)", abi)[1]
 fields = set(re.findall(r"\b[a-z]\w*", body)) - {"double", "float", "int32_t"}
 assert fields == set(re.findall(r"\bV\.(\w+)", bridge)) and len(fields) == 22
-print("PASS ABI names, 49 functions (48 UE calls and 1 C99 setup), 22 fields")
+print("PASS ABI names, 50 functions (49 UE calls and 1 C99 setup), 22 fields")
 
 def clang(code):
     for variant in ("0","1") if "LAB_DEMO_BUILD" in code else ("0",):

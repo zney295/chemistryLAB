@@ -145,6 +145,18 @@ int main(void) {
        chemsim_vessel_get_surface_state(sim,1,&surface) &&
        surface.sodium_moles>0 && (surface.flags&CHEM_SURFACE_BUBBLES);
   ok = ok && gas_abi(sim);
+  ok = ok && !chemsim_endless_generate(sim,42,1,1,buf,sizeof buf) &&
+       chemsim_vessel_get_composition_json_utf8(sim,1,buf,sizeof buf) &&
+       !chemsim_endless_reveal(sim,1) &&
+       !chemsim_vessel_get_composition_json_utf8(sim,1,buf,sizeof buf) &&
+       !chemsim_contract_setup_vessel(sim,1,"unknown-iron") &&
+       !chemsim_contract_grade(sim,1,"unknown-iron","SẮT(III)",0,&grade) && grade.score==100 &&
+       (chemsim_equation_groups("ClO- + Cl- + 2H+ -> Cl2 + H2O") & CHEM_GAS_FORMATION);
+  ok = ok && chemsim_vessel_reset(sim,1,25) &&
+       chemsim_vessel_dose_volume_ml(sim,1,"water",50) &&
+       chemsim_vessel_apply_heat_watts(sim,1,20000,1) &&
+       chemsim_vessel_get_visual_snapshot(sim,1,&v) && v.temperature_c==100 &&
+       v.liquid_volume_litres<.05 && v.bubble_rate_hz>0;
   chemsim_destroy(sim);
   return !ok;
 }
