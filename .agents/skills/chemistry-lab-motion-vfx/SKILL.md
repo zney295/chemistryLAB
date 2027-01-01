@@ -5,7 +5,7 @@ description: Tune Chemistry Lab 3D Blender 5.2 ArtPipeline assets, 43-bone FPS a
 
 # Motion, Glassware, Optics & VFX (`ArtPipeline/` & UE 5.9)
 
-Start with `ue5_nextgen/ROADMAP_AND_SPEC.md` (Sections 3.1–3.5). Work inside `ue5_nextgen/ArtPipeline/` (Blender `5.2`) and `ue5_nextgen/UnrealProject/`. Do NOT modify legacy Unity files.
+Start with `ROADMAP_AND_SPEC.md` (Sections 3.1–3.5). Work inside `ArtPipeline/` (Blender `5.2`) and `UnrealProject/`. Do NOT modify legacy Unity files.
 
 ## Rigging, Hands & Movement
 

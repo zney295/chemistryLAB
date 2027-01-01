@@ -5,7 +5,7 @@ description: Design or review Chemistry Lab 3D UE 5.9 Slate Vector HUD, Menu/Lob
 
 # Anti-AI-Slop UI & Game Shell (`UnrealProject/Source/ChemistryLabUE5/`)
 
-Start with `ue5_nextgen/ROADMAP_AND_SPEC.md` (Section 4). All active UI is built in **UE 5.9 Slate (`SLabHudOverlay`, `SLabMenuOverlay`)** and `ULabLocalizationSubsystem`. Never use legacy `AHUD::DrawHUD()` bitmap fonts (`GEngine->GetMediumFont()`).
+Start with `ROADMAP_AND_SPEC.md` (Section 4). All active UI is built in **UE 5.9 Slate (`SLabHudOverlay`, `SLabMenuOverlay`)** and `ULabLocalizationSubsystem`. Never use legacy `AHUD::DrawHUD()` bitmap fonts (`GEngine->GetMediumFont()`).
 
 ## Typography & Anti-AI-Slop HUD
 
