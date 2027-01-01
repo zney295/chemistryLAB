@@ -20,10 +20,8 @@ SUBSCRIPTS = str.maketrans("0123456789","₀₁₂₃₄₅₆₇₈₉")
 
 
 def notation(row):
-    # Stock molarity describes the supplied solution even when the pure solute is a solid.
-    if "stock_molar" in row:
-        m = row["stock_molar"]
-        return (f"{m:.1f}" if float(m).is_integer() else f"{m:g}")+" M (aq)"
+    assert (row["phase"] == "solid") == (row["container"] in ("powder", "alkali"))
+    assert "stock_molar" not in row and "supplied_phase" not in row
     if row["phase"]=="solution":
         return f'{100*row["mass_fraction"]:.4g}% (aq)'
     if row["phase"]=="liquid":

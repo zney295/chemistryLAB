@@ -1,5 +1,6 @@
 """Blender 5.2: orthographic portraits of the actual instruments and shop wearables."""
 from pathlib import Path
+import json
 import sys
 import bpy
 from mathutils import Vector as V
@@ -131,10 +132,18 @@ render('TransferPipette')
 model('Mortar')
 model('Pestle',(0,0,.025),(0,23,0))
 render('Mortar')
+catalog = {r['id']: r['container'] for r in json.loads((root.parent/'ChemSimCore/data/reagents.json').read_text('utf-8-sig'))}
+
+def stock(key, x=0, y=0):
+    body, cap, height = {
+        'powder': ('Jar_WideMouthPowder_200g', 'Cap_WideRibbed', .108),
+        'clear': ('Bottle_ClearReagent_250ml', 'Cap_GL45_BlueScrew', .132),
+    }[catalog[key]]
+    model(body, (x,y,0), label=key)
+    model(cap, (x,y,height))
+
 for key in ['potassium-iodide','sodium-hydroxide','ammonia','lithium-chloride','calcium-chloride','glucose','water']:
-    jar=key not in ('sodium-hydroxide','ammonia','water')
-    model('Jar_WideMouthPowder_200g' if jar else 'Bottle_ClearReagent_250ml',label=key)
-    model('Cap_WideRibbed' if jar else 'Cap_GL45_BlueScrew',(0,0,.108 if jar else .132))
+    stock(key)
     render(key.replace('-','_'),(.12,-1,.22))
 # Geological specimens on the same studio sweep as the rest of the cabinet.
 import random
@@ -168,16 +177,14 @@ for item in ("ticket","permanent"):
     for z in (-19,-12,17): shape((14,-5,z),(62,2,3),steel if z<0 else gold)
     shape((11,-5,5),(22,3,11),gold,2)
     render(item,(.42,-1,.62))
-# Paired bottles identify each shared-volume reagent pack.
+# The portraits use the same containers and labels as the supply cabinet.
 for pack, keys in {
     "redox_kit": ("sodium-thiosulfate", "potassium-dichromate"),
     "complex_kit": ("iron-iii-chloride", "potassium-thiocyanate"),
     "organic_kit": ("phenol", "hexane"),
 }.items():
     for i, key in enumerate(keys):
-        x, y = (i-.5)*.079, (.5-i)*.035
-        model('Bottle_ClearReagent_250ml',(x,y,0),label=key)
-        model('Cap_GL45_BlueScrew',(x,y,.132))
+        stock(key, (i-.5)*.084, (.5-i)*.035)
     render(pack,(.12,-1,.22))
 model('Flask_Erlenmeyer_250ml')
 render('Flask')
