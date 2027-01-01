@@ -1,0 +1,321 @@
+{
+  "count": 79,
+  "files": {
+    "VisualReview/Phase4A_dx11_1280x720_locales/en.png": {
+      "sha256": "6390bd7fa706a59a7e71197324a45c3826e8bc542e5f58d54fe2898953feee18",
+      "note": "Case F?04 c? ?? b?n ph?p th? v? hai h?ng ion."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/vi.png": {
+      "sha256": "ecc861ebc35f6b69f0bc0e2ea0d97dafe3a0263213c8fd355bcdcc6e5cf3eebc",
+      "note": "H? s? F?04 v? c?c d?u ti?ng Vi?t hi?n r?. Ch??ng 5 ???c t? s?ng."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/zh-Hans.png": {
+      "sha256": "1919cfe6669a839b2fea270044daf9968489f226cc6670b0ebc05d75e9d90a2e",
+      "note": "Ch? H?n gi?n th? hi?n trong t?n nhi?m v?, c?ng th?c gi? nguy?n ?i?n t?ch."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/ja.png": {
+      "sha256": "069d8bde54b4a49397aacc6d0903a82075bce2699222f8249f1c76bf631513eb",
+      "note": "Nh?n ti?ng Nh?t v? k? hi?u ion n?m ri?ng, th?y ?? n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/ko.png": {
+      "sha256": "64a70956762e8e755cefb32fedd3ab4265212f48d123dbb603ad46bc3a682407",
+      "note": "Ti?u ?? v? h??ng d?n Hangul c? ?? h?ng ch?n ion b?n d??i."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/de.png": {
+      "sha256": "fa64c497ae03730ccc2503d46cf561a98b36e1191cab5e273558b3416d4553fe",
+      "note": "C?c nh?n ph?p th? ti?ng ??c n?m g?n trong th? F?04."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/fr.png": {
+      "sha256": "a3243cb4c5eba1685ecf72e5e66590e4a2a98b2eb352a071dcd109f3ca1b4813",
+      "note": "T?n ca v? ch? d?n ti?ng Ph?p c? d?u. Th?y ?? b?n nh?n ph?p th?."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/es.png": {
+      "sha256": "3a3f63e37c538c83444c73463dbd6ac4e8023e87771df62c6df710c267cff0ba",
+      "note": "M?c tr?m ph?n t?ch v? n?t Evaluar ??c ???c c?ng v?i y?u c?u c?a ca."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/pt-BR.png": {
+      "sha256": "31f296ba49ab6b85bf520b722ba4bd278e552b8e093b9538a2402005dd353a86",
+      "note": "C? ?? b?n ph?p th? ph?a tr?n ? nh?p v? n?t Avaliar."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/ru.png": {
+      "sha256": "279bd963b1b53d28d25a56c1bd33ceaa22dcdd53f1459ccba3a043983b87ef91",
+      "note": "Ti?ng Nga hi?n th? ch? Kirin, b?n y?u c?u n?m tr??c ? nh?p."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/pl.png": {
+      "sha256": "50f2aaeefd03336aff9b208911baa373126e69a24486e05227f1f692f60257d7",
+      "note": "C?c d?u ti?ng Ba Lan hi?n r?. Hai h?ng ion n?m tr?n n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_locales/tr.png": {
+      "sha256": "689bebb5084d0fc407a639644ebc5cf02658fbccee3450112edabeed37759223",
+      "note": "K? t? ti?ng Th? Nh? K? hi?n trong nh?n y?u c?u v? n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/97_Cancel.png": {
+      "sha256": "8936bf2ad8365d71dbeffef9fe7107267dde063de525e266f67e7a819f6626de",
+      "note": "N?t H?y ??, c?nh b?o m?t ti?n ?? m?u v?ng, n?t quay l?i t?i."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/98_Journal.png": {
+      "sha256": "f401347105c26eeee0ef0dedff134eca0b3eb2f29a8910a12ae49b4dd2499986",
+      "note": "Ph?n ?ng PbI? hi?n th? k?t t?a v?ng v? Kh? ? Kh?ng c?."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/99_Chapters.png": {
+      "sha256": "3d2123caa1f1ffc0e681bac6d63adf743cc6af478b6c4f2c3085a1c112685780",
+      "note": "Ch??ng 3 ???c ch?n, ba ch??ng ??u ?? 6/6. C? c?ng th?c ph?c ?? c?nh t?n."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/100_MultiIon.png": {
+      "sha256": "2ca1208c0b5cd6478a67e87cb1d22e94daec6737a04fc1206db99f0b6479cf94",
+      "note": "H? s? F?04 c? b?n y?u c?u v? hai h?ng ch?n ion. Kh?ng th?y ??p ?n."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/101_Dispatch.png": {
+      "sha256": "53a5762cc2fd88e4bb82e65213f6563e08e55737218c9b54eb90fd13a138b3b8",
+      "note": "Ba ?? kh? c?ng c?p, chu?i v? k? l?c ban ??u. Gi?m ??nh tr??ng ???c ch?n."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/102_Submit.png": {
+      "sha256": "7efa1a8380c109c47d4a66d09492a6b2104fda9a2fa03b861f12f6d347beb4a6",
+      "note": "M?u m?i c? ? nh?p v? h?ng ion, m?c ti?u hao 1/4. C? ???ng d?n UV?Vis."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/103_Grade.png": {
+      "sha256": "8f14eeab99245c839c81eaebb03bc2d875113f7784ae851df5b820f5af19748e",
+      "note": "100/100, ba thanh ?? ?i?m. Chu?i l?n 1, nh?n 150 t?n d?ng v? 300 XP."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/104_UV_Permanganate.png": {
+      "sha256": "42a80a0f63897d210ab8134439be841883d242acbac6d3513dc3209a686cf165",
+      "note": "KMnO? c? ??nh 526 nm, 1,734 AU. C? vai ph? v? tr?c m?u."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/105_UV_Complex.png": {
+      "sha256": "3e38b25d8ea32b00c106493931bf04026babfab0121079935f0032e0aabccf53",
+      "note": "Ph?c s?t c? d?i r?ng h?n, ??nh 480 nm, 0,755 AU."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/106_Titration.png": {
+      "sha256": "ae8132c4f3ef577006fdf00e8e1c20284f86f60b4925517d36a71174ca29ddc0",
+      "note": "401 ?i?m. V?ch 9,975 mL n?m ? ?o?n d?c c?a ch? S, v?ng ch? th? xanh."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/107_Cabinet.png": {
+      "sha256": "db7f83bc3e4aae1c6521cd69483f96a2464a838add7182bfc90b50a7a6445366",
+      "note": "Danh s?ch ba c?t, tab lo?i b?nh v? thanh cu?n. FeCl? v? KMnO? ???c t? s?ng."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/108_Tray.png": {
+      "sha256": "71e1c8d6f537644a0805bda42e8e489f0cd690868403b000767900a1c0eb4c52",
+      "note": "Khay c? chai trong CoCl?, chai h? ph?ch KMnO? v? h? NaNO?, nh?n quay ra ngo?i. Vi?n chai trong m? tr?n n?n s?ng, k? hi?u GHS nh? ? 720p."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/109_Red.png": {
+      "sha256": "e4aad60615e3bd6a7912926b46a58115fc8faf5a49b8de325953e9d3908d9325",
+      "note": "Dung d?ch ?? s?m, c? vi?n tr?ng quanh m?t tho?ng."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/110_Prussian.png": {
+      "sha256": "d39f8ddd2a0f8900d61d0fd677fa887968b0cebbca25143276f7a5fb902f6068",
+      "note": "M?u xanh lam ??m ph?n bi?t r? v?i ph?c ?? ? c?ng g?c m?y."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/111_Extraction.png": {
+      "sha256": "1e3becb171db6b81be3ce7d2de421d4e8e84d78e76bc5467f357411ad703514f",
+      "note": "D?i t?m h?ng ? tr?n, ranh gi?i v?i pha d??i nh?t m?u nh?n th?y r?."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/112_Shop.png": {
+      "sha256": "37e90a75c9c8788f7637b83332c2594fb1063096e0fa5effc045480891476159",
+      "note": "Danh s?ch ?? cu?n ??n g?i ph?c ch?t. Th?y gi?, kho chung v? n?t mua."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/113_Report.png": {
+      "sha256": "bc460d7d40899d2ca54ec795627f44f820914ecd173fb65bae1951706ce30eaa",
+      "note": "H? s? m?u c? ???ng d?n n?p ca gi?m ??nh ?ang ch?y."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/114_PartialGrade.png": {
+      "sha256": "56a040c8f82ffde6dcfda815463248c2f882fa45c9513ae2603c97d55c926a82",
+      "note": "65/100, Na? sai v? Pb?? ??ng, kh?ng th??ng, chu?i v? 0."
+    },
+    "VisualReview/Phase4A_dx11_1280x720_vi/115_LiveCurve.png": {
+      "sha256": "08538a86d3b70dc45258745c8bb6d35f631adfb63ee554dfb9cc82269fe30bdb",
+      "note": "Hai tay v? burette trong t?m nh?n, ?? th? nh? ? g?c tr?i, ph??ng tr?nh v? thao t?c ph?a d??i."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/en.png": {
+      "sha256": "bf25c25a292b44e2de67f853b6f279d26c35f1c4be74be0e145713eab43b6673",
+      "note": "Case F?04 c? ?? b?n ph?p th? v? hai h?ng ion."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/vi.png": {
+      "sha256": "f1fd610d4799adbee8a8e3748b76e2fb0d80cadacdd04d5c4511f85432d10384",
+      "note": "H? s? F?04 v? c?c d?u ti?ng Vi?t hi?n r?. Ch??ng 5 ???c t? s?ng."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/zh-Hans.png": {
+      "sha256": "51eceb807056c9b54c319c109f36b9e884d0cba33df7198a36150e9e7e20128a",
+      "note": "Ch? H?n gi?n th? hi?n trong t?n nhi?m v?, c?ng th?c gi? nguy?n ?i?n t?ch."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/ja.png": {
+      "sha256": "4f03d65181396d4d4973ceafd012006342189bfe5c22ab4c73695b2e4f2daea2",
+      "note": "Nh?n ti?ng Nh?t v? k? hi?u ion n?m ri?ng, th?y ?? n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/ko.png": {
+      "sha256": "13e2e4244c4186f92ba2b8337b7cc612ed74ab2fdd650fee513e9072e8fdb7f4",
+      "note": "Ti?u ?? v? h??ng d?n Hangul c? ?? h?ng ch?n ion b?n d??i."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/de.png": {
+      "sha256": "ed19c5095a5c507480010ccf91e676510494bd9c714a0a03d230066c1250cdeb",
+      "note": "C?c nh?n ph?p th? ti?ng ??c n?m g?n trong th? F?04."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/fr.png": {
+      "sha256": "f1b6bfbbbc6c880c273f35ecdaceb477f990e635b3c78ce91ba4102e690e055f",
+      "note": "T?n ca v? ch? d?n ti?ng Ph?p c? d?u. Th?y ?? b?n nh?n ph?p th?."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/es.png": {
+      "sha256": "559a659e8e8d7dc5cfaf70722fa06c01ced8a44239ddc7367ead24ba8b53dc94",
+      "note": "M?c tr?m ph?n t?ch v? n?t Evaluar ??c ???c c?ng v?i y?u c?u c?a ca."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/pt-BR.png": {
+      "sha256": "818efaf465fe741ef4320ab8ec805b3bd9eac4662732b5a4b1ff36d8fdea16c4",
+      "note": "C? ?? b?n ph?p th? ph?a tr?n ? nh?p v? n?t Avaliar."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/ru.png": {
+      "sha256": "e4606dd3c09dd9c6defe9ccf1698b80c57d26c1730c34a2fa65a0e49befccbb4",
+      "note": "Ti?ng Nga hi?n th? ch? Kirin, b?n y?u c?u n?m tr??c ? nh?p."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/pl.png": {
+      "sha256": "3229ff5459a4d5f01eed00882a1115668409d8f6bae7df34b44ebb1d9826eb16",
+      "note": "C?c d?u ti?ng Ba Lan hi?n r?. Hai h?ng ion n?m tr?n n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_1280x800_locales/tr.png": {
+      "sha256": "375b789df81fc71f323ecc497376d85bfcf0d083df8fcdbe73a2c2ef8a8df96d",
+      "note": "K? t? ti?ng Th? Nh? K? hi?n trong nh?n y?u c?u v? n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/en.png": {
+      "sha256": "dfdd7f49c532cce6b82f1273b9ae1f6fd9b12cb377d729bcf6650d159c10d752",
+      "note": "Case F?04 c? ?? b?n ph?p th? v? hai h?ng ion."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/vi.png": {
+      "sha256": "559a66104c0e3c23daee46d72b1e63a255864601a685dc94159d9abf0a529d5f",
+      "note": "H? s? F?04 v? c?c d?u ti?ng Vi?t hi?n r?. Ch??ng 5 ???c t? s?ng."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/zh-Hans.png": {
+      "sha256": "6bce7bb9facd87fdd2d365c55e7e4fdf6857a02711c98d5d0ca3ad4077a5adc0",
+      "note": "Ch? H?n gi?n th? hi?n trong t?n nhi?m v?, c?ng th?c gi? nguy?n ?i?n t?ch."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/ja.png": {
+      "sha256": "4aa7edaf981316d82aa81e0b81166abb7d290df9dd4a8d19216583dac8ed32f1",
+      "note": "Nh?n ti?ng Nh?t v? k? hi?u ion n?m ri?ng, th?y ?? n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/ko.png": {
+      "sha256": "a5deb2b1d542a2e5c6f5a5cbb693a54838b431fd431be51c5540173b54700c95",
+      "note": "Ti?u ?? v? h??ng d?n Hangul c? ?? h?ng ch?n ion b?n d??i."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/de.png": {
+      "sha256": "05f381f3aa2e122b231e35a1b615e588dd32327fa6f13e9fae7228be0890642b",
+      "note": "C?c nh?n ph?p th? ti?ng ??c n?m g?n trong th? F?04."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/fr.png": {
+      "sha256": "fcbafa381b5a35dc0022f550b57f2b1e5f24598e38f9ea9e5f17b43516ad4434",
+      "note": "T?n ca v? ch? d?n ti?ng Ph?p c? d?u. Th?y ?? b?n nh?n ph?p th?."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/es.png": {
+      "sha256": "1a893effd1b7df13c8b0980560e47d881f5f5f4fec7ee24d1eb4b2884d8c37c6",
+      "note": "M?c tr?m ph?n t?ch v? n?t Evaluar ??c ???c c?ng v?i y?u c?u c?a ca."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/pt-BR.png": {
+      "sha256": "dda0d9b9181a6d5b884a50ab7155edff46bdace5ea04dd885b601b229548127b",
+      "note": "C? ?? b?n ph?p th? ph?a tr?n ? nh?p v? n?t Avaliar."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/ru.png": {
+      "sha256": "e73c76c8d025a539cdcff22bb119b0ee5790e75d4144fa8e9982d4a261c64780",
+      "note": "Ti?ng Nga hi?n th? ch? Kirin, b?n y?u c?u n?m tr??c ? nh?p."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/pl.png": {
+      "sha256": "7b0c405c78f214fa4b0b9565a6d1c1f26e7107c6b9f8d5cf14ea2885eb9d088f",
+      "note": "C?c d?u ti?ng Ba Lan hi?n r?. Hai h?ng ion n?m tr?n n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx11_2560x1080_locales/tr.png": {
+      "sha256": "1c6b8d0498d5cd66f54dedb36c75abe1e7fa5357d626cd3c74692057ee88d6b6",
+      "note": "K? t? ti?ng Th? Nh? K? hi?n trong nh?n y?u c?u v? n?t ch?m ?i?m."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/97_Cancel.png": {
+      "sha256": "4202be8d1699be65d281c32124f255d86d1a86a67de69686886349caf0ca6079",
+      "note": "N?t H?y ??, c?nh b?o m?t ti?n ?? m?u v?ng, n?t quay l?i t?i."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/98_Journal.png": {
+      "sha256": "d2618f8c57b641f666310e9dee075778ab7828d257cb75cc2d97df5922e7e254",
+      "note": "Ph?n ?ng PbI? hi?n th? k?t t?a v?ng v? Kh? ? Kh?ng c?."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/99_Chapters.png": {
+      "sha256": "45e0209d58949bc6c3583e50f7218d77f52ec79ddf56a5fd9ae4ef853e21fe3a",
+      "note": "Ch??ng 3 ???c ch?n, ba ch??ng ??u ?? 6/6. C? c?ng th?c ph?c ?? c?nh t?n."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/100_MultiIon.png": {
+      "sha256": "568b97164ffd85525e989313fd78e01bf06b93f58c5126f4e47c062b29fab955",
+      "note": "H? s? F?04 c? b?n y?u c?u v? hai h?ng ch?n ion. Kh?ng th?y ??p ?n."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/101_Dispatch.png": {
+      "sha256": "d9ce028b7ebf361bbc149b633c4ee795bbd7f372c3a9bafb35c312d1d61a564f",
+      "note": "Ba ?? kh? c?ng c?p, chu?i v? k? l?c ban ??u. Gi?m ??nh tr??ng ???c ch?n."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/102_Submit.png": {
+      "sha256": "9ce25cd910f320ae320799430437cada55ad4da2488ad08f2e7b19473010fb29",
+      "note": "M?u m?i c? ? nh?p v? h?ng ion, m?c ti?u hao 1/4. C? ???ng d?n UV?Vis."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/103_Grade.png": {
+      "sha256": "0278d56614d141a3b925cd33a68bfe00caa6200f3eb2d4417e53114a51b3f163",
+      "note": "100/100, ba thanh ?? ?i?m. Chu?i l?n 1, nh?n 150 t?n d?ng v? 300 XP."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/104_UV_Permanganate.png": {
+      "sha256": "32042202e310584f4c3904c9acf0774e79852309f0a3365d3c1b1182f3d086de",
+      "note": "KMnO? c? ??nh 526 nm, 1,734 AU. C? vai ph? v? tr?c m?u."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/105_UV_Complex.png": {
+      "sha256": "2e57b41e1c221e43c98d65ff6a776d1c0763a6df189d887ce5e7bd027f489dcb",
+      "note": "Ph?c s?t c? d?i r?ng h?n, ??nh 480 nm, 0,755 AU."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/106_Titration.png": {
+      "sha256": "1f435bd62911fc98edf3aa267f5b7e2aa5de27f4010ae1e44db0caf369b61db2",
+      "note": "401 ?i?m. V?ch 9,975 mL n?m ? ?o?n d?c c?a ch? S, v?ng ch? th? xanh."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/107_Cabinet.png": {
+      "sha256": "5980277e399388a838c1d3014e31ee32da1ec62bd0094be26079bab2c09c6c46",
+      "note": "Danh s?ch ba c?t, tab lo?i b?nh v? thanh cu?n. FeCl? v? KMnO? ???c t? s?ng."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/108_Tray.png": {
+      "sha256": "965f13c3b24b2ad1798b73adc793ce173664ab29f66dce7351dd91ee6d056ecc",
+      "note": "Khay c? chai trong CoCl?, chai h? ph?ch KMnO? v? h? NaNO?, nh?n quay ra ngo?i."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/109_Red.png": {
+      "sha256": "192453fe97dcce973116aace7d39d2290a0b30f058a5ba9a1baf792ab0505dfa",
+      "note": "Ph?n dung d?ch ??, th?y m?t tho?ng v? ph?n x? s?ng ? ??y b?nh."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/110_Prussian.png": {
+      "sha256": "612d8deb82e867a52959568055d28372f209b2b3a86573cbfdd202f97b16a4e1",
+      "note": "M?u xanh lam ??m ph?n bi?t r? v?i ph?c ?? ? c?ng g?c m?y."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/111_Extraction.png": {
+      "sha256": "7de3671c83f76ded4e7ee67683bd3d79b878360b6fbcb21625eaa0319b4208e8",
+      "note": "D?i t?m h?ng ? tr?n, ranh gi?i v?i pha d??i nh?t m?u nh?n th?y r?."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/112_Shop.png": {
+      "sha256": "7c3afe51cf78ea12111ddce75a66fd42c725337c18812d9708a1193e1c9bafbe",
+      "note": "Ba g?i h?a ch?t ? h?ng cu?i. Th? chi ti?t g?i ph?c ch?t c? gi? v? n?t mua."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/113_Report.png": {
+      "sha256": "e905d1c5c8f0e16a548351480b5ef65dcca7c994dc91f41c3644c42aa112422f",
+      "note": "H? s? m?u c? ???ng d?n n?p ca gi?m ??nh ?ang ch?y."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/114_PartialGrade.png": {
+      "sha256": "059763d641f6a0092c0012dec335f002a77899698b6c6bffae09280092008d8e",
+      "note": "65/100, Na? sai v? Pb?? ??ng, kh?ng th??ng, chu?i v? 0."
+    },
+    "VisualReview/Phase4A_dx12_1920x1080_vi/115_LiveCurve.png": {
+      "sha256": "a64a7987977f5bba269586ecb99b45325a631f65b33f7b45df306edc215acb4b",
+      "note": "Hai tay v? burette trong t?m nh?n, ?? th? nh? ? g?c tr?i, ph??ng tr?nh v? thao t?c ph?a d??i."
+    },
+    "VisualReview/Phase4A_HighBenchmark/01_Lab_Overview.png": {
+      "sha256": "c27a0e79af6b06892235869d00bd4c18afde279952d7f18ba2266fb70bbdf947",
+      "note": "To?n c?nh ph?ng, ?nh s?ng c?a s? v? m?n h?nh ph?n t?ch b?n ph?i."
+    },
+    "VisualReview/Phase4A_HighBenchmark/02_Bench_Glassware_Labels.png": {
+      "sha256": "559ad1ca652295ca76e85ef41575d1923364ab68b4920c966eaf15c5d51639fa",
+      "note": "B?n ch?nh v?i gi? hai t?ng, b?nh n?n v? c?c c?n kho?ng tr?ng."
+    },
+    "VisualReview/Phase4A_HighBenchmark/03_Reaction_Color_Plume_Flame.png": {
+      "sha256": "e679921ad89b7991a453c4ecfdca5c91fcca6ef7e49b0b7c0b664c668b5d2156",
+      "note": "Ng?n l?a xanh, dung d?ch lam v? k?t t?a v?ng trong c?nh chu?n."
+    },
+    "VisualReview/Phase4A_HighBenchmark/04_FPS_Hands_View.png": {
+      "sha256": "b0ce25f2d8571ccede2956fbac8aac25d34bc1997da5b3d612bf5d4fdc910ee5",
+      "note": "Hai tay ?eo g?ng, tay ph?i c?m chai tr??c b?n."
+    },
+    "VisualReview/Phase4A_HighBenchmark/05_HUD_And_Menu.png": {
+      "sha256": "73140759d6382326608687a6f0350aaaf75d7c05dec28133e751da8875c27022",
+      "note": "Th?ng tin b?nh ? g?c tr?i v? d?i thao t?c d??i m?n h?nh."
+    }
+  }
+}

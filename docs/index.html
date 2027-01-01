@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tải Chemistry Lab 3D cho Windows và khám phá các thí nghiệm hóa học trong phòng lab 3D.">
+  <link rel="icon" href="data:,">
+  <title>Chemistry Lab 3D</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2f5f2;
+      --ink: #172923;
+      --muted: #456057;
+      --teal: #006252;
+      --rule: #b9ccc3;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    a { color: var(--teal); text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible { outline: 3px solid #a46311; outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    .wrap { width: min(76rem, calc(100% - clamp(2rem, 8vw, 7rem))); margin-inline: auto; }
+
+    .topbar { background: #12372f; color: #fff; }
+    .topbar .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem 2rem;
+      padding-block: .85rem;
+    }
+    .topbar a { color: inherit; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      padding-block: clamp(2.5rem, 7vw, 6rem);
+    }
+    h1 {
+      max-width: 10ch;
+      font-size: clamp(2.75rem, 5.7vw, 5.5rem);
+      line-height: 1.01;
+      letter-spacing: -.055em;
+    }
+    .intro { max-width: 39ch; margin-block: 1.15rem 1.5rem; font-size: 1.125rem; }
+    .download {
+      display: inline-block;
+      background: var(--teal);
+      color: white;
+      padding: .72rem 1.15rem;
+      border-radius: .25rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .download:hover { background: #004b3f; }
+    .release { margin-top: .55rem; color: var(--muted); font-size: .95rem; }
+    .shot { background: #173a32; border: 1px solid #173a32; border-radius: .4rem; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: .34rem .34rem 0 0; }
+    figcaption { padding: .55rem .9rem; color: #e9f3ee; font-size: .9rem; }
+
+    .overview { border-block: 1px solid var(--rule); background: #e6eee8; }
+    .overview .wrap { padding-block: clamp(1.75rem, 4vw, 3.25rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; }
+    .activities {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 2.5rem;
+      margin-top: 1.35rem;
+    }
+    h3 { font-size: 1.15rem; }
+    .activities p, .start p { margin-top: .35rem; max-width: 62ch; }
+    .start { padding-block: clamp(1.75rem, 4vw, 3.25rem); }
+    .start .guide { margin-top: .85rem; }
+    kbd, code { font-size: .94em; }
+
+    @media (max-width: 52rem) {
+      .hero { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+    }
+    @media (max-width: 40rem) {
+      .activities { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav aria-label="Nội dung trang">
+        <a href="#cach-choi">Cách chơi</a>
+        <a href="chemistry/compound-matrix-2d.html">Ma trận ion</a>
+      </nav>
+      <a href="https://github.com/zney295/chemistryLAB/tree/main/docs">Tài liệu dự án trên GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="game-title">
+      <div>
+        <h1 id="game-title">Chemistry Lab 3D</h1>
+        <p class="intro">Khám phá phòng thí nghiệm hóa học ở góc nhìn thứ nhất. Tự chuẩn bị mẫu, thực hiện phản ứng và quan sát kết quả trong game. Giao diện hỗ trợ tiếng Việt và tiếng Anh.</p>
+        <a class="download" href="https://github.com/zney295/chemistryLAB/releases/download/v1.0/ChemistryLab3D-Windows-x64-v1.0.zip">Tải cho Windows 64-bit</a>
+        <p class="release">Tệp ZIP · <a href="https://github.com/zney295/chemistryLAB/releases/tag/v1.0">Phiên bản 1.0</a></p>
+      </div>
+      <figure class="shot">
+        <img src="gameplay/desktop-lab-3d.png" width="1920" height="1080" alt="Bàn thí nghiệm ở giữa phòng, tủ hút phía sau và kệ hóa chất bên phải">
+        <figcaption>Phòng thí nghiệm nhìn từ góc nhìn người chơi.</figcaption>
+      </figure>
+    </section>
+
+    <section class="overview" id="cach-choi" aria-labelledby="overview-title">
+      <div class="wrap">
+        <h2 id="overview-title">Bạn làm gì trong game?</h2>
+        <div class="activities">
+          <section>
+            <h3>Chuẩn bị mẫu</h3>
+            <p>Lấy hóa chất từ kệ, đặt mẫu lên khay cạnh bình rồi nạp vào bình thí nghiệm.</p>
+          </section>
+          <section>
+            <h3>Quan sát phản ứng</h3>
+            <p>Xem phương trình và theo dõi hiện tượng như đổi màu, sủi bọt hay tạo kết tủa.</p>
+          </section>
+          <section>
+            <h3>Vận hành phòng lab</h3>
+            <p>Hoàn thành nhiệm vụ, ghi phát hiện vào nhật ký, thu sản phẩm để dùng lại và sử dụng đồ bảo hộ khi có nguy cơ trong game.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="start wrap" aria-labelledby="start-title">
+      <h2 id="start-title">Bắt đầu chơi</h2>
+      <p>Giải nén toàn bộ tệp ZIP rồi mở <code>ChemistryLab3D.exe</code> trong thư mục vừa giải nén.</p>
+      <p>Dùng <kbd>WASD</kbd> để di chuyển, chuột để nhìn và <kbd>E</kbd> để tương tác với vật dụng.</p>
+      <p class="guide"><a href="https://github.com/zney295/chemistryLAB/blob/main/docs/gameplay/player-guide-vi-en.md">Xem hướng dẫn chơi Việt–Anh</a></p>
+    </section>
+  </main>
+</body>
+</html>

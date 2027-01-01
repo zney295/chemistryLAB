@@ -1,0 +1,62 @@
+"""Capture standalone GPU frames with disposable settings, one RHI at a time."""
+from pathlib import Path
+import subprocess
+import sys
+import time
+import json
+import re
+import tempfile
+from PIL import Image, ImageStat
+
+root = Path(__file__).resolve().parents[1]
+reports = root.parent / "Reports"
+pour = "--pour" in sys.argv
+phase = reports / ("Phase6_3_PourVFX" if pour else "Phase6_2_Playability")
+phase.mkdir(exist_ok=True)
+editor = Path.home() / "Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe"
+def capture(apis=()):
+    for api, w, h in (("dx12", 1920, 1080), ("dx11", 1280, 720)):
+        if apis and api not in apis:
+            continue
+        assert "UnrealEditor" not in subprocess.check_output(["tasklist","/fo","csv"],text=True)
+        prefix="Phase6_3" if pour else "Phase6_2"
+        folder = reports / "VisualReview" / f"{prefix}_Playability_{api}_{w}x{h}_vi"
+        folder.mkdir(exist_ok=True)
+        log = phase / (api+".log")
+        start=time.time()
+        with tempfile.TemporaryDirectory(dir=root/"Saved",prefix="Playability-") as sandbox:
+            info = subprocess.STARTUPINFO()
+            info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            info.wShowWindow = 0
+            subprocess.run([editor, root/"ChemistryLabUE5.uproject","-game","-"+api,
+                "-windowed","-ForceRes",f"-ResX={w}",f"-ResY={h}","-NoVSync","-NoSound",
+                "-NoScreenMessages","-unattended","-nop4","-nosplash","-LabVisualReview",
+                "-LabPlayability",*(["-LabPourPlay"] if pour else []),"-ReviewLanguage=vi",f"-UserDir={sandbox}",f"-abslog={log}",
+                *(["-LabPotato"] if api=="dx11" else [])],check=True,timeout=900,startupinfo=info)
+        lines=log.read_text("utf8",errors="replace")
+        assert not any(x in lines for x in ("Ensure condition failed","Failed to compile Material","Fatal error"))
+        shots=[line.split("LAB_PLAY ")[1] for line in lines.splitlines() if "LAB_PLAY " in line]
+        assert len(shots)==(13 if api=="dx11" else 12)
+        aim=re.search(r"LAB_AIM sensitivity=([.0-9]+) yaw=([.0-9]+) inspect=([.0-9]+) walk=([0-9]+) slow=([0-9]+)",lines)
+        assert aim,log
+        sensitivity,yaw,fine,walk,slow=map(float,aim.groups())
+        assert sensitivity==1 and yaw>0 and abs(fine/yaw-.65)<.002 and (walk,slow)==(195,110)
+        print(aim.group(),flush=True)
+        results=[]
+        for row in shots:
+            print(row,flush=True)
+            number=int(row[:2])
+            if number in (6,7,8,9,10,11,12):
+                assert "parts=0 " not in row,row
+            assert ("stream=1" in row)==(number in (6,9,11,12)),row
+            with Image.open(folder/(row.split()[0]+".png")) as im:
+                assert im.size==(w,h) and Path(im.filename).stat().st_mtime>=start
+                stat=ImageStat.Stat(im.convert("L"))
+                assert stat.stddev[0]>5
+                results.append(dict(frame=row,mean=round(stat.mean[0],2),
+                    white_pct=round(sum(im.convert("L").histogram()[250:])*100/(w*h),3)))
+        (phase/(api+".json")).write_text(json.dumps(results,indent=2),"utf8")
+
+
+if __name__=="__main__":
+    capture([arg for arg in sys.argv[1:] if arg!="--pour"])

@@ -1,0 +1,36 @@
+{
+  "Potato": {
+    "flags": [
+      "-dx11",
+      "-LabPotato",
+      "-ResX=1280",
+      "-ResY=720"
+    ],
+    "seconds": 62.25,
+    "client": [
+      1280,
+      720
+    ],
+    "first_response": 2.55,
+    "last_response": 60.72,
+    "responsive_samples": 13,
+    "shutdown": "WM_CLOSE",
+    "exit": 0
+  },
+  "Ultra": {
+    "flags": [
+      "-dx12",
+      "-LabUltra"
+    ],
+    "seconds": 24.37,
+    "client": [
+      1280,
+      720
+    ],
+    "first_response": 2.05,
+    "last_response": 22.11,
+    "responsive_samples": 24,
+    "shutdown": "WM_CLOSE",
+    "exit": 0
+  }
+}

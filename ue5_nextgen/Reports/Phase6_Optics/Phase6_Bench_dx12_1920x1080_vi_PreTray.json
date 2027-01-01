@@ -1,0 +1,84 @@
+{
+  "build": "Development",
+  "mode": "benchmark",
+  "seconds": 58.71,
+  "exit": 0,
+  "edition": "Dev",
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1920,
+    1080
+  ],
+  "rhi": "D3D12",
+  "tier": 2,
+  "scale": 85.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 102,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi/01_Lab_Overview.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi/02_Bench_Glassware_Labels.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi/03_Reaction_Color_Plume_Flame.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi/04_FPS_Hands_View.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi/05_HUD_And_Menu.png"
+  ],
+  "layout": [],
+  "gpu_before_launch": {
+    "busy_percent": 31,
+    "vram_mib": 1883,
+    "temperature_c": 62
+  },
+  "gpu_after_exit": {
+    "busy_percent": 20,
+    "vram_mib": 1854,
+    "temperature_c": 64
+  },
+  "target_fps": 60,
+  "vsync": false,
+  "audio": false,
+  "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 93.01,
+      "p95_ms": 12.88,
+      "max_ms": 18.73
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 81.8,
+      "p95_ms": 14.37,
+      "max_ms": 15.86
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 78.78,
+      "p95_ms": 14.6,
+      "max_ms": 95.8
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 80.7,
+      "p95_ms": 14.72,
+      "max_ms": 27.39
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 75.59,
+      "p95_ms": 15.6,
+      "max_ms": 17.35
+    }
+  ],
+  "all_poses_at_target": true
+}

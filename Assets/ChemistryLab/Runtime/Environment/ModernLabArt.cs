@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -10,6 +11,20 @@ namespace ChemistryLab.Desktop
     /// </summary>
     public static class ModernLabArt
     {
+        private static readonly string[] StaticAuthoredRoots =
+        {
+            "Authored RoomDetail",
+            "Authored Workbench",
+            "Authored Hood",
+            "Authored StorageLeft",
+            "Authored StorageRight",
+            "Authored Sink",
+            "Authored AnalysisStation",
+            "Authored CeilingFixture",
+            "Authored EmergencyShower",
+            "Authored BenchTools"
+        };
+
         private static Mesh curvedLabelMesh;
 
         public static void Install(Transform world)
@@ -258,12 +273,22 @@ namespace ChemistryLab.Desktop
 
         private static void InstallLightingAndReflections(Transform world)
         {
+            var preset = LabGraphicsSettings.EffectivePreset;
+            var mainProbeRes = preset == LabGraphicsPreset.HighQuality ? 512 : 256;
+            var hoodProbeRes = preset == LabGraphicsPreset.PerformanceIGpu ? 128 : 256;
+
             // Balanced architectural laboratory lighting (Linear + ACES, zero blown highlights, clean Forward passes)
-            TaskSpot(world, "Workbench task light", new Vector3(0f, 3.28f, 0.15f),
-                Quaternion.Euler(90f, 0f, 0f), new Color(1f, 0.975f, 0.93f), 1.35f, 6.8f, 114f, LightRenderMode.ForcePixel);
+            var bench = TaskSpot(world, "Workbench task light", new Vector3(-.42f, 3.18f, .52f),
+                Quaternion.Euler(90f, 0f, 0f), new Color(.94f, .985f, 1f), 1.62f, 6.8f, 108f, LightRenderMode.ForcePixel);
+            bench.shadows = preset == LabGraphicsPreset.PerformanceIGpu ? LightShadows.Hard : LightShadows.Soft;
+            bench.shadowStrength = .65f;
+            bench.shadowBias = .025f;
+            bench.shadowNormalBias = .18f;
+            bench.shadowCustomResolution = preset == LabGraphicsPreset.HighQuality ? 1024 : 512;
             // Angled slightly downward toward the fume hood deck to avoid a hotspot on the white ceramic liner
             TaskSpot(world, "Hood task light", new Vector3(0f, 2.70f, -4.25f),
-                Quaternion.Euler(74f, 180f, 0f), new Color(0.95f, 0.985f, 1f), 1.15f, 4.2f, 112f, LightRenderMode.ForcePixel);
+                Quaternion.Euler(74f, 180f, 0f), new Color(0.95f, 0.985f, 1f), 1.15f, 4.2f, 112f,
+                preset == LabGraphicsPreset.PerformanceIGpu ? LightRenderMode.ForceVertex : LightRenderMode.ForcePixel);
             TaskSpot(world, "Daylight window bounce", new Vector3(0f, 2.45f, 4.4f),
                 Quaternion.Euler(20f, 180f, 0f), new Color(0.91f, 0.95f, 1f), 0.89f, 10.5f, 122f, LightRenderMode.ForceVertex);
             TaskSpot(world, "Ceiling bounce", new Vector3(0f, 1.76f, 0.4f),
@@ -277,9 +302,168 @@ namespace ChemistryLab.Desktop
 
             // Capture two crisp HDR reflection probes after full room assembly
             CreateReflectionProbe(world, "Laboratory main HDR probe",
-                new Vector3(0f, 1.85f, 0.2f), new Vector3(14.2f, 3.8f, 12.2f), 512, 1.05f);
+                new Vector3(0f, 1.85f, 0.2f), new Vector3(14.2f, 3.8f, 12.2f), mainProbeRes, 1.05f);
             CreateReflectionProbe(world, "Fume hood HDR probe",
-                new Vector3(0f, 1.65f, -4.4f), new Vector3(5.0f, 2.6f, 3.0f), 256, 1.00f);
+                new Vector3(0f, 1.65f, -4.4f), new Vector3(5.0f, 2.6f, 3.0f), hoodProbeRes, 1.00f);
+            ApplyGraphicsQuality(world);
+        }
+
+        public static void ApplyGraphicsQuality(Transform world)
+        {
+            if (world == null) return;
+            var preset = LabGraphicsSettings.EffectivePreset;
+
+            var benchTransform = world.Find("Workbench task light");
+            if (benchTransform != null)
+            {
+                var bench = benchTransform.GetComponent<Light>();
+                if (bench != null)
+                {
+                    bench.shadows = preset == LabGraphicsPreset.PerformanceIGpu
+                        ? LightShadows.Hard
+                        : LightShadows.Soft;
+                    bench.shadowCustomResolution = preset == LabGraphicsPreset.HighQuality ? 1024 : 512;
+                    bench.renderMode = LightRenderMode.ForcePixel;
+                }
+            }
+
+            var hoodTransform = world.Find("Hood task light");
+            if (hoodTransform != null)
+            {
+                var hoodLight = hoodTransform.GetComponent<Light>();
+                if (hoodLight != null)
+                {
+                    hoodLight.renderMode = preset == LabGraphicsPreset.PerformanceIGpu
+                        ? LightRenderMode.ForceVertex
+                        : LightRenderMode.ForcePixel;
+                }
+            }
+
+            var mainProbeRes = preset == LabGraphicsPreset.HighQuality ? 512 : 256;
+            var hoodProbeRes = preset == LabGraphicsPreset.PerformanceIGpu ? 128 : 256;
+            var mainIntensity = preset == LabGraphicsPreset.PerformanceIGpu ? 0.90f
+                : preset == LabGraphicsPreset.Balanced ? 1.00f : 1.05f;
+            var hoodIntensity = preset == LabGraphicsPreset.PerformanceIGpu ? 0.85f
+                : preset == LabGraphicsPreset.Balanced ? 0.95f : 1.00f;
+
+            UpdateProbe(world.Find("Laboratory main HDR probe"), mainProbeRes, mainIntensity);
+            UpdateProbe(world.Find("Fume hood HDR probe"), hoodProbeRes, hoodIntensity);
+        }
+
+        private static void UpdateProbe(Transform probeTransform, int targetResolution, float intensity)
+        {
+            if (probeTransform == null) return;
+            var probe = probeTransform.GetComponent<ReflectionProbe>();
+            if (probe == null) return;
+
+            // Always update resolution/intensity; on PerformanceIGpu only re-render once when resolution actually changes
+            // so switching down from HighQuality frees 512->256 VRAM immediately without runtime per-frame updates.
+            probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
+            probe.intensity = intensity;
+            if (probe.resolution != targetResolution)
+            {
+                probe.resolution = targetResolution;
+                probe.RenderProbe();
+            }
+        }
+
+        /// <summary>
+        /// Combines eligible static opaque architectural/furniture meshes under world
+        /// using StaticBatchingUtility while leaving interactive, animated, and transparent parts untouched.
+        /// </summary>
+        public static void CombineStaticEnvironment(Transform world)
+        {
+            if (world == null) return;
+
+            var candidates = new List<GameObject>(128);
+            var seen = new HashSet<GameObject>();
+
+            var allTransforms = world.GetComponentsInChildren<Transform>(true);
+            for (var i = 0; i < allTransforms.Length; i++)
+            {
+                var node = allTransforms[i];
+                if (node == null || node == world) continue;
+
+                var isMatch = IsStaticAuthoredRoot(node.name);
+                if (!isMatch && node.parent == world)
+                {
+                    isMatch = node.name == "Floor"
+                        || node.name == "Ceiling"
+                        || node.name.EndsWith("Wall", StringComparison.Ordinal);
+                }
+
+                if (!isMatch) continue;
+                CollectStaticMeshObjects(node, world, candidates, seen);
+            }
+
+            if (candidates.Count >= 2)
+            {
+                for (var i = 0; i < candidates.Count; i++)
+                {
+                    candidates[i].isStatic = true;
+                }
+                StaticBatchingUtility.Combine(candidates.ToArray(), world.gameObject);
+            }
+        }
+
+        private static bool IsStaticAuthoredRoot(string objectName)
+        {
+            for (var i = 0; i < StaticAuthoredRoots.Length; i++)
+            {
+                if (string.Equals(objectName, StaticAuthoredRoots[i], StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void CollectStaticMeshObjects(
+            Transform root,
+            Transform world,
+            List<GameObject> candidates,
+            HashSet<GameObject> seen)
+        {
+            var filters = root.GetComponentsInChildren<MeshFilter>(false);
+            for (var i = 0; i < filters.Length; i++)
+            {
+                var filter = filters[i];
+                if (filter == null || filter.sharedMesh == null || !filter.sharedMesh.isReadable) continue;
+
+                var go = filter.gameObject;
+                if (!seen.Add(go)) continue;
+
+                var meshRenderer = go.GetComponent<MeshRenderer>();
+                if (meshRenderer == null || !meshRenderer.enabled || meshRenderer.HasPropertyBlock()) continue;
+
+                var sharedMat = meshRenderer.sharedMaterial;
+                if (sharedMat == null || sharedMat.renderQueue >= 2900) continue;
+
+                if (go.GetComponent<Collider>() != null) continue;
+                if (HasDynamicAncestor(go.transform, world)) continue;
+
+                candidates.Add(go);
+            }
+        }
+
+        private static bool HasDynamicAncestor(Transform node, Transform stopAt)
+        {
+            var current = node;
+            while (current != null && current != stopAt)
+            {
+                if (current.GetComponent<LabInteractable>() != null
+                    || current.GetComponent<VesselReactionVisual>() != null
+                    || current.GetComponent<SamplePreparationInteractable>() != null
+                    || current.GetComponent<ChemicalBottleInteractable>() != null)
+                {
+                    return true;
+                }
+
+                current = current.parent;
+            }
+
+            return false;
         }
 
         private static void ApplyPlaster(Renderer renderer, Material paint, Texture2D texture)
@@ -322,7 +506,7 @@ namespace ChemistryLab.Desktop
             probe.RenderProbe();
         }
 
-        private static void TaskSpot(
+        private static Light TaskSpot(
             Transform parent,
             string name,
             Vector3 position,
@@ -345,6 +529,7 @@ namespace ChemistryLab.Desktop
             light.range = range;
             light.shadows = LightShadows.None;
             light.renderMode = renderMode;
+            return light;
         }
 
         private static void Replace(Transform anchor, string resource, Vector3 position, params string[] prefixes)

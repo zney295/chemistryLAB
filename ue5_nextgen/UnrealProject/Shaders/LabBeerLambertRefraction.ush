@@ -1,0 +1,81 @@
+#ifndef LAB_BEER_LAMBERT
+#define LAB_BEER_LAMBERT
+
+// Metres, +Z vessel axis, origin at bottom centre. p inside, d unit length.
+// Closed frustum r(z)=r0+k*z. Exit is minimum positive outward crossing.
+float LabExit(float3 p, float3 d, float r0, float r1, float h)
+{
+    float k = (r1-r0)/max(h,1e-8);
+    float r = r0+k*p.z;
+    float a = dot(d.xy,d.xy)-k*k*d.z*d.z;
+    float b = dot(p.xy,d.xy)-r*k*d.z;
+    float c = dot(p.xy,p.xy)-r*r;
+    float t = 1e20;
+    if (d.z > 0) t = (h-p.z)/d.z;
+    if (d.z < 0) t = -p.z/d.z;
+    float disc = b*b-a*c;
+    if (disc >= 0)
+    {
+        float s = sqrt(disc);
+        // Root with positive derivative. Rationalized when cancellation is likely.
+        if (b > 0) t = min(t,-c/(b+s));
+        else if (a > 0) t = min(t,(s-b)/a);
+    }
+    return max(t,0);
+}
+
+float3 LabTransmission(float3 absorbance, float metres)
+{
+    return exp(-absorbance*(metres/0.09));
+}
+
+float LabFresnel(float ior, float cosI)
+{
+    float f = (ior-1)/(ior+1);
+    return f*f+(1-f*f)*pow(1-saturate(cosI),5.0);
+}
+
+// One surface pass. Supply estimated thickness and capture colour on mobile.
+float3 LabFast(float3 background, float3 reflection, float3 A, float thickness,
+               float ior, float cosI)
+{
+    return lerp(background*LabTransmission(A,thickness),reflection,LabFresnel(ior,cosI));
+}
+
+// i points into vessel, n outward. Project returned local displacement via
+// the material's view transform before sampling scene colour.
+float3 LabSnellOffset(float3 i, float3 n, float ior, float lengthM)
+{
+    return (refract(i,n,1.0/ior)-i)*lengthM;
+}
+
+// Flat interface splits the path exactly. Meniscus is a local height correction.
+// Use a second draw for the interface normal if the surface is visible edge-on.
+float3 LabLayers(float3 p, float3 d, float pathM, float h, float radius,
+                 float fraction, float rise, float3 aqueous, float3 organic)
+{
+    if (fraction <= 0) return LabTransmission(aqueous,pathM);
+    if (fraction >= 1) return LabTransmission(organic,pathM);
+    float z = h*(1-fraction)+rise*exp((length(p.xy)-radius)/0.002);
+    float water = p.z < z ? pathM : 0;
+    if (abs(d.z)>1e-7)
+    {
+        float cut = clamp((z-p.z)/d.z,0,pathM);
+        water = d.z > 0 ? cut : pathM-cut;
+    }
+    return LabTransmission(aqueous,water)*LabTransmission(organic,pathM-water);
+}
+
+// Henyey-Greenstein approximation for forward Mie scattering.
+float3 LabTyndall(float3 transmitted, float3 tint, float3 lightRGB,
+                  float turbidity, float pathM, float cosTheta, float g)
+{
+    float phase = (1-g*g)/(12.5663706*pow(max(1e-5,1+g*g-2*g*cosTheta),1.5));
+    return lerp(tint*lightRGB*phase,transmitted,exp(-turbidity*pathM));
+}
+
+float3 LabSilverWall(float3 liquid, float3 reflected, float wallMask, float coverage)
+{
+    return lerp(liquid, reflected*float3(0.972,0.96,0.915),saturate(wallMask*coverage));
+}
+#endif

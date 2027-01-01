@@ -1,0 +1,1478 @@
+{
+  "build": "Shipping",
+  "mode": "matrix",
+  "seconds": 46.26,
+  "exit": 0,
+  "edition": "Demo",
+  "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Demo_Win64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe",
+  "size": [
+    1280,
+    720
+  ],
+  "rhi": "D3D11",
+  "tier": 0,
+  "scale": 60.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 47,
+  "contracts": 12,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/en/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/vi/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/zh-Hans/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ja/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ko/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/de/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/fr/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/es/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pt-BR/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/ru/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/pl/DemoEnd.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Loading.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/HomeHub.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/ModeSelect_4Cards.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/DailyCheckin.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/ShopGrid_Gold.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Shop_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Shop_Detail.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Shop_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Settings_GoldFrame.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Settings_Access.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/SpecialLab.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/SpecialLab_Minerals.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/SpecialLab_Tray.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Career.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Endless.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Sandbox_HUD.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/UV_Vis.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/Titration.png",
+    "VisualReview/Phase5C_Demo_matrix_dx11_1280x720/tr/DemoEnd.png"
+  ],
+  "layout": [
+    {
+      "lang": "en",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "en",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "zh-Hans",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "ja",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "ko",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "de",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": [
+        "328x49/324x162 Identifiez les ions inconnus avec un budget limit\u00e9."
+      ]
+    },
+    {
+      "lang": "fr",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "fr",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "es",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "pt-BR",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "ru",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "pl",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "HomeHub",
+      "labels": 17,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Shop_Minerals",
+      "labels": 45,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Shop_Detail",
+      "labels": 58,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "SpecialLab_Minerals",
+      "labels": 26,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Endless",
+      "labels": 23,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    },
+    {
+      "lang": "tr",
+      "page": "DemoEnd",
+      "labels": 7,
+      "warnings": []
+    }
+  ],
+  "binary_sha256": "618856eb136aaf6315c04b61ad445b034b835dd64388844cf9070810f4b8d798"
+}

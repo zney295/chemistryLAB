@@ -1,0 +1,173 @@
+{
+  "Development": {
+    "build": "Development",
+    "mode": "benchmark",
+    "seconds": 53.89,
+    "exit": 0,
+    "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+    "size": [
+      1920,
+      1080
+    ],
+    "rhi": "D3D12",
+    "tier": 2,
+    "scale": 85.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 91,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase4B_DevelopmentBenchmark/01_Lab_Overview.png",
+      "VisualReview/Phase4B_DevelopmentBenchmark/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase4B_DevelopmentBenchmark/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase4B_DevelopmentBenchmark/04_FPS_Hands_View.png",
+      "VisualReview/Phase4B_DevelopmentBenchmark/05_HUD_And_Menu.png"
+    ],
+    "gpu_before_launch": {
+      "busy_percent": 26,
+      "vram_mib": 1190,
+      "temperature_c": 56
+    },
+    "gpu_after_exit": {
+      "busy_percent": 5,
+      "vram_mib": 1194,
+      "temperature_c": 64
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 106.01,
+        "p95_ms": 10.66,
+        "max_ms": 12.0
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 94.54,
+        "p95_ms": 11.93,
+        "max_ms": 12.92
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 95.7,
+        "p95_ms": 11.87,
+        "max_ms": 13.19
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 91.72,
+        "p95_ms": 12.08,
+        "max_ms": 14.04
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 92.47,
+        "p95_ms": 11.98,
+        "max_ms": 13.18
+      }
+    ],
+    "all_poses_at_target": true,
+    "pass_count": 5,
+    "mean": 96.09,
+    "minimum": 91.72
+  },
+  "Shipping": {
+    "build": "Shipping",
+    "mode": "benchmark",
+    "seconds": 26.33,
+    "exit": 0,
+    "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Windows-x64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe",
+    "size": [
+      1920,
+      1080
+    ],
+    "rhi": "D3D12",
+    "tier": 2,
+    "scale": 85.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 91,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase4B_ShippingBenchmark/01_Lab_Overview.png",
+      "VisualReview/Phase4B_ShippingBenchmark/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase4B_ShippingBenchmark/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase4B_ShippingBenchmark/04_FPS_Hands_View.png",
+      "VisualReview/Phase4B_ShippingBenchmark/05_HUD_And_Menu.png"
+    ],
+    "binary_sha256": "8325cf9e88f1bd4e3a8e8a9f7dc10b014bcd0f494daceb84c38b6b0487910227",
+    "gpu_before_launch": {
+      "busy_percent": 42,
+      "vram_mib": 1201,
+      "temperature_c": 50
+    },
+    "gpu_after_exit": {
+      "busy_percent": 6,
+      "vram_mib": 1208,
+      "temperature_c": 62
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 118.69,
+        "p95_ms": 9.51,
+        "max_ms": 11.82
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 108.0,
+        "p95_ms": 10.49,
+        "max_ms": 12.63
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 108.91,
+        "p95_ms": 10.34,
+        "max_ms": 12.08
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 105.76,
+        "p95_ms": 10.84,
+        "max_ms": 12.55
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 100.61,
+        "p95_ms": 11.04,
+        "max_ms": 12.5
+      }
+    ],
+    "all_poses_at_target": true,
+    "pass_count": 5,
+    "mean": 108.39,
+    "minimum": 100.61
+  }
+}

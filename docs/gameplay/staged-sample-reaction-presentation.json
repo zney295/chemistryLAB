@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.2",
+  "schemaVersion": "2.3",
   "feature": "staged-sample-reaction-presentation",
   "stations": [
     "workbench",
@@ -41,11 +41,14 @@
     "reducedMotionMovesCamera": false,
     "restoresOriginalCameraTransform": true,
     "closeViewOffsetFromTargetMetres": [
-      0.24,
-      0.21,
-      0.4
+      0.123,
+      0.123,
+      0.232
     ],
-    "targetHeightAboveVesselRootMetres": 0.09,
+    "targetHeightAboveVesselRootMetres": 0.050,
+    "additionalHeightPerMetreOfLiquidSurface": 0.60,
+    "framePourBeforeBoard": true,
+    "skipAvailableDuringPour": true,
     "pauseFreezesCameraEasing": true,
     "midViewReducedMotionRestoresCamera": true
   },
@@ -76,6 +79,9 @@
     "pauseUsesScaledTime": true,
     "fireOrExplosionAuthorizedByCurrentOutcomes": false,
     "initialSwirlSeconds": 1.53,
+    "dispenserFeedSeconds": 0.46,
+    "pourContactUsesTravelTime": true,
+    "reducedMotionSkipsTransferAndTap": true,
     "reactionVisualProfile": true,
     "solidCoatingUsesProductOptics": true,
     "glassCondensationAboveMeniscus": true

@@ -1,0 +1,52 @@
+[
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx12_2560x1080_ja_bench\\17_Analytical_Scale.png",
+    "size": [
+      2560,
+      1080
+    ],
+    "bytes": 3528926,
+    "mean": 89.83,
+    "std": 49.29
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx12_2560x1080_ja_bench\\18_Magnetic_Hotplate.png",
+    "size": [
+      2560,
+      1080
+    ],
+    "bytes": 3483253,
+    "mean": 74.52,
+    "std": 47.62
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx12_2560x1080_ja_bench\\19_Test_Tube_Rack.png",
+    "size": [
+      2560,
+      1080
+    ],
+    "bytes": 3624241,
+    "mean": 96.79,
+    "std": 56.67
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx12_2560x1080_ja_bench\\20_Equipment_Shop.png",
+    "size": [
+      2560,
+      1080
+    ],
+    "bytes": 2953847,
+    "mean": 104.4,
+    "std": 50.88
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx12_2560x1080_ja_bench\\21_Weighing_Boat_In_Hand.png",
+    "size": [
+      2560,
+      1080
+    ],
+    "bytes": 3552097,
+    "mean": 137.86,
+    "std": 61.97
+  }
+]

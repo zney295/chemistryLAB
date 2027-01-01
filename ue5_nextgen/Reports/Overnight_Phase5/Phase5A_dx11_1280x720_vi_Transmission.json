@@ -1,0 +1,137 @@
+{
+  "build": "Development",
+  "mode": "shell",
+  "seconds": 30.62,
+  "exit": 0,
+  "edition": "Dev",
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1280,
+    720
+  ],
+  "rhi": "D3D11",
+  "tier": 0,
+  "scale": 60.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 102,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Loading.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/HomeHub.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/ModeSelect_4Cards.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/DailyCheckin.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/ShopGrid_Gold.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Shop_Minerals.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Shop_Detail.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Shop_Access.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Settings_GoldFrame.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Settings_Access.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/SpecialLab.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/SpecialLab_Minerals.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/SpecialLab_Tray.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Career.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Endless.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Sandbox_HUD.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/UV_Vis.png",
+    "VisualReview/Phase5A_dx11_1280x720_vi_Transmission/Titration.png"
+  ],
+  "layout": [
+    {
+      "lang": "vi",
+      "page": "Loading",
+      "labels": 2,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "HomeHub",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "ModeSelect_4Cards",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "DailyCheckin",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "ShopGrid_Gold",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Shop_Minerals",
+      "labels": 48,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Shop_Detail",
+      "labels": 61,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Shop_Access",
+      "labels": 29,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Settings_GoldFrame",
+      "labels": 22,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Settings_Access",
+      "labels": 16,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "SpecialLab",
+      "labels": 7,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "SpecialLab_Minerals",
+      "labels": 36,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Career",
+      "labels": 63,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Endless",
+      "labels": 27,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "UV_Vis",
+      "labels": 19,
+      "warnings": []
+    },
+    {
+      "lang": "vi",
+      "page": "Titration",
+      "labels": 18,
+      "warnings": []
+    }
+  ]
+}

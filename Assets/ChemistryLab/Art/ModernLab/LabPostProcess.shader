@@ -27,6 +27,7 @@ Shader "ChemistryLab/PostProcess"
     float4 _AoTex_TexelSize;
     sampler2D _CameraDepthNormalsTexture;
 
+    float2 _ViewScale;
     float _Exposure;
     float _BloomThreshold;
     float _BloomSoftKnee;
@@ -85,9 +86,10 @@ Shader "ChemistryLab/PostProcess"
         float ca = cos(angle), sa = sin(angle);
         float2x2 rot = float2x2(ca, -sa, sa, ca);
 
-        // Screen radius scaled inversely with depth, clamped to avoid wide-angle haloing
-        float pixelRadius = clamp((_AoRadius / max(centerDepth, 0.35)) * 115.0, 2.5, 22.0);
-        float2 texel = _MainTex_TexelSize.xy * pixelRadius;
+        // Project a world-space radius, limiting the footprint on nearby hands/glass.
+        float2 viewRay = (i.uv - .5) * _ViewScale;
+        float radius = min(_AoRadius, centerDepth * _ViewScale.y * .052);
+        float2 texel = radius / (centerDepth * _ViewScale);
 
         static const float2 KERNEL[12] = {
             float2( 0.24,  0.14), float2(-0.18,  0.29), float2(-0.34, -0.11), float2( 0.12, -0.37),
@@ -96,8 +98,7 @@ Shader "ChemistryLab/PostProcess"
         };
 
         float occ = 0.0;
-        float bias = 0.025 + centerDepth * 0.008;
-        float range = _AoRadius * 1.45;
+        float bias = .0009 + centerDepth * .00065;
 
         [unroll]
         for (int k = 0; k < 12; k++)
@@ -108,17 +109,17 @@ Shader "ChemistryLab/PostProcess"
             float3 sampleNormal;
             SampleDepthNormal(suv, sampleDepth, sampleNormal);
 
-            float delta = centerDepth - sampleDepth;
-            if (delta > bias && delta < range)
-            {
-                float falloff = 1.0 - saturate(delta / range);
-                // Ignore coplanar / smoothly curved surfaces facing the same direction
-                float normalContrast = saturate(1.0 - dot(centerNormal, sampleNormal) * 0.55);
-                occ += falloff * falloff * (0.45 + 0.55 * normalContrast);
-            }
+            // Only neighbours above the local tangent plane can occlude it.
+            // Unity view space looks along -Z. Reject coplanar slopes and distant silhouettes.
+            float dz = centerDepth - sampleDepth;
+            float3 delta = float3((suv - i.uv) * _ViewScale * sampleDepth - viewRay * dz, dz);
+            float d2 = max(dot(delta, delta), 1e-7);
+            float horizon = saturate((dot(centerNormal, delta) - bias) * rsqrt(d2) - .045);
+            float falloff = saturate(1.0 - d2 / (radius * radius));
+            occ += horizon * falloff;
         }
 
-        float ao = 1.0 - saturate((occ / 12.0) * 2.15 * _AoStrength);
+        float ao = 1.0 - min(.56, occ * (_AoStrength * 2.8 / 12.0));
         // Smooth distance fade so far room walls stay clean
         ao = lerp(ao, 1.0, smoothstep(14.0, 24.0, centerDepth));
         return fixed4(ao, ao, ao, 1.0);
@@ -147,8 +148,8 @@ Shader "ChemistryLab/PostProcess"
                 float sd;
                 float3 sn;
                 SampleDepthNormal(suv, sd, sn);
-                float depthWeight = exp(-abs(centerDepth - sd) * 6.0);
-                float w = WEIGHTS[k - 1] * depthWeight;
+                float depthWeight = exp(-abs(centerDepth - sd) * (20.0 / max(centerDepth, .5)));
+                float w = WEIGHTS[k - 1] * depthWeight * saturate(dot(centerNormal, sn));
                 sum += tex2D(_MainTex, suv).r * w;
                 wSum += w;
             }
@@ -215,14 +216,24 @@ Shader "ChemistryLab/PostProcess"
         float3 col = src.rgb;
 
         // Apply contact AO selectively so bright emissives/speculars are preserved
-        float ao = tex2D(_AoTex, i.uv).r;
-        float lum = dot(col, float3(0.2126, 0.7152, 0.0722));
-        float aoMask = lerp(ao, 1.0, smoothstep(0.65, 1.35, lum));
-        col *= aoMask;
+        if (_AoStrength > 0.001)
+        {
+            float2 depthUV = i.uv;
+            #if UNITY_UV_STARTS_AT_TOP
+                if (_MainTex_TexelSize.y < 0) depthUV.y = 1.0 - depthUV.y;
+            #endif
+            float ao = tex2D(_AoTex, depthUV).r;
+            float lum = dot(col, float3(0.2126, 0.7152, 0.0722));
+            float aoMask = lerp(ao, 1.0, smoothstep(0.65, 1.35, lum));
+            col *= aoMask;
+        }
 
         // Add soft multi-mip HDR bloom
-        float3 bloom = tex2D(_BloomTex, i.uv).rgb;
-        col += bloom * _BloomIntensity;
+        if (_BloomIntensity > 0.001)
+        {
+            float3 bloom = tex2D(_BloomTex, i.uv).rgb;
+            col += bloom * _BloomIntensity;
+        }
 
         // Exposure & subtle architectural daylight warmth/cool split-tone balance
         col *= _Exposure;

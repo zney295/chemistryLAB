@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Chemistry Lab 3D · Đối chiếu giao diện</title>
+<style>
+:root{--cream:#d4d4ce;--paper:#eae9e1;--ink:#222429;--muted:#484951;--rule:#aaaab0;--accent:#613F65;--hover:#c8c8c5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:16px/1.5 system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+main{max-width:1760px;margin:auto;padding:20px 3.5vw}
+h1{font-size:clamp(24px,3vw,36px);margin:.16em 0;line-height:1.3;letter-spacing:-.025em}
+small,a{color:var(--accent)}small{font-size:12px;font-weight:650;letter-spacing:.15em}
+header,footer,.sections{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{justify-content:space-between}
+button,select{font:inherit;cursor:pointer;border:1px solid var(--rule);background:var(--paper);border-radius:7px;color:inherit;padding:8px 14px;max-width:100%}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sections{margin:12px 0 18px;gap:24px;border-bottom:1px solid var(--rule)}
+.sections button{background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 0}
+.sections button:hover{color:var(--ink)}
+.sections button[aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:start}
+nav{display:grid;align-content:start;gap:5px;max-height:max(396px,100vh - 235px);overflow:auto;scrollbar-color:var(--rule) transparent;padding:5px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border:1px solid transparent;line-height:1.3;font-size:15px;padding:11px}
+nav button:before{content:attr(data-no);font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=false]:hover{background:var(--hover)}
+.preview{min-width:0;max-width:100%;width:calc(max(348px,100vh - 310px) * var(--aspect,1.77777));margin:auto}
+figure{position:relative;margin:0;background:var(--paper);overflow:hidden;border-radius:12px;aspect-ratio:var(--aspect,1.77777);box-shadow:0 0 0 1px var(--rule),0 5px 22px #49341109}
+figure:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+img{display:block;width:100%}#prior{position:absolute;inset:0}img[hidden],[hidden]{display:none}
+#divider{position:absolute;inset:0 auto 0 50%;width:3px;background:var(--accent);box-shadow:0 0 0 1px #eae9e1ab;pointer-events:none}
+figure.split:before,figure.split:after{position:absolute;bottom:8px;padding:3px 11px;background:#222429ed;border-radius:5px;z-index:1;pointer-events:none;font-size:13px;color:var(--paper)}
+figure.split:before{content:"Mới";left:8px}figure.split:after{content:"Cũ";right:8px}
+#note{color:var(--muted);min-height:24px;margin:12px 0 8px}
+#compare:not([hidden]){display:flex;align-items:center;gap:14px}
+#compare button[aria-pressed=false]:hover{background:var(--hover)}
+input{flex:1;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+footer{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px;gap:16px;color:var(--muted);font-size:14px}
+a{text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:920px){
+ .stage{display:block}
+ nav{display:flex;gap:4px;overflow:auto;flex-wrap:nowrap;scroll-snap-type:x proximity;margin-bottom:12px}
+ nav button{flex:none;scroll-snap-align:start;background:var(--paper);padding:9px 12px}
+ nav button:before{display:none}.preview{width:100%}.sections{gap:14px;margin-bottom:8px}
+}
+@media(max-width:640px){
+ body{font-size:14px}main{padding:16px}header{margin-top:6px}
+ .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+ .sections button{min-height:42px}nav button{font-size:14px}
+ header select{width:100%;min-width:0}footer{gap:10px 14px}
+}
+</style><main><small>CHEMISTRY LAB 3D &nbsp; / &nbsp; UE 5.9</small>
+<header><h1 id="heading">Đối chiếu giao diện</h1><select id="screen" aria-label="Cấu hình ảnh">
+<option value="">1080p · DX12 · Tiếng Việt</option>
+<optgroup label="16:9 · 1280 × 720">
+<option value="dx11_1280x720_en/">16:9 · DX11 · English</option>
+<option value="dx11_1280x720_vi/">16:9 · DX11 · Tiếng Việt</option>
+<option value="dx11_1280x720_zh-Hans/">16:9 · DX11 · 简体中文</option>
+<option value="dx11_1280x720_ja/">16:9 · DX11 · 日本語</option>
+<option value="dx11_1280x720_ko/">16:9 · DX11 · 한국어</option>
+<option value="dx11_1280x720_de/">16:9 · DX11 · Deutsch</option>
+<option value="dx11_1280x720_fr/">16:9 · DX11 · Français</option>
+<option value="dx11_1280x720_es/">16:9 · DX11 · Español</option>
+<option value="dx11_1280x720_pt-BR/">16:9 · DX11 · Português (Brasil)</option>
+<option value="dx11_1280x720_ru/">16:9 · DX11 · Русский</option>
+<option value="dx11_1280x720_pl/">16:9 · DX11 · Polski</option>
+<option value="dx11_1280x720_tr/">16:9 · DX11 · Türkçe</option>
+</optgroup>
+<optgroup label="16:10 · 1280 × 800">
+<option value="dx11_1280x800_en/">16:10 · DX11 · English</option>
+<option value="dx11_1280x800_vi/">16:10 · DX11 · Tiếng Việt</option>
+<option value="dx11_1280x800_zh-Hans/">16:10 · DX11 · 简体中文</option>
+<option value="dx11_1280x800_ja/">16:10 · DX11 · 日本語</option>
+<option value="dx11_1280x800_ko/">16:10 · DX11 · 한국어</option>
+<option value="dx11_1280x800_de/">16:10 · DX11 · Deutsch</option>
+<option value="dx11_1280x800_fr/">16:10 · DX11 · Français</option>
+<option value="dx11_1280x800_es/">16:10 · DX11 · Español</option>
+<option value="dx11_1280x800_pt-BR/">16:10 · DX11 · Português (Brasil)</option>
+<option value="dx11_1280x800_ru/">16:10 · DX11 · Русский</option>
+<option value="dx11_1280x800_pl/">16:10 · DX11 · Polski</option>
+<option value="dx11_1280x800_tr/">16:10 · DX11 · Türkçe</option>
+</optgroup>
+<optgroup label="21:9 · 2560 × 1080">
+<option value="dx11_2560x1080_en/">21:9 · DX11 · English</option>
+<option value="dx11_2560x1080_vi/">21:9 · DX11 · Tiếng Việt</option>
+<option value="dx11_2560x1080_zh-Hans/">21:9 · DX11 · 简体中文</option>
+<option value="dx12_2560x1080_ja/">21:9 · DX12 · 日本語</option>
+<option value="dx11_2560x1080_ko/">21:9 · DX11 · 한국어</option>
+<option value="dx11_2560x1080_de/">21:9 · DX11 · Deutsch</option>
+<option value="dx11_2560x1080_fr/">21:9 · DX11 · Français</option>
+<option value="dx11_2560x1080_es/">21:9 · DX11 · Español</option>
+<option value="dx11_2560x1080_pt-BR/">21:9 · DX11 · Português (Brasil)</option>
+<option value="dx11_2560x1080_ru/">21:9 · DX11 · Русский</option>
+<option value="dx11_2560x1080_pl/">21:9 · DX11 · Polski</option>
+<option value="dx11_2560x1080_tr/">21:9 · DX11 · Türkçe</option>
+</optgroup></select></header>
+<div class="sections" role="group" aria-label="Chọn nhóm"></div><div class="stage"><nav aria-label="Chọn ảnh"></nav><section class="preview"><figure><a id="full" target="_blank" rel="noopener" title="Mở ảnh gốc"><img id="current" alt="Ảnh trong game"></a><img id="prior" hidden alt="Phiên bản trước"><div id="divider" hidden></div></figure>
+<p id="note" aria-live="polite"></p><div id="compare" role="group" aria-label="So sánh hai phiên bản"><button id="old">Cũ</button><input aria-label="Kéo để so sánh với ảnh trước" id="ratio" type="range" min="0" max="100" value="100"><button id="new">Mới</button></div></section></div>
+<footer>Nguồn tham khảo
+<a href="https://interfaceingame.com/screenshots/?elements=start-screen">Mở đầu</a>
+<a href="https://interfaceingame.com/screenshots/?elements=lobby">Sảnh</a>
+<a href="https://interfaceingame.com/screenshots/?elements=store">Cửa hàng</a>
+<a href="https://interfaceingame.com/screenshots/?elements=tutorial">Hướng dẫn</a>
+<a href="https://carbondesignsystem.com/components/data-table/usage/">Bảng</a>
+<a href="https://www.carbondesignsystem.com/building-blocks/core/components/tabs/guidelines">Tab</a>
+<a href="https://lucide.dev/icons/">Icon Lucide</a></footer></main>
+<script>
+const shots=[
+['43_Title','Mở đầu','Bắt đầu để vào sảnh. Có thể mở cài đặt ngay từ đây.'],
+['07_Lobby','Sảnh','Từ sảnh, chọn bài hướng dẫn, thử nghiệm tự do hoặc vào Sự nghiệp.'],
+['06_Menu_Open','Đồ họa','Chọn cấu hình bên phải. Chuyển giữa đồ họa, âm thanh và phím ở cạnh trái.'],
+['45_Controls','Phím','Mỗi hàng hiển thị một thao tác và phím đã gán.'],
+['46_Audio','Âm thanh','Âm lượng và ngôn ngữ dùng chung một trang cài đặt.'],
+['44_Tutorial','Hướng dẫn','Trong phòng, nhấn H khi ngắm dụng cụ để mở bài liên quan. Chọn một trong 20 bài ở cột trái hoặc thực hành H₂O ở chế độ tự do.'],
+['47_Practice','Thực hành','Nhắm vào chai H₂O để cầm. Dùng chuột phải để nhìn gần hơn.'],
+['18_Magnetic_Hotplate','Tương tác','Phím tác vụ chính nằm cạnh tâm ngắm. Các thao tác phụ nằm gần đáy màn hình.'],
+['10_Shop','Hóa chất','Mỗi thẻ ghi tên, công thức, lượng mỗi gói và giá. Chọn thẻ để xem tồn kho và mua.'],
+['71_Product_Closeup','Kính hiển vi','Chọn thẻ kính hiển vi để mở ảnh lớn. Ở chế độ tự do bạn xem trước giá và công dụng.'],
+['72_Reagent_Closeup','Amoniac','Phím trái và phải đổi sản phẩm. Nút mua riêng nằm dưới mô tả và số lượng trong kho.'],
+['73_PPE_Closeup','Mặt nạ lọc khí','Nếu thiếu tín dụng mua đồ bảo hộ, game sẽ báo khoản nợ trước khi mua. Nhấn Esc để về lưới.'],
+['20_Equipment_Shop','Thiết bị','Chọn thiết bị để xem công dụng. Dùng PgUp hoặc PgDn để đổi nhóm.'],
+['79_Equipment_Last','Cối và chày','Cuộn đến hàng cuối hoặc nhấn End. Sau khi xem chi tiết, Esc trở về đúng thẻ.'],
+['48_Protection','Bảo hộ','Dấu kiểm cho biết món đã mua. Hình khiên đánh dấu món đang trang bị. Cột trái đếm số món đang dùng.'],
+['11_Career','Sự nghiệp','Chọn một nhiệm vụ để xem yêu cầu và nhận việc.'],
+['49_Branches','Nhánh nghề','Chọn Giám định hoặc Tổng hợp để xem danh sách nhiệm vụ.'],
+['50_Active_Task','Nộp mẫu','Điền câu trả lời cạnh nút chấm điểm. Nhiệm vụ đang làm nằm trên cùng.'],
+['08_Journal','Sổ tay','Các phương trình đã khám phá, mới nhất ở trên.'],
+['09_Achievements','Thành tựu','Dấu kiểm và thanh tiến độ cho biết những mốc đã đạt.'],
+['60_Lesson_05','Tủ hút','Trong trò chơi, thông gió chỉ tác động đến các bình trong tủ hút.'],
+['61_Lesson_06','Cân','Trừ bì rồi nạp mẫu vào khay.'],
+['62_Lesson_07','Bếp khuấy','Điều khiển riêng quá trình gia nhiệt và khuấy.'],
+['63_Lesson_08','Chuyển mẫu','Chọn nguồn và bình nhận.'],
+['64_Lesson_09','Lọc','Đối chiếu phễu, giá lọc và kính hiển vi.'],
+['65_Lesson_10','Nghiền','Lấy mẫu bằng thìa và dùng cối.'],
+['66_Lesson_11','Thu nước','Điều chỉnh lượng nước mục tiêu ở bộ sinh hàn.'],
+['67_Lesson_12','Burette','Nhấp để cấp một giọt hoặc giữ để cấp liên tục.'],
+['68_Lesson_13','Ngăn kéo','Lấy và cất một món vừa khay.'],
+['69_Lesson_14','Máy tính','Xem kết quả đo ở bàn phân tích.'],
+['70_Lesson_15','Sự nghiệp','Kiểm tra đồ bảo hộ trước khi thao tác.'],
+['74_Lesson_16','Ống nghiệm','Ngắm từng ống để kiểm tra mẫu. Dùng chổi khi cần xóa một mẫu riêng.'],
+['75_Lesson_17','Đầu dò pH','Đọc giá trị trên bình đang ngắm và so sánh màu chất chỉ thị.'],
+['76_Lesson_18','Đo màu','So sánh ba kênh màu và xem lại kết quả trên máy tính.'],
+['77_Lesson_19','Đo nhiệt độ','Phân biệt nhiệt kế và đũa khuấy qua hình dáng.'],
+['78_Lesson_20','Thử lửa','Phân biệt thao tác của kẹp và đèn Bunsen trong game.'],
+['57_Lesson_02','Cầm dụng cụ','Đặt chai lên bề mặt phẳng, đủ chỗ cho đáy.'],
+['58_Lesson_03','Rót','Điều chỉnh lưu lượng bằng con lăn.'],
+['59_Lesson_04','Thành phần','Xem chỉ thị và các chất trong bình.'],
+['51_Find_Water','Tìm chai','Tìm nhãn H₂O gần chai ở bàn giữa phòng.'],
+['52_Uncap','Mở nắp','Nhấn phím mở nắp sau khi cầm chai.'],
+['53_Pour','Rót','Đặt tâm ngắm lên bình rồi giữ nút rót.'],
+['54_Composition','Xem thành phần','Trò chơi ghi nhận lượng nước tăng trong bình. Dùng phím xem thành phần trên chính bình đó.'],
+['55_Place','Đặt xuống','Nhìn vào mặt bàn còn trống và đặt chai xuống.'],
+['56_Completed','Hoàn thành','Kết thúc bài thực hành, tiếp tục tự do khám phá.'],
+['02_Bench_Glassware_Labels','Chai và hũ','Đối chiếu nhãn, bóng tiếp xúc và vị trí đáy.'],
+['03_Reaction_Color_Plume_Flame','Khí và lửa','Quan sát điểm tiếp xúc với miệng bình và đầu đèn. Ảnh cũ ở đây đã dùng bản đồ mở rộng, trước khi sửa vật liệu hiệu ứng.'],
+['19_Test_Tube_Rack','Giá ống','Từng ống có trạng thái độc lập.'],
+['17_Analytical_Scale','Cân','Nhìn thân cân để trừ bì hoặc nhìn khay để cầm.'],
+['01_Lab_Overview','Toàn cảnh','Sàn 17 × 12 m. Bàn chính 1,44 × 3,10 m và bàn bếp 1,08 × 2,50 m. Góc máy cũ và mới khác nhau.']];
+const el=id=>document.getElementById(id),nav=document.querySelector('nav'),range=el('ratio'),prior=el('prior'),screenChoice=el('screen');
+const groups={'Giao diện':['43','07','06','45','46','08','09'],'Bài học':['44','57','58','59','60','61','62','63','64','65','66','67','68','69','70','74','75','76','77','78'],'Thực hành':['51','47','52','53','54','55','56'],'Cửa hàng':['20','79','71','10','72','48','73'],'Sự nghiệp':['49','11','50'],'Phòng lab':['01','02','03','17','18','19']};
+let index=0;
+function show(i){
+ index=i;
+ const [file,title,description]=shots[i],folder=screenChoice.value, base='VisualReview/';
+ const path=base+folder+file+'.png';
+ document.querySelector('.preview').style.setProperty('--aspect',[1920/1080,1280/800,2560/1080][screenChoice.selectedIndex] ?? 1280/720);
+ el('heading').textContent=title;el('note').textContent=description;el('current').src=path;el('current').alt=title;el('full').href=path;
+ const id=file.slice(0,2);
+ const baseline=['06','07','10','11','20','43','44','48'].includes(id) ? 'BeforeSplit' : ['01','03'].includes(id) ? 'BeforeUI' :
+  ['06','07','09','10','11','18','20','43','44','45','46','48','53','71','79'].includes(id) ? 'BeforeCream' : '';
+ const before=!folder && !!baseline;
+ el('compare').hidden=prior.hidden=!before;
+ if(before) prior.src=base+baseline+'/'+file+'.png';
+ else prior.removeAttribute('src');
+ range.value=100;clip();
+ const anchor='#'+file.slice(0,2);
+ if(location.hash!==anchor) history.replaceState(null,'',anchor);
+ Array.from(nav.children).forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.shot)===i));
+ const active=nav.querySelector('[aria-pressed=true]');
+ if(active){
+  const view=nav.getBoundingClientRect(),item=active.getBoundingClientRect();
+  if(item.right>view.right || item.left<view.left)nav.scrollLeft+=(item.left+item.right-view.left-view.right)/2;
+  if(item.bottom>view.bottom || item.top<view.top)nav.scrollTop+=(item.top+item.bottom-view.top-view.bottom)/2;
+ }
+}
+function clip(){
+ el('old').setAttribute('aria-pressed',range.value==='0');
+ el('new').setAttribute('aria-pressed',range.value==='100');
+ range.setAttribute('aria-valuetext','Ảnh mới '+range.value+'%');
+ prior.style.clipPath='inset(0 0 0 '+range.value+'%)';prior.style.pointerEvents='none';
+ el('divider').hidden=prior.hidden||range.value==='0'||range.value==='100';
+ el('divider').style.left=range.value+'%';
+ document.querySelector('figure').classList.toggle('split',!prior.hidden && range.value>15 && range.value<85);
+}
+const sections=document.querySelector('.sections');
+function group(key,selected){
+ nav.replaceChildren();nav.scrollTop=nav.scrollLeft=0;
+ Array.from(sections.children).forEach(b=>b.setAttribute('aria-pressed',b.textContent===key));
+ for(const id of groups[key]){
+  const i=shots.findIndex(([file])=>file.startsWith(id+'_')),btn=document.createElement('button');
+  btn.textContent=shots[i][1];btn.dataset.shot=i;btn.dataset.no=String(nav.children.length+1).padStart(2,"0");btn.onclick=()=>show(i);nav.append(btn);
+ }
+ show(selected ?? Number(nav.firstChild.dataset.shot));
+}
+for(const key in groups){const button=document.createElement('button');button.textContent=key;button.onclick=()=>group(key);sections.append(button)}
+nav.onkeydown=e=>{
+ const dir={ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1}[e.key];
+ if(!dir || e.target.tagName!=='BUTTON')return;
+ e.preventDefault();
+ const n=nav.children.length,next=nav.children[(Array.from(nav.children).indexOf(e.target)+dir+n)%n];
+ next.focus();next.click();
+};
+function openShot(){
+ const id=location.hash.slice(1);
+ const key=Object.keys(groups).find(k=>groups[k].includes(id));
+ if(key) group(key,shots.findIndex(([file])=>file.startsWith(id+'_')));
+ else group(Object.keys(groups)[0]);
+}
+range.oninput=clip;screenChoice.onchange=()=>show(index);
+el('old').onclick=()=>{range.value=0;clip()};
+el('new').onclick=()=>{range.value=100;clip()};
+window.addEventListener('hashchange',openShot);openShot();
+</script></html>

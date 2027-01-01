@@ -20,10 +20,18 @@ namespace ChemistryLab.Desktop
         {
             this.profile = profile;
             var valid = new LabContractOffer[3];
+            var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var offer in profile.Offers)
-                if (offer != null && offer.Tier >= 0 && offer.Tier < valid.Length && !string.IsNullOrEmpty(offer.Id)
-                    && !string.IsNullOrEmpty(offer.TemplateId) && Templates.Value.ContainsKey(offer.TemplateId))
-                    valid[offer.Tier] = offer;
+            {
+                if (offer == null || offer.Tier < 0 || offer.Tier >= valid.Length || valid[offer.Tier] != null
+                    || string.IsNullOrEmpty(offer.Id) || !offer.Id.StartsWith("offer-", StringComparison.Ordinal)
+                    || !long.TryParse(offer.Id.Substring(6), out var serial) || serial <= 0 || serial == long.MaxValue
+                    || string.IsNullOrEmpty(offer.TemplateId) || !Templates.Value.TryGetValue(offer.TemplateId, out var template)
+                    || template.FirstTier > offer.Tier || !ids.Add(offer.Id)) continue;
+                valid[offer.Tier] = offer;
+                profile.ContractSerial = Math.Max(profile.ContractSerial, serial);
+            }
+            if (!ids.Contains(profile.PinnedContract)) profile.PinnedContract = null;
             profile.Offers.Clear();
             for (var tier = 0; tier < valid.Length; tier++)
             {

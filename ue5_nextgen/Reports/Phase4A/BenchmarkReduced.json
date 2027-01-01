@@ -1,0 +1,69 @@
+{
+  "build": "Development -game",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "rhi": "DX12",
+  "tier": "High",
+  "scale": 85,
+  "size": [
+    1920,
+    1080
+  ],
+  "warmup_frames_per_pose": 120,
+  "target_fps": 60,
+  "metric": "Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
+  "all_poses_at_target": false,
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "fps": 66.88,
+      "p95_ms": 18.06,
+      "max_ms": 20.23,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkReduced/01_Lab_Overview.png",
+      "sha256": "863fb501f6687f5fd1f14eea51fea08f762c1013cef3d268c29b8fee8984682a"
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "fps": 59.98,
+      "p95_ms": 20.02,
+      "max_ms": 22.47,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkReduced/02_Bench_Glassware_Labels.png",
+      "sha256": "51d34a429ef7298a9590deff00e106d7d3d95c6345d2c4086cea0e2dc37012ae"
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "fps": 71.07,
+      "p95_ms": 19.09,
+      "max_ms": 21.62,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkReduced/03_Reaction_Color_Plume_Flame.png",
+      "sha256": "72f4c071ff55b916d99652efce4c431df6b690a2140b1d586d8a71d79d7ce92c"
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "fps": 68.2,
+      "p95_ms": 19.74,
+      "max_ms": 23.98,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkReduced/04_FPS_Hands_View.png",
+      "sha256": "05de19e02fe1d102ff7fede718fe2241e89e8d464c5de8b46c33ced3bedbb1e5"
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "fps": 59.18,
+      "p95_ms": 20.2,
+      "max_ms": 22.41,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkReduced/05_HUD_And_Menu.png",
+      "sha256": "36555093ec322374cd654254f3bd1f478891eab3a3ec384f049432cd5963b296"
+    }
+  ],
+  "prelaunch_gpu_percent": [
+    39,
+    40,
+    0,
+    0,
+    42
+  ]
+}

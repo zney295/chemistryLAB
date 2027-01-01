@@ -18,7 +18,7 @@ namespace ChemistryLab.Desktop
                 return new ChemicalHazardAssessment
                 {
                     Severity = HazardSeverity.None,
-                    Message = "Chưa có dữ liệu nguy hại."
+                    Message = LabLocalization.Text("Chưa có dữ liệu nguy hại.", "No hazard data available.")
                 };
             }
 
@@ -64,20 +64,25 @@ namespace ChemistryLab.Desktop
 
     public sealed class AirborneHazard
     {
+        private readonly string warningVi;
+        private readonly string warningEn;
+
         public AirborneHazard(
             string formula,
             string name,
             AirborneHazardKind kind,
             HazardSeverity severity,
             float respiratorEfficiency,
-            string warning)
+            string warning,
+            string warningEn = null)
         {
             Formula = formula;
             Name = name;
             Kind = kind;
             Severity = severity;
             RespiratorEfficiency = respiratorEfficiency;
-            Warning = warning;
+            warningVi = warning;
+            this.warningEn = string.IsNullOrEmpty(warningEn) ? warning : warningEn;
         }
 
         public string Formula { get; private set; }
@@ -85,7 +90,7 @@ namespace ChemistryLab.Desktop
         public AirborneHazardKind Kind { get; private set; }
         public HazardSeverity Severity { get; private set; }
         public float RespiratorEfficiency { get; private set; }
-        public string Warning { get; private set; }
+        public string Warning => LabLocalization.IsEnglish ? warningEn : warningVi;
 
         public bool IsHazardous
         {
@@ -130,63 +135,72 @@ namespace ChemistryLab.Desktop
                     new AirborneHazard(
                         "CO₂", "Cacbon đioxit", AirborneHazardKind.Asphyxiant,
                         HazardSeverity.Caution, .20f,
-                        "CO₂ có thể chiếm chỗ oxy trong không gian kín.")
+                        "CO₂ có thể chiếm chỗ oxy trong không gian kín.",
+                        "CO₂ can displace oxygen in enclosed spaces.")
                 },
                 {
                     "H2",
                     new AirborneHazard(
                         "H₂", "Hiđro", AirborneHazardKind.Flammable,
                         HazardSeverity.Dangerous, 0f,
-                        "H₂ tạo hỗn hợp dễ cháy nổ với không khí; mặt nạ không ngăn nguy cơ bắt lửa.")
+                        "H₂ tạo hỗn hợp dễ cháy nổ với không khí; mặt nạ không ngăn nguy cơ bắt lửa.",
+                        "H₂ forms explosive mixtures with air; a respirator does not stop ignition.")
                 },
                 {
                     "O2",
                     new AirborneHazard(
                         "O₂", "Oxi", AirborneHazardKind.Oxidising,
                         HazardSeverity.Caution, 0f,
-                        "O₂ làm tăng tốc độ cháy; tránh dầu mỡ, tia lửa và chất dễ cháy.")
+                        "O₂ làm tăng tốc độ cháy; tránh dầu mỡ, tia lửa và chất dễ cháy.",
+                        "O₂ accelerates combustion; keep away from oil, sparks and flammables.")
                 },
                 {
                     "NH3",
                     new AirborneHazard(
                         "NH₃", "Amoniac", AirborneHazardKind.CorrosiveToxic,
                         HazardSeverity.Dangerous, .82f,
-                        "NH₃ gây bỏng mắt, da và đường hô hấp; không kiểm tra bằng cách ngửi.")
+                        "NH₃ gây bỏng mắt, da và đường hô hấp; không kiểm tra bằng cách ngửi.",
+                        "NH₃ burns eyes, skin and airways; never identify it by smelling.")
                 },
                 {
                     "H2S",
                     new AirborneHazard(
                         "H₂S", "Hiđro sunfua", AirborneHazardKind.Toxic,
                         HazardSeverity.Critical, .88f,
-                        "H₂S cực độc và có thể làm mất khả năng nhận biết mùi rất nhanh.")
+                        "H₂S cực độc và có thể làm mất khả năng nhận biết mùi rất nhanh.",
+                        "H₂S is extremely toxic and quickly numbs the sense of smell.")
                 },
                 {
                     "CL2",
                     new AirborneHazard(
                         "Cl₂", "Clo", AirborneHazardKind.CorrosiveToxic,
                         HazardSeverity.Critical, .90f,
-                        "Cl₂ độc, ăn mòn và gây tổn thương phổi.")
+                        "Cl₂ độc, ăn mòn và gây tổn thương phổi.",
+                        "Cl₂ is toxic, corrosive and causes lung injury.")
                 },
                 {
                     "NO",
                     new AirborneHazard(
                         "NO", "Nitơ monoxit", AirborneHazardKind.Toxic,
                         HazardSeverity.Dangerous, .82f,
-                        "NO độc và nhanh chóng tạo NO₂ độc màu nâu khi tiếp xúc với không khí.")
+                        "NO độc và nhanh chóng tạo NO₂ độc màu nâu khi tiếp xúc với không khí.",
+                        "NO is toxic and rapidly forms brown toxic NO₂ in air.")
                 },
                 {
                     "NO2",
                     new AirborneHazard(
                         "NO₂", "Nitơ đioxit", AirborneHazardKind.CorrosiveToxic,
                         HazardSeverity.Critical, .86f,
-                        "NO₂ độc và có thể gây phù phổi muộn.")
+                        "NO₂ độc và có thể gây phù phổi muộn.",
+                        "NO₂ is toxic and can cause delayed pulmonary edema.")
                 },
                 {
                     "SO2",
                     new AirborneHazard(
                         "SO₂", "Lưu huỳnh đioxit", AirborneHazardKind.CorrosiveToxic,
                         HazardSeverity.Dangerous, .84f,
-                        "SO₂ kích ứng mạnh mắt và đường hô hấp.")
+                        "SO₂ kích ứng mạnh mắt và đường hô hấp.",
+                        "SO₂ strongly irritates the eyes and respiratory tract.")
                 }
             };
         }
@@ -240,8 +254,8 @@ namespace ChemistryLab.Desktop
             LastIncident = new SafetyIncident
             {
                 Severity = HazardSeverity.None,
-                Title = "Ca trực an toàn",
-                Message = "Chưa ghi nhận phơi nhiễm.",
+                Title = LabLocalization.Text("Ca trực an toàn", "Safe shift"),
+                Message = LabLocalization.Text("Chưa ghi nhận phơi nhiễm.", "No exposure recorded."),
                 Controlled = true
             };
         }
@@ -306,6 +320,35 @@ namespace ChemistryLab.Desktop
                 : LabLocalization.Text("Đã tháo bình cách ly khí.", "Gas trap disconnected.");
         }
 
+        public bool TryHealAtMedStation(out int cost, out float restoredHp)
+        {
+            cost = 0;
+            restoredHp = 0f;
+            if (Health >= 95f)
+            {
+                // Avoid charging a full 40 credits for tiny scratch deltas (e.g. 99 -> 100 HP).
+                if (Health >= 99.5f) return false;
+                cost = 0;
+            }
+            else if (Health < 50f)
+            {
+                cost = 0;
+            }
+            else
+            {
+                cost = 40;
+                if (!TrySpend(cost))
+                {
+                    cost = 0;
+                    return false;
+                }
+            }
+
+            restoredHp = 100f - Health;
+            Health = 100f;
+            return true;
+        }
+
         public bool ToggleFumeHoodFan()
         {
             FumeHoodFanOn = !FumeHoodFanOn;
@@ -319,8 +362,10 @@ namespace ChemistryLab.Desktop
                 LastIncident = new SafetyIncident
                 {
                     Severity = HazardSeverity.None,
-                    Title = "Không phát tán độc chất",
-                    Message = "Phản ứng không tạo nguy cơ khí đáng kể trong mô hình hiện tại.",
+                    Title = LabLocalization.Text("Không phát tán độc chất", "No toxic release"),
+                    Message = LabLocalization.Text(
+                        "Phản ứng không tạo nguy cơ khí đáng kể trong mô hình hiện tại.",
+                        "This reaction poses no significant airborne hazard in the current model."),
                     Controlled = true
                 };
                 return LastIncident;
@@ -401,7 +446,7 @@ namespace ChemistryLab.Desktop
             LastIncident = new SafetyIncident
             {
                 Severity = HazardSeverity.Critical,
-                Title = LabLocalization.Text("S? c? v? b?nh", "Vessel failure"),
+                Title = LabLocalization.Text("Sự cố vỡ bình", "Vessel failure"),
                 Message = LabCatastropheSystem.Lesson(trigger),
                 HealthLost = healthLost, CreditsLost = charged, Controlled = false, EmergencyEvacuation = evacuated
             };
@@ -467,9 +512,20 @@ namespace ChemistryLab.Desktop
         {
             if (LabLocalization.IsEnglish)
             {
-                if (controlled) return outcome.Hazard.Formula + " was contained by the gas isolation system.";
-                return "Check hood extraction, isolation and protective equipment. Health −"
-                    + healthLost.ToString("0.0") + ", credits −" + creditsLost + (emergency ? ". Emergency evacuation." : ".");
+                if (controlled)
+                {
+                    return outcome.Hazard.Formula + " was contained by the gas isolation system; residual dose "
+                        + (exposure * 100f).ToString("0.0") + "%.";
+                }
+                var enControlNote = station != LabStation.FumeHood
+                    ? "Reaction ran outside the fume hood."
+                    : fanOn
+                        ? "Hood extraction reduced release, but protection was insufficient (connect trap F7 / equip PPE F6)."
+                        : "Fume hood fan is OFF (press F to extract gas).";
+                return enControlNote + " " + outcome.Hazard.Warning
+                    + " Health −" + healthLost.ToString("0.0")
+                    + ", credits −" + creditsLost
+                    + (emergency ? ". Emergency evacuation." : ".");
             }
             if (controlled)
             {

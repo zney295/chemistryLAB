@@ -49,15 +49,15 @@ jobs:
           touch _site/.nojekyll
           cat > _site/index.html <<'HTML'
           <!doctype html>
-          <html lang="en">
+          <html lang="vi">
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <meta http-equiv="refresh" content="0; url=docs/chemistry/compound-matrix-2d.html">
-            <title>Chemistry Lab Docs</title>
+            <meta http-equiv="refresh" content="0; url=docs/">
+            <title>Chemistry Lab 3D</title>
           </head>
           <body>
-            <a href="docs/chemistry/compound-matrix-2d.html">Open Chemistry Lab anion × cation matrix</a>
+            <a href="docs/">Mở trang giới thiệu Chemistry Lab 3D</a>
           </body>
           </html>
           HTML

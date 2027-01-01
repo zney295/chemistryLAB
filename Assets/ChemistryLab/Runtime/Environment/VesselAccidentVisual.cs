@@ -8,10 +8,11 @@ namespace ChemistryLab.Desktop
     /// <summary>Preallocated debris at a single station. All playback follows scaled time.</summary>
     internal sealed class VesselAccidentVisual : IDisposable
     {
-        private const int ShardCount = 12;
+        private const int ShardCount = 15;
         private static readonly Color Dust = new Color(.34f, .31f, .28f);
         private readonly Transform intact;
-        private readonly Mesh piece, wave, footprint;
+        private readonly Mesh[] pieces = new Mesh[4];
+        private readonly Mesh wave, footprint;
         private readonly MeshRenderer charMark, shockwave;
         private readonly MeshRenderer[] shards = new MeshRenderer[ShardCount];
         private readonly Vector3[] endpoints = new Vector3[ShardCount];
@@ -29,10 +30,12 @@ namespace ChemistryLab.Desktop
                 ?? parent.Find("Reaction Flask Fallback");
             var root = new GameObject("Station accident effects").transform;
             root.SetParent(parent, false);
-            var template = Resources.Load<Material>("Art/ReactionSolid");
-            shardMaterial = new Material(template) { color = new Color(.72f, .86f, .88f) };
-            shardMaterial.SetFloat("_Metallic", .60f);
-            shardMaterial.SetFloat("_Glossiness", .86f);
+            shardMaterial = new Material(Resources.Load<Material>("Art/Glass"))
+            {
+                color = new Color(.67f, .84f, .86f, .23f), renderQueue = 3102
+            };
+            shardMaterial.SetFloat("_EdgeOpacity", .82f);
+            shardMaterial.SetFloat("_ReflectionBoost", 1.22f);
             var translucent = Resources.Load<Material>("Art/Precipitate");
             charMaterial = new Material(translucent) { color = new Color(.045f, .031f, .023f) };
             charMaterial.SetFloat("_SurfaceEffect", 1f);
@@ -40,7 +43,7 @@ namespace ChemistryLab.Desktop
             waveMaterial.color = new Color(.85f, .79f, .68f);
             waveMaterial.SetFloat("_Opacity", 0f);
             waveMaterial.SetFloat("_SurfaceEffect", 2f);
-            piece = MakeShard();
+            for (var i = 0; i < pieces.Length; i++) pieces[i] = MakeShard(i);
             wave = MakeFootprint("Pressure ripple annulus", .61f);
             footprint = MakeFootprint("Ash footprint", 0f);
             charMark = NewRenderer(root, "Scorch and dust mark", footprint, charMaterial);
@@ -50,10 +53,10 @@ namespace ChemistryLab.Desktop
             {
                 var angle = i * 2.3999632f;
                 var distance = .06f + .145f * (i % 5) / 4f;
-                endpoints[i] = new Vector3(Mathf.Cos(angle) * distance, -.005f, Mathf.Sin(angle) * distance);
-                shards[i] = NewRenderer(root, "Glass fragment", piece, shardMaterial);
-                var size = .012f + .007f * (i % 4);
-                shards[i].transform.localScale = new Vector3(size, size, size);
+                endpoints[i] = new Vector3(Mathf.Cos(angle) * distance, -.0076f, Mathf.Sin(angle) * distance);
+                shards[i] = NewRenderer(root, "Glass fragment", pieces[i % pieces.Length], shardMaterial);
+                var size = .009f + .026f * Mathf.Abs(Mathf.Sin(angle * .83f));
+                shards[i].transform.localScale = new Vector3(size, .016f, size*(.36f+.13f*(i%5)));
             }
             shockwave = NewRenderer(root, "Pressure ripple", wave, waveMaterial);
             var beacon = new GameObject("Station warning beacon");
@@ -108,7 +111,7 @@ namespace ChemistryLab.Desktop
             if (playback < 0f) return;
             playback += dt;
             float flight = Mathf.Clamp01(playback / .48f);
-            if (playback < .62f) ArrangeShards(flight, reduced);
+            if (playback - dt < .62f) ArrangeShards(flight, reduced);
             shockwave.enabled = !reduced && playback < .36f;
             if (shockwave.enabled)
             {
@@ -129,10 +132,12 @@ namespace ChemistryLab.Desktop
             {
                 var shard = shards[i];
                 shard.enabled = true;
-                var position = stationary ? endpoints[i] : Vector3.Lerp(Vector3.up * .072f, endpoints[i], t);
-                if (!stationary) position.y += 4f * t * (1f - t) * (.07f + .009f * i);
+                var landing = stationary ? 1f : Mathf.Clamp01(t*(1f+.09f*(i%5)));
+                var position = Vector3.Lerp(Vector3.up * .072f, endpoints[i], landing);
+                position.y += 4f * landing * (1f - landing) * (.055f + .008f * i);
                 shard.transform.localPosition = position;
-                shard.transform.localRotation = Quaternion.Euler(18f + t * (i % 3) * 58f, 19f * i + 67f * t, 22f * i);
+                shard.transform.localRotation = Quaternion.Euler((1f-landing)*(137f+12f*i),
+                    137.5f*i + 67f*landing, (1f-landing)*22f*i);
             }
         }
 
@@ -149,12 +154,33 @@ namespace ChemistryLab.Desktop
             return renderer;
         }
 
-        private static Mesh MakeShard()
+        private static Mesh MakeShard(int variant)
         {
-            var mesh = new Mesh { name = "Broken borosilicate shard", vertices = new[]
+            // A thin curved polygon with separate fractured edge normals.
+            var sides = 4 + variant;
+            var rim = new Vector3[sides];
+            for (var i = 0; i < sides; i++)
             {
-                new Vector3(-.57f,0f,-.28f), new Vector3(.48f,0f,-.33f), new Vector3(.14f,0f,.52f), new Vector3(0f,.105f,0f)
-            }, triangles = new[] { 0, 3, 1, 1, 3, 2, 2, 3, 0, 0, 1, 2 } };
+                var angle = (i + .15f*Mathf.Sin(i*7.3f+variant))*2f*Mathf.PI/sides;
+                var r = .44f + .11f*Mathf.Cos(i*2.6f+variant);
+                var x = r*Mathf.Cos(angle);
+                rim[i] = new Vector3(x, .17f*x*x, r*Mathf.Sin(angle));
+            }
+            var vertices = new Vector3[sides*12];
+            var indices = new int[vertices.Length];
+            var thickness = Vector3.up*.078f;
+            for (var i = 0; i < sides; i++)
+            {
+                var a = rim[i];
+                var b = rim[(i+1)%sides];
+                var k = i*12;
+                vertices[k] = Vector3.zero; vertices[k+1] = a; vertices[k+2] = b;
+                vertices[k+3] = thickness; vertices[k+4] = b+thickness; vertices[k+5] = a+thickness;
+                vertices[k+6] = a; vertices[k+7] = a+thickness; vertices[k+8] = b;
+                vertices[k+9] = b; vertices[k+10] = a+thickness; vertices[k+11] = b+thickness;
+            }
+            for (var i = 0; i < indices.Length; i++) indices[i] = i;
+            var mesh = new Mesh { name = "Broken borosilicate shard", vertices = vertices, triangles = indices };
             mesh.RecalculateNormals();
             return mesh;
         }
@@ -168,7 +194,7 @@ namespace ChemistryLab.Desktop
             {
                 var angle = i * 2f * Mathf.PI / segments;
                 var radial = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
-                vertices[i * 2] = radial * (.89f + .11f * Mathf.Sin(angle * 7f));
+                vertices[i * 2] = radial;
                 vertices[i * 2 + 1] = radial * innerRadius;
                 var next = (i + 1) % segments * 2;
                 var offset = i * 6;
@@ -183,7 +209,8 @@ namespace ChemistryLab.Desktop
         public void Dispose()
         {
             dust.Dispose();
-            Object.Destroy(piece); Object.Destroy(wave); Object.Destroy(footprint);
+            foreach (var piece in pieces) Object.Destroy(piece);
+            Object.Destroy(wave); Object.Destroy(footprint);
             Object.Destroy(shardMaterial); Object.Destroy(charMaterial); Object.Destroy(waveMaterial);
         }
     }

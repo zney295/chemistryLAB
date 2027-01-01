@@ -39,7 +39,11 @@ ehthumbs.db
 *.bak
 
 # Local development tools and generated captures
-.agents/
+/.codex/config.toml
+.codegraph/
+.agents/*
+!.agents/skills/
+!.agents/skills/**
 .ai_sync/
 .hallmark/
 .playwright-cli/

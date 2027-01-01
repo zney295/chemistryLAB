@@ -1,0 +1,69 @@
+{
+  "build": "Development -game",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "rhi": "DX12",
+  "tier": "High",
+  "scale": 85,
+  "size": [
+    1920,
+    1080
+  ],
+  "warmup_frames_per_pose": 120,
+  "target_fps": 60,
+  "metric": "Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
+  "all_poses_at_target": false,
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "fps": 61.2,
+      "p95_ms": 30.87,
+      "max_ms": 41.35,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkVariable/01_Lab_Overview.png",
+      "sha256": "ce8561c93754f313c27e1dfe3bba81b2016e4c3615951a376a1e6d83ef9a6135"
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "fps": 37.7,
+      "p95_ms": 38.73,
+      "max_ms": 44.82,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkVariable/02_Bench_Glassware_Labels.png",
+      "sha256": "a0f671a3135e40eaa7d222311f22d0677358811e98ea80557c5ef40630dca606"
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "fps": 46.87,
+      "p95_ms": 37.65,
+      "max_ms": 42.12,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkVariable/03_Reaction_Color_Plume_Flame.png",
+      "sha256": "34bce50cc7dd4eb9702aeea19bdee28ed3e1acac2e0503a8593e75cdd7332c6c"
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "fps": 34.83,
+      "p95_ms": 41.21,
+      "max_ms": 44.04,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkVariable/04_FPS_Hands_View.png",
+      "sha256": "73e11e64e03c7e416fe2d4e60b7288b8f0f35fabef83037cab7b2afdb8b56583"
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "fps": 56.69,
+      "p95_ms": 21.15,
+      "max_ms": 24.14,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkVariable/05_HUD_And_Menu.png",
+      "sha256": "52b80bc3f664137df9f8c0b7161b951bc74326bb53c2cdd8d2a66bd7ec5c40df"
+    }
+  ],
+  "prelaunch_gpu_percent": [
+    15,
+    15,
+    14,
+    14,
+    49
+  ]
+}

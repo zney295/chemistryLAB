@@ -1,0 +1,107 @@
+{
+  "M5": {
+    "build": "Succeeded",
+    "test": "-game -nullrhi -LabProgressTest",
+    "checks": [
+      "LAB_GRID_PASS",
+      "LAB_TASK_ROWS_PASS",
+      "LAB_SHOP_BUY_PASS",
+      "LAB_LESSON_PAGING_PASS",
+      "LAB_CONTEXT_PASS",
+      "LAB_TUTORIAL_PASS",
+      "LAB_BENCH_PASS",
+      "LAB_ASSAY_PASS",
+      "LAB_FILTER_PASS",
+      "LAB_DISTILL_PASS",
+      "LAB_POWDER_PASS",
+      "LAB_TERRACE_PASS",
+      "LAB_CABINETS_PASS",
+      "LAB_INSTRUMENTS_PASS",
+      "LAB_PROGRESS_PASS"
+    ]
+  },
+  "M6a": {
+    "build": "Succeeded",
+    "test": "-game -nullrhi -LabProgressTest",
+    "checks": [
+      "LAB_GRID_PASS",
+      "LAB_TASK_ROWS_PASS",
+      "LAB_SHOP_BUY_PASS",
+      "LAB_LESSON_PAGING_PASS",
+      "LAB_CONTEXT_PASS",
+      "LAB_TUTORIAL_PASS",
+      "LAB_BENCH_PASS",
+      "LAB_ASSAY_PASS",
+      "LAB_FILTER_PASS",
+      "LAB_DISTILL_PASS",
+      "LAB_POWDER_PASS",
+      "LAB_TERRACE_PASS",
+      "LAB_CABINETS_PASS",
+      "LAB_INSTRUMENTS_PASS",
+      "LAB_PROGRESS_PASS"
+    ]
+  },
+  "M6b": {
+    "build": "Succeeded",
+    "test": "-game -nullrhi -LabProgressTest",
+    "checks": [
+      "LAB_GRID_PASS",
+      "LAB_TASK_ROWS_PASS",
+      "LAB_SHOP_BUY_PASS",
+      "LAB_LESSON_PAGING_PASS",
+      "LAB_CONTEXT_PASS",
+      "LAB_TUTORIAL_PASS",
+      "LAB_BENCH_PASS",
+      "LAB_ASSAY_PASS",
+      "LAB_FILTER_PASS",
+      "LAB_DISTILL_PASS",
+      "LAB_POWDER_PASS",
+      "LAB_TERRACE_PASS",
+      "LAB_CABINETS_PASS",
+      "LAB_INSTRUMENTS_PASS",
+      "LAB_PROGRESS_PASS"
+    ]
+  },
+  "M6c": {
+    "build": "Succeeded",
+    "test": "-game -nullrhi -LabProgressTest",
+    "checks": [
+      "LAB_GRID_PASS",
+      "LAB_TASK_ROWS_PASS",
+      "LAB_SHOP_BUY_PASS",
+      "LAB_LESSON_PAGING_PASS",
+      "LAB_CONTEXT_PASS",
+      "LAB_TUTORIAL_PASS",
+      "LAB_BENCH_PASS",
+      "LAB_ASSAY_PASS",
+      "LAB_FILTER_PASS",
+      "LAB_DISTILL_PASS",
+      "LAB_POWDER_PASS",
+      "LAB_TERRACE_PASS",
+      "LAB_CABINETS_PASS",
+      "LAB_INSTRUMENTS_PASS",
+      "LAB_PROGRESS_PASS"
+    ]
+  },
+  "M6d": {
+    "build": "Succeeded",
+    "test": "-game -nullrhi -LabProgressTest",
+    "checks": [
+      "LAB_GRID_PASS",
+      "LAB_TASK_ROWS_PASS",
+      "LAB_SHOP_BUY_PASS",
+      "LAB_LESSON_PAGING_PASS",
+      "LAB_CONTEXT_PASS",
+      "LAB_TUTORIAL_PASS",
+      "LAB_BENCH_PASS",
+      "LAB_ASSAY_PASS",
+      "LAB_FILTER_PASS",
+      "LAB_DISTILL_PASS",
+      "LAB_POWDER_PASS",
+      "LAB_TERRACE_PASS",
+      "LAB_CABINETS_PASS",
+      "LAB_INSTRUMENTS_PASS",
+      "LAB_PROGRESS_PASS"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "api": "DX11",
+  "previews": [
+    [
+      152.37,
+      0.0,
+      927.0,
+      238.0,
+      110.25
+    ],
+    [
+      152.37,
+      65.0,
+      927.0,
+      238.0,
+      110.25
+    ],
+    [
+      152.37,
+      0.0,
+      927.0,
+      238.0,
+      180.25
+    ],
+    [
+      152.37,
+      65.0,
+      927.0,
+      238.0,
+      180.25
+    ]
+  ],
+  "captures": [
+    "01_Home",
+    "02_Video",
+    "03_VideoDim",
+    "04_Access",
+    "05_AccessScrolled",
+    "06_BeakerGrip",
+    "07_BeakerFall",
+    "08_Impact",
+    "09_Reset",
+    "10_BrushFall",
+    "11_BrushRest",
+    "12_GasStopper",
+    "13_Clear12",
+    "14_Amber27",
+    "15_Bulb",
+    "16_Pressed",
+    "17_Pendant",
+    "18_TransferPressed"
+  ],
+  "changed_pixels": {
+    "02_Video": 14964,
+    "04_Access": 3631
+  }
+}

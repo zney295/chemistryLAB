@@ -1,0 +1,20 @@
+﻿[
+    {
+        "tier":  "Potato",
+        "api":  "-dx11",
+        "pid":  79080,
+        "seconds":  17.17,
+        "responsive":  true,
+        "exit":  0,
+        "bootstrapExit":  0
+    },
+    {
+        "tier":  "Ultra",
+        "api":  "-dx12",
+        "pid":  88180,
+        "seconds":  17.06,
+        "responsive":  true,
+        "exit":  0,
+        "bootstrapExit":  0
+    }
+]

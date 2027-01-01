@@ -1,0 +1,42 @@
+{
+  "build": "Development",
+  "mode": "effects",
+  "seconds": 43.86,
+  "exit": 0,
+  "edition": "Dev",
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1280,
+    720
+  ],
+  "rhi": "D3D11",
+  "tier": 0,
+  "scale": 60.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 102,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Water_Clear.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Water_50mL.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_BeerLambert_Depth.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Permanganate.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Thiocyanate.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_TwoPhase_Extraction.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_SilverMirror.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_GlassOverlap_Sorting.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_SparkNa_WideDish.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_ColoredBottles_Caustics.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Cobalt.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Nickel.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Dichromate.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Potato_DX11.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Precipitate.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Overlap_Close.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Empty.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Focus.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Banner.png",
+    "VisualReview/Phase6_Optics_dx11_1280x720_vi/Optics_Night.png"
+  ],
+  "layout": []
+}

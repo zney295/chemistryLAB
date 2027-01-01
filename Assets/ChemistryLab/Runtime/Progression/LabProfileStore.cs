@@ -17,7 +17,7 @@ namespace ChemistryLab.Desktop
         public int IncidentCount;
         public float TotalExposure;
         public double BrokerageRemainder;
-        public int Upgrades, SpareVessels, BrokenStations, CampaignIndex;
+        public int Upgrades, BuiltModules, SpareVessels, BrokenStations, CampaignIndex;
         public long ContractSerial;
         public long ReceiptSerial;
         public int OrganicLabTokens;
@@ -35,7 +35,7 @@ namespace ChemistryLab.Desktop
         public List<LabTradeReceipt> Receipts = new List<LabTradeReceipt>();
     }
 
-    public enum LabTradeKind { Supply, Brokerage, SpareVessel, Respirator, Upgrade }
+    public enum LabTradeKind { Supply, Brokerage, SpareVessel, Respirator, Upgrade, BuildModule }
 
     [Serializable]
     public sealed class LabTradeReceipt
@@ -44,6 +44,7 @@ namespace ChemistryLab.Desktop
         public string Utc, Formula, BatchId;
         public LabTradeKind Kind;
         public LabUpgrade Upgrade;
+        public LabModuleId BuiltModule;
         public double Grams;
         public float PurityFraction;
         public int CreditChange, Balance;
@@ -64,6 +65,10 @@ namespace ChemistryLab.Desktop
                         foreach (var offer in LabEconomySystem.Upgrades)
                             if (offer.Upgrade == Upgrade) return offer.Name;
                         return LabLocalization.Text("Nâng cấp thiết bị", "Equipment upgrade");
+                    case LabTradeKind.BuildModule:
+                        foreach (var offer in LabEconomySystem.Modules)
+                            if (offer.Id == BuiltModule) return offer.Name;
+                        return LabLocalization.Text("Module phòng thí nghiệm", "Lab module");
                     default:
                         return Formula;
                 }
@@ -100,26 +105,58 @@ namespace ChemistryLab.Desktop
     public sealed class LabProfileStore
     {
         private readonly string path;
+        private bool loadedBackup;
         public LabProfile Data { get; }
         public bool SavePending { get; private set; }
 
         public LabProfileStore(string path = null)
         {
             this.path = path;
-            Data = Read(path) ?? Read(path == null ? null : path + ".bak") ?? new LabProfile();
+            var primary = Read(path);
+            var backup = primary == null && path != null ? Read(path + ".bak") : null;
+            loadedBackup = backup != null;
+            Data = primary ?? backup ?? new LabProfile();
             Data.Credits = Math.Max(0, Data.Credits);
             Data.OrganicLabTokens = Math.Max(0, Data.OrganicLabTokens);
+            var nowTicks = DateTime.UtcNow.Ticks;
+            if (Data.OrganicLabLastFreeUtcTicks < 0L || Data.OrganicLabLastFreeUtcTicks > nowTicks)
+                Data.OrganicLabLastFreeUtcTicks = 0L;
             Data.Experience = Math.Max(0L, Data.Experience);
-            Data.Health = Mathf.Clamp(Data.Health, 0f, 100f);
+            Data.Health = float.IsNaN(Data.Health) || float.IsInfinity(Data.Health)
+                ? 100f
+                : Mathf.Clamp(Data.Health, 0f, 100f);
+            Data.CampaignIndex = Math.Max(0, Data.CampaignIndex);
+            Data.SpareVessels = Math.Max(0, Math.Min(10, Data.SpareVessels));
+            Data.BrokenStations &= 0x3;
+            Data.ContractSerial = Math.Max(0L, Data.ContractSerial);
+            Data.ReceiptSerial = Math.Max(0L, Data.ReceiptSerial);
             if (!(Data.BrokerageRemainder >= 0d && Data.BrokerageRemainder < 1d)) Data.BrokerageRemainder = 0d;
+
             Data.Stock ??= new List<LabStockEntry>();
+            Data.Stock.RemoveAll(entry => entry == null || string.IsNullOrEmpty(entry.ChemicalId)
+                || entry.Grams < 0d || double.IsNaN(entry.Grams) || double.IsInfinity(entry.Grams));
+            var seenStock = new HashSet<string>(StringComparer.Ordinal);
+            for (var i = Data.Stock.Count - 1; i >= 0; i--)
+                if (!seenStock.Add(Data.Stock[i].ChemicalId)) Data.Stock.RemoveAt(i);
+
             Data.Batches ??= new List<SynthesizedBatch>();
+            Data.Batches.RemoveAll(batch => batch == null || string.IsNullOrEmpty(batch.BatchId));
+            var seenBatches = new HashSet<string>(StringComparer.Ordinal);
+            for (var i = Data.Batches.Count - 1; i >= 0; i--)
+                if (!seenBatches.Add(Data.Batches[i].BatchId)) Data.Batches.RemoveAt(i);
+
             Data.Discoveries ??= new List<SynthesizedBatch>();
+            Data.Discoveries.RemoveAll(entry => entry == null || string.IsNullOrEmpty(entry.ChemicalId));
             Data.Offers ??= new List<LabContractOffer>();
+            Data.Offers.RemoveAll(offer => offer == null || string.IsNullOrEmpty(offer.Id));
             Data.Observed ??= new List<string>();
+            Data.Observed.RemoveAll(string.IsNullOrEmpty);
             Data.ObservedReactions ??= new List<LabReactionRecord>();
+            Data.ObservedReactions.RemoveAll(record => record == null || string.IsNullOrEmpty(record.Id));
             Data.Grants ??= new List<string>();
+            Data.Grants.RemoveAll(string.IsNullOrEmpty);
             Data.Incidents ??= new List<LabIncidentRecord>();
+            Data.Incidents.RemoveAll(record => record == null);
             Data.Receipts ??= new List<LabTradeReceipt>();
             Data.Receipts.RemoveAll(receipt => receipt == null);
         }
@@ -137,8 +174,11 @@ namespace ChemistryLab.Desktop
                         writer.Write(JsonUtility.ToJson(Data, true));
                     file.Flush(true);
                 }
-                if (File.Exists(path)) File.Replace(temporary, path, path + ".bak");
+                // Boot saves immediately after recovery. Never rotate the corrupt
+                // primary over the only known good copy on that first write.
+                if (File.Exists(path)) File.Replace(temporary, path, loadedBackup ? null : path + ".bak");
                 else File.Move(temporary, path);
+                loadedBackup = false;
                 SavePending = false;
                 return true;
             }

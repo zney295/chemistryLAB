@@ -1,0 +1,18 @@
+{
+  "DX11": {
+    "rail_percent": 90.73,
+    "wordmark_letters": 9,
+    "first_sample_ms": 1979,
+    "first_nonblack_sample_ms": 2010,
+    "longest_sample_ms": 31,
+    "samples": 127
+  },
+  "DX12": {
+    "rail_percent": 90.84,
+    "wordmark_letters": 9,
+    "first_sample_ms": 2357,
+    "first_nonblack_sample_ms": 2402,
+    "longest_sample_ms": 45,
+    "samples": 127
+  }
+}

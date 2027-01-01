@@ -10,10 +10,19 @@ namespace ChemistryLab.Desktop
         public readonly Color StartColor, EndColor, BeforePourColor, SecondaryColor;
         public readonly Vector3 StartAbsorbance, Absorbance, BeforePourAbsorbance, SecondaryAbsorbance;
         public readonly float Turbidity, ResidualTurbidity, Viscosity, RefractiveHighlight;
+        public readonly float StartLayerFraction, EndLayerFraction;
+        internal readonly SolutionSample StartLayer, EndLayer;
+        public Color EndLayerColor => EndLayer.Color;
+        public Vector3 EndLayerAbsorbance => EndLayer.Absorbance;
 
         internal SolutionOpticalState(SolutionSample start, SolutionSample end,
-            SolutionSample beforePour, SolutionSample incoming, float turbidity)
+            SolutionSample beforePour, SolutionSample incoming, float turbidity,
+            SolutionSample startLayer, SolutionSample endLayer, float startFraction, float endFraction)
         {
+            StartLayer = startLayer;
+            EndLayer = endLayer;
+            StartLayerFraction = Mathf.Clamp01(startFraction);
+            EndLayerFraction = Mathf.Clamp01(endFraction);
             StartColor = start.Color;
             EndColor = end.Color;
             BeforePourColor = beforePour.Color;
@@ -97,8 +106,8 @@ namespace ChemistryLab.Desktop
             Plume = plume;
             GasVisiblePlume = plume.Appearance != AirborneAppearance.Invisible && temperature >= plume.VisibleFromC;
             var energy = Mathf.Clamp01(.29f * Mathf.Sqrt(rate) + 1.7f * Mathf.Sqrt(gasMoles));
-            BubbleRate = hasBubbles ? Mathf.Lerp(6f, 82f, energy) : 0f;
-            BubbleDiameter = Mathf.Lerp(.0018f, .0060f, energy);
+            BubbleRate = hasBubbles ? Mathf.Lerp(14f, nucleates ? 196f : 112f, energy) : 0f;
+            BubbleDiameter = Mathf.Lerp(.0015f, .0042f, energy);
             RiseSpeed = Mathf.Lerp(.034f, .105f, energy) / Mathf.Sqrt(viscosity);
             Foam = hasBubbles ? Mathf.InverseLerp(.46f, .9f, energy) : 0f;
         }
@@ -128,6 +137,11 @@ namespace ChemistryLab.Desktop
         public IReadOnlyList<PrecipitateVisualState> Precipitates { get; internal set; }
         public IReadOnlyList<SolidReactantState> Solids { get; internal set; }
         public GasVisualState Gas { get; internal set; }
+        public bool SilverMirror { get; internal set; }
+        internal float StartLayerFraction => Solution.StartLayerFraction;
+        internal float EndLayerFraction => Solution.EndLayerFraction;
+        internal SolutionSample StartLayer => Solution.StartLayer;
+        internal SolutionSample EndLayer => Solution.EndLayer;
         public ThermalVisualState Thermal { get; internal set; }
     }
 
@@ -160,19 +174,24 @@ namespace ChemistryLab.Desktop
                 if (suspended)
                 {
                     scatter += Mathf.Clamp01(concentration * .16f) * (profile.SolidForm == ChemicalModelKind.Powder ? .42f : .06f);
-                    if (profile.Solubility != CompoundSolubility.SlightlySoluble) return;
-                    concentration *= .035f;
+                    if (profile.Solubility == CompoundSolubility.SlightlySoluble) concentration *= .035f;
+                    else if (!profile.Pigment) return;
                 }
                 var tint = profile.DiluteSolutionColor.HasValue
                     ? Color.Lerp(profile.DiluteSolutionColor.Value, profile.SolutionColor, Mathf.InverseLerp(.07f, 1.2f, concentration))
                     : profile.SolutionColor;
                 var strength = profile.MolarAbsorption * concentration;
                 var linear = tint.linear;
-                absorbance += new Vector3(1f - linear.r, 1f - linear.g, 1f - linear.b) * strength;
+                // Convert reference transmittance to optical depth before adding species.
+                // Keep Beer-Lambert linear up to a reference-path display limit.
+                // Capping all channels together preserves hue in concentrated samples.
+                absorbance -= new Vector3(Mathf.Log(Mathf.Max(.003f, linear.r)),
+                    Mathf.Log(Mathf.Max(.003f, linear.g)), Mathf.Log(Mathf.Max(.003f, linear.b))) * strength;
                 weightedTint += tint * strength;
                 colorWeight += strength;
+                var viscosityScale = profile.Phase == ChemicalPhase.Liquid ? .4f : 6f;
                 viscosity += concentration * (profile.RelativeViscosity - 1f)
-                    * Mathf.SmoothStep(0f, 1f, concentration / 6f);
+                    * Mathf.SmoothStep(0f, 1f, concentration / viscosityScale);
                 highlight += concentration * (profile.RefractiveHighlight - .62f);
                 amount += concentration;
             }
@@ -182,11 +201,11 @@ namespace ChemistryLab.Desktop
                 var color = colorWeight > .0001f
                     ? Color.Lerp(MatrixOpticalRules.ClearSolution, weightedTint / colorWeight, 1f - Mathf.Exp(-colorWeight * 2f))
                     : MatrixOpticalRules.ClearSolution;
-                color.a = 1f;
+                color = new Color(Mathf.Clamp01(color.r), Mathf.Clamp01(color.g), Mathf.Clamp01(color.b));
                 return new SolutionSample
                 {
                     Color = color,
-                    Absorbance = Vector3.Min(absorbance, Vector3.one * 9f),
+                    Absorbance = absorbance / Mathf.Max(1f, colorWeight / 1.55f),
                     Scatter = Mathf.Clamp01(scatter),
                     Viscosity = Mathf.Clamp(1f + viscosity / (1f + amount), 1f, 18f),
                     RefractiveHighlight = Mathf.Clamp01(.62f + highlight / (1f + amount))
@@ -234,6 +253,26 @@ namespace ChemistryLab.Desktop
 
             var concentration = outcome.TotalConcentrationMolar > 0d ? outcome.TotalConcentrationMolar : totalMoles / litres;
             var molarityPerMole = totalMoles > 0d ? concentration / totalMoles : 1d / litres;
+            var equation = reaction == null ? string.Empty : outcome.Equation ?? reaction.Equation ?? string.Empty;
+            var arrow = Math.Max(equation.LastIndexOf('→'), equation.LastIndexOf('⇌'));
+            var products = arrow >= 0
+                ? equation.Substring(arrow + 1).Split(TermSeparator, StringSplitOptions.RemoveEmptyEntries)
+                : Array.Empty<string>();
+            var aqueous = false;
+            var metalInput = false;
+            foreach (var pair in input)
+            {
+                var optics = pair.Value.Optics;
+                aqueous |= optics.Phase == ChemicalPhase.Aqueous || optics.Formula == "H2O";
+                metalInput |= optics.Phase == ChemicalPhase.Solid && optics.SolidForm == ChemicalModelKind.Metal;
+            }
+            foreach (var term in products)
+                aqueous |= ChemicalOpticalCatalog.FormulaKey(term) == "H2O" && !term.Contains("(g)");
+            var startOil = new OpticalMixture();
+            var endOil = new OpticalMixture();
+            var initialOilLitres = 0f;
+            var finalOilLitres = 0f;
+            var silverMirror = reaction != null && outcome.FormsSilverMirror;
             var start = new OpticalMixture();
             var end = new OpticalMixture();
             var beforePour = new OpticalMixture();
@@ -242,11 +281,12 @@ namespace ChemistryLab.Desktop
             {
                 var component = pair.Value;
                 var molarity = component.Moles * molarityPerMole;
-                start.Add(component.Optics, molarity, component.HoldsSolid);
+                var floating = aqueous && component.Optics.UpperPhase;
+                if (!floating) start.Add(component.Optics, molarity, component.HoldsSolid);
                 var incomingMolarity = lastInput != null && pair.Key == lastInput.ChemicalId
                     ? Math.Min(component.Moles, Math.Max(0d, lastInput.Grams) / component.Optics.MolarMass) * molarityPerMole
                     : 0d;
-                beforePour.Add(component.Optics, molarity - incomingMolarity, component.HoldsSolid);
+                if (!floating) beforePour.Add(component.Optics, molarity - incomingMolarity, component.HoldsSolid);
                 incoming.Add(component.Optics, incomingMolarity * 2d, component.HoldsSolid);
 
                 if (reaction != null)
@@ -256,7 +296,15 @@ namespace ChemistryLab.Desktop
                         : pair.Key == reaction.ReactantB ? reaction.CoefficientB : 0d;
                     component.ConsumedMoles = component.Catalyst ? 0d : Math.Min(component.Moles, extent * coefficient);
                 }
-                end.Add(component.Optics, (component.Moles - component.ConsumedMoles) * molarityPerMole, component.HoldsSolid);
+                var remainingMoles = component.Moles - component.ConsumedMoles;
+                if (floating)
+                {
+                    initialOilLitres += (float)component.Grams / component.Optics.DensityKgM3;
+                    finalOilLitres += (float)(remainingMoles * component.Optics.MolarMass) / component.Optics.DensityKgM3;
+                    startOil.Add(component.Optics, molarity);
+                    endOil.Add(component.Optics, remainingMoles * molarityPerMole);
+                }
+                else end.Add(component.Optics, remainingMoles * molarityPerMole, component.HoldsSolid);
             }
 
             var startSample = start.Sample();
@@ -283,18 +331,14 @@ namespace ChemistryLab.Desktop
                     gasMoles = (outcome.ReleasedGasGrams > 0d ? outcome.ReleasedGasGrams : outcome.EstimatedProductGrams)
                         / Math.Max(.01d, primaryGas.MolarMass);
                 }
-                var metalInput = input.TryGetValue(reaction.ReactantA, out var first) && first.Optics.SolidForm == ChemicalModelKind.Metal
-                    || !reaction.IsUnary && input.TryGetValue(reaction.ReactantB, out var second) && second.Optics.SolidForm == ChemicalModelKind.Metal;
-                var equation = outcome.Equation ?? reaction.Equation;
-                var arrow = equation.LastIndexOf('→');
                 var observedExtent = outcome.EstimatedProductGrams / reaction.ProductMolarMass;
                 if (arrow >= 0)
                 {
-                    foreach (var term in equation.Substring(arrow + 1).Split(TermSeparator, StringSplitOptions.RemoveEmptyEntries))
+                    foreach (var term in products)
                     {
                         var key = ChemicalOpticalCatalog.FormulaKey(term);
                         var isPrimary = key == primary;
-                        var markedSolid = term.Contains("↓") || term.TrimEnd().EndsWith("(s)", StringComparison.Ordinal)
+                        var markedSolid = key == "Cu2O" || term.Contains("↓") || term.TrimEnd().EndsWith("(s)", StringComparison.Ordinal)
                             || isPrimary && outcome.Effect == ReactionEffect.Precipitate;
                         var markedGas = term.Contains("↑") || term.TrimEnd().EndsWith("(g)", StringComparison.Ordinal)
                             || isPrimary && outcome.Effect == ReactionEffect.Gas;
@@ -330,6 +374,31 @@ namespace ChemistryLab.Desktop
                             gasFormula = key;
                         }
 
+                        // ResolveFormula creates a fresh profile. Keep reaction-specific colours
+                        // out of the catalogue and the separate copper follow-up preview.
+                        if (isPrimary && outcome.FormsOrganicLayer)
+                        {
+                            var density = product.UpperPhase ? product.DensityKgM3 : 900f;
+                            finalOilLitres += grams / density;
+                            product.SolutionColor = reaction.ProductColour;
+                            product.MolarAbsorption = 1f;
+                            endOil.Add(product, 1d);
+                            continue;
+                        }
+                        if (product.UpperPhase && aqueous)
+                        {
+                            finalOilLitres += grams / product.DensityKgM3;
+                            endOil.Add(product, coeff * observedExtent * molarityPerMole);
+                            continue;
+                        }
+                        if (silverMirror && key == "Ag") continue;
+                        if (isPrimary && outcome.OrganicLab && outcome.Effect == ReactionEffect.Colour
+                            && key.StartsWith("[", StringComparison.Ordinal) && product.MolarAbsorption == 0f)
+                        {
+                            product.SolutionColor = reaction.ProductColour;
+                            product.MolarAbsorption = 24f;
+                        }
+                        if (isPrimary && outcome.RuleFamily == "baeyer") product.SolidColor = reaction.ProductColour;
                         if (markedSolid && metalInput && product.SolidForm == ChemicalModelKind.Metal)
                         {
                             coating = product;
@@ -367,7 +436,9 @@ namespace ChemistryLab.Desktop
 
             return new ReactionVisualProfile
             {
-                Solution = new SolutionOpticalState(startSample, end.Sample(), beforePour.Sample(), incoming.Sample(), peakTurbidity),
+                SilverMirror = silverMirror,
+                Solution = new SolutionOpticalState(startSample, end.Sample(), beforePour.Sample(), incoming.Sample(),
+                    peakTurbidity, startOil.Sample(), endOil.Sample(), initialOilLitres / litres, finalOilLitres / litres),
                 Precipitates = precipitates,
                 Solids = solids,
                 Gas = new GasVisualState(gasFormula, hasBubbles, nucleation, gasOptics,

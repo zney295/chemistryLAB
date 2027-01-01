@@ -195,6 +195,8 @@ namespace ChemistryLab.Desktop
     [Serializable]
     public sealed class ReactionDefinition
     {
+        internal OrganicReactionEngine.Rule OrganicRule;
+
         public ReactionDefinition(
             string id,
             string name,
@@ -276,6 +278,15 @@ namespace ChemistryLab.Desktop
     {
         public ReactionStatus Status;
         public bool OrganicLab;
+        public bool IsReversible;
+        public string ArrowConditionTop;
+        public string ArrowConditionBottom;
+        public string OrganicAroma;
+        public string ReactionFamilyLabelVi;
+        public string ReactionFamilyLabelEn;
+        public bool FormsOrganicLayer;
+        public bool FormsSilverMirror;
+        public ReactionOutcome OrganicFollowUp;
         public ReactionDefinition Reaction;
         public bool GeneratedByRule;
         public string RuleFamily;
@@ -338,7 +349,7 @@ namespace ChemistryLab.Desktop
         public static ChemicalDefinition GetChemical(string id)
         {
             ChemicalDefinition definition;
-            return id != null && ChemicalById.TryGetValue(id, out definition) ? definition : null;
+            return id != null && ChemicalById.TryGetValue(id, out definition) ? definition : OrganicReactionEngine.Intermediate(id);
         }
 
         public static ReactionDefinition GetReaction(string id)
@@ -649,6 +660,7 @@ namespace ChemistryLab.Desktop
 
     public static class ReactionSimulator
     {
+        public static ReactionRulePipeline Pipeline { get; } = new ReactionRulePipeline();
         public static ReactionOutcome Evaluate(
             IReadOnlyList<VesselAddition> additions,
             LabStation station,
@@ -700,61 +712,15 @@ namespace ChemistryLab.Desktop
                 gramsById[addition.ChemicalId] = current + Math.Max(0d, addition.Grams);
             }
 
-            var organicLab = OrganicLabChemistry.IsSampleId(additions[0].ChemicalId);
-            idle.OrganicLab = organicLab;
-            ReactionDefinition match = null;
-            if (gramsById.Count == 1 && !ExtendedSynthesisEngine.TryResolve(gramsById, out match))
+            var context = new ReactionEvaluationContext(gramsById, environment);
+            idle.OrganicLab = context.HasOrganicSamples;
+            if (!Pipeline.TryResolve(context, out var resolution))
             {
-                var singleMixture = ReactionConditionEngine.Assess(null, gramsById, environment);
-                ApplyConditionFields(idle, singleMixture, environment);
-                return ReactionVisualResolver.Attach(idle, additions);
-            }
-
-            var generatedByRule = match != null;
-            string ruleFamily = match != null ? "extended-synthesis" : null;
-            var isRedox = false;
-            var electronTransferCount = 0;
-            var rules = DesktopChemistryDatabase.AllReactions;
-            for (var index = 0; match == null && index < rules.Count; index++)
-            {
-                var rule = rules[index];
-                if (gramsById.ContainsKey(rule.ReactantA) && gramsById.ContainsKey(rule.ReactantB))
+                if (gramsById.Count == 1)
                 {
-                    match = rule;
-                    break;
+                    ApplyConditionFields(idle, ReactionConditionEngine.Assess(null, gramsById, environment), environment);
+                    return ReactionVisualResolver.Attach(idle, additions);
                 }
-            }
-
-            if (match == null)
-            {
-                generatedByRule = RedoxReactionEngine.TryResolve(
-                    gramsById,
-                    environment,
-                    out match,
-                    out ruleFamily,
-                    out electronTransferCount);
-                isRedox = generatedByRule;
-            }
-
-            if (match == null)
-            {
-                generatedByRule = DynamicReactionEngine.TryResolve(
-                    gramsById,
-                    out match,
-                    out ruleFamily);
-            }
-
-            if (match == null && ExtendedSynthesisEngine.TryResolve(gramsById, out match))
-            {
-                generatedByRule = true;
-                ruleFamily = "extended-synthesis";
-            }
-
-            if (match == null && organicLab)
-                OrganicLabChemistry.TryResolve(gramsById, out match);
-
-            if (match == null)
-            {
                 idle.Status = ReactionStatus.NoMatch;
                 idle.Title = "Chưa có mô hình phản ứng phù hợp";
                 idle.Message =
@@ -765,6 +731,13 @@ namespace ChemistryLab.Desktop
                 return ReactionVisualResolver.Attach(idle, additions);
             }
 
+            var match = resolution.Reaction;
+            var generatedByRule = resolution.Generated;
+            var ruleFamily = resolution.Family;
+            var isRedox = resolution.IsRedox;
+            var electronTransferCount = resolution.Electrons;
+            var organicLab = resolution.Organic;
+            idle.OrganicLab = organicLab;
             var conditions = ReactionConditionEngine.Assess(match, gramsById, environment);
             if (!conditions.ConditionsMet)
             {
@@ -774,10 +747,13 @@ namespace ChemistryLab.Desktop
                 idle.RuleFamily = ruleFamily;
                 idle.IsRedox = isRedox;
                 idle.ElectronTransferCount = electronTransferCount;
-                idle.Title = match.Name + " · CHƯA ĐỦ ĐIỀU KIỆN";
+                idle.Title = match.OrganicRule != null
+                    ? LabLocalization.Text(match.Name + " · CHƯA ĐỦ ĐIỀU KIỆN", match.OrganicRule.LabelEn + " · CONDITIONS UNMET")
+                    : match.Name + " · CHƯA ĐỦ ĐIỀU KIỆN";
                 idle.Equation = match.Equation;
                 idle.Message = conditions.BlockingReason;
-                idle.Safety = "Điều chỉnh nhiệt độ, nồng độ, pH hoặc xúc tác rồi đánh giá lại.";
+                idle.Safety = LabLocalization.Text("Điều chỉnh nhiệt độ, nồng độ, pH hoặc xúc tác rồi đánh giá lại.",
+                    "Review temperature, concentration, pH and reagents before reassessing.");
                 idle.DisplayColour = match.ProductColour;
                 ApplyConditionFields(idle, conditions, environment);
                 return ReactionVisualResolver.Attach(idle, additions);
@@ -849,7 +825,7 @@ namespace ChemistryLab.Desktop
                     : generatedByRule
                         ? "Reaction-rule output; no compound-property record matched the primary product."
                         : "Reviewed reaction catalogue.",
-                Title = match.Name,
+                Title = match.OrganicRule == null ? match.Name : LabLocalization.Text(match.Name, match.OrganicRule.LabelEn),
                 Equation = match.Equation,
                 Message = safetyViolation
                     ? match.Observation + " Phản ứng vẫn xảy ra ngoài tủ hút."
@@ -872,6 +848,7 @@ namespace ChemistryLab.Desktop
                 Station = station
             };
             ApplyConditionFields(outcome, conditions, environment);
+            if (context.HasOrganicSamples) OrganicReactionEngine.AttachFollowUp(context, outcome);
             return ReactionVisualResolver.Attach(outcome, additions);
         }
 
@@ -885,6 +862,7 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
+            ReactionConditionEngine.Annotate(outcome);
             outcome.EstimatedPH = conditions.PH;
             outcome.TotalConcentrationMolar = conditions.TotalConcentrationMolar;
             outcome.VolumeLitres = environment.VolumeLitres;

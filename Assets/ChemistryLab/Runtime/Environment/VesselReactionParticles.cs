@@ -20,16 +20,30 @@ namespace ChemistryLab.Desktop
     /// <summary>Manually feeds preallocated local particle systems from vessel geometry.</summary>
     internal sealed class VesselReactionParticles : IDisposable
     {
-        private const int BubbleCapacity = 112;
-        private const int FizzCapacity = 36;
-        private const int GrainCapacity = 88;
+        private const int BubbleCapacity = 192;
+        private const int FizzCapacity = 64;
+        private const int GrainCapacity = 160;
+        private const int GrainTypes = 4;
+        private const int DiscCapacity = BubbleCapacity + FizzCapacity + GrainTypes * GrainCapacity;
+        private const int GridSide = 16;
         private readonly ParticleSystem.Particle[] buffer = new ParticleSystem.Particle[BubbleCapacity];
         private readonly VesselContentsGeometry geometry;
+        private readonly Transform vessel;
+        private Camera camera;
+        private Matrix4x4 vesselToEye;
+        // One projected particle layer leaves room for the glass, liquid and bed.
+        // One-based indices let Array.Clear reset just the grid, with no per-tick allocation.
+        private readonly Vector3[] discs = new Vector3[DiscCapacity + 1];
+        private readonly int[] nextDisc = new int[DiscCapacity + 1];
+        private readonly int[] cellHeads = new int[GridSide * GridSide];
+        private Vector2 gridCentre;
+        private float cellsPerUnit, largestRadius;
+        private int discCount;
         private readonly Material bubbleMaterial;
         private readonly Texture2D bubbleMask;
-        private readonly Material[] grainMaterials = new Material[4];
-        private readonly Texture2D[] grainMasks = new Texture2D[4];
-        private readonly ParticleSystem[] grains = new ParticleSystem[4];
+        private readonly Material[] grainMaterials = new Material[GrainTypes];
+        private readonly Texture2D[] grainMasks = new Texture2D[GrainTypes];
+        private readonly ParticleSystem[] grains = new ParticleSystem[GrainTypes];
         private readonly ParticleSystem bubbles, fizz;
         private readonly VesselCloudParticles clouds;
         private readonly float[] grainBudget = new float[VesselReactionVisual.SedimentCapacity];
@@ -51,10 +65,20 @@ namespace ChemistryLab.Desktop
         public VesselReactionParticles(Transform root, VesselContentsGeometry geometry)
         {
             this.geometry = geometry;
+            vessel = root;
             bubbleMask = CreateMask(PrecipitateMorphology.None);
             bubbleMaterial = new Material(Resources.Load<Material>("Art/ReactionParticle")) { mainTexture = bubbleMask };
             bubbles = CreateSystem(root, "NucleationBubbles", BubbleCapacity, bubbleMaterial);
             fizz = CreateSystem(root, "MeniscusFizz", FizzCapacity, bubbleMaterial, ParticleSystemRenderMode.HorizontalBillboard);
+            var ring = fizz.sizeOverLifetime;
+            ring.enabled = true;
+            ring.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, .55f, 1f, 1.9f));
+            var fade = fizz.colorOverLifetime;
+            fade.enabled = true;
+            var opacity = new Gradient();
+            opacity.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0f, 1f) });
+            fade.color = opacity;
             var plume = new GameObject("PrecipitatePlume").transform;
             plume.SetParent(root, false);
             for (var i = 0; i < grains.Length; i++)
@@ -62,13 +86,28 @@ namespace ChemistryLab.Desktop
                 var form = (PrecipitateMorphology)(i + 1);
                 grainMasks[i] = CreateMask(form);
                 grainMaterials[i] = new Material(bubbleMaterial) { mainTexture = grainMasks[i] };
+                grainMaterials[i].SetFloat("_Morphology", (float)form);
                 grains[i] = CreateSystem(plume, form.ToString(), GrainCapacity, grainMaterials[i]);
             }
             clouds = new VesselCloudParticles(root);
         }
 
+        public void SetCamera(Camera viewCamera)
+        {
+            camera = viewCamera;
+        }
+
         public void Clear()
         {
+            if (camera == null)
+            {
+                camera = Camera.main;
+            }
+            if (camera == null)
+            {
+                var player = Object.FindAnyObjectByType<FirstPersonChemistController>();
+                if (player != null) camera = player.ViewCamera;
+            }
             bubbles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             fizz.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             foreach (var system in grains) system.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -91,42 +130,77 @@ namespace ChemistryLab.Desktop
             else if (!paused && system.isPaused) system.Play(false);
         }
 
+        private static int ScaledCap(int baseCap)
+        {
+            var scale = Mathf.Max(0.30f, LabGraphicsSettings.ParticleBudgetScale);
+            return Mathf.Max(1, Mathf.RoundToInt(baseCap * scale));
+        }
+
         public void Tick(ReactionVisualProfile profile, BubbleSource[] sources, int sourceCount,
             float[] suspension, float activity, float warmth, float elapsed, float dt, bool reduced, bool extraction)
         {
             if (dt <= 0f) return;
+            if (camera != null)
+            {
+                discCount = 0;
+                largestRadius = 0f;
+                Array.Clear(cellHeads, 0, cellHeads.Length);
+                vesselToEye = camera.worldToCameraMatrix * vessel.localToWorldMatrix;
+                var centre = vesselToEye.MultiplyPoint3x4(new Vector3(0, geometry.Surface * .5f, 0));
+                var depth = Mathf.Max(.01f, -centre.z);
+                gridCentre = new Vector2(centre.x / depth, centre.y / depth);
+                cellsPerUnit = GridSide * depth / .14f;
+            }
             var motion = reduced ? .35f : 1f;
+            if (reduced)
+                foreach (var system in grains)
+                    if (system.particleCount > 0) system.Clear(false);
             SetSpeed(bubbles, motion);
             SetSpeed(fizz, motion);
+            var ring = fizz.sizeOverLifetime;
+            if (ring.enabled == reduced) ring.enabled = !reduced;
             foreach (var system in grains) SetSpeed(system, motion);
+            var bubbleCap = ScaledCap(BubbleCapacity);
+            var fizzCap = ScaledCap(FizzCapacity);
+            var grainCap = ScaledCap(GrainCapacity);
             var gas = profile.Gas;
             var surface = geometry.Surface;
             bubbleBudget = Mathf.Min(8f, bubbleBudget + gas.BubbleRate * activity * dt * motion);
-            while (bubbleBudget >= 1f && bubbles.particleCount < BubbleCapacity)
+            while (bubbleBudget >= 1f && bubbles.particleCount < bubbleCap)
             {
                 bubbleBudget -= 1f;
                 EmitBubble(gas, surface, sources, sourceCount);
             }
-            AdvanceBubbles(gas.RiseSpeed, surface, reduced);
+            AdvanceBubbles(gas.RiseSpeed, surface, reduced, fizzCap);
+            if (fizz.particleCount > 0)
+            {
+                var count = fizz.GetParticles(buffer);
+                for (var i = 0; i < count; i++)
+                    FitBillboard(ref buffer[i], reduced ? 1f : 1.9f);
+                fizz.SetParticles(buffer, count);
+            }
 
             for (var i = 0; i < profile.Precipitates.Count && i < grainBudget.Length; i++)
             {
                 var deposit = profile.Precipitates[i];
                 var system = grains[(int)deposit.Morphology - 1];
-                grainBudget[i] = Mathf.Min(5f, grainBudget[i] + suspension[i] * dt * motion * 76f);
-                while (grainBudget[i] >= 1f && system.particleCount < GrainCapacity)
+                grainBudget[i] = Mathf.Min(5f, grainBudget[i] + suspension[i] * dt * motion
+                    * (deposit.Morphology == PrecipitateMorphology.CrystallineSparkle ? 235f : 84f));
+                while (grainBudget[i] >= 1f && system.particleCount < grainCap)
                 {
                     grainBudget[i] -= 1f;
                     EmitGrain(system, deposit, surface, elapsed);
                 }
             }
-            foreach (var system in grains) ContainGrains(system, surface);
+            var spin = reduced ? 0f : 120f * dt * Mathf.Clamp01(1f - elapsed / ReactionVisualProfile.MixingSeconds);
+            var swirl = Quaternion.AngleAxis(spin, Vector3.up);
+            foreach (var system in grains) ContainGrains(system, surface, swirl);
             clouds.Tick(gas, profile.Thermal.Haze * warmth, surface, activity, elapsed, dt, reduced, extraction);
         }
 
         private void EmitBubble(GasVisualState gas, float surface, BubbleSource[] sources, int sourceCount)
         {
-            var diameter = Mathf.Min(gas.BubbleDiameter * Mathf.Lerp(.58f, 1.44f, Random()),
+            var diameter = Mathf.Min(gas.BubbleDiameter * Mathf.Lerp(.34f, 1.13f, Random()),
                 (surface - VesselContentsGeometry.Bottom) * .65f);
             var radius = diameter * .5f;
             Vector3 position;
@@ -147,23 +221,24 @@ namespace ChemistryLab.Desktop
             Emit(bubbles, position, Vector3.zero, diameter, life, new Color(.82f, .93f, 1f), attached);
         }
 
-        private void AdvanceBubbles(float riseSpeed, float surface, bool reduced)
+        private void AdvanceBubbles(float riseSpeed, float surface, bool reduced, int fizzCap)
         {
             var count = bubbles.GetParticles(buffer);
             for (var i = 0; i < count; i++)
             {
                 var particle = buffer[i];
+                particle.startSize = OriginalSize(particle);
                 var age = particle.startLifetime - particle.remainingLifetime;
                 var radius = particle.startSize * .5f;
                 var point = particle.position;
                 if (point.y + radius >= surface)
                 {
-                    if (fizz.particleCount < FizzCapacity)
+                    if (fizz.particleCount < fizzCap)
                     {
                         point.y = surface + .0011f;
-                        var fizzDiameter = particle.startSize * (reduced ? 1.1f : 1.55f);
-                        var position = ContainRadially(point, fizzDiameter * .57f);
-                        Emit(fizz, position, Vector3.zero, fizzDiameter, reduced ? .10f : .15f, new Color(.89f, .96f, 1f));
+                        var fizzDiameter = particle.startSize * (reduced ? .72f : 1.05f);
+                        var position = ContainRadially(point, fizzDiameter);
+                        Emit(fizz, position, Vector3.zero, fizzDiameter, reduced ? .10f : .23f, new Color(.89f, .96f, 1f));
                     }
                     particle.remainingLifetime = -1f;
                 }
@@ -178,6 +253,7 @@ namespace ChemistryLab.Desktop
                             reduced ? 0f : wobble * .49f);
                     }
                     particle.position = ContainRadially(point, radius * 1.04f);
+                    FitBillboard(ref particle);
                 }
                 buffer[i] = particle;
             }
@@ -188,52 +264,126 @@ namespace ChemistryLab.Desktop
         {
             var powder = precipitate.Morphology == PrecipitateMorphology.FinePowder;
             var crystal = precipitate.Morphology == PrecipitateMorphology.CrystallineSparkle;
-            var diameter = Random() * (powder ? .0012f : .0029f) + .00095f;
+            var gel = precipitate.Morphology == PrecipitateMorphology.Gelatinous;
+            var diameter = gel ? Mathf.Lerp(.006f,.014f,Random())
+                : Random() * (powder ? .0012f : .0026f) + .0011f;
             diameter = Mathf.Min(diameter, (surface - VesselContentsGeometry.Bottom) * .40f);
             var height = Mathf.Lerp(VesselContentsGeometry.Bottom, surface,
                 Mathf.Lerp(.52f, .98f, Random()));
-            var position = Disc(Mathf.Sqrt(Random()) * .88f * VesselContentsGeometry.RadiusAt(height), height);
+            var spread = Mathf.Lerp(.22f, .88f, Mathf.SmoothStep(0f, 1f, elapsed / ReactionVisualProfile.MixingSeconds));
+            var position = Disc(Mathf.Sqrt(Random()) * spread * VesselContentsGeometry.RadiusAt(height), height);
             position = ContainRadially(position, diameter);
             var velocity = Disc(.0045f * Random(), -precipitate.SettlingSpeed * Mathf.Lerp(.65f, 1.35f, Random()));
-            var color = Color.Lerp(precipitate.Color, Color.white, crystal ? Random() * .53f : Random() * .18f);
+            var color = Color.Lerp(precipitate.Color, Color.white, crystal ? Random() * .04f : Random() * .13f);
             if (precipitate.Compound.SurfaceOxidation > 0f)
             {
                 var nearSurface = Mathf.InverseLerp(surface - .013f, surface, height);
                 var oxidation = nearSurface * precipitate.Compound.SurfaceOxidation * Mathf.InverseLerp(1.5f, 12f, elapsed);
                 color = Color.Lerp(color, precipitate.Compound.SurfaceOxidationColor, oxidation);
             }
+            if (gel) color.a = .27f;
             Emit(system, position, velocity, diameter, Mathf.Clamp((height - VesselContentsGeometry.Bottom)
                 / -velocity.y * 1.2f, .13f, 12f), color);
         }
 
-        private void ContainGrains(ParticleSystem system, float surface)
+        private void ContainGrains(ParticleSystem system, float surface, Quaternion swirl)
         {
             if (system.particleCount == 0) return;
             var count = system.GetParticles(buffer);
             for (var i = 0; i < count; i++)
             {
                 var particle = buffer[i];
+                particle.startSize = OriginalSize(particle);
                 var radius = particle.startSize * .5f;
                 if (particle.position.y < VesselContentsGeometry.Bottom + radius)
                     particle.remainingLifetime = -1f;
-                var point = particle.position;
+                var age = particle.startLifetime - particle.remainingLifetime;
+                var phase = particle.randomSeed % 97u + age*(2.1f + (particle.randomSeed % 13u)*.17f);
+                if (system == grains[(int)PrecipitateMorphology.CrystallineSparkle-1])
+                {
+                    particle.rotation = phase*36f + 19f*Mathf.Sin(phase);
+                    particle.velocity = new Vector3(.007f*Mathf.Sin(phase),particle.velocity.y,.004f*Mathf.Cos(phase));
+                }
+                else if (system == grains[(int)PrecipitateMorphology.Gelatinous-1])
+                {
+                    particle.rotation = 22f*Mathf.Sin(phase*.44f);
+                    particle.velocity = new Vector3(.002f*Mathf.Sin(phase*.73f),particle.velocity.y,.001f*Mathf.Cos(phase));
+                }
+                var point = swirl * particle.position;
                 point.y = Mathf.Min(point.y, surface - radius);
                 particle.position = ContainRadially(point, radius);
+                // Gel has an irregular rim slightly wider than its nominal disc.
+                FitBillboard(ref particle, system == grains[(int)PrecipitateMorphology.Gelatinous - 1] ? 1.12f : 1f);
                 buffer[i] = particle;
             }
             if (count > 0) system.SetParticles(buffer, count);
+        }
+
+        // Preserve the physical diameter (in 10-micron steps) in the upper seed
+        // bits. A temporary overlap only changes rendering, never rise or settling.
+        private static float OriginalSize(ParticleSystem.Particle particle) =>
+            (particle.randomSeed >> 20) * .00001f;
+
+        private int Cell(float offset) =>
+            Mathf.Clamp(Mathf.FloorToInt(offset * cellsPerUnit + GridSide * .5f), 0, GridSide - 1);
+
+        private void FitBillboard(ref ParticleSystem.Particle particle, float expansion = 1f)
+        {
+            var diameter = OriginalSize(particle);
+            particle.startSize = diameter;
+            if (camera == null || particle.remainingLifetime <= 0f) return;
+            var eye = vesselToEye.MultiplyPoint3x4(particle.position);
+            if (eye.z >= -.01f) return;
+            var invDepth = -1f / eye.z;
+            var x = eye.x * invDepth;
+            var y = eye.y * invDepth;
+            var radius = diameter * expansion * invDepth * .52f;
+            var available = radius;
+            // Search only cells whose centres could contain an intersecting particle.
+            // Projecting in eye space keeps the test independent of FOV and aspect ratio.
+            var dxCentre = x - gridCentre.x;
+            var dyCentre = y - gridCentre.y;
+            var range = radius + largestRadius;
+            var firstX = Cell(dxCentre - range);
+            var lastX = Cell(dxCentre + range);
+            var lastY = Cell(dyCentre + range);
+            for (var row = Cell(dyCentre - range); row <= lastY; row++)
+            for (var column = firstX; column <= lastX; column++)
+            for (var j = cellHeads[row * GridSide + column]; j != 0; j = nextDisc[j])
+            {
+                var other = discs[j];
+                var dx = other.x - x;
+                var dy = other.y - y;
+                var distanceSquared = dx*dx + dy*dy;
+                var reach = available + other.z;
+                if (distanceSquared >= reach*reach) continue;
+                available = Mathf.Sqrt(distanceSquared) - other.z;
+                if (available <= radius*.18f)
+                {
+                    particle.startSize = 0f;
+                    return;
+                }
+            }
+            var cell = Cell(dyCentre) * GridSide + Cell(dxCentre);
+            discCount++;
+            discs[discCount] = new Vector3(x, y, available);
+            nextDisc[discCount] = cellHeads[cell];
+            cellHeads[cell] = discCount;
+            largestRadius = Mathf.Max(largestRadius, available);
+            particle.startSize = diameter * (available / radius);
         }
 
         private void Emit(ParticleSystem system, Vector3 position, Vector3 velocity, float diameter,
             float life, Color color, bool attached = false)
         {
             if (!system.isPlaying) system.Play(false);
-            var randomSeed = (Next() & 0x7ffffffeu) | (attached ? 1u : 0u);
+            var sizeCode = (uint)Mathf.Clamp(Mathf.RoundToInt(diameter * 100000f), 1, 4095);
+            var seed = (sizeCode << 20) | (Next() & 0xffffeu) | (attached ? 1u : 0u);
             var emit = new ParticleSystem.EmitParams
             {
                 position = position, velocity = velocity, startSize = diameter, startLifetime = life,
-                startColor = color, randomSeed = Math.Max(attached ? 1u : 2u, randomSeed),
-                rotation = Random() * 360f
+                startColor = color, randomSeed = seed,
+                rotation = system == bubbles || system == fizz ? 0f : Random() * 360f
             };
             system.Emit(emit, 1);
         }
@@ -329,7 +479,8 @@ namespace ChemistryLab.Desktop
             switch (form)
             {
                 case PrecipitateMorphology.Gelatinous:
-                    var edge = distance + Mathf.Sin(point.x * 7f + point.y * 4f) * .10f;
+                    var edge = distance + Mathf.Sin(point.x * 7f + point.y * 4f) * .10f
+                        + .075f*Mathf.Cos(point.y*12f - point.x*5f);
                     return Mathf.Clamp01((.91f - edge) * 2.1f);
                 case PrecipitateMorphology.Flocculent:
                     var tuft = Mathf.Min((point - new Vector2(-.27f, -.1f)).magnitude,

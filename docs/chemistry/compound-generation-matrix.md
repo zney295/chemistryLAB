@@ -1,4 +1,4 @@
-﻿# Ma trận thành phần anion × cation 2D
+# Ma trận thành phần anion × cation 2D
 
 [Mở bảng tương tác](compound-matrix-2d.html) · [Hợp đồng JSON](compound-generation-matrix.json) · [Dữ liệu xuất](compound-matrix-2d.json)
 
@@ -74,6 +74,65 @@ Ion đa nguyên tử lặp lại cần ngoặc. Ghi đè CH3COOH giữ cách vi�
 Bốn ô có nguồn: sodium|chloride, barium|sulfate, hydrogen|hydroxide, hydrogen|acetate. Đọc notes và scope trước khi sử dụng. Nguồn cho một ví dụ không chứng nhận những ô còn lại.
 
 Ngoại lệ ưu tiên hơn ghi đè: ammonium|hydroxide không tạo chai NH4OH tinh khiết; silver|hydroxide không đại diện hydroxide độc lập bền. Ngoại lệ ngăn tạo công thức tại ô đó, không tự sinh phương trình chuyển hóa.
+
+## Đọc ma trận 3D
+
+[Bản 3D tương tác](compound-matrix-3d.html) và trình xuất bảng 2D dùng chung
+[mô hình thành phần ion](compound-matrix-model.js). Đổi danh mục **Ion** hoặc
+**Oxit** ngay trên thanh công cụ.
+
+| Danh mục | Trục X | Trục Y | Tầng Z | Hiện mặc định | Bị loại |
+| --- | --- | --- | --- | ---: | ---: |
+| Ion | Nguyên tố hoặc nhóm cation | Anion kèm điện tích | Điện tích cation | 493 | 7 |
+| Oxit | Nguyên tố | Số nguyên tử O trong công thức thực nghiệm | Số oxi hóa dương | 48 | 1 |
+| Oxit → Bộ lọc → Đối chiếu cặp ion với O²⁻ | Nguyên tố hoặc nhóm cation | O²⁻ | Điện tích cation | 24 | 1 |
+
+Hai danh mục chính cho 541 công thức khác nhau. Chế độ đối chiếu giữ nguyên
+25 ô của hàng O²⁻ trong bảng 2D. Trong đó, 23 công thức cũng có trong danh mục
+oxit, H₂O còn xuất hiện ở H⁺ và OH⁻, còn cặp NH₄⁺ và O²⁻ bị loại. Chọn **Cùng
+công thức** để so sánh hai bản ghi và nguồn tính chất. Số oxi hóa trong oxit
+không biểu thị điện tích của một ion tự do.
+
+Các cation cùng công thức dùng chung cột X. Ví dụ, FeCl₂ và FeCl₃ nằm cùng
+cột Fe, hàng Cl⁻ ở hai tầng +2 và +3. NH₄ là một nhóm nguyên vẹn. Chỉ những
+điện tích và số oxi hóa có trong dữ liệu nguồn mới có điểm. Cột trong **Bộ lọc**
+đếm số điểm khớp trước khi lọc Z. Số nguyên tử O vẫn lọc được độc lập ở ma trận ion.
+Bật **Tọa độ bị loại** trong **Bộ lọc nâng cao** để xem dấu ×, tỉ lệ hình thức
+và lý do loại.
+
+**Trên** chiếu XY, **Trước** chiếu XZ và **Bên** chiếu YZ. Trong mỗi ô, các
+điểm xếp theo trục còn lại, từ trái sang phải rồi từ trên xuống dưới. Ô bị lọc
+giữ chỗ để các điểm khác không đổi thứ tự. Khi xoay, di chuyển hoặc thu phóng
+trong không gian 3D, các hạt giữ nguyên vị trí và kích thước trong lưới. Nếu các
+điểm thẳng hàng theo hướng nhìn, xoay nhẹ hoặc lọc theo tầng Z để tách chúng.
+Bảng chi tiết luôn dùng tọa độ gốc.
+
+Dùng ô chọn ở đầu chú giải để đổi ý nghĩa của màu và hình. Cách phân nhóm
+chỉ thay ký hiệu và bỏ lựa chọn trong chú giải cũ. Góc nhìn, tọa độ, tầng Z
+và các bộ lọc bên cạnh vẫn giữ nguyên. Chọn một mục trong chú giải để lọc,
+chọn lại để xem tất cả các nhóm. Số bên cạnh mỗi mục đếm các điểm khớp với
+các bộ lọc còn lại. Tọa độ bị loại không thuộc nhóm nào.
+
+- **Độ tan trong nước** là cách phân nhóm mặc định, theo bảng dưới đây.
+- **Trạng thái** chia thành rắn, lỏng và khí theo dữ liệu mô phỏng. Nhóm lỏng
+  gồm cả dung dịch. Chi tiết từng chất vẫn ghi rõ khi đó là dung dịch.
+- **Họ hợp chất** dùng cùng phân loại với **Bộ lọc**. Chú giải chỉ hiện các
+  họ có mặt trong danh mục đang xem.
+
+| Ký hiệu độ tan | Ý nghĩa |
+| --- | --- |
+| Tròn xanh dương | Tan |
+| Tam giác xanh lục | Ít tan |
+| Vuông cam | Không tan |
+| Thoi tím | Phản ứng với nước |
+| Gạch ngang xanh ngọc | H₂O là dung môi |
+| Vòng rỗng xám | Chưa rõ |
+
+Bản ghi tính chất riêng được ưu tiên. Với oxit thiếu bản ghi, đồ thị dùng
+ước tính từ cặp O²⁻ có cùng công thức nếu có. Nếu chỉ biết nhóm kim loại
+hoặc phi kim, đồ thị ghi **Chưa rõ**. Chỉ dùng các nhóm này để đọc mô phỏng.
+Chúng không xác nhận độ tan thực nghiệm hay cho phép một phản ứng. Họ hợp
+chất vẫn chọn được trong **Bộ lọc**. Xem màu mô phỏng của chất ở bảng chi tiết.
 
 ## Kiểm tra và mở rộng
 

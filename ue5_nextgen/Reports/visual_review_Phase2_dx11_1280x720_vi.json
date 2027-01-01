@@ -1,0 +1,202 @@
+[
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\01_Lab_Overview.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1340308,
+    "mean": 125.47,
+    "std": 67.12
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\02_Bench_Glassware_Labels.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1634868,
+    "mean": 119.37,
+    "std": 53.43
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\03_Reaction_Color_Plume_Flame.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1825379,
+    "mean": 132.59,
+    "std": 57.0
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\04_FPS_Hands_View.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1599460,
+    "mean": 118.61,
+    "std": 60.27
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\05_HUD_And_Menu.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1475945,
+    "mean": 120.59,
+    "std": 65.33
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\06_Menu_Open.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 457729,
+    "mean": 34.77,
+    "std": 34.54
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\07_Lobby.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1060393,
+    "mean": 76.41,
+    "std": 56.31
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\08_Journal.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 401454,
+    "mean": 30.19,
+    "std": 29.2
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\12_Supply_Jars.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1321933,
+    "mean": 124.38,
+    "std": 59.58
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\13_Career_HUD.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1303864,
+    "mean": 108.96,
+    "std": 60.43
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\22_Alpine_Day.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1537921,
+    "mean": 129.52,
+    "std": 54.35
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\23_Alpine_Night.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1338101,
+    "mean": 36.92,
+    "std": 21.74
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\29_Evening.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1514581,
+    "mean": 132.5,
+    "std": 49.15
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\37_Terrace_Day.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1768349,
+    "mean": 137.66,
+    "std": 58.76
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\38_Terrace_Dusk.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1389688,
+    "mean": 122.85,
+    "std": 52.93
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\39_Terrace_Night.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1285805,
+    "mean": 36.77,
+    "std": 25.14
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\43_Title.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1456113,
+    "mean": 90.18,
+    "std": 61.93
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\45_Controls.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 644219,
+    "mean": 29.68,
+    "std": 26.82
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\46_Audio.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 589926,
+    "mean": 30.3,
+    "std": 25.87
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\Phase2_dx11_1280x720_vi\\80_Access.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 672057,
+    "mean": 30.54,
+    "std": 25.83
+  }
+]

@@ -1,0 +1,903 @@
+{
+  "captures": {
+    "dx12_1920x1080_vi": [
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/01_Lab_Overview.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3602667,
+        "mean": 83.69,
+        "std": 66.4,
+        "sha256": "37fde3a45fbcb3b9a48f208eedffb2933ec946d6089dfad7d28df6cee0aecb6b"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/02_Bench_Glassware_Labels.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3569355,
+        "mean": 77.85,
+        "std": 60.14,
+        "sha256": "e13689d45eecb3b4e00d3a67700afc1423a17ad6aec55ee0f7fc39eb5cf7e1ee"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/04_FPS_Hands_View.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3380062,
+        "mean": 102.92,
+        "std": 80.59,
+        "sha256": "48135f2e4eaf0877c180c3a1b45ff26d8ec80ed642aa20ed60cba143847ea817"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/43_Title.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 2586592,
+        "mean": 48.3,
+        "std": 35.16,
+        "sha256": "8ca3d706152634780b372f37ba5ff64d17dfbd5cf8048fce0fd7957b330ca6df"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/81_Shop_Overview.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1165765,
+        "mean": 40.07,
+        "std": 37.26,
+        "sha256": "597ff5b4f58f4ce2386b3b904e6befbb213c1018565f6e36f67c5a0f55232ffc"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/82_Shop_Detail_Search.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1153242,
+        "mean": 34.36,
+        "std": 31.06,
+        "sha256": "ccd61c8d2a67d2e4f8b79c690ab3cb251c4860f5947a22e0530601bf3f4b27ab"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/83_Shop_Purchase_Owned.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1158803,
+        "mean": 36.09,
+        "std": 32.1,
+        "sha256": "92f02304854d25e1202d749cc2353e344f0bc749ecc6efdcc3959a2da499b1de"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/84_Shop_Insufficient.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1167888,
+        "mean": 35.91,
+        "std": 30.56,
+        "sha256": "395016f448d775b18719b4760ed881ae7e91525d7ed05c75ea510ea78621b36c"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/85_Career_Overview.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1086337,
+        "mean": 36.3,
+        "std": 30.47,
+        "sha256": "817217af60e69b423e3f42271d8aa74fc40406b8d03627f9a523d4156030f58f"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/86_Career_Active_Tracker.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3342265,
+        "mean": 100.61,
+        "std": 85.61,
+        "sha256": "9058a87e739fee0832b448f62928bba903f5e7fad31e5d46921e5aac51764422"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/87_Career_Submit_Success.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1069893,
+        "mean": 33.71,
+        "std": 26.42,
+        "sha256": "b6d2583113cd78ab05fbb8b24edf25c9c243312a85d0f59698f6a6078b2218ee"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/88_Career_Submit_Retry.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1066094,
+        "mean": 33.34,
+        "std": 26.28,
+        "sha256": "79aee2ed26a89c434bab5cc010a27834b5053888f9c9dad21525ecccbe350488"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/89_Journal_Detail.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1077507,
+        "mean": 34.19,
+        "std": 27.38,
+        "sha256": "0ee4c746787095b167989de0ed881a04271bcbd64f70bc85a2e2928c9b8c18c9"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/90_Journal_Search_Fav.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1076449,
+        "mean": 35.32,
+        "std": 29.93,
+        "sha256": "d62cd5c7848bc78d2c62e284267a871327711a051561fa3601d268d2d996c924"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/91_Achievements_Grid.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1104398,
+        "mean": 36.58,
+        "std": 29.6,
+        "sha256": "75abd332e160574b2b1a8ba6b708ec98d2c4110d97748b984fad339121e03c0b"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/92_Achievement_Toast.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3323717,
+        "mean": 100.72,
+        "std": 85.71,
+        "sha256": "344811da8e5efdbe6d0c53eee96f4e8322da03c3a767c6242c9d255a35f848b0"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/93_Tutorial_Lesson.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1139935,
+        "mean": 33.91,
+        "std": 30.98,
+        "sha256": "c12cebf7fd5d186d57048bebece2564eeac329585753f2e1184aba508adba09f"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/94_Tutorial_Rebound_Keys.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1119555,
+        "mean": 33.64,
+        "std": 29.18,
+        "sha256": "4d17f2d3253f4882e74bbf3b1e15305f226681e6f3453e4234a716e2ec212267"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/95_Tutorial_Practice.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3419505,
+        "mean": 99.52,
+        "std": 80.7,
+        "sha256": "4007529b80d3d1c54d02808434e6a9ad4f50c142ba85f85de4f0b414400b0780"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1080_vi/96_Notifications_Dialog.png",
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 1076152,
+        "mean": 35.47,
+        "std": 28.58,
+        "sha256": "c51601b28a69048a675ba357d48dfbcca7dd9475cd3a5cba939f7da8a8d6e29c"
+      }
+    ],
+    "dx11_1280x720_vi": [
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/01_Lab_Overview.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1641923,
+        "mean": 96.82,
+        "std": 64.08,
+        "sha256": "250adb044b3ad9b236b1a52da14fb13f86a6f1859a85c0874d3c8083dbcf13db"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/02_Bench_Glassware_Labels.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1533221,
+        "mean": 94.16,
+        "std": 57.43,
+        "sha256": "f388561821dd9b17355a484459f7950a0688adf8c05fb6ed32e0ea4013907bb0"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/04_FPS_Hands_View.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1701226,
+        "mean": 110.72,
+        "std": 77.31,
+        "sha256": "a6522c4bba5ba31300777e9273aef548e38edf430580ea3793cbd067711b1083"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/43_Title.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1293532,
+        "mean": 57.38,
+        "std": 39.83,
+        "sha256": "2f10b3a13892e105bd1d1c13e0f15e0901b1cde3df3c14a05bbd1803a8ee24aa"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/81_Shop_Overview.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 568450,
+        "mean": 40.17,
+        "std": 37.2,
+        "sha256": "150b4698d10722df9424e83c75b8d16bb32ab9e43ab3413f8912aee5bac32f67"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/82_Shop_Detail_Search.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 541199,
+        "mean": 35.17,
+        "std": 33.14,
+        "sha256": "ff80eefa82e43de96856cbf2a14988e66f53e934e2590a4c792445ff0882dcd5"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/83_Shop_Purchase_Owned.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 532574,
+        "mean": 37.15,
+        "std": 33.7,
+        "sha256": "20ffd4f5b676b7800c486f9262ea8263294408e54f1d08660ed87edda0adf01a"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/84_Shop_Insufficient.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 535468,
+        "mean": 36.94,
+        "std": 31.24,
+        "sha256": "dfc552156bbfc954e6f9eecf974f85a01438942daf8f711ad8a7e4cb5c3ef30e"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/85_Career_Overview.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 432351,
+        "mean": 36.23,
+        "std": 33.35,
+        "sha256": "1fca14ff2b1d76a13e149311af2cb1704e593d4cc61194ed5982ff58b97327b7"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/86_Career_Active_Tracker.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1454652,
+        "mean": 99.52,
+        "std": 81.96,
+        "sha256": "884fcadb1b65c005e502c33615ed5bb8634d267074567be1cbdf586222537b91"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/87_Career_Submit_Success.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 407419,
+        "mean": 33.21,
+        "std": 28.05,
+        "sha256": "aff6b3ca465c4a2d355d0ab2c29ab8e32ff9d3894a78cbc56b6b7897b6051e74"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/88_Career_Submit_Retry.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 401187,
+        "mean": 32.63,
+        "std": 27.81,
+        "sha256": "9cafe9f44639d5b45d3c77e535f0f3b5f64cdb1cba675e4bc3c95be7c713aa3c"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/89_Journal_Detail.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 391488,
+        "mean": 33.52,
+        "std": 29.76,
+        "sha256": "00f89ee0de3356f4d4a0455a89fdae62760a3b8e6bc587adeb95e22b6e75dc27"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/90_Journal_Search_Fav.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 403883,
+        "mean": 35.27,
+        "std": 33.33,
+        "sha256": "2fc7a5afafff1c5d7d6f1ef08fe52763a7a5d43bcf39d7cf2639aefa88102a03"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/91_Achievements_Grid.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 412528,
+        "mean": 34.85,
+        "std": 29.67,
+        "sha256": "1569c8d68eb865861463b9401a7490b05982799cc65deb3abdc62f6e690126b3"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/92_Achievement_Toast.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1459056,
+        "mean": 99.76,
+        "std": 82.04,
+        "sha256": "52b5779da535464cd6a87faab10acb1cf2e07000b4c360e28b875c2542b1459d"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/93_Tutorial_Lesson.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 467791,
+        "mean": 33.63,
+        "std": 35.14,
+        "sha256": "08088f5edc645e9b6b6c4f4d517cd13518f105189df704df133fb8bfeaadc43f"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/94_Tutorial_Rebound_Keys.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 459840,
+        "mean": 33.2,
+        "std": 32.41,
+        "sha256": "1c47c6950b558c217d14e6ad46b9bc68067b5c9b91344406f2b5de8d94d87948"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/95_Tutorial_Practice.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1497948,
+        "mean": 99.22,
+        "std": 76.83,
+        "sha256": "3573c07f9c16e45a65d1e90ff5552e280ad28dc50d2dbc066fbc4de3e06652d1"
+      },
+      {
+        "path": "VisualReview/Phase3_dx11_1280x720_vi/96_Notifications_Dialog.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 421225,
+        "mean": 34.69,
+        "std": 30.22,
+        "sha256": "68e4af7eed33debf8aa97ebc07bd0fcbba8824573362936e717ad4de969d53be"
+      }
+    ],
+    "dx12_1920x1200_de": [
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/01_Lab_Overview.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 4027583,
+        "mean": 88.72,
+        "std": 65.78,
+        "sha256": "5309c1be2da174dcf9fe9e6ee3d1aa90e7486ee617d4c77453a9aea858ac1f22"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/02_Bench_Glassware_Labels.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 3948321,
+        "mean": 77.7,
+        "std": 60.89,
+        "sha256": "1339161593bac5ddca3e03babf8a2dae6c86a894f806406ef588cbe746078a47"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/04_FPS_Hands_View.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 3782789,
+        "mean": 102.32,
+        "std": 78.26,
+        "sha256": "9ceb963ee7a0683b1852e2d216ba62df4feaa6b9b5efea84087698f61a88214f"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/43_Title.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 2880919,
+        "mean": 49.91,
+        "std": 36.89,
+        "sha256": "5642a454b4722342cd5bbcf6b1a509427ec1b5c6f08f2c5d8cddbd0c2e5a0a09"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/81_Shop_Overview.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1186569,
+        "mean": 40.03,
+        "std": 38.81,
+        "sha256": "6154e601292ffac45934cf12b069c63a4292c31f7f6cc79cda75e23680baa929"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/82_Shop_Detail_Search.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1173048,
+        "mean": 33.64,
+        "std": 31.7,
+        "sha256": "14bfa8709d6c0b634aef46beb3ac73d397e4f58c8975a40190a21566bab5457c"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/83_Shop_Purchase_Owned.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1187912,
+        "mean": 35.63,
+        "std": 33.31,
+        "sha256": "1030d0ae61464598d45fcb2fd09e7bd0a002b227b37812e5d1e3b0493671331a"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/84_Shop_Insufficient.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1197357,
+        "mean": 35.48,
+        "std": 31.72,
+        "sha256": "bef0c437991030b8db888412d87e565d1de3d9d9f23c08d2c0c9c0adf0be3f2b"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/85_Career_Overview.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1104638,
+        "mean": 36.09,
+        "std": 31.86,
+        "sha256": "5a3924396c9f7934a1a53e01b7829c2f01635ae7f01a5462dca667279531044f"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/86_Career_Active_Tracker.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 3694408,
+        "mean": 100.04,
+        "std": 83.36,
+        "sha256": "c59f19e26dd7fbf822250894584db38c254804954ad047c2c65a46ed094bd7c2"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/87_Career_Submit_Success.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1086075,
+        "mean": 32.88,
+        "std": 26.58,
+        "sha256": "2ac28b584c4cf41b116a0beafaf776b6c08333d8bdaf984beb9ae602bc44ac02"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/88_Career_Submit_Retry.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1076125,
+        "mean": 32.52,
+        "std": 26.49,
+        "sha256": "16ebb05813da5635ba0ebc29acdd0a7bcd6f52fbdaf8d94f2611aaa9a4003053"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/89_Journal_Detail.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1071007,
+        "mean": 33.46,
+        "std": 27.78,
+        "sha256": "7707793e2588e6c5340ec52fc8db3b36b47c40b22f047521929a7965adab4087"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/90_Journal_Search_Fav.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1082136,
+        "mean": 34.67,
+        "std": 30.4,
+        "sha256": "3a37679a3b64fbf0dd2e73d51bda163944f2e8fffb4d8657c64abc9232145074"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/91_Achievements_Grid.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1119554,
+        "mean": 36.13,
+        "std": 30.46,
+        "sha256": "9cdf88acd7f1b6c6eb32c687243af32a14671926e30bd9a201123ff9709fc7b9"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/92_Achievement_Toast.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 3678680,
+        "mean": 99.84,
+        "std": 83.59,
+        "sha256": "0888ce1ad9ea52c458ba9b2e5e60ea02652169c035781b2ae24af43a64c780ec"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/93_Tutorial_Lesson.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1182226,
+        "mean": 33.33,
+        "std": 32.15,
+        "sha256": "02dff2efb0208b9c06e6c92f9999cf4b6f28e5cd36a8e71f3f71d779fc95d85d"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/94_Tutorial_Rebound_Keys.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1153627,
+        "mean": 32.72,
+        "std": 29.4,
+        "sha256": "3f4f5e6570d07ff025a868948be0fe2d59330862c92c04255d7a17f25aeb5d3e"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/95_Tutorial_Practice.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 3840900,
+        "mean": 99.71,
+        "std": 78.1,
+        "sha256": "f43c485abf79fdd331c1187dd67516a6f6687b48747f308303bb1b2bb1af6c6f"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_1920x1200_de/96_Notifications_Dialog.png",
+        "size": [
+          1920,
+          1200
+        ],
+        "bytes": 1076803,
+        "mean": 34.92,
+        "std": 29.41,
+        "sha256": "0d41cacf57ae9445915279658ce518b6a8d6c12d2fba9e3ec14509d43d0bd72a"
+      }
+    ],
+    "dx12_2560x1080_ja": [
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/01_Lab_Overview.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 4554429,
+        "mean": 69.1,
+        "std": 65.42,
+        "sha256": "61f5c65f210327fb4864d1c8505b3497a79a60153837eaa2710e2a1b3424122e"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/02_Bench_Glassware_Labels.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 4718495,
+        "mean": 77.2,
+        "std": 60.99,
+        "sha256": "2bbd6634653b9e2e2142b576f6967de444112b006327acdc16a8e400524fd5ad"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/04_FPS_Hands_View.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 4446068,
+        "mean": 102.89,
+        "std": 82.8,
+        "sha256": "19391ae6ac2a854ed05d9a3cc2e1680adfe9a4b2caeec7194f501cb0deb8ae5e"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/43_Title.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 3500641,
+        "mean": 50.19,
+        "std": 37.01,
+        "sha256": "69c0cb6d0b2fe55d429588056be62cf9ecdfd57682ea7270ee5d364e08446540"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/81_Shop_Overview.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1828381,
+        "mean": 39.76,
+        "std": 34.15,
+        "sha256": "e79140db8c81375eedfabd080b65dde52ee175e69d20469d9cc95025d59ff960"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/82_Shop_Detail_Search.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1784085,
+        "mean": 35.41,
+        "std": 29.57,
+        "sha256": "636dd88c44aef65b380f62c9f38e4e2266c789972ce674b5b9a48a88b4821263"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/83_Shop_Purchase_Owned.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1806805,
+        "mean": 36.64,
+        "std": 29.95,
+        "sha256": "a0101968cfaade51d21f36d666fe357c7839bcd425a6b4f0160f792a6cf884ef"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/84_Shop_Insufficient.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1808028,
+        "mean": 36.4,
+        "std": 28.61,
+        "sha256": "ce95a95fcd06551f15b5c196dc2950b573f578c386f67a1d7209ae0161209e28"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/85_Career_Overview.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1755507,
+        "mean": 36.78,
+        "std": 28.72,
+        "sha256": "3057003e8b08900e0fa40a1c26e90ac535eaffd97d36e6447388dc525f9071f2"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/86_Career_Active_Tracker.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 4431730,
+        "mean": 101.74,
+        "std": 87.65,
+        "sha256": "f5a3b3c540026a048c151fda680b05ab672b1d5052c2fc890cf23bc6e9a17d4d"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/87_Career_Submit_Success.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1732829,
+        "mean": 34.69,
+        "std": 25.43,
+        "sha256": "259e40605a5988cd2f604ee8976f58acc2033f15a44e6b46eba4f3a596af3e1c"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/88_Career_Submit_Retry.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1723896,
+        "mean": 34.37,
+        "std": 25.37,
+        "sha256": "fe27c5bb038092b609732edb2419398190ddaa917644e77d8f4da708efe6fccb"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/89_Journal_Detail.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1718791,
+        "mean": 35.25,
+        "std": 26.96,
+        "sha256": "574a27db3edff98107335b233a65503f9ef89739d5ca52463596a1760207a234"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/90_Journal_Search_Fav.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1731674,
+        "mean": 36.09,
+        "std": 28.93,
+        "sha256": "f6ae42962475c6971aab7f9c73bb7a706a045847d3392231bf75e62d5f7cb722"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/91_Achievements_Grid.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1806588,
+        "mean": 36.75,
+        "std": 27.66,
+        "sha256": "13772ee0da14dff63026e2f81484c1990cbcf28c61dcb82271bffb1d40e040c0"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/92_Achievement_Toast.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 4427993,
+        "mean": 101.98,
+        "std": 87.6,
+        "sha256": "7aef6caf83aa0d0bc7c3e9582e53228e22b8b2fb2de3305aa2738f51d3b727a6"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/93_Tutorial_Lesson.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1820526,
+        "mean": 35.15,
+        "std": 29.87,
+        "sha256": "133e0965b4f6ae8bc801615fc3263005be722cae10c014ee544f3eb99e0a91ef"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/94_Tutorial_Rebound_Keys.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1781933,
+        "mean": 34.73,
+        "std": 27.94,
+        "sha256": "c2aaee46df3b772e3ea0286760feefba1bfbc89723b5a23e6015d59aa49e055e"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/95_Tutorial_Practice.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 4466946,
+        "mean": 100.53,
+        "std": 83.37,
+        "sha256": "5b36b9aec43ea598970c97560957dc4f17e52c5ba340b6a9bd9dbaf62083ee52"
+      },
+      {
+        "path": "VisualReview/Phase3_dx12_2560x1080_ja/96_Notifications_Dialog.png",
+        "size": [
+          2560,
+          1080
+        ],
+        "bytes": 1738351,
+        "mean": 36.23,
+        "std": 27.16,
+        "sha256": "76f09a96c496446bfeedc0e579dc6568d956fc5690600f741dfea119d4b06716"
+      }
+    ]
+  },
+  "count": 80,
+  "observations": [
+    "01, 02, 04, 43 · Vân tay áo nhỏ hơn, vách tủ hút giữ chuyển sắc, mép bóng trên bàn liền hơn. Phóng to vẫn thấy nhiễu nhẹ ở đường nắng. Bóng DX11 bớt xanh so với Phase 2, kính rỗng mảnh và lạnh hơn High.",
+    "Ảnh 01 · Trong cùng vùng vách tủ hút, tỉ lệ điểm ảnh có độ sáng từ 250/255 giảm từ 51.06% xuống 26.06% trên DX12 và từ 34.25% xuống 13.45% trên DX11. Đây là so sánh ảnh, không phải phép đo quang học.",
+    "81–84 · Lưới có ba cột ở High, hai ở 720p. Ảnh sản phẩm giữ trọn nắp và đáy. CaCl2 trả về một thẻ CaCl₂, hai gói thành 10 g. Sau khi mua cân, số dư 20 và nút mua bộ sinh hàn bị khóa.",
+    "85–88, 96 · Dòng đang chọn nằm trong vùng cuộn ở 720p. Hai nút xác nhận hủy nằm ngay dưới tên hợp đồng. Bảng kết quả tách mục tiêu, sai số và kết quả. Tracker ở trên phải, tâm ngắm nằm trên bình.",
+    "Ảnh 85–87 · Hợp đồng PbI₂ lần đầu có mức cơ bản 100. Lần nộp đạt 25 điểm an toàn và được cộng 25 vì độ tinh khiết 98,22% vượt mốc 95%. Tổng thưởng hợp đồng là 150. Sổ tay ghi nhận phản ứng mới và cộng riêng 10 tín dụng.",
+    "89–92 · Màu dung dịch và kết tủa, pH, nhiệt độ và lượt quan sát xuất hiện cạnh phương trình. Lọc PbI2 kèm yêu thích vẫn giữ chỉ số dưới. Lưới thành tựu chuyển từ ba cột xuống hai. Hai thông báo nằm ngoài tâm ngắm.",
+    "93–95 · Cân và chai nước dùng ảnh dựng Blender. Phím tương tác đổi từ E sang F, phím tủ hút đổi về E. Bước 2/5 hiển thị yêu cầu mở nắp, Q nằm trong thanh ngữ cảnh.",
+    "Trên bốn cấu hình đã xem, không thấy nền be, ô vuông thay chữ, chữ hoặc biểu tượng bị cắt ngoài vùng cuộn. Nhãn Schutzausrüstung hiển thị đủ chữ bên cạnh số đếm ở kích thước gốc. Các dòng sát biên danh sách tiếp tục khi cuộn."
+  ]
+}

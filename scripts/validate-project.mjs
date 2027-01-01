@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
 import { exportMatrix, root, sourcePath, outputPath, ascii, gcd } from './export-matrix.mjs';
+import { atomCounts, buildProjection, ionLabel } from '../docs/chemistry/compound-matrix-model.js';
 
 const read = file => readFileSync(resolve(root, file), 'utf8').replace(/^\uFEFF/, '');
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
@@ -49,24 +50,9 @@ const ions = new Map(source.ions.map(i => [i.id, i]));
 const conditions = new Set(matrix.conditions.map(i => i.id));
 const evidence = new Set(matrix.evidence.map(i => i.id));
 const excluded = new Map(source.exclusions.map(i => [i.coordinate, i.reason]));
-// Independently compare atom inventories; conventional formulas may reorder atoms.
-function atomCounts(formula) {
-  const value = ascii(formula); let position = 0;
-  const number = () => { const start = position; while (/\d/.test(value[position] ?? '')) position++; const n = position === start ? 1 : Number(value.slice(start, position)); assert(Number.isSafeInteger(n) && n > 0, `Invalid subscript: ${formula}`); return n; };
-  const group = nested => {
-    const result = {};
-    while (position < value.length && value[position] !== ')') {
-      let part;
-      if (value[position] === '(') { position++; part = group(true); assert.equal(value[position++], ')', `Missing closing parenthesis: ${formula}`); }
-      else { const match = /^[A-Z][a-z]?/.exec(value.slice(position)); assert(match, `Invalid formula: ${formula}`); position += match[0].length; part = { [match[0]]: 1 }; }
-      const count = number(); for (const [element, amount] of Object.entries(part)) result[element] = (result[element] ?? 0) + amount * count;
-    }
-    assert(Object.keys(result).length > 0, `Empty formula group: ${formula}`);
-    if (!nested) assert.equal(position, value.length, `Unexpected parenthesis: ${formula}`);
-    return result;
-  };
-  return group(false);
-}
+assert.deepEqual(atomCounts('Ca₃(PO₄)₂'), { Ca: 3, P: 2, O: 8 });
+assert.deepEqual(atomCounts('CH3COOH'), { C: 2, H: 4, O: 2 });
+for (const invalid of ['()', 'Ca(OH', 'H0', 'Na)Cl']) assert.throws(() => atomCounts(invalid));
 for (const ion of ions.values()) {
   assert(Number.isInteger(ion.charge) && ion.charge !== 0, `Invalid charge: ${ion.id}`);
   assert(Number.isFinite(ion.molarMass) && ion.molarMass > 0, `Invalid mass: ${ion.id}`);
@@ -106,6 +92,93 @@ assert.equal(matrix.cells.find(c => c.coordinate === 'ammonium|hydroxide').statu
 assert.equal(matrix.cells.find(c => c.coordinate === 'silver|hydroxide').status, 'excluded');
 assert(matrix.cells.every(c => !c.coordinate.startsWith('oxide:')));
 assert.equal(read(outputPath), `${JSON.stringify(matrix, null, 2)}\n`, 'Stale matrix export');
+
+const { points, elements, grids } = buildProjection(source);
+const { coverage, projection3D } = JSON.parse(read('docs/chemistry/compound-generation-matrix.json'));
+const accepted = points.filter(point => point.formula);
+unique(points, point => point.coordinate, '3D keys');
+unique(points, point => [point.registry, point.x, point.y, point.z].join(','), '3D positions');
+for (const [id, grid] of Object.entries(grids)) {
+  const contract = projection3D.grids[id];
+  assert.equal(grid.records.filter(p => p.formula).length, contract.accepted);
+  assert.equal(grid.records.filter(p => p.exceptionReason).length, contract.excluded);
+}
+assert.equal(grids.ions.x.length, 21);
+assert.equal(grids.ions.y.length, 20);
+const primary = accepted.filter(p => p.registry !== 'oxidePairs');
+unique(primary, p => p.formula, 'primary formulas');
+assert.equal(primary.length, coverage.legacyUniqueGeneratedFormulas);
+assert.equal(projection3D.colourAndShape, 'waterGroup');
+assert.deepEqual(projection3D.groupBy, ['waterGroup', 'phaseGroup', 'family']);
+const waterByFormula = new Map();
+for (const p of accepted) {
+  for (const field of projection3D.groupBy) assert(p[field], p.coordinate + ' ' + field);
+  assert.equal(p.phaseGroup, projection3D.phaseGroups[p.phase], p.coordinate);
+  assert(Object.hasOwn(projection3D.waterGroups, p.waterGroup), p.coordinate);
+  if (waterByFormula.has(p.formula)) assert.equal(p.waterGroup, waterByFormula.get(p.formula), p.coordinate);
+  waterByFormula.set(p.formula, p.waterGroup);
+  if (p.formula !== 'H₂O' && p.propertyRecord?.solubility) {
+    assert.equal(p.waterGroup, p.propertyRecord.solubility, p.coordinate);
+  }
+}
+for (const [formula, group] of Object.entries({
+  'H₂O': 'Solvent', NaCl: 'Soluble', 'CaSO₄': 'SlightlySoluble', 'BaSO₄': 'Insoluble',
+  'Na₂O': 'ReactsWithWater', 'SiO₂': 'Unknown'
+})) assert.equal(waterByFormula.get(formula), group, formula);
+const aqueous = accepted.find(p => p.formula === 'HCl');
+assert.equal(aqueous.phase, 'Aqueous');
+assert.equal(aqueous.phaseGroup, 'Liquid');
+assert.equal(aqueous.family, 'Acid');
+const iron = grids.ions.records.filter(p => p.anionId === 'chloride' && p.cation.elementSymbol === 'Fe');
+assert.deepEqual(iron.map(p => [grids.ions.x[p.x], grids.ions.y[p.y], p.z, p.formula]),
+  [['Fe', 'Cl⁻', 2, 'FeCl₂'], ['Fe', 'Cl⁻', 3, 'FeCl₃']]);
+assert.equal(accepted.length, coverage.legacyAcceptedCompoundCoordinates);
+assert.equal(new Set(accepted.map(point => point.formula)).size, coverage.legacyUniqueGeneratedFormulas);
+assert.equal(accepted.filter(point => point.isOxideRoute).length, coverage.separateAcceptedOxideCoordinates);
+assert.equal(accepted.filter(point => point.confidence === 'Reviewed').length, coverage.propertyReviewedOverrides);
+assert.equal(points.length - accepted.length, excluded.size);
+for (const p of points) {
+  const key = p.coordinate;
+  assert.equal(p.authorizesReaction, false, key);
+  assert.equal(p.cationCount * p.positive + p.anionCount * p.negative, 0, key);
+  assert.equal(gcd(p.cationCount, p.anionCount), 1, key);
+  assert.equal(p.z, p.positive, key);
+  const grid = grids[p.registry];
+  assert.equal(grid.z[p.z - 1], '+' + p.positive, key);
+  if (p.isOxideRoute) {
+    const element = elements[p.x];
+    assert.equal(p.registry, 'oxides');
+    assert(element.oxidationStates.includes(p.z), key);
+    assert.equal(grid.y[p.y], String(p.oxygenCount));
+    assert.equal(key, `oxide:${element.symbol}:${p.z}`);
+    if (p.formula) assert.deepEqual(atomCounts(p.formula), { [element.symbol]: p.cationCount, O: p.anionCount }, key);
+  } else {
+    assert.equal(p.registry, p.anionId === 'oxide' ? 'oxidePairs' : 'ions');
+    assert.equal(ascii(grid.x[p.x]), ascii(p.cation.formula));
+    assert.equal(p.z, p.cation.charge);
+    assert.equal(grid.y[p.y], ionLabel(p.anion));
+    assert.equal(key, `${p.cation.id}|${p.anion.id}`);
+    if (p.formula) {
+      const expected = {};
+      for (const [ion, n] of [[p.cation, p.cationCount], [p.anion, p.anionCount]]) {
+        for (const [element, count] of Object.entries(atomCounts(ion.formula))) {
+          expected[element] = (expected[element] ?? 0) + n * count;
+        }
+      }
+      assert.deepEqual(atomCounts(p.formula), expected, key);
+    }
+  }
+  if (excluded.has(key)) {
+    assert.equal(p.formula, null, key);
+    assert.equal(p.exceptionReason, excluded.get(key), key);
+    assert.equal(p.molarMass, undefined, key);
+    assert.equal(p.waterGroup, undefined, key);
+    assert.equal(p.phaseGroup, undefined, key);
+  } else {
+    assert(Number.isFinite(p.molarMass) && p.molarMass > 0, key);
+    assert.equal(atomCounts(p.formula).O ?? 0, p.oxygenCount, key);
+  }
+}
 
 const parityIndex = process.argv.indexOf('--unity-parity');
 if (parityIndex >= 0) {

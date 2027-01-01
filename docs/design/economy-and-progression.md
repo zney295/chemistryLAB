@@ -58,9 +58,28 @@ và cấp Uy tín.
   6 điểm phần trăm tinh khiết và có thể thu thêm khối lượng trong giới hạn lý
   thuyết của phản ứng. Cửa hàng cũng bán PPE, bình dự phòng, kính chắn tủ hút
   và nâng cấp chiết khấu 15%.
-- Khi dưới 100 tín dụng và thiếu nguyên liệu cho mục tiêu ghim, trợ cấp bổ
-  sung phần thiếu và cộng 150 tín dụng lần đầu của mục tiêu đó. Nhiệm vụ bắt
-  buộc PPE có thể cấp mặt nạ khi chưa đủ tín dụng để mua.
+- Khi dưới 100 tín dụng và thiếu nguyên liệu cho nhiệm vụ chiến dịch đã ghim,
+  trợ cấp bù phần thiếu và cộng 150 tín dụng lần đầu của nhiệm vụ đó. Các hợp
+  đồng nghiên cứu dùng chung một lần trợ cấp mỗi chương và một lần sau chiến
+  dịch. Đổi hợp đồng trong cùng chương không cấp thêm trợ cấp. Nếu nhiệm vụ
+  yêu cầu PPE, bạn có thể nhận mặt nạ khi chưa đủ tiền mua.
+
+### Xây dựng phòng lab
+
+Mở **Cửa hàng & Xây dựng** từ sảnh hoặc nhấn **B** khi chơi. Chọn **Xây dựng Lab**
+để xem thiết bị, cấp mở khóa và chi phí. Thiết bị vừa mua xuất hiện trong phòng
+và có phiếu giao dịch. Mỗi thiết bị chỉ mua một lần cho mỗi hồ sơ.
+
+| Thiết bị | Cấp | Tín dụng | Tác dụng trong game |
+| --- | ---: | ---: | --- |
+| Bếp gia nhiệt chính xác | 1 | 180 | Nhấn E hoặc R tại bếp để gia nhiệt bình ở bàn trung tâm. Quá tải nhiệt tích lũy chậm hơn 20%. |
+| Hệ lọc khí tự động | 1 | 240 | Tự bật quạt khi nạp mẫu nguy hại trong tủ hút, tăng 25% tốc độ hút khí. |
+| Giá xoay thuốc thử nhanh | 1 | 160 | Ngắm một trong sáu lọ và nhấn E để lấy mẫu. Vẫn phải đặt lên khay và nạp vào bình mới trừ tồn kho. |
+| Đèn còi cảnh báo | 1 | 150 | Thêm 1,2 giây vào thời gian cảnh báo cơ sở và bật hai đèn báo trên tường. |
+| Trạm hồi sức | 2 | 220 | Nhấn E để hồi đầy sức khỏe. Mất 40 tín dụng từ 50 đến dưới 95 HP, miễn phí khi dưới 50 hoặc từ 95 HP. |
+| Màn hình phổ kế | 2 | 280 | Tăng 10% EXP từ khám phá, nhiệm vụ và hợp đồng. |
+| Bộ chưng cất hữu cơ | 2 | 340 | Nhận ngay 1 Lab Token và thêm 3 điểm phần trăm vào mức thưởng thu hồi. |
+| Tủ dụng cụ mở rộng | 3 | 300 | Thêm 8 chỗ trữ lô và tăng giới hạn bình dự phòng từ 8 lên 10. |
 
 ## Điều chế và truy xuất nguồn
 
@@ -107,7 +126,10 @@ mất ổn định lớp nguy cơ, quá tải nhiệt, và cảnh báo khí dễ
 gia nhiệt. Những mục loại trừ thành phần của ma trận là dữ liệu mô tả độ bền
 công thức. Bộ cảnh báo dùng nhóm rủi ro và đánh giá vận hành của trạm.
 
-Hai giai đoạn cảnh báo kéo dài tổng cộng 2,1 giây. Người chơi có thể dừng
+Hai giai đoạn cảnh báo kéo dài tổng cộng 2,1 giây ở cấu hình ban đầu. Khi
+cảnh báo bắt đầu, game ghi nhận mức nâng cấp đèn báo và bếp gia nhiệt để
+đồng hồ giữ đúng thời gian ngay cả khi người chơi mua thêm thiết bị trong
+lúc tạm dừng. Người chơi có thể dừng
 gia nhiệt trong trạng thái cảnh báo hoặc khôi phục thông gió khi phù hợp.
 Cảnh báo và thất bại được ghi theo trạm. Bình nguyên vẹn được thay bằng mảnh
 vỡ, cặn và bụi. Reduced Motion dùng ánh sáng dịu, vị trí mảnh vỡ tĩnh và giữ

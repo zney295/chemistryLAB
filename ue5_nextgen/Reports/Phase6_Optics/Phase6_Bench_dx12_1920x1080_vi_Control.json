@@ -1,0 +1,84 @@
+{
+  "build": "Development",
+  "mode": "benchmark",
+  "seconds": 93.35,
+  "exit": 0,
+  "edition": "Dev",
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1920,
+    1080
+  ],
+  "rhi": "D3D12",
+  "tier": 2,
+  "scale": 85.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 102,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/01_Lab_Overview.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/02_Bench_Glassware_Labels.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/03_Reaction_Color_Plume_Flame.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/04_FPS_Hands_View.png",
+    "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/05_HUD_And_Menu.png"
+  ],
+  "layout": [],
+  "gpu_before_launch": {
+    "busy_percent": 49,
+    "vram_mib": 2909,
+    "temperature_c": 69
+  },
+  "gpu_after_exit": {
+    "busy_percent": 46,
+    "vram_mib": 2398,
+    "temperature_c": 68
+  },
+  "target_fps": 60,
+  "vsync": false,
+  "audio": false,
+  "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 54.6,
+      "p95_ms": 24.67,
+      "max_ms": 37.72
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 42.33,
+      "p95_ms": 30.18,
+      "max_ms": 67.13
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 55.11,
+      "p95_ms": 25.26,
+      "max_ms": 49.35
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 78.89,
+      "p95_ms": 14.96,
+      "max_ms": 38.03
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 82.64,
+      "p95_ms": 14.23,
+      "max_ms": 17.43
+    }
+  ],
+  "all_poses_at_target": false
+}

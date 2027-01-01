@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 6.2 · Báo cáo trải nghiệm chơi thật (Chemistry Lab 3D)</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px}
+.wrap{max-width:1380px;margin:0 auto}
+h1{margin:0 0 8px;font-size:24px}
+h2{margin:28px 0 12px;font-size:18px;border-bottom:1px solid var(--line);padding-bottom:6px;color:#f8fafc}
+p.meta{color:var(--muted);margin:0 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.badge{background:#0b2942;border:1px solid #0284c7;color:#bae6fd;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.ok{background:#052e16;border-color:#16a34a;color:#bbf7d0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#0f172a;color:#cbd5e1;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:8px;margin:12px 0 16px}
+.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+.tabs button.active{background:var(--accent);color:#0f172a;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;background:#020617;cursor:zoom-in}
+.cap{padding:10px 12px}
+.cap strong{display:block;color:#f8fafc;margin-bottom:4px}
+.cap span{color:var(--muted);font-size:12.5px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+@media(max-width:900px){.compare{grid-template-columns:1fr}}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:99}
+.modal.open{display:flex}
+.modal img{max-width:96vw;max-height:92vh;border-radius:8px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Phase 6.2 · Báo cáo sửa lỗi trải nghiệm chơi thật (UE 5.9.0 Development)</h1>
+  <p class="meta">Chemistry Lab 3D (<code>ue5_nextgen/</code>) · RTX 3050 6GB Laptop GPU · Chờ duyệt trực tiếp trong PIE trước khi cook Win64 Shipping.</p>
+  <div class="badges">
+    <span class="badge ok">ChemSimCore: 70/70 · 13,708 assertions PASS</span>
+    <span class="badge ok">ArtPipeline Verify: PASS []</span>
+    <span class="badge ok">Editor Build: 0 errors</span>
+    <span class="badge ok">Map Import: UE5_PLAYABLE_LAB_PASS</span>
+    <span class="badge ok">Smoke / Gameplay / Settings: PASS</span>
+    <span class="badge">High DX12 1080p 85%: 5/5 góc 80.5–92.4 FPS</span>
+    <span class="badge">LAB_AIM: sens=1.00 · walk=195 · inspect=110</span>
+  </div>
+
+  <h2>1. Benchmark hiệu năng (High DX12 · 1920×1080 · Render Scale 85%)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Góc đo</th>
+        <th class="num">Phase 6 Sorted (FPS)</th>
+        <th class="num">Phase 6.2 (FPS)</th>
+        <th class="num">Δ FPS</th>
+        <th class="num">P95 (ms)</th>
+        <th class="num">Max (ms)</th>
+        <th>Mục tiêu ≥ 60 FPS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>01_Lab_Overview</td><td class="num">107.50</td><td class="num"><strong>92.42</strong></td><td class="num">-15.08</td><td class="num">12.45</td><td class="num">15.71</td><td>PASS</td></tr>
+      <tr><td>02_Bench_Glassware_Labels</td><td class="num">90.96</td><td class="num"><strong>80.49</strong></td><td class="num">-10.47</td><td class="num">14.30</td><td class="num">15.94</td><td>PASS</td></tr>
+      <tr><td>03_Reaction_Color_Plume_Flame</td><td class="num">94.11</td><td class="num"><strong>83.58</strong></td><td class="num">-10.53</td><td class="num">13.72</td><td class="num">16.11</td><td>PASS</td></tr>
+      <tr><td>04_FPS_Hands_View</td><td class="num">92.29</td><td class="num"><strong>86.77</strong></td><td class="num">-5.52</td><td class="num">13.14</td><td class="num">15.10</td><td>PASS</td></tr>
+      <tr><td>05_HUD_And_Menu</td><td class="num">93.61</td><td class="num"><strong>86.00</strong></td><td class="num">-7.61</td><td class="num">13.38</td><td class="num">14.36</td><td>PASS</td></tr>
+      <tr><td><strong>Trung bình 5 góc</strong></td><td class="num"><strong>95.69</strong></td><td class="num"><strong>85.85</strong></td><td class="num"><strong>-9.84</strong></td><td class="num"><strong>13.40</strong></td><td class="num"><strong>15.44</strong></td><td><strong>5/5 PASS</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Đối chiếu Trước (Phase 6) → Sau (Phase 6.2) — Cận cảnh kính, viền sáng &amp; vạch chia độ</h2>
+  <div class="compare">
+    <div class="card">
+      <img src="../VisualReview/Phase6_Optics_dx12_1920x1080_vi/Optics_Focus.png" alt="Phase 6 Before Focus" loading="lazy">
+      <div class="cap"><strong>Trước (Phase 6 · Optics_Focus.png)</strong><span>Viền sáng sau tonemapping bị răng cưa 1px, vạch chia độ khối hộp 3D ở rìa phải, vòng Contact đáy bình tối sắc và dung dịch đục hơn.</span></div>
+    </div>
+    <div class="card">
+      <img src="../VisualReview/Phase6_2_Playability_dx12_1920x1080_vi/08_Focus_Outline_Flask_CloseUp.png" alt="Phase 6.2 After Focus" loading="lazy">
+      <div class="cap"><strong>Sau (Phase 6.2 · 08_Focus_Outline_Flask_CloseUp.png)</strong><span>Viền cyan mượt trước TSR (8 hướng), 10/10 vạch chia độ cong ôm sát mặt trước bình liền nét, đáy hết đen, dung dịch Beer–Lambert trong trẻo.</span></div>
+    </div>
+  </div>
+
+  <h2>3. Bộ ảnh nghiệm thu GPU thực tế (bấm vào ảnh để phóng to)</h2>
+  <div class="tabs">
+    <button id="btn-dx12" class="active" onclick="showApi('dx12')">DX12 High · 1920×1080 (12 ảnh)</button>
+    <button id="btn-dx11" onclick="showApi('dx11')">Potato DX11 · 1280×720 (13 ảnh)</button>
+  </div>
+  <div id="gallery" class="grid"></div>
+</div>
+
+<div id="modal" class="modal" onclick="this.classList.remove('open')"><img id="modal-img" alt=""></div>
+<script>
+const SHOTS = {
+  dx12: [
+    ["01_Room_Day_Lighting.png","01 · Toàn phòng ban ngày","Solar key 4.8, đèn trần 1,450–2,350 Lm, Auto Exposure +0.16 (0.35..1.25). Sáng đều, hết cháy nắng."],
+    ["02_Room_Evening_Sink.png","02 · Khu bồn rửa & góc phòng buổi tối (20:00)","Bổ sung Sink fill (2,200 Lm) & Rear aisle (2,100 Lm). Bồn rửa, tủ ngăn kéo và góc sau sáng rõ."],
+    ["03_FPS_Hands_Idle.png","03 · Tay FPS rảnh","Găng nitrile mịn (normal 0.22), áo #BFC7CB không cháy trắng, bỏ bóng ống cụt, tay trái hạ gọn ngoài màn hình."],
+    ["04_FPS_Hold_Bottle.png","04 · Tay phải cầm chai CuSO₄","Lòng bàn tay ôm bên hông chai tự nhiên, không úp bàn tay từ đỉnh, không đâm xuyên nhãn."],
+    ["05_FPS_Hold_Bunsen.png","05 · Tay phải cầm đèn Bunsen","Cầm phần cổ đế kim loại phía dưới, cách xa đầu đốt và ngọn lửa ~13 cm."],
+    ["06_Pour_Stream_Liquid.png","06 · Rót dung dịch CuSO₄ (Pour Stream VFX)","Tia CuSO₄ cong mượt theo trọng lực từ miệng chai vào mặt thoáng dung dịch, không còn sọc hay che camera."],
+    ["07_Focus_Outline_Drawer_And_Sink.png","07 · Viền sáng trên vòi rửa & bồn rửa (parts=4)","Viền cyan mượt 8 hướng trước TSR phủ trọn vòi nước, tay gạt, lỗ thoát và giá úp."],
+    ["08_Focus_Outline_Flask_CloseUp.png","08 · Cận cảnh bình tam giác & chai CuSO₄","Viền mượt hết răng cưa, 10/10 vạch chia độ liền nét bám thành nón, đáy hết đen, nước trong có chiều sâu."],
+    ["10_Drawer.png","10 · Viền sáng trên ngăn kéo âm tủ","Tầm nhận diện 900 cm & Z-tolerance mở rộng giúp ngăn kéo âm tủ hiện viền cyan rõ nét."],
+    ["11_Powder.png","11 · Rắc chất rắn (C₆H₁₂O₆)","Hũ bột nghiêng gọn không che bình, hạt rắn rơi thành dòng mịn vào miệng bình tam giác."],
+    ["12_ReducedMotion.png","12 · Chế độ Reduced Motion","Góc nghiêng giới hạn 12°, chuyển động tức thời, tia rót vẫn cong mượt theo trọng lực không rung lắc."],
+    ["13_ToggleCap.png","13 · Mở / đóng nắp 2 tay (ToggleCap)","Tay trái chỉ đưa lên mượt từ dưới trái khi vặn nắp chai, tay phải giữ hông chai ổn định."]
+  ],
+  dx11: [
+    ["09_Potato_DX11_Check.png","09 · Potato DX11 720p (Rót H₂O + Viền sáng)","Sáng rõ không tối om, thấy rõ tia nước H₂O cong mượt, viền cyan mịn và 10/10 vạch chia độ."],
+    ["01_Room_Day_Lighting.png","01 · Toàn phòng ban ngày (DX11)","Phòng sáng cân bằng trên đường dẫn không Lumen."],
+    ["02_Room_Evening_Sink.png","02 · Khu bồn rửa buổi tối (DX11)","Sáng rõ toàn bộ khu rửa và ngăn kéo lúc 20:00."],
+    ["03_FPS_Hands_Idle.png","03 · Tay FPS rảnh (DX11)","Găng mịn, áo chuẩn off-white, không bóng ống cụt."],
+    ["04_FPS_Hold_Bottle.png","04 · Cầm chai CuSO₄ (DX11)","Dáng cầm bên hông chai tự nhiên."],
+    ["05_FPS_Hold_Bunsen.png","05 · Cầm đèn Bunsen (DX11)","Cầm cổ đế an toàn cách xa đầu đốt."],
+    ["06_Pour_Stream_Liquid.png","06 · Rót CuSO₄ (DX11)","Tia rót liên tục không sọc trên SM5 DX11."],
+    ["07_Focus_Outline_Drawer_And_Sink.png","07 · Viền sáng bồn rửa (DX11)","Viền cyan mượt trên vòi rửa và khay."],
+    ["08_Focus_Outline_Flask_CloseUp.png","08 · Cận cảnh bình tam giác (DX11)","Vạch chia độ liền nét, đáy hết đen, nước trong."],
+    ["10_Drawer.png","10 · Viền sáng ngăn kéo (DX11)","Ngăn kéo âm tủ hiện viền đầy đủ."],
+    ["11_Powder.png","11 · Rắc bột C₆H₁₂O₆ (DX11)","Dòng hạt rắn rơi sạch vào bình."],
+    ["12_ReducedMotion.png","12 · Reduced Motion (DX11)","Góc nghiêng 12° mượt và ổn định."],
+    ["13_ToggleCap.png","13 · Mở nắp 2 tay (DX11)","Tay trái vặn nắp chính xác."]
+  ]
+};
+function showApi(api){
+  document.getElementById('btn-dx12').classList.toggle('active',api==='dx12');
+  document.getElementById('btn-dx11').classList.toggle('active',api==='dx11');
+  const dir = api==='dx12' ? '../VisualReview/Phase6_2_Playability_dx12_1920x1080_vi/' : '../VisualReview/Phase6_2_Playability_dx11_1280x720_vi/';
+  const g = document.getElementById('gallery');
+  g.innerHTML = SHOTS[api].map(([f,t,d]) =>
+    `<div class="card"><img src="${dir}${f}" alt="${t}" loading="lazy" onclick="openImg(this.src)"><div class="cap"><strong>${t}</strong><span>${d}</span></div></div>`
+  ).join('');
+}
+function openImg(src){
+  document.getElementById('modal-img').src = src;
+  document.getElementById('modal').classList.add('open');
+}
+showApi('dx12');
+</script>
+</body>
+</html>

@@ -1,0 +1,792 @@
+[
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\01_Lab_Overview.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1485026,
+    "mean": 161.38,
+    "std": 65.95
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\02_Bench_Glassware_Labels.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1336839,
+    "mean": 130.51,
+    "std": 45.79
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\03_Reaction_Color_Plume_Flame.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1321937,
+    "mean": 126.49,
+    "std": 63.37
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\04_FPS_Hands_View.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1211102,
+    "mean": 138.14,
+    "std": 58.44
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\05_HUD_And_Menu.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1174458,
+    "mean": 148.6,
+    "std": 59.61
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\06_Menu_Open.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 248720,
+    "mean": 129.04,
+    "std": 88.06
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\07_Lobby.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 936635,
+    "mean": 97.91,
+    "std": 69.28
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\08_Journal.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 399480,
+    "mean": 104.65,
+    "std": 84.89
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\09_Achievements.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 260985,
+    "mean": 154.11,
+    "std": 82.16
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\10_Shop.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 282378,
+    "mean": 165.55,
+    "std": 78.6
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\11_Career.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 263276,
+    "mean": 155.41,
+    "std": 83.26
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\12_Supply_Jars.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1202466,
+    "mean": 125.15,
+    "std": 53.1
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\13_Career_HUD.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1205070,
+    "mean": 128.33,
+    "std": 52.97
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\14_Evacuation.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 939399,
+    "mean": 98.06,
+    "std": 69.31
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\15_Stopcock_Closed.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1046937,
+    "mean": 129.73,
+    "std": 45.1
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\16_Stopcock_Open.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1060394,
+    "mean": 129.88,
+    "std": 45.15
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\17_Analytical_Scale.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1026210,
+    "mean": 131.62,
+    "std": 38.26
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\18_Magnetic_Hotplate.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1111631,
+    "mean": 132.91,
+    "std": 35.02
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\19_Test_Tube_Rack.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1225047,
+    "mean": 130.35,
+    "std": 41.83
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\20_Equipment_Shop.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 266013,
+    "mean": 169.05,
+    "std": 79.41
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\21_Weighing_Boat_In_Hand.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 999307,
+    "mean": 156.48,
+    "std": 50.37
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\22_Alpine_Day.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1254738,
+    "mean": 134.73,
+    "std": 61.58
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\23_Alpine_Night.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1335767,
+    "mean": 66.27,
+    "std": 64.3
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\24_Drawers.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1055685,
+    "mean": 180.69,
+    "std": 55.97
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\25_Terminal.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1283972,
+    "mean": 111.04,
+    "std": 72.93
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\26_Prints.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 920104,
+    "mean": 162.65,
+    "std": 57.82
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\27_LabPC.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 213322,
+    "mean": 159.98,
+    "std": 86.43
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\28_OffDuty.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1182098,
+    "mean": 128.1,
+    "std": 60.15
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\29_Evening.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1282120,
+    "mean": 119.32,
+    "std": 57.98
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\30_AnalysisBench.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1098531,
+    "mean": 147.54,
+    "std": 79.24
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\31_PrecisionTools.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1018812,
+    "mean": 124.9,
+    "std": 31.54
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\32_Incident.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1330827,
+    "mean": 125.81,
+    "std": 59.57
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\33_FilterStation.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 929595,
+    "mean": 136.07,
+    "std": 50.69
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\34_Gravity_Filter.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 993087,
+    "mean": 161.14,
+    "std": 60.84
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\35_Microscope.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 167706,
+    "mean": 128.0,
+    "std": 91.17
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\36_Terrace_Door.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1483036,
+    "mean": 108.81,
+    "std": 62.21
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\37_Terrace_Day.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1621383,
+    "mean": 140.56,
+    "std": 56.85
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\38_Terrace_Dusk.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1490543,
+    "mean": 120.14,
+    "std": 49.23
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\39_Terrace_Night.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1229314,
+    "mean": 32.5,
+    "std": 36.36
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\40_Condenser.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1431775,
+    "mean": 117.86,
+    "std": 72.02
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\41_Recovery_Assay.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 263812,
+    "mean": 158.41,
+    "std": 88.46
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\42_Powder_Bench.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1116887,
+    "mean": 118.07,
+    "std": 47.49
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\43_Title.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 970796,
+    "mean": 99.06,
+    "std": 69.91
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\44_Tutorial.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 271065,
+    "mean": 155.15,
+    "std": 85.71
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\45_Controls.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 238629,
+    "mean": 160.55,
+    "std": 86.04
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\46_Audio.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 320050,
+    "mean": 132.86,
+    "std": 90.35
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\47_Practice.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1291921,
+    "mean": 141.39,
+    "std": 47.3
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\48_Protection.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 357075,
+    "mean": 147.96,
+    "std": 83.98
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\49_Branches.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 280568,
+    "mean": 159.09,
+    "std": 84.33
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\50_Active_Task.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 266032,
+    "mean": 157.64,
+    "std": 85.6
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\51_Find_Water.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1225870,
+    "mean": 136.37,
+    "std": 62.08
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\52_Uncap.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1253611,
+    "mean": 142.98,
+    "std": 54.72
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\53_Pour.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1239488,
+    "mean": 136.66,
+    "std": 59.6
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\54_Composition.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1238206,
+    "mean": 138.94,
+    "std": 59.3
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\55_Place.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1240946,
+    "mean": 139.13,
+    "std": 59.36
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\56_Completed.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 1059286,
+    "mean": 155.54,
+    "std": 47.0
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\57_Lesson_02.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 210174,
+    "mean": 157.62,
+    "std": 84.1
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\58_Lesson_03.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 216856,
+    "mean": 157.39,
+    "std": 84.12
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\59_Lesson_04.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 223281,
+    "mean": 157.54,
+    "std": 83.79
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\60_Lesson_05.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 225770,
+    "mean": 157.21,
+    "std": 84.41
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\61_Lesson_06.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 224873,
+    "mean": 157.65,
+    "std": 84.52
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\62_Lesson_07.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 222350,
+    "mean": 157.65,
+    "std": 84.51
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\63_Lesson_08.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 218355,
+    "mean": 157.8,
+    "std": 84.31
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\64_Lesson_09.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 218716,
+    "mean": 158.01,
+    "std": 84.17
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\65_Lesson_10.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 228549,
+    "mean": 157.71,
+    "std": 84.3
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\66_Lesson_11.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 220130,
+    "mean": 158.18,
+    "std": 84.72
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\67_Lesson_12.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 215477,
+    "mean": 158.02,
+    "std": 84.27
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\68_Lesson_13.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 228042,
+    "mean": 157.9,
+    "std": 84.22
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\69_Lesson_14.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 237752,
+    "mean": 155.17,
+    "std": 84.59
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\70_Lesson_15.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 236541,
+    "mean": 156.84,
+    "std": 83.96
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\71_Product_Closeup.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 282554,
+    "mean": 145.54,
+    "std": 86.37
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\72_Reagent_Closeup.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 269327,
+    "mean": 144.97,
+    "std": 85.4
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\73_PPE_Closeup.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 283465,
+    "mean": 143.71,
+    "std": 86.34
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\74_Lesson_16.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 237828,
+    "mean": 156.1,
+    "std": 84.55
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\75_Lesson_17.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 225187,
+    "mean": 157.05,
+    "std": 84.47
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\76_Lesson_18.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 228597,
+    "mean": 157.04,
+    "std": 84.52
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\77_Lesson_19.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 215578,
+    "mean": 157.05,
+    "std": 84.51
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\78_Lesson_20.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 217800,
+    "mean": 156.75,
+    "std": 84.52
+  },
+  {
+    "path": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Reports\\VisualReview\\dx11_1280x720_de\\79_Equipment_Last.png",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 254818,
+    "mean": 147.74,
+    "std": 83.57
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "browser": "Edge headless",
+  "jobs": 30,
+  "images": 79,
+  "spectra": 9,
+  "titrations": 2
+}

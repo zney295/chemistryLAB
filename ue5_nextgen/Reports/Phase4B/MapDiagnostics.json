@@ -1,0 +1,22 @@
+{
+  "log": "LabImport-34b5f677-34be-4d68-898b-cf3207fecd60.log",
+  "passed": [
+    "[2026.12.28-15.49.47:898][  2]LogPython: UE5_PLAYABLE_LAB_PASS"
+  ],
+  "warnings": {
+    "LogD3D12RHI": 1,
+    "LogTextureGraph": 1,
+    "LogModelContextProtocol": 1,
+    "LogSlate": 12,
+    "LogConsoleManager": 8,
+    " Imported skeleton has some invalid bind poses. Skeletal mesh skinning has been rebind using the time zero pose.": 4,
+    "FBXImport": 2,
+    "LogHttp": 1
+  },
+  "editorGlyphs": [
+    "U+2080",
+    "U+2085",
+    "U+2086"
+  ],
+  "errors": []
+}

@@ -1,0 +1,39 @@
+{
+  "edition": "Demo",
+  "bytes": 665598714,
+  "files": 30,
+  "binary_sha256": "618856eb136aaf6315c04b61ad445b034b835dd64388844cf9070810f4b8d798",
+  "pak_bytes": 48617515,
+  "sha256": "2a20fd11da92dc64bdd08d016e8a5892ab6b4c0a9e15df863706fca4a1c977a8",
+  "loose_json": 0,
+  "catalog_images": 73,
+  "labels": 47,
+  "reagents": 47,
+  "contracts": 12,
+  "chapters": [
+    1,
+    2
+  ],
+  "keys": 448,
+  "languages": 12,
+  "data": {
+    "contracts.json": "bcaea640f3374e86944f6755873a979f44242f5f4eeda1d709aa29994b4b7297",
+    "localization.json": "587dacff3366819f66027a59fc33bdd41deab0376e64700a837d4086e1d261dd",
+    "Lucide-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "reagents.json": "9fa3c0dccd8ef37bbd0d9399ca24f592dacfed682c75ff1605d7f73a9e355736"
+  },
+  "aes_config": true,
+  "excluded_jobs": 18,
+  "excluded_reagents": 55,
+  "stage_matches": true,
+  "encrypted_files": 5304,
+  "listed_files": 5304,
+  "index_encrypted": true,
+  "encrypted": {
+    "contracts.json": true,
+    "localization.json": true,
+    "Lucide-LICENSE.txt": true,
+    "reagents.json": true
+  },
+  "private_pdb": true
+}

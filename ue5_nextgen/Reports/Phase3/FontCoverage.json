@@ -1,0 +1,70 @@
+{
+  "direct_lookup_keys": 172,
+  "files": [
+    "Roboto-Regular.ttf",
+    "Roboto-Bold.ttf",
+    "DroidSansFallback.ttf",
+    "seguisym.ttf"
+  ],
+  "locales": {
+    "en": {
+      "unicode_points": 111,
+      "missing": []
+    },
+    "vi": {
+      "unicode_points": 174,
+      "missing": []
+    },
+    "zh-Hans": {
+      "unicode_points": 626,
+      "missing": []
+    },
+    "ja": {
+      "unicode_points": 571,
+      "missing": []
+    },
+    "ko": {
+      "unicode_points": 470,
+      "missing": []
+    },
+    "de": {
+      "unicode_points": 117,
+      "missing": []
+    },
+    "fr": {
+      "unicode_points": 119,
+      "missing": []
+    },
+    "es": {
+      "unicode_points": 113,
+      "missing": []
+    },
+    "pt-BR": {
+      "unicode_points": 123,
+      "missing": []
+    },
+    "ru": {
+      "unicode_points": 153,
+      "missing": []
+    },
+    "pl": {
+      "unicode_points": 118,
+      "missing": []
+    },
+    "tr": {
+      "unicode_points": 114,
+      "missing": []
+    }
+  },
+  "status": "passed",
+  "scope": "Static Unicode cmap coverage in the UE fonts. This does not exercise layout or shaping.",
+  "font_sha256": {
+    "Roboto-Regular.ttf": "16466ef65064e6f3885a6d2806b8949ac1ac38b524dd0cf8fc96565eb4cc28e8",
+    "Roboto-Bold.ttf": "24571503140760240924dcd1238f77e7cd0454c0d8b0793990cefa2fad71471f",
+    "DroidSansFallback.ttf": "05d71b179ef97b82cf1bb91cef290c600a510f77f39b4964359e3ef88378c79d",
+    "seguisym.ttf": "a4a35dcc62cd30e1a6c97b695ecef83e59d2b149e3af834f6a49f11851d56b37"
+  },
+  "localization_sha256": "571518e7adea4d835d9e2a0fa299a3378f46ea009741ebdb88aa43034d21a825",
+  "extra_symbols": "°±²³·¹×Δ–—⁰⁴⁵⁶⁷⁸⁹⁻₀₁₂₃₄₅₆₇₈₉←↑→↓↕⇌−≥",
+  "chemical_examples": "H₂O Cu²⁺ PbI₂(s) ⇌ → ⁻ ⁺ ₀₁₂₃₄₅₆₇₈₉ ⁰¹²³⁴⁵⁶⁷⁸⁹"
+}

@@ -1,0 +1,590 @@
+﻿{
+  "products": {
+    "Product_activated_carbon.png": {
+      "bounds": [
+        84,
+        55,
+        429,
+        457
+      ],
+      "clear": 180560,
+      "edge": 2133,
+      "opaque": 79451
+    },
+    "Product_ammonia.png": {
+      "bounds": [
+        158,
+        55,
+        354,
+        457
+      ],
+      "clear": 193682,
+      "edge": 1612,
+      "opaque": 66850
+    },
+    "Product_AnalyticalScale.png": {
+      "bounds": [
+        55,
+        124,
+        457,
+        388
+      ],
+      "clear": 199362,
+      "edge": 1608,
+      "opaque": 61174
+    },
+    "Product_baking_soda.png": {
+      "bounds": [
+        75,
+        55,
+        438,
+        457
+      ],
+      "clear": 182638,
+      "edge": 2210,
+      "opaque": 77296
+    },
+    "Product_Boots.png": {
+      "bounds": [
+        67,
+        60,
+        445,
+        451
+      ],
+      "clear": 154006,
+      "edge": 2859,
+      "opaque": 105279
+    },
+    "Product_Burette.png": {
+      "bounds": [
+        217,
+        56,
+        295,
+        456
+      ],
+      "clear": 256521,
+      "edge": 1600,
+      "opaque": 4023
+    },
+    "Product_Burner.png": {
+      "bounds": [
+        146,
+        55,
+        365,
+        457
+      ],
+      "clear": 232912,
+      "edge": 1991,
+      "opaque": 27241
+    },
+    "Product_calcite.png": {
+      "bounds": [
+        69,
+        55,
+        444,
+        457
+      ],
+      "clear": 181871,
+      "edge": 2465,
+      "opaque": 77808
+    },
+    "Product_calcium_chloride.png": {
+      "bounds": [
+        130,
+        55,
+        382,
+        457
+      ],
+      "clear": 165771,
+      "edge": 1857,
+      "opaque": 94516
+    },
+    "Product_Coat.png": {
+      "bounds": [
+        65,
+        67,
+        447,
+        450
+      ],
+      "clear": 155897,
+      "edge": 2275,
+      "opaque": 103972
+    },
+    "Product_Colorimeter.png": {
+      "bounds": [
+        55,
+        96,
+        457,
+        416
+      ],
+      "clear": 184492,
+      "edge": 1778,
+      "opaque": 75874
+    },
+    "Product_complex_kit.png": {
+      "bounds": [
+        68,
+        55,
+        444,
+        457
+      ],
+      "clear": 141218,
+      "edge": 3219,
+      "opaque": 117707
+    },
+    "Product_Distiller.png": {
+      "bounds": [
+        55,
+        146,
+        457,
+        366
+      ],
+      "clear": 225478,
+      "edge": 2934,
+      "opaque": 33732
+    },
+    "Product_Drawer.png": {
+      "bounds": [
+        55,
+        106,
+        457,
+        405
+      ],
+      "clear": 187041,
+      "edge": 1773,
+      "opaque": 73330
+    },
+    "Product_eggshell.png": {
+      "bounds": [
+        61,
+        55,
+        452,
+        457
+      ],
+      "clear": 176525,
+      "edge": 2658,
+      "opaque": 82961
+    },
+    "Product_FilterFunnel.png": {
+      "bounds": [
+        102,
+        55,
+        410,
+        457
+      ],
+      "clear": 211267,
+      "edge": 1862,
+      "opaque": 49015
+    },
+    "Product_Flask.png": {
+      "bounds": [
+        142,
+        55,
+        370,
+        457
+      ],
+      "clear": 204987,
+      "edge": 1744,
+      "opaque": 55413
+    },
+    "Product_Gloves.png": {
+      "bounds": [
+        62,
+        61,
+        450,
+        453
+      ],
+      "clear": 146241,
+      "edge": 4603,
+      "opaque": 111300
+    },
+    "Product_glucose.png": {
+      "bounds": [
+        130,
+        55,
+        382,
+        457
+      ],
+      "clear": 165771,
+      "edge": 1857,
+      "opaque": 94516
+    },
+    "Product_Goggles.png": {
+      "bounds": [
+        61,
+        143,
+        454,
+        364
+      ],
+      "clear": 208382,
+      "edge": 2743,
+      "opaque": 51019
+    },
+    "Product_halite.png": {
+      "bounds": [
+        83,
+        55,
+        429,
+        456
+      ],
+      "clear": 180418,
+      "edge": 2372,
+      "opaque": 79354
+    },
+    "Product_hematite.png": {
+      "bounds": [
+        65,
+        55,
+        447,
+        456
+      ],
+      "clear": 177759,
+      "edge": 2571,
+      "opaque": 81814
+    },
+    "Product_Hotplate.png": {
+      "bounds": [
+        55,
+        123,
+        457,
+        388
+      ],
+      "clear": 198795,
+      "edge": 1610,
+      "opaque": 61739
+    },
+    "Product_lithium_chloride.png": {
+      "bounds": [
+        130,
+        55,
+        382,
+        457
+      ],
+      "clear": 165771,
+      "edge": 1857,
+      "opaque": 94516
+    },
+    "Product_malachite.png": {
+      "bounds": [
+        70,
+        55,
+        443,
+        457
+      ],
+      "clear": 180469,
+      "edge": 2495,
+      "opaque": 79180
+    },
+    "Product_Microscope.png": {
+      "bounds": [
+        99,
+        56,
+        413,
+        452
+      ],
+      "clear": 195427,
+      "edge": 2885,
+      "opaque": 63832
+    },
+    "Product_Mortar.png": {
+      "bounds": [
+        96,
+        55,
+        416,
+        457
+      ],
+      "clear": 194179,
+      "edge": 2004,
+      "opaque": 65961
+    },
+    "Product_native_sulfur.png": {
+      "bounds": [
+        71,
+        55,
+        441,
+        457
+      ],
+      "clear": 181067,
+      "edge": 2436,
+      "opaque": 78641
+    },
+    "Product_organic_kit.png": {
+      "bounds": [
+        68,
+        55,
+        444,
+        457
+      ],
+      "clear": 141218,
+      "edge": 3219,
+      "opaque": 117707
+    },
+    "Product_permanent.png": {
+      "bounds": [
+        58,
+        99,
+        454,
+        414
+      ],
+      "clear": 168505,
+      "edge": 2224,
+      "opaque": 91415
+    },
+    "Product_PhProbe.png": {
+      "bounds": [
+        55,
+        105,
+        457,
+        408
+      ],
+      "clear": 179538,
+      "edge": 1791,
+      "opaque": 80815
+    },
+    "Product_potassium_iodide.png": {
+      "bounds": [
+        130,
+        55,
+        382,
+        457
+      ],
+      "clear": 165771,
+      "edge": 1857,
+      "opaque": 94516
+    },
+    "Product_pyrite.png": {
+      "bounds": [
+        65,
+        55,
+        447,
+        456
+      ],
+      "clear": 180024,
+      "edge": 2616,
+      "opaque": 79504
+    },
+    "Product_quartz.png": {
+      "bounds": [
+        86,
+        55,
+        427,
+        457
+      ],
+      "clear": 182239,
+      "edge": 2751,
+      "opaque": 77154
+    },
+    "Product_Rack.png": {
+      "bounds": [
+        56,
+        55,
+        456,
+        456
+      ],
+      "clear": 171586,
+      "edge": 4589,
+      "opaque": 85969
+    },
+    "Product_redox_kit.png": {
+      "bounds": [
+        68,
+        55,
+        444,
+        457
+      ],
+      "clear": 141218,
+      "edge": 3219,
+      "opaque": 117707
+    },
+    "Product_Respirator.png": {
+      "bounds": [
+        69,
+        127,
+        432,
+        391
+      ],
+      "clear": 197930,
+      "edge": 1817,
+      "opaque": 62397
+    },
+    "Product_sodium_hydroxide.png": {
+      "bounds": [
+        158,
+        55,
+        354,
+        457
+      ],
+      "clear": 193682,
+      "edge": 1612,
+      "opaque": 66850
+    },
+    "Product_Terminal.png": {
+      "bounds": [
+        66,
+        59,
+        446,
+        455
+      ],
+      "clear": 159450,
+      "edge": 2850,
+      "opaque": 99844
+    },
+    "Product_Thermometer.png": {
+      "bounds": [
+        198,
+        55,
+        313,
+        457
+      ],
+      "clear": 246041,
+      "edge": 2349,
+      "opaque": 13754
+    },
+    "Product_ticket.png": {
+      "bounds": [
+        58,
+        99,
+        454,
+        414
+      ],
+      "clear": 168505,
+      "edge": 2224,
+      "opaque": 91415
+    },
+    "Product_TransferPipette.png": {
+      "bounds": [
+        56,
+        63,
+        457,
+        449
+      ],
+      "clear": 247482,
+      "edge": 1879,
+      "opaque": 12783
+    },
+    "Product_vinegar.png": {
+      "bounds": [
+        158,
+        55,
+        354,
+        457
+      ],
+      "clear": 193682,
+      "edge": 1612,
+      "opaque": 66850
+    },
+    "Product_water.png": {
+      "bounds": [
+        158,
+        55,
+        354,
+        457
+      ],
+      "clear": 193682,
+      "edge": 1612,
+      "opaque": 66850
+    }
+  },
+  "glyphs": {
+    "Regular": {
+      "en": {
+        "keys": 525,
+        "unique": 93
+      },
+      "vi": {
+        "keys": 525,
+        "unique": 161
+      },
+      "zh-Hans": {
+        "keys": 525,
+        "unique": 773
+      },
+      "ja": {
+        "keys": 525,
+        "unique": 673
+      },
+      "ko": {
+        "keys": 525,
+        "unique": 517
+      },
+      "de": {
+        "keys": 525,
+        "unique": 99
+      },
+      "fr": {
+        "keys": 525,
+        "unique": 102
+      },
+      "es": {
+        "keys": 525,
+        "unique": 96
+      },
+      "pt-BR": {
+        "keys": 525,
+        "unique": 107
+      },
+      "ru": {
+        "keys": 525,
+        "unique": 140
+      },
+      "pl": {
+        "keys": 525,
+        "unique": 100
+      },
+      "tr": {
+        "keys": 525,
+        "unique": 97
+      }
+    },
+    "Bold": {
+      "en": {
+        "keys": 525,
+        "unique": 93
+      },
+      "vi": {
+        "keys": 525,
+        "unique": 161
+      },
+      "zh-Hans": {
+        "keys": 525,
+        "unique": 773
+      },
+      "ja": {
+        "keys": 525,
+        "unique": 673
+      },
+      "ko": {
+        "keys": 525,
+        "unique": 517
+      },
+      "de": {
+        "keys": 525,
+        "unique": 99
+      },
+      "fr": {
+        "keys": 525,
+        "unique": 102
+      },
+      "es": {
+        "keys": 525,
+        "unique": 96
+      },
+      "pt-BR": {
+        "keys": 525,
+        "unique": 107
+      },
+      "ru": {
+        "keys": 525,
+        "unique": 140
+      },
+      "pl": {
+        "keys": 525,
+        "unique": 100
+      },
+      "tr": {
+        "keys": 525,
+        "unique": 97
+      }
+    }
+  }
+}

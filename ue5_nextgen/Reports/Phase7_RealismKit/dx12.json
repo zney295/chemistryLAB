@@ -1,0 +1,222 @@
+[
+  {
+    "frame": "01_Precipitate_Fall.png",
+    "mean": 115.99,
+    "white_pct": 2.567,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.1440",
+      "abs": "0.0000,0.0000,0.0000",
+      "trans": "0.2077,0.2077,0.2077",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "0",
+      "toxic": "1",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "02_Funnel_HighFlow_Pour.png",
+    "mean": 110.38,
+    "white_pct": 1.614,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.0799",
+      "abs": "0.7475,0.1620,0.0199",
+      "trans": "0.3711,0.8067,0.9739",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "0",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "03_AlcoholLamp_And_ClampedTube.png",
+    "mean": 103.32,
+    "white_pct": 0.459,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.0000",
+      "abs": "0.0000,0.0000,0.0000",
+      "trans": "0.3611,0.8020,0.9732",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "0",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "04_Gas_WaterDisplacement.png",
+    "mean": 112.41,
+    "white_pct": 1.478,
+    "metrics": {
+      "ok": "1",
+      "gas": "h2",
+      "ml": "146.70",
+      "vol": "0.0120",
+      "abs": "0.0000,0.0000,0.0000",
+      "trans": "1.0000,1.0000,1.0000",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "1",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "05_Gas_AirDisplacement_NO2.png",
+    "mean": 107.59,
+    "white_pct": 1.671,
+    "metrics": {
+      "ok": "1",
+      "gas": "no2",
+      "ml": "184.69",
+      "vol": "0.0100",
+      "abs": "1.1330,0.2455,0.0302",
+      "trans": "0.8426,0.9636,0.9954",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "1",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "06_CuSO4_Conc_Low_005M.png",
+    "mean": 123.94,
+    "white_pct": 3.497,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.1200",
+      "abs": "0.1500,0.0325,0.0040",
+      "trans": "0.7270,0.9333,0.9915",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "0",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "07_CuSO4_Conc_Med_025M.png",
+    "mean": 123.43,
+    "white_pct": 3.421,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.1200",
+      "abs": "0.7500,0.1625,0.0200",
+      "trans": "0.2031,0.7080,0.9584",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "0",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "08_CuSO4_Conc_High_100M.png",
+    "mean": 122.24,
+    "white_pct": 3.404,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.1200",
+      "abs": "3.0000,0.6500,0.0800",
+      "trans": "0.0017,0.2512,0.8436",
+      "plume": "0.0000",
+      "plume_rgb": "0.0000,0.0000,0.0000",
+      "plume_vis": "0",
+      "niagara": "0",
+      "stopper": "0",
+      "toxic": "0",
+      "exposure": "0"
+    }
+  },
+  {
+    "frame": "09_NO2_OpenAir_Onset.png",
+    "mean": 126.68,
+    "white_pct": 1.178,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.0100",
+      "abs": "1.1330,0.2455,0.0302",
+      "trans": "0.8426,0.9636,0.9954",
+      "plume": "0.9520",
+      "plume_rgb": "0.4200,0.0397,0.0044",
+      "plume_vis": "1",
+      "niagara": "1",
+      "stopper": "0",
+      "toxic": "1",
+      "exposure": "1"
+    }
+  },
+  {
+    "frame": "10_NO2_OpenAir_Developed.png",
+    "mean": 116.2,
+    "white_pct": 0.693,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.0100",
+      "abs": "1.1330,0.2455,0.0302",
+      "trans": "0.8426,0.9636,0.9954",
+      "plume": "0.7601",
+      "plume_rgb": "0.4200,0.0397,0.0044",
+      "plume_vis": "1",
+      "niagara": "1",
+      "stopper": "0",
+      "toxic": "1",
+      "exposure": "1"
+    }
+  },
+  {
+    "frame": "11_NO2_OpenAir_Dispersing.png",
+    "mean": 120.51,
+    "white_pct": 0.606,
+    "metrics": {
+      "ok": "1",
+      "gas": "",
+      "ml": "0.00",
+      "vol": "0.0100",
+      "abs": "1.1330,0.2455,0.0302",
+      "trans": "0.8426,0.9636,0.9954",
+      "plume": "0.2986",
+      "plume_rgb": "0.4200,0.0397,0.0044",
+      "plume_vis": "1",
+      "niagara": "1",
+      "stopper": "0",
+      "toxic": "1",
+      "exposure": "1"
+    }
+  }
+]

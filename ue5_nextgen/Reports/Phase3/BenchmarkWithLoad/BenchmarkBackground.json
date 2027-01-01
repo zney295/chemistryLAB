@@ -1,0 +1,386 @@
+[
+  {
+    "timestamp": "2026/12/28 17:10:11.710",
+    "utilization.gpu": "43",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.31"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:13.791",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "39.00"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:15.881",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "39.17"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:17.989",
+    "utilization.gpu": "27",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "30.60"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:20.085",
+    "utilization.gpu": "29",
+    "memory.used": "1813",
+    "clocks.gr": "1012",
+    "temperature.gpu": "60",
+    "power.draw": "18.59"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:22.180",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.92"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:24.263",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.34"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:26.354",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.62"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:28.445",
+    "utilization.gpu": "15",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "63",
+    "power.draw": "32.44"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:30.545",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "63",
+    "power.draw": "38.81"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:32.654",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.24"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:34.745",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.21"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:36.841",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.32"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:38.927",
+    "utilization.gpu": "11",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "63",
+    "power.draw": "35.75"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:41.020",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.24"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:43.116",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.34"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:45.208",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.22"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:47.288",
+    "utilization.gpu": "41",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.38"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:49.391",
+    "utilization.gpu": "38",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "37.46"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:51.478",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.36"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:53.569",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.08"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:55.666",
+    "utilization.gpu": "42",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.30"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:57.746",
+    "utilization.gpu": "44",
+    "memory.used": "1813",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.31"
+  },
+  {
+    "timestamp": "2026/12/28 17:10:59.848",
+    "utilization.gpu": "44",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "39.90"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:01.942",
+    "utilization.gpu": "16",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "63",
+    "power.draw": "26.87"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:04.042",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "42.87"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:06.141",
+    "utilization.gpu": "43",
+    "memory.used": "1820",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.62"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:08.231",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.62"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:10.322",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "42.67"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:12.416",
+    "utilization.gpu": "43",
+    "memory.used": "1820",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.60"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:14.511",
+    "utilization.gpu": "35",
+    "memory.used": "1820",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "35.94"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:16.612",
+    "utilization.gpu": "44",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.02"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:18.706",
+    "utilization.gpu": "44",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "39.84"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:20.791",
+    "utilization.gpu": "45",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "41.11"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:22.884",
+    "utilization.gpu": "44",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.45"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:24.976",
+    "utilization.gpu": "28",
+    "memory.used": "1817",
+    "clocks.gr": "1117",
+    "temperature.gpu": "62",
+    "power.draw": "22.69"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:27.075",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.12"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:29.168",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.21"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:31.275",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "41.81"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:33.366",
+    "utilization.gpu": "19",
+    "memory.used": "1817",
+    "clocks.gr": "1230",
+    "temperature.gpu": "62",
+    "power.draw": "13.31"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:35.457",
+    "utilization.gpu": "42",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "64",
+    "power.draw": "40.11"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:37.559",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.19"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:39.656",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.11"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:41.756",
+    "utilization.gpu": "45",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.13"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:43.844",
+    "utilization.gpu": "46",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.14"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:45.940",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "39.88"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:48.025",
+    "utilization.gpu": "44",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.14"
+  },
+  {
+    "timestamp": "2026/12/28 17:11:50.113",
+    "utilization.gpu": "43",
+    "memory.used": "1817",
+    "clocks.gr": "1987",
+    "temperature.gpu": "65",
+    "power.draw": "40.23"
+  }
+]

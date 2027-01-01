@@ -29,6 +29,7 @@ namespace ChemistryLab.Desktop
         {
             public CatastropheTrigger Pending;
             public float WarningElapsed, LockRemaining, AirLoad;
+            public float ActiveWarningSeconds, ActiveThermalMult;
             public bool Ignition;
             public LabRiskInput Risk;
         }
@@ -64,12 +65,45 @@ namespace ChemistryLab.Desktop
         }
         public bool Broken(LabStation station) => (profile.BrokenStations & (1 << Index(station))) != 0;
 
+        public float WarningBonusSeconds { get; set; }
+        public float ExtractionSpeedMultiplier { get; set; } = 1f;
+        public float ThermalBuildMultiplier { get; set; } = 1f;
+
+        private float EffectiveWarningSeconds => WarningSeconds + Math.Max(0f, WarningBonusSeconds);
+
+        private float StationWarningSeconds(StationState state) =>
+            state.Pending != CatastropheTrigger.None && state.ActiveWarningSeconds > 0f
+                ? state.ActiveWarningSeconds
+                : EffectiveWarningSeconds;
+
+        public float WarningProgress(LabStation station)
+        {
+            var state = stations[Index(station)];
+            if (Broken(station) || Classify(state) == CatastropheTrigger.None) return 0f;
+            return Math.Min(1f, Math.Max(0f, state.WarningElapsed / StationWarningSeconds(state)));
+        }
+
+        public float WarningSecondsRemaining(LabStation station)
+        {
+            var state = stations[Index(station)];
+            var trigger = Classify(state);
+            if (Broken(station) || trigger == CatastropheTrigger.None) return 0f;
+            var remaining = state.Pending == trigger
+                ? StationWarningSeconds(state) - state.WarningElapsed : EffectiveWarningSeconds;
+            return Math.Max(0f, remaining) / WarningRate(state, trigger);
+        }
+
+        private float WarningRate(StationState state, CatastropheTrigger trigger) =>
+            trigger != CatastropheTrigger.ViolentExothermicRunaway ? 1f
+                : state.Pending == trigger && state.ActiveThermalMult > 0f ? state.ActiveThermalMult
+                : Math.Clamp(ThermalBuildMultiplier, .4f, 1.5f);
+
         public LabWarningStage Stage(LabStation station)
         {
             if (Broken(station)) return LabWarningStage.Damaged;
             var state = stations[Index(station)];
             if (Classify(state) == CatastropheTrigger.None) return LabWarningStage.Clear;
-            return state.WarningElapsed >= WarningSeconds * .53f ? LabWarningStage.Critical : LabWarningStage.Warning;
+            return state.WarningElapsed >= StationWarningSeconds(state) * .53f ? LabWarningStage.Critical : LabWarningStage.Warning;
         }
 
         public CatastropheTrigger Cause(LabStation station) => Classify(stations[Index(station)]);
@@ -85,17 +119,22 @@ namespace ChemistryLab.Desktop
                 state.LockRemaining = Math.Max(0f, state.LockRemaining - dt);
                 return CatastropheTrigger.None;
             }
-            state.AirLoad = Math.Max(0f, state.AirLoad - dt * (extraction ? .66f : .018f));
+            var extractMult = Math.Max(.5f, ExtractionSpeedMultiplier);
+            state.AirLoad = Math.Max(0f, state.AirLoad - dt * (extraction ? .66f * extractMult : .018f));
             if (extraction || state.AirLoad < .40f) state.Ignition = false;
             var trigger = Classify(state);
             if (trigger != state.Pending)
             {
                 state.Pending = trigger;
                 state.WarningElapsed = 0f;
+                // Snapshot active warning duration and thermal multiplier when the warning begins
+                // so installing a module mid-pause cannot retroactively extend an active emergency.
+                state.ActiveWarningSeconds = EffectiveWarningSeconds;
+                state.ActiveThermalMult = Math.Clamp(ThermalBuildMultiplier, .4f, 1.5f);
             }
             if (trigger == CatastropheTrigger.None) return trigger;
-            state.WarningElapsed += dt;
-            if (state.WarningElapsed < WarningSeconds) return CatastropheTrigger.None;
+            state.WarningElapsed += dt * WarningRate(state, trigger);
+            if (state.WarningElapsed < StationWarningSeconds(state)) return CatastropheTrigger.None;
 
             profile.BrokenStations |= 1 << index;
             stations[index].LockRemaining = RepairSeconds;
@@ -118,6 +157,8 @@ namespace ChemistryLab.Desktop
             var state = stations[Index(station)];
             state.Pending = CatastropheTrigger.None;
             state.WarningElapsed = 0f;
+            state.ActiveWarningSeconds = 0f;
+            state.ActiveThermalMult = 0f;
             state.Risk = default;
             if (!clearAir) return;
             state.Ignition = false;
@@ -212,6 +253,17 @@ namespace ChemistryLab.Desktop
             if (trigger == CatastropheTrigger.None || protectedIncident.HealthLost != 20f || protectedIncident.CreditsLost != 160
                 || !protectedSystem.TryRepair(hood) || protectedProfile.SpareVessels != 0)
                 throw new InvalidOperationException("Protected hood damage and spare vessel recovery");
+
+            var thermal = new LabCatastropheSystem(new LabProfile()) { ThermalBuildMultiplier = .8f };
+            thermal.Observe(hood, new LabRiskInput(.99f, .99f, false, true));
+            thermal.Tick(hood, .5f, true);
+            thermal.ThermalBuildMultiplier = 1f;
+            thermal.WarningBonusSeconds = 1.2f;
+            var remaining = thermal.WarningSecondsRemaining(hood);
+            if (Math.Abs(remaining - (WarningSeconds / .8f - .5f)) > .001f
+                || thermal.Tick(hood, remaining - .01f, true) != CatastropheTrigger.None
+                || thermal.Tick(hood, .02f, true) != CatastropheTrigger.ViolentExothermicRunaway)
+                throw new InvalidOperationException("Thermal countdown must match the snapshotted time to failure");
         }
     }
 }

@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "bench_passed": true,
+  "tutorial_passed": true,
+  "context_guide_passed": true,
+  "lesson_paging_passed": true,
+  "instruments_passed": true,
+  "cabinets_passed": true,
+  "assay_passed": true,
+  "recovery_passed": true,
+  "terrace_passed": true,
+  "distillation_passed": true,
+  "powder_passed": true,
+  "profile": {
+    "mode": "Synthesis",
+    "completedContracts": [
+      "unknown-acid",
+      "golden-rain"
+    ],
+    "bestScores": {
+      "unknown-acid": 100,
+      "golden-rain": 100
+    },
+    "schemaVersion": 2,
+    "bStarted": true,
+    "journal": [
+      "CaO + H2O -> Ca(OH)2",
+      "Ca(OH)2 -> Ca2+ + 2OH-",
+      "Pb2+ + 2I- -> PbI2(s)",
+      "C6H12O6 + 2Ag+ + 3NH3 + H2O -> C6H11O7- + 2Ag + 3NH4+",
+      "NH3(aq) -> NH3(g)",
+      "Ca2+ + CO3(2-) -> CaCO3(s)",
+      "H2O(l) -> H2O(g) -> H2O(l)"
+    ],
+    "achievements": [
+      "Journal:1",
+      "unknown-acid",
+      "Safe:1",
+      "Rain",
+      "Journal:3",
+      "golden-rain",
+      "Purity:95%",
+      "Respirator",
+      "Rainbow",
+      "Mirror"
+    ],
+    "bestPurity": 0.9887457870695722,
+    "safeStreak": 0,
+    "health": 100,
+    "flameMask": 127,
+    "stock": {
+      "potassium-iodide": 20,
+      "glucose": 1.849,
+      "sodium-hydroxide": 99.9
+    },
+    "bRespirator": true,
+    "bAnalyticalScale": true,
+    "bTransferPipette": true,
+    "bColorimeter": true,
+    "bMicroscope": true,
+    "bDistiller": true,
+    "bMortar": true,
+    "bHotplate": true,
+    "uiVolume": 0.6000000238418579,
+    "credits": 0,
+    "protectiveKit": 0,
+    "jobs": 4,
+    "outstanding": 0,
+    "language": "en",
+    "graphicsTier": -1,
+    "fieldOfView": 90,
+    "mouseSensitivity": 1,
+    "bInvertY": false,
+    "displayMode": -1,
+    "displayWidth": 0,
+    "displayHeight": 0,
+    "bVSync": false,
+    "fpsLimit": 0,
+    "mutedChannels": 0,
+    "resolutionScale": 100,
+    "masterVolume": 1,
+    "sfxVolume": 1,
+    "ambienceVolume": 0.5,
+    "bReducedMotion": true,
+    "keys": {
+      "MoveForward": "W",
+      "Tutorial": "H"
+    }
+  },
+  "task_rows_passed": true,
+  "shop_grid_passed": true,
+  "shop_purchases_passed": true
+}

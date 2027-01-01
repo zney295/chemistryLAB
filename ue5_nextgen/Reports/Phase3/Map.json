@@ -1,0 +1,21 @@
+﻿{
+    "status":  "passed",
+    "map":  "/Game/Maps/L_ChemistryLab",
+    "meshes":  {
+                   "Alpine":  29,
+                   "Arms":  1,
+                   "Glassware":  27,
+                   "Bench":  12,
+                   "Environment":  147
+               },
+    "textures":  24,
+    "animations":  4,
+    "materials":  64,
+    "vessels":  16,
+    "tools":  32,
+    "warnings":  [
+
+                 ],
+    "report":  "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\UnrealProject\\Saved\\ue5_import_report.json",
+    "log":  "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\UnrealProject\\Saved\\LabImport-13a7e897-7d18-4a9e-947d-b0b49dfc5571.log"
+}

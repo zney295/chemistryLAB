@@ -33,6 +33,16 @@ CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄
 > **VI:** Không thể phản ứng trực tiếp trên tay hoặc nạp hóa chất từ xa.
 > **EN:** Reactions cannot occur in hand, and chemicals cannot be loaded remotely.
 
+### Chỉ dẫn nhiệm vụ / Mission guide
+
+**VI** Nhấn `Tab` để ghim nhiệm vụ. Thẻ bên trái đánh dấu từng mẫu đã nạp vào đúng bình. Nhãn trong phòng chỉ vị trí và khoảng cách tới chai, khay, bình hoặc bồn rửa. Nếu lấy nhầm mẫu, nhấn `Backspace` để cất. Khi đã có kết quả, hãy thu sản phẩm trước khi dọn bình. Với nhiệm vụ nhiều bước, mở `Tab` để xem yêu cầu của lô trung gian.
+
+**EN** Pin a mission with `Tab`. The left card marks each sample loaded into the intended vessel. A marker shows the location and distance to the bottle, tray, vessel or sink. Press `Backspace` to put away an unwanted sample. Collect a product before cleaning up. For synthesis chains, open `Tab` to check the intermediate batch requirements.
+
+**VI** Nhấn `G` để ẩn hoặc hiện chỉ dẫn từng bước. Game ghi nhớ lựa chọn này. Chỉ dẫn không thay đổi tầm tương tác, điều kiện phản ứng hay cảnh báo.
+
+**EN** Press `G` to hide or show step guidance. The game remembers your choice. Interaction range, reaction conditions and warnings stay the same.
+
 ## 3. Quan sát phản ứng / Observe the reaction
 
 Khi phản ứng xảy ra, camera chuyển sang góc cận bình và thẻ phản ứng hiển thị:
@@ -77,6 +87,10 @@ The engine evaluates temperature, concentration, pH, catalyst, redox branch, lim
 
 **EN:** When a reaction is eligible, press `C`, or press `E` at the vessel with empty hands, to save the product as a batch with mass and purity. Press `I` to cycle synthesized batches. A selected batch can be staged on a tray and reused as a reagent.
 
+**VI** Khi chọn lô, xem khối lượng còn lại, độ tinh khiết và phương trình nguồn ở đầu bảng phân tích. Với mẫu tạo từ ma trận, bảng phân biệt tính chất đã duyệt và tính chất suy diễn.
+
+**EN** Select a batch to see remaining mass, purity and the source equation at the top of the analysis panel. For matrix-generated samples, the panel distinguishes reviewed properties from rule-derived ones.
+
 ## 7. Điều khiển đầy đủ / Complete controls
 
 | Phím / Key | Tiếng Việt | English |
@@ -84,13 +98,15 @@ The engine evaluates temperature, concentration, pH, catalyst, redox branch, lim
 | `WASD` | Di chuyển | Move |
 | `Chuột / Mouse` | Nhìn xung quanh | Look around |
 | `Cuộn chuột / Mouse wheel` | Phóng to / thu nhỏ góc nhìn; không tăng tầm thao tác | Zoom in / out; interaction range stays the same |
-| `Chuột phải / Right mouse` hoặc `Z` | Giữ để phóng to cận cảnh | Hold for close zoom |
+| `Chuột phải / Right mouse` hoặc `Z` | Giữ để nhìn gần và đi chậm | Hold to zoom in and walk slowly |
 | `Shift` | Chạy | Sprint |
+| `Ctrl` | Giữ để đi chậm và hạ tầm nhìn gần mặt bàn. Khi bật giảm chuyển động, tầm nhìn giữ nguyên. | Hold to walk slowly and lower your viewpoint towards the bench. Reduced motion keeps the view level. |
 | `1–9` | Chọn nhanh hóa chất thường dùng; vẫn phải đặt mẫu trên khay | Select common chemicals; samples still require staging |
 | `E` | Lấy, đặt, nạp, thu hoặc tương tác | Pick up, place, load, collect or interact |
 | `F` | Nạp mẫu đã đặt khi ngắm bình; bật/tắt quạt tủ hút hoặc hệ rửa khí khi ngắm công tắc tương ứng | Load a staged sample at the aimed vessel; toggle the aimed hood fan or gas trap |
 | `R` | Gia nhiệt bình hoặc bếp đang ngắm thêm 25 °C; phản ứng được xét theo điều kiện hiện tại | Heat the aimed vessel or hotplate by 25 °C; reaction follows current conditions |
 | `V` | Mở / đóng bảng phân tích | Open / close inspector |
+| `G` | Bật / tắt chỉ dẫn nhiệm vụ và dấu vị trí | Toggle mission steps and waypoint |
 | `Tab` / `Q` | Mở / đóng bảng điều hành | Open / close lab operations |
 | `B` | Mở cửa hàng và sàn giao dịch | Open supplies and brokerage |
 | `Backspace` | Cất mẫu đang cầm | Put away held sample |

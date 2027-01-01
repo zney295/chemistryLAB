@@ -85,6 +85,8 @@ namespace ChemistryLab.Desktop
         public int CampaignIndex => store.Data.CampaignIndex;
         public int CampaignLength => Campaign.Length;
         public static int CampaignMissionCount => Campaign.Length;
+        internal static int ChapterAt(int index) => index >= 0 && index < Campaign.Length ? Campaign[index].Chapter : 0;
+        public float ExperienceMultiplier { get; set; } = 1f;
         public long Experience => store.Data.Experience;
         public int MatrixCount => matrixFound.Count;
         public int CuratedCount => CountObserved(DesktopChemistryDatabase.AllReactions);
@@ -257,8 +259,11 @@ namespace ChemistryLab.Desktop
             return true;
         }
 
-        private void AddExperience(long amount) => store.Data.Experience =
-            Math.Min(long.MaxValue - amount, store.Data.Experience) + amount;
+        private void AddExperience(long amount)
+        {
+            var scaled = Math.Max(0L, (long)Math.Round(amount * Math.Max(1f, ExperienceMultiplier)));
+            store.Data.Experience = Math.Min(long.MaxValue - scaled, store.Data.Experience) + scaled;
+        }
 
         private void AdvanceCampaign()
         {

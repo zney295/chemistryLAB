@@ -1,0 +1,126 @@
+{
+  "Regular": {
+    "en": {
+      "unique": 90,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "vi": {
+      "unique": 158,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "zh-Hans": {
+      "unique": 770,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "ja": {
+      "unique": 670,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "ko": {
+      "unique": 514,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "de": {
+      "unique": 96,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "fr": {
+      "unique": 99,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "es": {
+      "unique": 93,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "pt-BR": {
+      "unique": 104,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "ru": {
+      "unique": 137,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "pl": {
+      "unique": 97,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "tr": {
+      "unique": 94,
+      "missing": "",
+      "latin_missing": ""
+    }
+  },
+  "Bold": {
+    "en": {
+      "unique": 90,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "vi": {
+      "unique": 158,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "zh-Hans": {
+      "unique": 770,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "ja": {
+      "unique": 670,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "ko": {
+      "unique": 514,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "de": {
+      "unique": 96,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "fr": {
+      "unique": 99,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "es": {
+      "unique": 93,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "pt-BR": {
+      "unique": 104,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "ru": {
+      "unique": 137,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "pl": {
+      "unique": 97,
+      "missing": "",
+      "latin_missing": ""
+    },
+    "tr": {
+      "unique": 94,
+      "missing": "",
+      "latin_missing": ""
+    }
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "errors": [],
+  "AlpineLab.blend": {
+    "dimensions_m": {
+      "SM_Pullout": [
+        0.535,
+        0.575,
+        0.26
+      ],
+      "SM_Casework": [
+        0.6,
+        0.605,
+        0.95
+      ],
+      "SM_InsetKey": [
+        0.038,
+        0.32,
+        0.16
+      ],
+      "SM_ReagentRiser": [
+        0.1725,
+        1.385,
+        0.157
+      ],
+      "SM_SaltTray": [
+        0.1725,
+        0.408,
+        0.067
+      ],
+      "SM_FirStand": [
+        9.08091,
+        13.42824,
+        7.63127
+      ],
+      "SM_Meadow": [
+        8.19415,
+        14.11861,
+        0.39484
+      ],
+      "SM_FilterFunnel": [
+        0.094,
+        0.094,
+        0.114
+      ],
+      "SM_Cylinder100": [
+        0.064,
+        0.064,
+        0.214
+      ],
+      "SM_Column": [
+        0.0256,
+        0.0256,
+        0.1883
+      ],
+      "SM_Cake": [
+        0.0256,
+        0.0256,
+        0.014
+      ],
+      "SM_Colorimeter": [
+        0.1405,
+        0.063,
+        0.0335
+      ],
+      "SM_TransferPipette": [
+        0.024,
+        0.024,
+        0.235
+      ],
+      "SM_Thermometer": [
+        0.0205,
+        0.035,
+        0.22
+      ],
+      "SM_GlassRod": [
+        0.0108,
+        0.0108,
+        0.186
+      ],
+      "SM_FilterStand": [
+        0.22,
+        0.34,
+        0.368
+      ],
+      "SM_FilterDeposit": [
+        0.058,
+        0.058,
+        0.006
+      ],
+      "SM_TerraceDoor": [
+        0.197,
+        1.902,
+        2.4
+      ],
+      "SM_Lookout": [
+        4.8,
+        5.232,
+        1.3585
+      ],
+      "SM_GardenSeat": [
+        0.5185,
+        1.82,
+        0.933
+      ],
+      "SM_Florence": [
+        0.08319,
+        0.08319,
+        0.154
+      ],
+      "SM_FlorenceFill": [
+        0.07845,
+        0.07845,
+        0.0755
+      ],
+      "SM_Distiller": [
+        0.704,
+        0.326,
+        0.365
+      ],
+      "SM_WaterDrop": [
+        0.00551,
+        0.0056,
+        0.00773
+      ],
+      "SM_Mortar": [
+        0.1312,
+        0.1312,
+        0.063
+      ],
+      "SM_Pestle": [
+        0.034,
+        0.034,
+        0.155
+      ],
+      "SM_Scoopula": [
+        0.0116,
+        0.0225,
+        0.198
+      ],
+      "SM_ScoopLoad": [
+        0.003,
+        0.016,
+        0.032
+      ],
+      "SM_TubeBrush": [
+        0.02035,
+        0.02033,
+        0.234
+      ]
+    },
+    "triangles": 110472,
+    "bytes": 2446514
+  },
+  "AlpineLab.fbx": {
+    "dimensions_m": {
+      "SM_Cake": [
+        0.0256,
+        0.0256,
+        0.014
+      ],
+      "SM_Casework": [
+        0.6,
+        0.605,
+        0.95
+      ],
+      "SM_Colorimeter": [
+        0.1405,
+        0.063,
+        0.0335
+      ],
+      "SM_Column": [
+        0.0256,
+        0.0256,
+        0.1883
+      ],
+      "SM_Cylinder100": [
+        0.064,
+        0.064,
+        0.214
+      ],
+      "SM_Distiller": [
+        0.704,
+        0.326,
+        0.365
+      ],
+      "SM_FilterDeposit": [
+        0.058,
+        0.058,
+        0.006
+      ],
+      "SM_FilterFunnel": [
+        0.094,
+        0.094,
+        0.114
+      ],
+      "SM_FilterStand": [
+        0.22,
+        0.34,
+        0.368
+      ],
+      "SM_FirStand": [
+        9.08091,
+        13.42824,
+        7.63127
+      ],
+      "SM_Florence": [
+        0.08319,
+        0.08319,
+        0.154
+      ],
+      "SM_FlorenceFill": [
+        0.07845,
+        0.07845,
+        0.0755
+      ],
+      "SM_GardenSeat": [
+        0.5185,
+        1.82,
+        0.933
+      ],
+      "SM_GlassRod": [
+        0.0108,
+        0.0108,
+        0.186
+      ],
+      "SM_InsetKey": [
+        0.038,
+        0.32,
+        0.16
+      ],
+      "SM_Lookout": [
+        4.8,
+        5.232,
+        1.3585
+      ],
+      "SM_Meadow": [
+        8.19415,
+        14.11861,
+        0.39484
+      ],
+      "SM_Mortar": [
+        0.1312,
+        0.1312,
+        0.063
+      ],
+      "SM_Pestle": [
+        0.034,
+        0.034,
+        0.155
+      ],
+      "SM_Pullout": [
+        0.535,
+        0.575,
+        0.26
+      ],
+      "SM_ReagentRiser": [
+        0.1725,
+        1.385,
+        0.157
+      ],
+      "SM_SaltTray": [
+        0.1725,
+        0.408,
+        0.067
+      ],
+      "SM_ScoopLoad": [
+        0.003,
+        0.016,
+        0.032
+      ],
+      "SM_Scoopula": [
+        0.0116,
+        0.0225,
+        0.198
+      ],
+      "SM_TerraceDoor": [
+        0.197,
+        1.902,
+        2.4
+      ],
+      "SM_Thermometer": [
+        0.0205,
+        0.035,
+        0.22
+      ],
+      "SM_TransferPipette": [
+        0.024,
+        0.024,
+        0.235
+      ],
+      "SM_TubeBrush": [
+        0.02035,
+        0.02033,
+        0.234
+      ],
+      "SM_WaterDrop": [
+        0.00551,
+        0.0056,
+        0.00773
+      ]
+    },
+    "triangles": 110472,
+    "bytes": 2995756
+  },
+  "ChemistArms_UE5.blend": {
+    "vertices": 36196,
+    "triangles": 72384,
+    "bones": 43,
+    "invalid_vertices": 0,
+    "degenerate": 0,
+    "components": 2,
+    "weight_error": 1.043081283569336e-07,
+    "uv_overlap_pairs": 0,
+    "length_m": 0.4352988302707672,
+    "tips_m": {
+      "Anim_Grip_ReagentBottle": 0.0037652503151565904,
+      "Anim_Idle_Ready": 0.012086941180973284,
+      "Anim_Pinch_PipetteDropper": 0.006095317989977244,
+      "Anim_Turn_BuretteStopcock": 0.012086967987352447
+    },
+    "index_75deg_minor_axis_ratio": 0.9974885819847071,
+    "bytes": 1853025
+  },
+  "SK_ChemistArms_UE5.fbx": {
+    "vertices": 36196,
+    "triangles": 72384,
+    "bones": 43,
+    "invalid_vertices": 0,
+    "degenerate": 0,
+    "components": 2,
+    "weight_error": 1.043081283569336e-07,
+    "uv_overlap_pairs": 0,
+    "length_m": 0.4465751647949219,
+    "tips_m": {
+      "Anim_Grip_ReagentBottle": 0.003765206925380517,
+      "Anim_Idle_Ready": 0.01208691247456729,
+      "Anim_Pinch_PipetteDropper": 0.00609536364868395,
+      "Anim_Turn_BuretteStopcock": 0.012086935462271369
+    },
+    "index_75deg_minor_axis_ratio": 0.7933807864120397,
+    "bytes": 5068012
+  },
+  "LabGlasswareTools_UE5.blend": {
+    "vertices": 16135,
+    "triangles": 29184,
+    "dimensions_m": {
+      "SM_Bottle_AmberNarrow_250ml": [
+        0.066,
+        0.06616,
+        0.141
+      ],
+      "SM_Cap_AmberGroundStopper": [
+        0.034,
+        0.034,
+        0.045
+      ],
+      "SM_Bottle_ClearReagent_250ml": [
+        0.07,
+        0.07016,
+        0.132
+      ],
+      "SM_Cap_GL45_BlueScrew": [
+        0.049622,
+        0.049622,
+        0.018
+      ],
+      "SM_Jar_WideMouthPowder_200g": [
+        0.078,
+        0.07816,
+        0.108
+      ],
+      "SM_Cap_WideRibbed": [
+        0.075581,
+        0.075581,
+        0.018
+      ],
+      "SM_Jar_AlkaliOilImmersion_150ml": [
+        0.066,
+        0.06616,
+        0.093
+      ],
+      "SM_Cap_OilSeal": [
+        0.0636,
+        0.0636,
+        0.018
+      ],
+      "SM_Flask_Erlenmeyer_250ml": [
+        0.086,
+        0.086325,
+        0.141
+      ],
+      "SM_Flask250_LiquidVolume": [
+        0.082,
+        0.082,
+        0.0638
+      ],
+      "SM_Beaker_Griffin_250ml": [
+        0.0831,
+        0.074,
+        0.095
+      ],
+      "SM_Burette_Titration_50ml_Stand": [
+        0.18,
+        0.125,
+        0.78
+      ],
+      "SM_Burette_StopcockValve": [
+        0.036,
+        0.032,
+        0.008
+      ],
+      "SM_Tool_GraduatedPipette_10ml": [
+        0.028,
+        0.028,
+        0.366
+      ],
+      "SM_Tool_SpatulaAndTongs": [
+        0.077,
+        0.012,
+        0.181365
+      ],
+      "SM_Appliance_BunsenBurner": [
+        0.09,
+        0.078,
+        0.153
+      ],
+      "SM_Burner_AirMixCollar": [
+        0.02,
+        0.0204,
+        0.024
+      ],
+      "SM_Appliance_DigitalPhProbe": [
+        0.142,
+        0.105,
+        0.0445
+      ],
+      "SM_Tool_ElectrodeWand": [
+        0.018,
+        0.018,
+        0.153
+      ]
+    },
+    "sockets": 21,
+    "modules": [
+      "amber",
+      "clear",
+      "powders",
+      "oil",
+      "vessels",
+      "stand",
+      "tools",
+      "appliances"
+    ],
+    "convex_hulls": 18,
+    "bytes": 644101
+  },
+  "SM_LabGlasswareAndTools_UE5.fbx": {
+    "vertices": 16135,
+    "triangles": 29184,
+    "dimensions_m": {
+      "SM_Burner_AirMixCollar": [
+        0.02,
+        0.0204,
+        0.024
+      ],
+      "SM_Appliance_BunsenBurner": [
+        0.09,
+        0.078,
+        0.153
+      ],
+      "SM_Tool_ElectrodeWand": [
+        0.018,
+        0.018,
+        0.153
+      ],
+      "SM_Appliance_DigitalPhProbe": [
+        0.142,
+        0.105,
+        0.0445
+      ],
+      "SM_Beaker_Griffin_250ml": [
+        0.0831,
+        0.074,
+        0.095
+      ],
+      "SM_Cap_AmberGroundStopper": [
+        0.034,
+        0.034,
+        0.045
+      ],
+      "SM_Bottle_AmberNarrow_250ml": [
+        0.066,
+        0.06616,
+        0.141
+      ],
+      "SM_Cap_GL45_BlueScrew": [
+        0.049622,
+        0.049622,
+        0.018
+      ],
+      "SM_Bottle_ClearReagent_250ml": [
+        0.07,
+        0.07016,
+        0.132
+      ],
+      "SM_Burette_StopcockValve": [
+        0.036,
+        0.032,
+        0.008
+      ],
+      "SM_Burette_Titration_50ml_Stand": [
+        0.18,
+        0.125,
+        0.78
+      ],
+      "SM_Flask250_LiquidVolume": [
+        0.082,
+        0.082,
+        0.0638
+      ],
+      "SM_Flask_Erlenmeyer_250ml": [
+        0.086,
+        0.086325,
+        0.141
+      ],
+      "SM_Cap_OilSeal": [
+        0.0636,
+        0.0636,
+        0.018
+      ],
+      "SM_Jar_AlkaliOilImmersion_150ml": [
+        0.066,
+        0.06616,
+        0.093
+      ],
+      "SM_Cap_WideRibbed": [
+        0.075581,
+        0.075581,
+        0.018
+      ],
+      "SM_Jar_WideMouthPowder_200g": [
+        0.078,
+        0.07816,
+        0.108
+      ],
+      "SM_Tool_GraduatedPipette_10ml": [
+        0.028,
+        0.028,
+        0.366
+      ],
+      "SM_Tool_SpatulaAndTongs": [
+        0.077,
+        0.012,
+        0.181365
+      ]
+    },
+    "sockets": 21,
+    "modules": [
+      "amber",
+      "clear",
+      "powders",
+      "oil",
+      "vessels",
+      "stand",
+      "tools",
+      "appliances"
+    ],
+    "convex_hulls": 18,
+    "bytes": 814332
+  },
+  "LabBenchInstruments_UE5.blend": {
+    "dimensions_m": {
+      "SM_AnalyticalScale": [
+        0.181,
+        0.16,
+        0.042
+      ],
+      "SM_Beaker250_LiquidVolume": [
+        0.0654,
+        0.0654,
+        0.074
+      ],
+      "SM_Beaker250_Sediment": [
+        0.065,
+        0.065,
+        0.016
+      ],
+      "SM_BenchPilot": [
+        0.0024,
+        0.005,
+        0.005
+      ],
+      "SM_MagneticHotplate": [
+        0.224,
+        0.2027,
+        0.05
+      ],
+      "SM_MagneticStirBar": [
+        0.024,
+        0.0034,
+        0.0034
+      ],
+      "SM_TestTube20": [
+        0.0196,
+        0.0196,
+        0.13
+      ],
+      "SM_TestTube20_LiquidVolume": [
+        0.016,
+        0.016,
+        0.102
+      ],
+      "SM_TestTube20_Sediment": [
+        0.0148,
+        0.0148,
+        0.009
+      ],
+      "SM_TestTubeRack": [
+        0.054,
+        0.155,
+        0.048
+      ],
+      "SM_WeighingBoat": [
+        0.056,
+        0.056,
+        0.006
+      ],
+      "SM_WeighingBoatPowder": [
+        0.026,
+        0.026,
+        0.0034
+      ]
+    },
+    "convex_hulls": 5,
+    "bytes": 259712
+  },
+  "SM_LabBenchInstruments_UE5.fbx": {
+    "dimensions_m": {
+      "SM_AnalyticalScale": [
+        0.181,
+        0.16,
+        0.042
+      ],
+      "SM_Beaker250_LiquidVolume": [
+        0.0654,
+        0.0654,
+        0.074
+      ],
+      "SM_Beaker250_Sediment": [
+        0.065,
+        0.065,
+        0.016
+      ],
+      "SM_BenchPilot": [
+        0.0024,
+        0.005,
+        0.005
+      ],
+      "SM_MagneticHotplate": [
+        0.224,
+        0.2027,
+        0.05
+      ],
+      "SM_MagneticStirBar": [
+        0.024,
+        0.0034,
+        0.0034
+      ],
+      "SM_TestTube20": [
+        0.0196,
+        0.0196,
+        0.13
+      ],
+      "SM_TestTube20_LiquidVolume": [
+        0.016,
+        0.016,
+        0.102
+      ],
+      "SM_TestTube20_Sediment": [
+        0.0148,
+        0.0148,
+        0.009
+      ],
+      "SM_TestTubeRack": [
+        0.054,
+        0.155,
+        0.048
+      ],
+      "SM_WeighingBoat": [
+        0.056,
+        0.056,
+        0.006
+      ],
+      "SM_WeighingBoatPowder": [
+        0.026,
+        0.026,
+        0.0034
+      ]
+    },
+    "convex_hulls": 5,
+    "bytes": 285980
+  },
+  "status": "PASS"
+}

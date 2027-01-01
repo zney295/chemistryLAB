@@ -1,0 +1,361 @@
+{
+  "changes": {
+    "ArtPipeline/generate_lab_audio.py": {
+      "before_bytes": 6163,
+      "after_bytes": 7056,
+      "sha256": "4705672b42881314712ad84865606f5838aaa609f074234ee3ac03aeb1949c3d"
+    },
+    "ArtPipeline/render_catalog.py": {
+      "before_bytes": 9329,
+      "after_bytes": 10412,
+      "sha256": "0006b1499cdc1aa30ceced4ae9f0decfe74e202e2bab6b7227fee47d70a697b3"
+    },
+    "ArtPipeline/verify_media.py": {
+      "before_bytes": 1432,
+      "after_bytes": 1919,
+      "sha256": "c635ab79a17b2f11ca9f5d78cdfc4316ffbe78fe216e9cd1dd500753004c8f98"
+    },
+    "UnrealProject/Content/Data/localization.json": {
+      "before_bytes": 151738,
+      "after_bytes": 189816,
+      "sha256": "571518e7adea4d835d9e2a0fa299a3378f46ea009741ebdb88aa43034d21a825"
+    },
+    "UnrealProject/Scripts/ue5_benchmark_high.py": {
+      "before_bytes": 2709,
+      "after_bytes": 2963,
+      "sha256": "fdd4c25e3d82dd12ef0256ee2a59abc7d3c9b61372563232c103ef1781c79739"
+    },
+    "UnrealProject/Scripts/ue5_build_playable_lab.py": {
+      "before_bytes": 71258,
+      "after_bytes": 70335,
+      "sha256": "7d7faeeaf0d3c5af0308452a0fdea4f1bc290cdcde8d269b3a22c5ba86fe8d6e"
+    },
+    "UnrealProject/Scripts/ue5_capture_visual_review.py": {
+      "before_bytes": 6934,
+      "after_bytes": 8010,
+      "sha256": "a24cfcbb2ef2cfccf17ec05430a63df9102d027ef9750628cd2e3e184c360c98"
+    },
+    "UnrealProject/Scripts/ue5_check_phase3.py": {
+      "before_bytes": null,
+      "after_bytes": 7096,
+      "sha256": "2e33d9ee32ca7e3e64cdc4fd1003517872bd89496f16d76ed292c47245e88bb8"
+    },
+    "UnrealProject/Scripts/ue5_check_settings.py": {
+      "before_bytes": 2058,
+      "after_bytes": 2057,
+      "sha256": "2752535e9b48d53f710a52d672d78e808f28fff889de4d888a95119140b44445"
+    },
+    "UnrealProject/Scripts/ue5_report_phase3.py": {
+      "before_bytes": null,
+      "after_bytes": 27293,
+      "sha256": "b8efdc26d35c344e606b21caa34d876ae2dfc90224c31fef722650fc832e6606"
+    },
+    "UnrealProject/Scripts/ue5_smoke_test.py": {
+      "before_bytes": 15515,
+      "after_bytes": 15651,
+      "sha256": "1660ed988aeff4575874430c5015e65b4f777b656d72bde411bf747462e18085"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabCareerView.cpp": {
+      "before_bytes": 23487,
+      "after_bytes": 29359,
+      "sha256": "c969db6687205f8908bf226f74da0f8964ed6a11f7a9b8da413f2c298b6d009c"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabChemistAutomation.cpp": {
+      "before_bytes": null,
+      "after_bytes": 92490,
+      "sha256": "5d8ef0224ea0f5c81285b3c6c4f6c183763731f6149ea581f09a6772f8168db5"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabChemistCamera.cpp": {
+      "before_bytes": null,
+      "after_bytes": 3743,
+      "sha256": "e5c5b29e3945f302b6013ef8a07c91da3b3c22319215a5051ae6abe6cbdb6088"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabChemistCharacter.cpp": {
+      "before_bytes": 100640,
+      "after_bytes": 5843,
+      "sha256": "59a31b6f6fb1077b34e5fd61dcaead42a0188e578ca209bb81dcdcaa135e846b"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabChemistInput.cpp": {
+      "before_bytes": null,
+      "after_bytes": 10424,
+      "sha256": "0dad949a455d8ee3c5d2707c4779575898197f3dbc9e8688fbd94b9b7359bcc7"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabChemistInteraction.cpp": {
+      "before_bytes": null,
+      "after_bytes": 15087,
+      "sha256": "f17f761e80f689b9f18ac1db60da169723c86033aaa4c56ea1a02d668b2c28fb"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabDirectToolActor.cpp": {
+      "before_bytes": 15795,
+      "after_bytes": 15934,
+      "sha256": "1114204cc9c9a252ccd6d67605c9e12ad10d0e4bd6a4fa0f7d4c4896e7b0bcc3"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabHudOverlay.cpp": {
+      "before_bytes": 32958,
+      "after_bytes": 35116,
+      "sha256": "b36f42c62e912312162cf781c253cd90d5790b8b7f0fb774dcf1043879261f22"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabJournalView.cpp": {
+      "before_bytes": 3794,
+      "after_bytes": 11897,
+      "sha256": "00e257315a8c4f7b6f7f222345597822ac54c59fc499932892af4f16dc08155b"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabLocalizationSubsystem.cpp": {
+      "before_bytes": 5871,
+      "after_bytes": 6607,
+      "sha256": "91cabb11b361dece5369f87af62dab5f0cfb05630d86660b196a2adc264d451f"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabMenuOverlay.cpp": {
+      "before_bytes": 12440,
+      "after_bytes": 13738,
+      "sha256": "f1ae36c130cae338d7b9dfef550129df29bd2e9f38523298d8422d9043930310"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabNotificationOverlay.cpp": {
+      "before_bytes": null,
+      "after_bytes": 3072,
+      "sha256": "e38eed558c3d65dbc9eb6f3fef7c507c75772d6f754655498d8034fa380ceb97"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabNotificationOverlay.h": {
+      "before_bytes": null,
+      "after_bytes": 722,
+      "sha256": "83f0dabb64b91e79d662d77bdc721e218741e2b0a6c5a0a8af58173dd37f8e39"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabProfile.cpp": {
+      "before_bytes": 4843,
+      "after_bytes": 5816,
+      "sha256": "c0d9730b3bc3d03cf049dc3ff5f35986a7610d92edeb9043c92780bd6b0d49e6"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabProgress.cpp": {
+      "before_bytes": 22276,
+      "after_bytes": 31854,
+      "sha256": "a07da74db41e7944561bf593d34b3962cdeb2384cfafcab040edde57c766598c"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabScalabilitySubsystem.cpp": {
+      "before_bytes": 3914,
+      "after_bytes": 4152,
+      "sha256": "d64b6205503434fbfe6814ae6ccd2867c8c728967b6ab891aab1e7727161845f"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabShopView.cpp": {
+      "before_bytes": 17883,
+      "after_bytes": 20081,
+      "sha256": "a8e5650dabd391ad4b99617b2076c979eaf64a39c4e0db2214d803522a7f30ac"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabSimSubsystem.cpp": {
+      "before_bytes": 15161,
+      "after_bytes": 16019,
+      "sha256": "88977ce06409793278560078a955d0b85b7f88b238c921352c032586f4d05a38"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabStationActor.cpp": {
+      "before_bytes": 20883,
+      "after_bytes": 20743,
+      "sha256": "f4888543f4f9d88bad3af6c8ae6164e7cfd6a77e57ffeb364154638ee0c591a1"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabTitleScreen.cpp": {
+      "before_bytes": 8552,
+      "after_bytes": 8564,
+      "sha256": "16ff22d1b3048671dfba1ddda021910fa59df5f1a5f14ac6f13fa3d210e969f3"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabTutorialView.cpp": {
+      "before_bytes": 11782,
+      "after_bytes": 12340,
+      "sha256": "9ec09ce16ca02f808bbe4e9d885fae4285f2afd2baf093269462075544353892"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabUiComponents.cpp": {
+      "before_bytes": null,
+      "after_bytes": 4254,
+      "sha256": "cae7f2e7cc8d701b43db615672e3def954b13dfb98adfeab40421eabbde3eb10"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabUiComponents.h": {
+      "before_bytes": null,
+      "after_bytes": 787,
+      "sha256": "83ff61fdd1202a38021991e9fa79a00dcee22ea180a78f2e3e0e872b9b6e083b"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabUiStyles.cpp": {
+      "before_bytes": 11659,
+      "after_bytes": 14190,
+      "sha256": "73f01f7a41cb0b7899b52848239ada2576052b44feb51607c28924df77b50d9c"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Private/LabUiStyles.h": {
+      "before_bytes": 1490,
+      "after_bytes": 2182,
+      "sha256": "fe237247e3c6b718e0815775f5e76f3cdaad826dedf4b848d31107d3802e38a7"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Public/LabChemistCharacter.h": {
+      "before_bytes": 5347,
+      "after_bytes": 5561,
+      "sha256": "02a77b43e62fa4b6ce9ce837a10b378a637eb533fd36a6b7c4f75760217cf313"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Public/LabHudOverlay.h": {
+      "before_bytes": 1444,
+      "after_bytes": 1703,
+      "sha256": "4eae3266299e7fdf7f20e11c66b829fc9d1f63606a352705a7d4e522058f43ff"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Public/LabLocalizationSubsystem.h": {
+      "before_bytes": 788,
+      "after_bytes": 832,
+      "sha256": "30e4a8a238a9219aa11ec464eca737f7393a74df6b16190ac38ffc0b9cde4d95"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Public/LabMenuOverlay.h": {
+      "before_bytes": 4353,
+      "after_bytes": 5653,
+      "sha256": "051ebf9bf75c9f4852ef0a221cc75f1bdb9dce35a15602af842f252ff724eccc"
+    },
+    "UnrealProject/Source/ChemistryLabUE5/Public/LabSimSubsystem.h": {
+      "before_bytes": 9184,
+      "after_bytes": 11494,
+      "sha256": "9ff32765c1ab084a4700278a364257a91a6a2e3cfb601b81ac0b75a3c0d100e1"
+    }
+  },
+  "refactor": {
+    "M5": {
+      "build": "Succeeded",
+      "test": "-game -nullrhi -LabProgressTest",
+      "checks": [
+        "LAB_GRID_PASS",
+        "LAB_TASK_ROWS_PASS",
+        "LAB_SHOP_BUY_PASS",
+        "LAB_LESSON_PAGING_PASS",
+        "LAB_CONTEXT_PASS",
+        "LAB_TUTORIAL_PASS",
+        "LAB_BENCH_PASS",
+        "LAB_ASSAY_PASS",
+        "LAB_FILTER_PASS",
+        "LAB_DISTILL_PASS",
+        "LAB_POWDER_PASS",
+        "LAB_TERRACE_PASS",
+        "LAB_CABINETS_PASS",
+        "LAB_INSTRUMENTS_PASS",
+        "LAB_PROGRESS_PASS"
+      ]
+    },
+    "M6a": {
+      "build": "Succeeded",
+      "test": "-game -nullrhi -LabProgressTest",
+      "checks": [
+        "LAB_GRID_PASS",
+        "LAB_TASK_ROWS_PASS",
+        "LAB_SHOP_BUY_PASS",
+        "LAB_LESSON_PAGING_PASS",
+        "LAB_CONTEXT_PASS",
+        "LAB_TUTORIAL_PASS",
+        "LAB_BENCH_PASS",
+        "LAB_ASSAY_PASS",
+        "LAB_FILTER_PASS",
+        "LAB_DISTILL_PASS",
+        "LAB_POWDER_PASS",
+        "LAB_TERRACE_PASS",
+        "LAB_CABINETS_PASS",
+        "LAB_INSTRUMENTS_PASS",
+        "LAB_PROGRESS_PASS"
+      ]
+    },
+    "M6b": {
+      "build": "Succeeded",
+      "test": "-game -nullrhi -LabProgressTest",
+      "checks": [
+        "LAB_GRID_PASS",
+        "LAB_TASK_ROWS_PASS",
+        "LAB_SHOP_BUY_PASS",
+        "LAB_LESSON_PAGING_PASS",
+        "LAB_CONTEXT_PASS",
+        "LAB_TUTORIAL_PASS",
+        "LAB_BENCH_PASS",
+        "LAB_ASSAY_PASS",
+        "LAB_FILTER_PASS",
+        "LAB_DISTILL_PASS",
+        "LAB_POWDER_PASS",
+        "LAB_TERRACE_PASS",
+        "LAB_CABINETS_PASS",
+        "LAB_INSTRUMENTS_PASS",
+        "LAB_PROGRESS_PASS"
+      ]
+    },
+    "M6c": {
+      "build": "Succeeded",
+      "test": "-game -nullrhi -LabProgressTest",
+      "checks": [
+        "LAB_GRID_PASS",
+        "LAB_TASK_ROWS_PASS",
+        "LAB_SHOP_BUY_PASS",
+        "LAB_LESSON_PAGING_PASS",
+        "LAB_CONTEXT_PASS",
+        "LAB_TUTORIAL_PASS",
+        "LAB_BENCH_PASS",
+        "LAB_ASSAY_PASS",
+        "LAB_FILTER_PASS",
+        "LAB_DISTILL_PASS",
+        "LAB_POWDER_PASS",
+        "LAB_TERRACE_PASS",
+        "LAB_CABINETS_PASS",
+        "LAB_INSTRUMENTS_PASS",
+        "LAB_PROGRESS_PASS"
+      ]
+    },
+    "M6d": {
+      "build": "Succeeded",
+      "test": "-game -nullrhi -LabProgressTest",
+      "checks": [
+        "LAB_GRID_PASS",
+        "LAB_TASK_ROWS_PASS",
+        "LAB_SHOP_BUY_PASS",
+        "LAB_LESSON_PAGING_PASS",
+        "LAB_CONTEXT_PASS",
+        "LAB_TUTORIAL_PASS",
+        "LAB_BENCH_PASS",
+        "LAB_ASSAY_PASS",
+        "LAB_FILTER_PASS",
+        "LAB_DISTILL_PASS",
+        "LAB_POWDER_PASS",
+        "LAB_TERRACE_PASS",
+        "LAB_CABINETS_PASS",
+        "LAB_INSTRUMENTS_PASS",
+        "LAB_PROGRESS_PASS"
+      ]
+    }
+  },
+  "scope": "Before.json covers UE game source, Python scripts and localization. No original sizes recorded for ChemSimCore and the scaffold validator.",
+  "core": [
+    "ChemSimCore/include/chemsim/chemsim_c_api.h",
+    "ChemSimCore/src/core.cpp",
+    "ChemSimCore/tests/abi.c",
+    "ChemSimCore/tests/tests.cpp"
+  ],
+  "outside_baseline": {
+    "ChemSimCore/include/chemsim/chemsim_c_api.h": {
+      "after_bytes": 9948,
+      "sha256": "8acce505ff7530603678827788e3cce6fd66aa49df273236f9923c06a4f13d43"
+    },
+    "ChemSimCore/src/core.cpp": {
+      "after_bytes": 50862,
+      "sha256": "f5d52509a4e13ff950f8ebe28af7bfb159ca917f435aca9d59f63d0d45a168af"
+    },
+    "ChemSimCore/tests/abi.c": {
+      "after_bytes": 4092,
+      "sha256": "b17fb8169ed3ed2c0cace67c676af39ca90258bfd7023d3c0b7a76896899b2c2"
+    },
+    "ChemSimCore/tests/tests.cpp": {
+      "after_bytes": 35220,
+      "sha256": "b27bed606f6487b2b517c87c309ff3f0d59e3a64e76826c0c68f094bb07e4afa"
+    },
+    "UnrealProject/validate_ue5_scaffold.py": {
+      "after_bytes": 14498,
+      "sha256": "1ac66d5f05376afc46ca3b6608202d4b498f954a47fd7f5545973e119f328e51"
+    }
+  },
+  "additive_abi": [
+    "chemsim_contract_grade",
+    "chemsim_equation_groups",
+    "chemsim_liquid_rgb",
+    "chemsim_clone"
+  ],
+  "practice": "Independent ChemSimCore snapshots. Cancel, retry and completion restore the samples.",
+  "modules": {
+    "LabChemistCharacter": "lifecycle",
+    "LabChemistAutomation": "editor-only tests and capture",
+    "LabChemistInput": "bindings and input mode",
+    "LabChemistCamera": "camera and hand pose",
+    "LabChemistInteraction": "trace, handling, tools, stations and practice"
+  },
+  "profile_schema": 3,
+  "automation": "WITH_EDITOR · Saved/Automation"
+}

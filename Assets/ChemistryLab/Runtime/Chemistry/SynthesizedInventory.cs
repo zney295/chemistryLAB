@@ -426,6 +426,11 @@ namespace ChemistryLab.Desktop
                 profile.Data.InventoryMigrated = true;
             }
             batches.RemoveAll(batch => !ValidBatch(batch));
+            var seenBatchIds = new HashSet<string>(StringComparer.Ordinal);
+            for (var i = batches.Count - 1; i >= 0; i--)
+            {
+                if (!seenBatchIds.Add(batches[i].BatchId)) batches.RemoveAt(i);
+            }
             foreach (var batch in batches)
             {
                 batch.RestoreMetadata();

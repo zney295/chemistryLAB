@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "port": 8059,
+  "live": {
+    "pid": 33252,
+    "project": "C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/",
+    "map": "/Game/Maps/L_ChemistryLab.L_ChemistryLab",
+    "playing": false,
+    "actors": 153
+  },
+  "exit": 0,
+  "live_after_release": {
+    "pid": 42024,
+    "project": "C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/",
+    "map": "/Game/Maps/L_ChemistryLab.L_ChemistryLab",
+    "playing": false,
+    "actors": 152
+  }
+}

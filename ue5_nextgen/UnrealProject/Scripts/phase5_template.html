@@ -1,0 +1,74 @@
+﻿<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry Lab 3D · Nghiệm thu Phase 5</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:70px}body{background:#080c12;color:#f1f5f9;font:16px/1.55 "Segoe UI",sans-serif;margin:0}main,nav>div{max-width:1320px;margin:auto;padding:0 4vw}
+nav{position:sticky;top:0;z-index:3;border-bottom:1px solid #253447;background:#080c12f5}nav div,.toolbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav a{padding:14px 0;font-size:14px}nav b{margin-right:auto;color:#e2c27d;letter-spacing:2px}a{color:#68d8eb;text-decoration:none}a:hover{text-decoration:underline}
+header{padding:56px 0 24px}h1{font-size:clamp(32px,5vw,60px);line-height:1.1;letter-spacing:-1px;margin:14px 0}h2{font-size:29px;margin:10px 0}h3{font-weight:600}p,li,small{color:#b8c8da}section{border-top:1px solid #253447;padding:32px 0 44px}.code{font-size:13px;color:#e2c27d;letter-spacing:2px;font-weight:600}.cards,.pair,.gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.cards>div{background:#121a26;border-top:2px solid #c8a45d;padding:17px 22px}.cards strong{font-size:26px;display:block}.pair{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(3,1fr)}figure{margin:0;background:#101a27;overflow:hidden}img{width:100%;display:block}figcaption{padding:9px 13px;font-size:14px;color:#cbd5e1}figure a:focus-visible img{outline:2px solid cyan;outline-offset:-2px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #253447;padding:11px 12px}th{color:#94a3b8;font-size:13px}td:first-child{color:#e2c27d}tr:hover{background:#121a26}.scroll{overflow:auto}.PASS{color:#4adead}.PARTIAL{color:#fbbf24}.FAIL,.BLOCKED{color:#fb7185}
+select,button{font:inherit;color:#f1f5f9;background:#121a26;border:1px solid #415776;padding:7px 12px;border-radius:4px;cursor:pointer}button:hover,select:hover{border-color:#22d3ee}button.active{background:#2a2418;border-color:#c8a45d;color:#e2c27d}.toolbar{gap:8px;margin:20px 0}.hero{position:relative;background:#070b11}#mainShot{max-height:72vh;object-fit:contain}details{margin:16px 0}summary{cursor:pointer;color:#e2c27d}footer{padding:20px 0 64px;color:#94a3b8}.note{padding:12px 20px;border-left:2px solid #e2c27d;background:#121a26}#matrix td{white-space:nowrap}
+.toolbar>*{max-width:100%;overflow-wrap:anywhere}.scroll{scrollbar-color:#6e5b37 #121a26}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.compare{margin:26px auto 34px;max-width:920px}.compare .toolbar{justify-content:space-between}.split{position:relative;aspect-ratio:16/9;background:#070b11;--edge:50%}.split img{position:absolute;inset:0}.split img+img{clip-path:inset(0 calc(100% - var(--edge)) 0 0)}.split:after{content:"";position:absolute;top:0;bottom:0;left:var(--edge);border-left:2px solid #e2c27d}.compare input{width:100%;accent-color:#e2c27d;cursor:ew-resize;margin:14px 0 0}.compare label{color:#e2c27d}.splitLabels{display:flex;justify-content:space-between;gap:14px;font-size:14px}
+@media(max-width:780px){.pair,.gallery{grid-template-columns:1fr}nav b{display:none}nav>div{gap:13px}td,th{padding:8px}body{font-size:14px}nav a{font-size:13px;white-space:nowrap}nav>div{overflow-x:auto;flex-wrap:nowrap}header{padding-top:28px}}
+</style>
+<nav><div><b>CHEMISTRY LAB 3D</b><a href="#gates">Nghiệm thu</a><a href="#gpu">Ảnh GPU</a><a href="#fx">10 chi tiết</a><a href="#fps">FPS</a><a href="#matrix">Ngôn ngữ</a></div></nav>
+<main><header><span class="code">WIN64 SHIPPING　 /　 UE 5.9　 /　 29.12.2026</span><h1>Phòng thí nghiệm · Phase 5</h1>
+<p>@@INTRO@@</p><div class="cards">@@CARDS@@</div></header>
+<div class="pair">@@HERO@@</div>
+<section id="gates"><span class="code">01　/　BẢN CHƠI THỬ</span><h2>Demo và Full</h2>
+<div class="scroll">@@BUILDS@@</div>
+<p class="note">@@NOTES@@</p><div class="scroll">@@GATES@@</div>
+<p><a href="MorningReview.md">Bản tóm tắt</a>　<a href="Gates.jsonl">Nhật ký thực thi</a>　<a href="Glyphs.json">Phông chữ</a>　<a href="Audio.json">Âm thanh</a>　<a href="Abi.json">C99 ABI</a></p></section>
+<section id="gpu"><span class="code">02　/　THƯ VIỆN ẢNH GỐC</span><h2>Kiểm tra trên GPU</h2>
+<p>Chọn bản chạy, độ phân giải và màn hình. Nhấn vào ảnh để xem đúng kích thước gốc. Hai phím mũi tên chuyển cảnh.</p>
+<div class="toolbar"><select id="run" aria-label="Lượt chụp"></select><select id="lang" aria-label="Ngôn ngữ"></select><select id="page" aria-label="Cảnh"></select><button id="prev" aria-label="Trước">←</button><button id="next" aria-label="Tiếp">→</button></div>
+<figure class="hero"><a id="full" target="_blank"><img id="mainShot" alt=""></a><figcaption id="caption"></figcaption></figure><div id="pages" class="toolbar"></div></section>
+<section id="fx"><span class="code">03　/　SPARK_NA</span><h2>Từ bình cổ hẹp đến chậu miệng rộng</h2>
+<div class="pair">@@PAIR@@</div><p>@@FXNOTE@@</p>
+<div class="gallery">@@FX@@</div>
+<div class="compare"><div class="toolbar"><label for="duo">Kéo thanh trượt để so cùng góc chụp</label><select id="duo"></select></div>
+<div class="split" id="split"><img id="rightShot" alt=""><img id="leftShot" alt=""></div>
+<input type="range" min="0" max="100" value="50" id="edge" aria-label="Tỉ lệ ảnh bên trái">
+<div class="splitLabels"><a id="leftCaption" target="_blank"></a><a id="rightCaption" target="_blank"></a></div></div>
+<div class="scroll">@@TEN@@</div></section>
+<section id="fps"><span class="code">04　/　RTX 3050 LAPTOP · 6 GB</span><h2>Hiệu năng theo góc nhìn</h2>
+<p>DX12 High 1920 × 1080 ở 85% và DX11 Potato 1280 × 720 ở 60%. Mỗi góc khởi động 120 khung, đo 300 khoảng thời gian giữa các tick. Tắt âm thanh và VSync, loại thời gian lưu PNG. Đây là phép đo trong game với camera cố định.</p>
+<div class="scroll">@@FPS@@</div><p>@@HITCH@@</p><details><summary>Thời gian khung hình p95 / lớn nhất (ms)</summary><div class="scroll">@@P95@@</div></details></section>
+<section id="matrix"><span class="code">05　/　12 NGÔN NGỮ</span><h2>Kiểm tra bố cục</h2><p>@@LOCALE@@</p><div class="scroll">@@MATRIX@@</div>
+<p><a href="LocaleMatrix36.json">Chi tiết theo màn hình</a>　<a href="BenchmarkAfter.json">Dữ liệu FPS</a>　<a href="ShippingVerify.json">Xác minh Shipping</a></p></section>
+<footer>Mô phỏng giáo dục. Không dùng làm hướng dẫn thực hành hoặc an toàn trong phòng thí nghiệm.</footer></main>
+<script>
+const runs=@@DATA@@, el=id=>document.getElementById(id), r=el('run'), l=el('lang'), p=el('page');
+function options(s,values,chosen){s.replaceChildren(...values.map(k=>new Option(k,k)));if(values.includes(chosen))s.value=chosen}
+function draw(){
+ const path=runs[r.value][l.value][p.value], caption=[r.value,l.value,p.value].join('  ·  ');
+ el('mainShot').src=el('full').href='../'+path;el('mainShot').alt=el('caption').textContent=caption;
+ el('pages').replaceChildren(...Array.from(p.options,o=>{let b=document.createElement('button');b.textContent=o.text;b.className=o.selected?'active':'';b.onclick=()=>{p.value=o.value;draw()};return b}))
+}
+function scene(want){options(p,Object.keys(runs[r.value][l.value]),want||p.value);draw()}
+function pick(name,locale,view){r.value=name;options(l,Object.keys(runs[name]),locale||l.value||'vi');scene(view)}
+function step(n){p.selectedIndex=(p.selectedIndex+n+p.length)%p.length;draw()}
+options(r,Object.keys(runs));r.onchange=()=>pick(r.value);l.onchange=()=>scene();p.onchange=draw;el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{pick(b.dataset.run,b.dataset.lang,b.dataset.page);location.hash='gpu'});
+pick(r.value,'vi','HomeHub');
+const pairs={
+ 'Tủ hút · Full DX12':[['Hood_OFF','Tắt hút'],['Hood_ON','Bật hút']],
+ 'Tủ hút · Full DX11':[['Hood_OFF','Tắt hút','DX11'],['Hood_ON','Bật hút','DX11']],
+ 'Màu ngọn lửa':[['Spark_Na_WideDish','Na'],['Spark_K_WideDish','K']],
+ 'Nước và dung dịch':[['Water','H₂O'],['NaOH','NaOH']],
+ 'Màu chai thuốc thử':[['CuSO4_Stock','CuSO₄ · DX12'],['CuSO4_Stock','CuSO₄ · DX11','DX11']],
+ 'Giảm chuyển động':[['Spark_Na_WideDish','Chuẩn'],['Reduced_WideDish','Giảm chuyển động']],
+ 'Chế độ Lớp học':[['Hood_OFF','Chuẩn'],['Classroom_Hood_OFF','Lớp học']]
+};
+const duo=el('duo'), edge=el('edge');
+options(duo,Object.keys(pairs));
+edge.oninput=()=>el('split').style.setProperty('--edge',edge.value+'%');
+duo.onchange=()=>{
+ pairs[duo.value].forEach(([key,label,api='DX12'],i)=>{
+  const side=i?'right':'left', shot=el(side+'Shot'), cap=el(side+'Caption');
+  shot.src=cap.href='../'+runs['5C · Full · VFX '+api].vi[key];shot.alt=cap.textContent=label
+ });
+ edge.value=50;edge.oninput()
+};
+duo.onchange()
+</script></html>

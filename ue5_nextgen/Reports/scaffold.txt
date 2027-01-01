@@ -1,0 +1,11 @@
+PASS project JSON and targets
+PASS 4 INIs, 20 sections, 4 tiers, 12 cultures
+PASS local include pairs and delimiters, 17 headers, 16 sources, 1 USH
+PASS ABI names, 26 functions and 22 fields
+PASS clang++ C++20 formatter syntax and static assertions
+PASS clang++ C++20 native and disabled subsystem with UE stubs and actual chemsim_c_api.h
+PASS Slate HUD file pairs, viewport hooks and font checks
+PASS profile filename and load/save entry points
+PASS maps, dependencies and staged localization 229 keys per language
+PASS synchronized data, Career labels and HUD separators
+Win64 static library present: True

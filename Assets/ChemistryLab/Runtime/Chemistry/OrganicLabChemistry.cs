@@ -33,11 +33,17 @@ namespace ChemistryLab.Desktop
         internal sealed class Sample
         {
             public string id, nameVi, nameEn, formula, sourceVi, sourceEn, phase, salt, hazard;
-            public double molarMass;
+            public double molarMass, alcoholMass;
+            public string alkylFragment, alcoholProduct;
+            public string structuralFormula, colorHex, aromaVi, aromaEn, waterSolubility;
+            public string[] functionalGroups;
+            public bool immiscible;
             public int protons;
             internal string GroupVi, GroupEn;
             internal ChemicalDefinition Chemical;
 
+            internal bool Has(string tag) => Array.IndexOf(functionalGroups, tag) >= 0;
+            public string Aroma => LabLocalization.Text(aromaVi, aromaEn);
             public string Name => LabLocalization.Text(nameVi, nameEn);
             public string Family => LabLocalization.Text(GroupVi, GroupEn);
             public string Source => LabLocalization.Text(sourceVi, sourceEn);
@@ -46,19 +52,12 @@ namespace ChemistryLab.Desktop
                 : LabLocalization.Text("Dữ liệu nguy hại chưa đầy đủ", "Limited hazard data");
         }
 
-        private sealed class Rule
-        {
-            public ReactionDefinition Reaction;
-            public ReactionConditionProfile Conditions;
-            public string ObservationEn;
-        }
-
         private sealed class Engine
         {
             public readonly Dictionary<string, Sample> ById = new Dictionary<string, Sample>(StringComparer.Ordinal);
             public readonly List<Sample> Samples = new List<Sample>();
-            public readonly List<Rule> Rules = new List<Rule>();
-            public readonly Dictionary<string, Rule> RulesById = new Dictionary<string, Rule>(StringComparer.Ordinal);
+            public readonly List<ReactionDefinition> Rules = new List<ReactionDefinition>();
+            public readonly Dictionary<string, OrganicReactionEngine.Rule> RulesById = new Dictionary<string, OrganicReactionEngine.Rule>(StringComparer.Ordinal);
 
             public Engine()
             {
@@ -69,6 +68,12 @@ namespace ChemistryLab.Desktop
                 {
                     foreach (var sample in group.samples)
                     {
+                        if (sample.functionalGroups == null || sample.functionalGroups.Length == 0
+                            || string.IsNullOrEmpty(sample.structuralFormula) || string.IsNullOrEmpty(sample.colorHex)
+                            || sample.Has("CarboxylicAcid") && (sample.protons < 1 || string.IsNullOrEmpty(sample.salt))
+                            || sample.Has("Ester") && (sample.alcoholMass <= 0 || string.IsNullOrEmpty(sample.alcoholProduct)
+                                || !sample.structuralFormula.Contains("COO")))
+                            throw new InvalidOperationException("Incomplete organic metadata: " + sample.id);
                         sample.GroupVi = group.vi;
                         sample.GroupEn = group.en;
                         var phase = (ChemicalPhase)Enum.Parse(typeof(ChemicalPhase),
@@ -80,8 +85,8 @@ namespace ChemistryLab.Desktop
                             : sample.hazard == "Irritant" ? "Kích ứng" : "Dữ liệu nguy hại chưa đầy đủ";
                         sample.Chemical = new ChemicalDefinition(id, sample.nameVi, formula, phase,
                             liquid ? ChemicalModelKind.Liquid : ChemicalModelKind.Powder, sample.molarMass,
-                            "—", "—", "—", "—", "—", hazardVi, "", sample.sourceVi,
-                            liquid ? "#BADAD3" : "#E8E1D0", 0f, .24f, liquid);
+                            "—", "—", "—", "—", sample.waterSolubility ?? "—", hazardVi, "", sample.sourceVi,
+                            sample.colorHex, 0f, .24f, liquid);
                         ById.Add(id, sample);
                         Samples.Add(sample);
                     }
@@ -89,7 +94,7 @@ namespace ChemistryLab.Desktop
 
                 foreach (var sample in Samples)
                 {
-                    if (sample.protons <= 0) continue;
+                    if (!sample.Has("CarboxylicAcid") || sample.protons <= 0) continue;
                     AddNeutralization(sample, true);
                     AddNeutralization(sample, false);
                 }
@@ -139,9 +144,14 @@ namespace ChemistryLab.Desktop
 
             private void AddRule(ReactionDefinition reaction, ReactionConditionProfile conditions, string observationEn)
             {
-                var rule = new Rule { Reaction = reaction, Conditions = conditions, ObservationEn = observationEn };
-                Rules.Add(rule);
-                RulesById.Add(reaction.Id, rule);
+                reaction.OrganicRule = new OrganicReactionEngine.Rule
+                {
+                    Family = conditions == null ? "carbonate" : "hydrolysis",
+                    LabelEn = conditions == null ? "Carbonate neutralization" : "Enzymatic hydrolysis",
+                    ObservationEn = observationEn, Conditions = conditions
+                };
+                Rules.Add(reaction);
+                RulesById.Add(reaction.Id, reaction.OrganicRule);
             }
         }
 
@@ -154,11 +164,13 @@ namespace ChemistryLab.Desktop
         public static Sample GetSample(string id) => IsSampleId(id) && Data.Value.ById.TryGetValue(id, out var sample)
             ? sample : null;
 
-        public static bool TryResolve(IReadOnlyDictionary<string, double> grams, out ReactionDefinition reaction)
+        public static bool TryResolve(IReadOnlyDictionary<string, double> grams, out ReactionDefinition reaction) =>
+            OrganicReactionEngine.TryResolve(new ReactionEvaluationContext(grams, new ReactionEnvironment(24f, .1d)), out reaction);
+
+        internal static bool TryCatalogRule(IReadOnlyDictionary<string, double> grams, out ReactionDefinition reaction)
         {
-            foreach (var rule in Data.Value.Rules)
+            foreach (var candidate in Data.Value.Rules)
             {
-                var candidate = rule.Reaction;
                 if (grams.TryGetValue(candidate.ReactantA, out var a) && a > 0d
                     && grams.TryGetValue(candidate.ReactantB, out var b) && b > 0d)
                 {
@@ -173,8 +185,8 @@ namespace ChemistryLab.Desktop
         public static ReactionConditionProfile ConditionsFor(string id) => FindRule(id)?.Conditions;
         public static string EnglishObservation(string id) => FindRule(id)?.ObservationEn;
 
-        private static Rule FindRule(string id) => IsSampleId(id) && Data.Value.RulesById.TryGetValue(id, out var rule)
-            ? rule : null;
+        private static OrganicReactionEngine.Rule FindRule(string id) => IsSampleId(id) && Data.Value.RulesById.TryGetValue(id, out var rule)
+            ? rule : OrganicReactionEngine.Lookup(id);
 
         private static string Term(int coefficient, string formula) => coefficient == 1 ? formula : coefficient + formula;
     }

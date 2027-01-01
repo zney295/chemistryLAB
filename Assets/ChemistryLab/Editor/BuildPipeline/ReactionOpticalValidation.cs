@@ -102,6 +102,8 @@ namespace ChemistryLab.Desktop.Editor
             var solution = profile.Solution;
             Require(Valid(solution.StartColor) && Valid(solution.EndColor) && Valid(solution.BeforePourColor)
                 && Valid(solution.SecondaryColor) && Valid(solution.Absorbance) && Valid(solution.StartAbsorbance)
+                && Unit(solution.StartLayerFraction) && Unit(solution.EndLayerFraction)
+                && Valid(solution.EndLayerColor) && Valid(solution.EndLayerAbsorbance)
                 && Unit(solution.Turbidity) && Unit(solution.ResidualTurbidity)
                 && Finite(solution.Viscosity) && solution.Viscosity >= 1f && Unit(solution.RefractiveHighlight), context + " liquid");
             foreach (var deposit in profile.Precipitates)
@@ -151,6 +153,62 @@ namespace ChemistryLab.Desktop.Editor
             }, LabStation.FumeHood, 24f).VisualProfile;
             Require(gas.Gas.SurfaceNucleation && !gas.Gas.GasVisiblePlume && gas.Solids[0].RemainingFraction < .001f,
                 "carbonate bubbles originate on dissolving solid");
+        }
+
+        public static void ValidateOrganicOptics()
+        {
+            const string p = "organic-lab-";
+            Color Sample(string id)
+            {
+                var sample = ReactionSimulator.Evaluate(new[] { new VesselAddition(p + id, 2d) },
+                    LabStation.Workbench, 24f);
+                return sample.VisualProfile.Solution.StartColor;
+            }
+
+            var yellow = Sample("curcumin");
+            var orange = Sample("beta-carotene");
+            var green = Sample("riboflavin");
+            Require(yellow.r > .9f && yellow.g > .65f && yellow.g < yellow.r && yellow.b < .2f, "curcumin yellow");
+            Require(orange.r > .9f && orange.g > .15f && orange.g < .5f && orange.b < .2f, "beta-carotene orange-red");
+            Require(green.g > .9f && green.g > green.r && green.r > .65f && green.b < .3f, "riboflavin yellow-green");
+            Require(Sample("ethanol") == Color.white, "clear ethanol");
+
+            ReactionVisualProfile Resolve(string family, float temperature, params VesselAddition[] additions)
+            {
+                var result = ReactionSimulator.Evaluate(additions, LabStation.Workbench, temperature);
+                Require(result.Status == ReactionStatus.Reaction && result.RuleFamily == family, family);
+                ValidateOutcome(result.VisualProfile, family);
+                return result.VisualProfile;
+            }
+
+            var ester = Resolve("esterification", 70f, new VesselAddition(p + "acetic", 6d),
+                new VesselAddition(p + "ethanol", 5d), new VesselAddition("sulfuric-acid", 1d)).Solution;
+            Require(ester.StartLayerFraction == 0f && ester.EndLayerFraction > 0f && ester.EndLayerFraction < .5f
+                && ester.EndColor == Color.white && ester.EndLayerColor.r > ester.EndLayerColor.b
+                && ester.EndLayerAbsorbance.z > ester.EndLayerAbsorbance.x, "straw ester over clear solution");
+
+            var glucose = new VesselAddition(p + "glucose", 2d);
+            var reduction = Resolve("fehling", 75f, glucose, new VesselAddition("copper-hydroxide", 2d));
+            Require(reduction.Precipitates.Count == 1 && reduction.Precipitates[0].Compound.Formula == "Cu2O"
+                && reduction.Precipitates[0].Color.r > 2f * reduction.Precipitates[0].Color.g, "brick-red Cu2O");
+            var silver = Resolve("tollens", 60f, glucose, new VesselAddition("silver-nitrate", 2d),
+                new VesselAddition("ammonia", 2d));
+            Require(silver.SilverMirror && silver.Precipitates.Count == 0, "Ag on glass only");
+
+            // Keep the coloured inorganic reagent limiting so excess reagent cannot mask the endpoint.
+            var oxidation = Resolve("baeyer", 24f, new VesselAddition(p + "limonene", 3d),
+                new VesselAddition("potassium-permanganate", 2d));
+            var purple = oxidation.Solution.StartColor;
+            Require(purple.b > purple.g && purple.r > purple.g && oxidation.Solution.EndColor.g > purple.g + .3f
+                && oxidation.Precipitates.Count == 1 && oxidation.Precipitates[0].Compound.Formula == "MnO2",
+                "purple permanganate fades and MnO2 settles");
+            var brown = oxidation.Precipitates[0].Color;
+            Require(brown.r > brown.g && brown.g > brown.b && brown.r < .65f, "brown MnO2");
+            var complex = Resolve("phenolate", 24f, new VesselAddition(p + "eugenol", 6d),
+                new VesselAddition("iron-chloride", 1.6d)).Solution;
+            Require(complex.StartColor.r > complex.StartColor.b && complex.EndColor.b > complex.EndColor.r + .1f
+                && complex.EndColor.r > complex.EndColor.g && complex.EndColor.g < complex.StartColor.g - .2f,
+                "amber iron chloride becomes violet ferric phenolate");
         }
 
         private static void CheckChemical(ChemicalOpticalProfile profile, string context)

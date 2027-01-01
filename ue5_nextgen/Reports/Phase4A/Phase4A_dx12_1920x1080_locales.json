@@ -1,0 +1,122 @@
+[
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/en.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1653115,
+    "mean": 183.21,
+    "std": 81.68
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/vi.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1689510,
+    "mean": 184.33,
+    "std": 80.08
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/zh-Hans.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1707050,
+    "mean": 185.73,
+    "std": 78.83
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/ja.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1730571,
+    "mean": 185.89,
+    "std": 78.36
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/ko.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1713423,
+    "mean": 186.49,
+    "std": 78.02
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/de.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1715124,
+    "mean": 185.44,
+    "std": 78.28
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/fr.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1726829,
+    "mean": 185.41,
+    "std": 78.15
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/es.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1719490,
+    "mean": 185.44,
+    "std": 78.07
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/pt-BR.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1744843,
+    "mean": 185.46,
+    "std": 78.08
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/ru.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1719062,
+    "mean": 185.52,
+    "std": 78.0
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/pl.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1743493,
+    "mean": 185.38,
+    "std": 78.04
+  },
+  {
+    "path": "VisualReview/Phase4A_dx12_1920x1080_locales/tr.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 1714852,
+    "mean": 185.76,
+    "std": 78.02
+  }
+]

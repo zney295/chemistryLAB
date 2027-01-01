@@ -1,0 +1,94 @@
+{
+  "UnrealProject\\Saved\\LabProgressTest.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Saved/LabProgressTest.log",
+    "issues": [],
+    "markers": [
+      "LAB_BURETTE_OWNER_RESET_PASS",
+      "LAB_GRID_PASS 9 supplies, 11 minerals, 2 entitlements, 7 devices, 5 PPE, keyboard and focus restored",
+      "LAB_TASK_ROWS_PASS collapse, switch, required device focus, no purchase",
+      "LAB_SHOP_BUY_PASS preview, device, stock, PPE, persistence, duplicate lock",
+      "LAB_LESSON_PAGING_PASS 20 lessons, both boundaries",
+      "LAB_CONTEXT_PASS colorimeter, guided step, legacy binding, rebind, Esc, shop paging",
+      "LAB_TUTORIAL_PASS five steps, cap, flat placement and unsupported edge",
+      "LAB_BENCH_PASS caps, vessel target, stock, drops, hood, shower, rebind, pause and Esc",
+      "LAB_ASSAY_PASS calibrated pipette, filter, cylinder, rod, thermometer and colorimeter",
+      "LAB_FILTER_PASS ring stand, watch glass, transfer, microscope and cleaning",
+      "LAB_DISTILL_PASS purchase, reload, pause, 50 mL and assay",
+      "LAB_POWDER_PASS capped jar, scoopula, mill, consume once, tube brush",
+      "LAB_TERRACE_PASS closed, open, obstruction, railing, return, reduced motion, restart",
+      "LAB_CABINETS_PASS 126 drawers, close with contents, reopen, PC and locker input",
+      "LAB_INSTRUMENTS_PASS purchase, reload, tare, capped jar, fine mass, single transfer, thermostat, motion, rack capacity",
+      "LAB_PROGRESS_PASS"
+    ]
+  },
+  "UnrealProject\\Saved\\LabSettingsRead.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Saved/LabSettingsRead.log",
+    "issues": [],
+    "markers": [
+      "LAB_SETTINGS_PASS"
+    ]
+  },
+  "UnrealProject\\Saved\\LabSettingsWrite.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Saved/LabSettingsWrite.log",
+    "issues": [],
+    "markers": [
+      "LAB_SETTINGS_PASS"
+    ]
+  },
+  "UnrealProject\\Saved\\Phase2_dx12_1920x1080_vi.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Saved/Phase2_dx12_1920x1080_vi.log",
+    "issues": [],
+    "markers": [
+      "LAB_REVIEW tier=2 scale=85.0"
+    ]
+  },
+  "UnrealProject\\Saved\\Phase3_dx12_1920x1080_vi.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Saved/Phase3_dx12_1920x1080_vi.log",
+    "issues": [],
+    "markers": [
+      "LAB_REVIEW tier=2 scale=85.0"
+    ]
+  },
+  "UnrealProject\\Saved\\Polish_DX12.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Saved/Polish_DX12.log",
+    "issues": [],
+    "markers": [
+      "LAB_PREVIEW y=225.00 scroll=0.00 x=1348.00 w=272.00 h=125.00",
+      "LAB_PREVIEW y=225.00 scroll=65.00 x=1348.00 w=272.00 h=125.00",
+      "LAB_PREVIEW y=225.00 scroll=0.00 x=1348.00 w=272.00 h=205.00",
+      "LAB_PREVIEW y=225.00 scroll=65.00 x=1348.00 w=272.00 h=205.00",
+      "LAB_REDUCED_BURST_PASS",
+      "LAB_POLISH_PASS frames=18"
+    ]
+  },
+  "Reports\\VisualReview\\GripAudit\\dx12_reach_normal_wide_fa7707ae0c7547e98dc5a2f41e26e74a.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/Reports/VisualReview/GripAudit/dx12_reach_normal_wide_fa7707ae0c7547e98dc5a2f41e26e74a.log",
+    "issues": [],
+    "markers": [
+      "NEON_GRIP_READY 01_Cap elapsed=1.065",
+      "NEON_GRIP_READY 02_Pour elapsed=1.532",
+      "NEON_GRIP_READY 03_Drawer elapsed=1.023",
+      "NEON_GRIP_AUDIT_COMPLETE count=3"
+    ]
+  },
+  "Reports\\VisualReview\\GripAudit\\dx12_reach_normal_b0ed4fcafcc14e09a0693bd96a45bdd5.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/Reports/VisualReview/GripAudit/dx12_reach_normal_b0ed4fcafcc14e09a0693bd96a45bdd5.log",
+    "issues": [],
+    "markers": [
+      "NEON_GRIP_READY 01_Cap elapsed=1.067",
+      "NEON_GRIP_READY 02_Pour elapsed=1.535",
+      "NEON_GRIP_READY 03_Drawer elapsed=1.033",
+      "NEON_GRIP_AUDIT_COMPLETE count=3"
+    ]
+  },
+  "Reports\\VisualReview\\GripAudit\\dx11_reach_normal_0c817faa0406403daef5868494c7b9a1.log": {
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/Reports/VisualReview/GripAudit/dx11_reach_normal_0c817faa0406403daef5868494c7b9a1.log",
+    "issues": [],
+    "markers": [
+      "NEON_GRIP_READY 01_Cap elapsed=1.067",
+      "NEON_GRIP_READY 02_Pour elapsed=1.534",
+      "NEON_GRIP_READY 03_Drawer elapsed=1.000",
+      "NEON_GRIP_AUDIT_COMPLETE count=3"
+    ]
+  }
+}

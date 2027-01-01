@@ -2,45 +2,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { buildIonMatrix } from '../docs/chemistry/compound-matrix-model.js';
+export { ascii, gcd } from '../docs/chemistry/compound-matrix-model.js';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const sourcePath = 'Assets/ChemistryLab/Resources/Chemistry/compound-generation-matrix.json';
 export const outputPath = 'docs/chemistry/compound-matrix-2d.json';
-export const ascii = value => value.replace(/[₀-₉]/g, digit => '₀₁₂₃₄₅₆₇₈₉'.indexOf(digit));
-export function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-const part = (ion, count) => `${ion.polyatomic && count > 1 ? `(${ascii(ion.formula)})` : ascii(ion.formula)}${count > 1 ? count : ''}`;
 
 export function exportMatrix(raw) {
   const source = JSON.parse(raw);
   const model = source.matrix2D;
-  if (!model || model.rowAxis !== 'anionId' || model.columnAxis !== 'cationId') throw new Error('Missing canonical anion × cation 2D contract');
-  const cations = source.ions.filter(ion => ion.charge > 0);
-  const anions = source.ions.filter(ion => ion.charge < 0);
-  const annotations = new Map(model.cells.map(cell => [`${cell.cationId}|${cell.anionId}`, cell]));
-  const overrides = new Map(source.overrides.map(item => [item.coordinate, item]));
-  const exclusions = new Map(source.exclusions.map(item => [item.coordinate, item]));
-  const cells = anions.flatMap(anion => cations.map(cation => {
-    const coordinate = `${cation.id}|${anion.id}`;
-    const divisor = gcd(cation.charge, -anion.charge);
-    const cationCount = -anion.charge / divisor;
-    const anionCount = cation.charge / divisor;
-    const annotation = annotations.get(coordinate);
-    const propertyRecord = overrides.get(coordinate) ?? null;
-    const exception = exclusions.get(coordinate);
-    return {
-      anionId: anion.id, cationId: cation.id, coordinate,
-      formula: exception ? null : propertyRecord?.formula ? ascii(propertyRecord.formula) : part(cation, cationCount) + part(anion, anionCount),
-      cationCount, anionCount,
-      status: exception ? 'excluded' : annotation?.status ?? model.defaultStatus,
-      conditionIds: annotation?.conditionIds ?? model.defaultConditionIds,
-      evidenceIds: annotation?.evidenceIds ?? model.defaultEvidenceIds,
-      notes: annotation?.notes ?? 'Formal charge-balanced composition; existence, stability and reaction feasibility have not been established for this cell.',
-      exceptionReason: exception?.reason ?? null,
-      propertyReviewStatus: propertyRecord ? 'propertyReviewed' : 'heuristic',
-      authorizesReaction: false,
-      propertyRecord
-    };
-  }));
+  const { cations, anions, cells } = buildIonMatrix(source);
   return {
     schemaVersion: '2.0', rowAxis: model.rowAxis, columnAxis: model.columnAxis,
     source: sourcePath, sourceSha256: createHash('sha256').update(raw).digest('hex'),

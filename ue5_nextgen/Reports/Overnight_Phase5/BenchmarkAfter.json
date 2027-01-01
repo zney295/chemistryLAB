@@ -1,0 +1,426 @@
+{
+  "Dev DX12": {
+    "build": "Development",
+    "mode": "benchmark",
+    "seconds": 50.45,
+    "exit": 0,
+    "edition": "Dev",
+    "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+    "size": [
+      1920,
+      1080
+    ],
+    "rhi": "D3D12",
+    "tier": 2,
+    "scale": 85.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 102,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/01_Lab_Overview.png",
+      "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/04_FPS_Hands_View.png",
+      "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/05_HUD_And_Menu.png"
+    ],
+    "layout": [],
+    "gpu_before_launch": {
+      "busy_percent": 0,
+      "vram_mib": 1120,
+      "temperature_c": 55
+    },
+    "gpu_after_exit": {
+      "busy_percent": 0,
+      "vram_mib": 1120,
+      "temperature_c": 61
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 105.85,
+        "p95_ms": 10.61,
+        "max_ms": 11.69
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 93.86,
+        "p95_ms": 11.76,
+        "max_ms": 13.23
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 97.61,
+        "p95_ms": 11.33,
+        "max_ms": 13.33
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 92.09,
+        "p95_ms": 11.87,
+        "max_ms": 13.97
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 92.91,
+        "p95_ms": 12.02,
+        "max_ms": 13.25
+      }
+    ],
+    "all_poses_at_target": true
+  },
+  "Demo DX12": {
+    "build": "Shipping",
+    "mode": "benchmark",
+    "seconds": 29.1,
+    "exit": 0,
+    "edition": "Demo",
+    "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Demo_Win64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe",
+    "size": [
+      1920,
+      1080
+    ],
+    "rhi": "D3D12",
+    "tier": 2,
+    "scale": 85.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 47,
+    "contracts": 12,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final/01_Lab_Overview.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final/04_FPS_Hands_View.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final/05_HUD_And_Menu.png"
+    ],
+    "layout": [],
+    "binary_sha256": "618856eb136aaf6315c04b61ad445b034b835dd64388844cf9070810f4b8d798",
+    "gpu_before_launch": {
+      "busy_percent": 0,
+      "vram_mib": 1158,
+      "temperature_c": 53
+    },
+    "gpu_after_exit": {
+      "busy_percent": 0,
+      "vram_mib": 1158,
+      "temperature_c": 61
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 113.55,
+        "p95_ms": 9.64,
+        "max_ms": 11.1
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 98.64,
+        "p95_ms": 11.24,
+        "max_ms": 12.44
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 103.99,
+        "p95_ms": 10.71,
+        "max_ms": 11.85
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 99.55,
+        "p95_ms": 11.02,
+        "max_ms": 12.49
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 101.16,
+        "p95_ms": 10.8,
+        "max_ms": 12.69
+      }
+    ],
+    "all_poses_at_target": true
+  },
+  "Demo DX11": {
+    "build": "Shipping",
+    "mode": "benchmark",
+    "seconds": 11.19,
+    "exit": 0,
+    "edition": "Demo",
+    "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Demo_Win64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe",
+    "size": [
+      1280,
+      720
+    ],
+    "rhi": "D3D11",
+    "tier": 0,
+    "scale": 60.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 47,
+    "contracts": 12,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase5C_Demo_benchmark_dx11_1280x720_vi_Final/01_Lab_Overview.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx11_1280x720_vi_Final/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx11_1280x720_vi_Final/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx11_1280x720_vi_Final/04_FPS_Hands_View.png",
+      "VisualReview/Phase5C_Demo_benchmark_dx11_1280x720_vi_Final/05_HUD_And_Menu.png"
+    ],
+    "layout": [],
+    "binary_sha256": "618856eb136aaf6315c04b61ad445b034b835dd64388844cf9070810f4b8d798",
+    "gpu_before_launch": {
+      "busy_percent": 0,
+      "vram_mib": 1158,
+      "temperature_c": 61
+    },
+    "gpu_after_exit": {
+      "busy_percent": 0,
+      "vram_mib": 1158,
+      "temperature_c": 63
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 298.01,
+        "p95_ms": 5.92,
+        "max_ms": 6.19
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 325.61,
+        "p95_ms": 3.73,
+        "max_ms": 5.79
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 328.99,
+        "p95_ms": 3.6,
+        "max_ms": 3.98
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 311.67,
+        "p95_ms": 3.71,
+        "max_ms": 4.29
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 306.25,
+        "p95_ms": 3.75,
+        "max_ms": 4.31
+      }
+    ],
+    "all_poses_at_target": true
+  },
+  "Full DX12": {
+    "build": "Shipping",
+    "mode": "benchmark",
+    "seconds": 27.09,
+    "exit": 0,
+    "edition": "Full",
+    "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Full_Win64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe",
+    "size": [
+      1920,
+      1080
+    ],
+    "rhi": "D3D12",
+    "tier": 2,
+    "scale": 85.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 102,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase5C_Full_benchmark_dx12_1920x1080_vi/01_Lab_Overview.png",
+      "VisualReview/Phase5C_Full_benchmark_dx12_1920x1080_vi/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase5C_Full_benchmark_dx12_1920x1080_vi/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase5C_Full_benchmark_dx12_1920x1080_vi/04_FPS_Hands_View.png",
+      "VisualReview/Phase5C_Full_benchmark_dx12_1920x1080_vi/05_HUD_And_Menu.png"
+    ],
+    "layout": [],
+    "binary_sha256": "1b247e3782cc87881865631eee0babc73e92223b8f816744077e77c9739ea1f6",
+    "gpu_before_launch": {
+      "busy_percent": 0,
+      "vram_mib": 1157,
+      "temperature_c": 59
+    },
+    "gpu_after_exit": {
+      "busy_percent": 0,
+      "vram_mib": 1157,
+      "temperature_c": 66
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 113.53,
+        "p95_ms": 9.68,
+        "max_ms": 10.95
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 98.76,
+        "p95_ms": 11.19,
+        "max_ms": 12.16
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 103.65,
+        "p95_ms": 10.9,
+        "max_ms": 11.95
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 99.65,
+        "p95_ms": 11.11,
+        "max_ms": 12.26
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 100.81,
+        "p95_ms": 10.92,
+        "max_ms": 12.26
+      }
+    ],
+    "all_poses_at_target": true
+  },
+  "Full DX11": {
+    "build": "Shipping",
+    "mode": "benchmark",
+    "seconds": 11.07,
+    "exit": 0,
+    "edition": "Full",
+    "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Full_Win64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe",
+    "size": [
+      1280,
+      720
+    ],
+    "rhi": "D3D11",
+    "tier": 0,
+    "scale": 60.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 102,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Phase5C_Full_benchmark_dx11_1280x720_vi/01_Lab_Overview.png",
+      "VisualReview/Phase5C_Full_benchmark_dx11_1280x720_vi/02_Bench_Glassware_Labels.png",
+      "VisualReview/Phase5C_Full_benchmark_dx11_1280x720_vi/03_Reaction_Color_Plume_Flame.png",
+      "VisualReview/Phase5C_Full_benchmark_dx11_1280x720_vi/04_FPS_Hands_View.png",
+      "VisualReview/Phase5C_Full_benchmark_dx11_1280x720_vi/05_HUD_And_Menu.png"
+    ],
+    "layout": [],
+    "binary_sha256": "1b247e3782cc87881865631eee0babc73e92223b8f816744077e77c9739ea1f6",
+    "gpu_before_launch": {
+      "busy_percent": 0,
+      "vram_mib": 1157,
+      "temperature_c": 66
+    },
+    "gpu_after_exit": {
+      "busy_percent": 0,
+      "vram_mib": 1157,
+      "temperature_c": 65
+    },
+    "target_fps": 60,
+    "vsync": false,
+    "audio": false,
+    "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 297.9,
+        "p95_ms": 5.83,
+        "max_ms": 6.7
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 340.15,
+        "p95_ms": 3.64,
+        "max_ms": 6.31
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 334.05,
+        "p95_ms": 3.57,
+        "max_ms": 4.47
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 315.27,
+        "p95_ms": 3.64,
+        "max_ms": 4.0
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "frames": 300,
+        "warmup": 120,
+        "fps": 307.57,
+        "p95_ms": 3.77,
+        "max_ms": 3.97
+      }
+    ],
+    "all_poses_at_target": true
+  }
+}

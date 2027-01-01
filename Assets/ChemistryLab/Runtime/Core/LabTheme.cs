@@ -1,11 +1,3 @@
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
- * Hallmark · macrostructure: Map / Diagram · genre: modern-minimal · theme: Coral
- * audience: chemistry students · use: first-person experiment simulation · tone: technical
- * navigation: N9 edge-aligned HUD · footer: Ft5 contextual command line
- * enrichment: Tier-D Unity procedural 3D · anchor hue: safety coral
- * final audit: slop pass · contrast pass (40–41) · native focus states pass
- * audio: 14 procedural clips · diagnostics: F3 runtime panel · reduced motion: F10
- */
 using UnityEngine;
 
 namespace ChemistryLab.Desktop
@@ -45,32 +37,32 @@ namespace ChemistryLab.Desktop
         public static readonly Color Coat = FromHex("#E7EEEC");
         public static readonly Color Glove = FromHex("#476D95");
 
-        // UI Presentation Tokens (Swiss Precision Lab — Deep Obsidian & Technical Amber)
-        public static readonly Color UiBackground = FromHex("#0C0F14");
-        public static readonly Color UiPanel = FromHex("#11151C");
-        public static readonly Color UiCard = FromHex("#151A22");
-        public static readonly Color UiCardHeader = FromHex("#1A202A");
+        // Cool work surfaces with warm markers for formulas and current actions.
+        public static readonly Color UiBackground = FromHex("#0F1418");
+        public static readonly Color UiPanel = FromHex("#171D20");
+        public static readonly Color UiCard = WithAlpha(UiBackground, .72f);
+        public static readonly Color UiCardHeader = FromHex("#20292B");
         public static readonly Color UiBorder = FromHex("#232B36");
         public static readonly Color UiBorderSubtle = FromHex("#19202A");
-        public static readonly Color UiBorderGlow = FromHex("#E5A93C");
-        public static readonly Color UiAccent = FromHex("#E5A93C");
+        public static readonly Color UiBorderGlow = FromHex("#DF9E42");
+        public static readonly Color UiAccent = FromHex("#E5A23C");
         public static readonly Color UiAccentMuted = FromHex("#A87A28");
-        public static readonly Color UiCyan = FromHex("#E5A93C");
-        public static readonly Color UiCyanDim = FromHex("#A87A28");
-        public static readonly Color UiText = FromHex("#F4F5F7");
-        public static readonly Color UiTextDim = FromHex("#9CA3AF");
+        public static readonly Color UiCyan = FromHex("#52C7B8");
+        public static readonly Color UiCyanDim = FromHex("#477F79");
+        public static readonly Color UiText = FromHex("#F2F0EA");
+        public static readonly Color UiTextDim = FromHex("#A9B4BC");
         public static readonly Color UiTextMuted = FromHex("#64748B");
-        public static readonly Color UiButton = FromHex("#181E27");
-        public static readonly Color UiButtonHover = FromHex("#222B38");
-        public static readonly Color UiButtonPressed = FromHex("#121720");
-        public static readonly Color UiButtonPrimary = FromHex("#1F2836");
-        public static readonly Color UiButtonPrimaryHover = FromHex("#2A3648");
-        public static readonly Color UiButtonPrimaryPressed = FromHex("#161D27");
-        public static readonly Color UiSuccess = FromHex("#10B981");
-        public static readonly Color UiHazard = FromHex("#F43F5E");
-        public static readonly Color UiWarningAmber = FromHex("#F59E0B");
-        public static readonly Color UiFormula = FromHex("#E5A93C");
-        public static readonly Color UiEquation = FromHex("#FCD34D");
+        public static readonly Color UiButton = FromHex("#293337");
+        public static readonly Color UiButtonHover = FromHex("#3B494C");
+        public static readonly Color UiButtonPressed = FromHex("#1C2529");
+        public static readonly Color UiButtonPrimary = FromHex("#35A89C");
+        public static readonly Color UiButtonPrimaryHover = FromHex("#4FC2B5");
+        public static readonly Color UiButtonPrimaryPressed = FromHex("#28857B");
+        public static readonly Color UiSuccess = FromHex("#34C77B");
+        public static readonly Color UiHazard = FromHex("#F06A72");
+        public static readonly Color UiWarningAmber = FromHex("#E88D2A");
+        public static readonly Color UiFormula = FromHex("#F0C36D");
+        public static readonly Color UiEquation = FromHex("#F2F0EA");
 
         public const int ReferenceWidth = 1920;
         public const int ReferenceHeight = 1080;
@@ -89,7 +81,7 @@ namespace ChemistryLab.Desktop
         public static Font CreateBodyFont(int size = 16)
         {
             return CreateFont(
-                new[] { "Segoe UI", "Arial" },
+                new[] { "Segoe UI", "Segoe UI Symbol", "Cambria Math", "Arial" },
                 size);
         }
 
@@ -106,7 +98,7 @@ namespace ChemistryLab.Desktop
         public static Font CreateMonoFont(int size = 14)
         {
             return CreateFont(
-                new[] { "Cascadia Mono", "JetBrains Mono", "Consolas", "Courier New" },
+                new[] { "Cascadia Mono", "JetBrains Mono", "Consolas", "Segoe UI Symbol", "Cambria Math", "Segoe UI", "Courier New" },
                 size);
         }
 

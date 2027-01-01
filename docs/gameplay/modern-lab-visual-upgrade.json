@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.2",
+  "schemaVersion": "1.3",
   "feature": "modern-lab-visual-upgrade",
   "renderPipeline": "Built-in",
   "colorSpace": "Linear",
@@ -36,16 +36,35 @@
     "gpuInstancingEnabled": true
   },
   "lighting": {
+    "preset": "HighQuality",
     "bakedRuntimeGeometry": false,
     "hdrCamera": true,
     "reflectionProbes": "two bounded HDR runtime captures (512px main room, 256px fume hood)",
-    "workbenchAndHoodTaskLights": "unshadowed pixel spot lights plus architectural vertex fill lights",
+    "workbenchAndHoodTaskLights": "shadowed workbench spotlight, hood spotlight and architectural vertex fill lights",
     "dynamicReactionGlow": "bounded point light scaled down in reduced motion",
     "directionalShadows": "soft (2 cascades, 22m distance)",
     "msaaSamples": 4,
     "refraction": false,
     "addedPostProcessing": true,
     "postProcessingPasses": ["DepthNormals Contact SSAO", "Multi-Mip HDR Bloom", "ACES Filmic Tone Mapping", "Architectural Color Grading & Subtle Vignette"]
+  },
+  "graphics": {
+    "presets": {
+      "PerformanceIGpu": {"msaa": 0, "ssao": false, "bloomLevels": 0, "probePixels": [256, 128], "particleBudget": 0.45},
+      "Balanced": {"msaa": 2, "ssao": false, "bloomLevels": 2, "probePixels": [256, 256], "particleBudget": 0.75},
+      "HighQuality": {"msaa": 4, "ssao": true, "bloomLevels": 3, "probePixels": [512, 256], "particleBudget": 1.0}
+    },
+    "effectScales": [0.75, 0.85, 1.0],
+    "scaleTargets": ["SSAO", "Bloom"],
+    "adaptivePerformanceShadowsMetres": [12, 6, 0],
+    "profile": {
+      "arguments": "-profileLab -profilePreset Balanced -profileBackbuffer -profileOutput output/balanced.json",
+      "warmupFrames": 90,
+      "sampleFrames": 300,
+      "minimumGpuCoverage": 0.95,
+      "requiredFor60Fps": ["backbuffer", "reactionsVerified", "allFramesRendered", "minimumGpuCoverage"],
+      "maxMilliseconds": {"meanFrameMs": 16.67, "p95FrameMs": 16.67, "p95GpuMs": 16.67}
+    }
   },
   "shaders": {
     "windowGlazing": "Assets/ChemistryLab/Art/ModernLab/LabWindowGlazing.shader",
@@ -109,7 +128,7 @@
       "PrecipitatePlume",
       "GasPlume"
     ],
-    "vapourPuffsPerVessel": 12,
+    "vapourPuffsPerVessel": 20,
     "condensation": "one glass pass above the solution meniscus",
     "colourlessGas": [
       "H2",

@@ -46,7 +46,17 @@ namespace ChemistryLab.Desktop
             new List<(TextMesh Label, string Vietnamese, string English)>();
         private Vector3 starterBottleAim;
         private Transform heldSampleRoot;
+        private Transform heldBottle;
+        private readonly Dictionary<LabStation, SampleTransferVisual> transfers =
+            new Dictionary<LabStation, SampleTransferVisual>();
+        private LabFlowVisual rinse;
+        private Transform tap;
+        private float rinseTime = -1f;
         private DesktopLabHud hud;
+        private LabLoadingScreen loadingScreen;
+        internal bool IsLoading => loadingScreen != null && loadingScreen.Visible;
+        private bool automated;
+        private bool startedLab;
         private FirstPersonChemistController player;
         private DesktopLabAudio audioSystem;
         private DesktopLabDiagnostics diagnostics;
@@ -71,7 +81,7 @@ namespace ChemistryLab.Desktop
         private bool staleBatchLoadBlockedVerified;
         private bool conditionCommitVerified;
         private bool onceOnlyCollectionVerified;
-        private bool inspectorOpen;
+        private bool inspectorOpen, restoreInspectorLock, onboardingReturnToLobby;
 
         public DesktopLabHud Hud
         {
@@ -152,7 +162,9 @@ namespace ChemistryLab.Desktop
             }
 
             var chemical = RuntimeChemicalRegistry.GetChemical(staged.ChemicalId);
-            return staged.Grams.ToString("0.#") + " g "
+            var batch = string.IsNullOrEmpty(staged.BatchId) ? null : synthesizedInventory.Find(staged.BatchId);
+            var grams = batch == null ? staged.Grams : Math.Min(staged.Grams, batch.AvailableGrams);
+            return grams.ToString("0.###") + " g "
                 + (chemical == null ? staged.ChemicalId : chemical.Formula);
         }
 
@@ -196,6 +208,139 @@ namespace ChemistryLab.Desktop
 
         private void Awake()
         {
+            MissionGuideEnabled = PlayerPrefs.GetInt(GuidePreference, 1) == 1;
+            var reviewMethod = GetCommandLineValue("-executeMethod");
+            automated = HasCommandLineFlag("-smokeTest")
+                || HasCommandLineFlag("-profileLab")
+                || HasCommandLineFlag("-captureTest")
+                || string.Equals(reviewMethod, "ChemistryLab.Desktop.Editor.LabVisualReview.Capture", StringComparison.Ordinal);
+
+            // Smoke tests exercise the actual multi-frame startup, including the loading overlay.
+            if (automated && !HasCommandLineFlag("-smokeTest"))
+            {
+                RunBootstrapSync();
+                StartAutomatedOrMenu();
+            }
+            else
+            {
+                loadingScreen = LabLoadingScreen.Create();
+                loadingScreen.SetProgress(0.06f, "Khởi tạo engine hóa học…", "Initialising chemistry engine…",
+                    LabGraphicsSettings.EffectivePresetShortLabel());
+                StartCoroutine(BootAsync());
+            }
+        }
+
+        private void RunBootstrapSync()
+        {
+            ValidateRuntimeSystems();
+            ConfigureDesktopPresentation();
+            PrepareVesselContainers();
+            InitialiseLabOperations();
+            CreateHud();
+            BuildWorld();
+            BuildLabModules();
+            BuildAudio();
+            BuildPlayer();
+            BuildTransfers();
+            BuildDiagnostics();
+            BuildAccidentVisuals();
+            LabGraphicsSettings.ApplyQuality(player.ViewCamera, worldRoot);
+            ModernLabArt.CombineStaticEnvironment(worldRoot);
+            FinaliseBootstrapState();
+        }
+
+        private bool RunBootStep(Action step, string label)
+        {
+            try
+            {
+                step();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogException(ex);
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                loadingScreen?.ShowFatalError(label + ": " + ex.Message);
+                if (automated) Application.Quit(2);
+                return false;
+            }
+        }
+
+        private IEnumerator BootAsync()
+        {
+            yield return null;
+            loadingScreen.SetProgress(0.18f, "Kiểm chứng dữ liệu phản ứng & an toàn…", "Validating reaction & safety data…",
+                LabGraphicsSettings.EffectivePresetShortLabel());
+            if (!RunBootStep(() =>
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                ValidateRuntimeSystems();
+#else
+                if (automated || HasCommandLineFlag("-validate")) ValidateRuntimeSystems();
+#endif
+                ConfigureDesktopPresentation();
+            }, "Startup validation")) yield break;
+            yield return null;
+
+            loadingScreen.SetProgress(0.36f, "Nạp hồ sơ, kho lô và cửa hàng…", "Loading profile, inventory and shop…",
+                LabGraphicsSettings.EffectivePresetShortLabel());
+            if (!RunBootStep(() =>
+            {
+                PrepareVesselContainers();
+                InitialiseLabOperations();
+                CreateHud();
+            }, "Profile & HUD")) yield break;
+            yield return null;
+
+            loadingScreen.SetProgress(0.58f, "Dựng mô hình phòng thí nghiệm 3D…", "Constructing 3D laboratory…",
+                LabGraphicsSettings.EffectivePresetShortLabel());
+            if (!RunBootStep(() =>
+            {
+                BuildWorld();
+                BuildLabModules();
+            }, "3D laboratory")) yield break;
+            yield return null;
+
+            loadingScreen.SetProgress(0.76f, "Tổng hợp âm thanh phòng thí nghiệm…", "Synthesising laboratory audio…",
+                LabGraphicsSettings.EffectivePresetShortLabel());
+            if (automated && !string.IsNullOrEmpty(GetCommandLineValue("-loadingCapture")))
+                ScreenCapture.CaptureScreenshot(GetCommandLineValue("-loadingCapture"));
+            if (!RunBootStep(() =>
+            {
+                BuildAudio();
+            }, "Audio synthesis")) yield break;
+            yield return null;
+
+            loadingScreen.SetProgress(0.88f, "Khởi tạo điều khiển & tối ưu đồ họa…", "Initialising controls & graphics…",
+                LabGraphicsSettings.EffectivePresetShortLabel());
+            if (!RunBootStep(() =>
+            {
+                BuildPlayer();
+                // Keep player paused and cursor unlocked until Lobby / gameplay actually starts.
+                player.SetPausedFromUi(true);
+                BuildTransfers();
+                BuildDiagnostics();
+                BuildAccidentVisuals();
+                LabGraphicsSettings.ApplyQuality(player.ViewCamera, worldRoot);
+                ModernLabArt.CombineStaticEnvironment(worldRoot);
+            }, "Controls & graphics")) yield break;
+            yield return null;
+
+            loadingScreen.SetProgress(0.96f, "Hoàn tất chuẩn bị trạm thí nghiệm…", "Finalising lab stations…",
+                LabGraphicsSettings.EffectivePresetShortLabel());
+            if (!RunBootStep(FinaliseBootstrapState, "Finalise stations")) yield break;
+            yield return null;
+
+            loadingScreen.SetProgress(1f, "Sẵn sàng", "Ready", LabGraphicsSettings.EffectivePresetShortLabel());
+            if (!RunBootStep(() => hud.ShowMainMenu(), "Lobby")) yield break;
+            loadingScreen.Hide(LabAccessibility.ReducedMotion);
+            while (IsLoading) yield return null;
+            if (automated || HasCommandLineFlag("-openOnboarding")) StartAutomatedOrMenu();
+        }
+
+        private void ValidateRuntimeSystems()
+        {
             DesktopChemistryDatabase.ValidateOrThrow();
             HighSchoolPeriodicTable.ValidateOrThrow();
             CompoundGenerationMatrix.ValidateOrThrow();
@@ -206,32 +351,33 @@ namespace ChemistryLab.Desktop
             SynthesizedInventory.ValidateOrThrow();
             LabSafetySystem.ValidateOrThrow();
             DesktopLabAudio.ValidateSignalGenerationOrThrow();
-            ConfigureDesktopPresentation();
+        }
 
+        private void PrepareVesselContainers()
+        {
             vesselAdditions[LabStation.Workbench] = new List<VesselAddition>();
             vesselAdditions[LabStation.FumeHood] = new List<VesselAddition>();
             vesselEnvironments[LabStation.Workbench] =
                 new ReactionEnvironment(BaselineTemperatureC, .100d);
             vesselEnvironments[LabStation.FumeHood] =
                 new ReactionEnvironment(BaselineTemperatureC, .100d);
+        }
 
-            InitialiseLabOperations();
-            CreateHud();
-            BuildWorld();
-            BuildAudio();
-            BuildPlayer();
-            BuildDiagnostics();
-            BuildAccidentVisuals();
+        private void FinaliseBootstrapState()
+        {
             RefreshOutcome(LabStation.Workbench);
-
             hud.SetSelectedChemical(null, selectedAmountGrams, null, SynthesizedBatchCount);
             RefreshGuidance();
             hud.SetZone(ZoneLabel(currentZone));
             hud.SetAudioState(audioSystem != null && !audioSystem.IsMuted);
             hud.SetFullscreenState(Screen.fullScreenMode != FullScreenMode.Windowed);
             hud.SetSafetySystem(labSafety);
+            hud.RefreshLobbySummary();
             GrantRecoveryIfNeeded();
+        }
 
+        private void StartAutomatedOrMenu()
+        {
             if (HasCommandLineFlag("-profileLab"))
             {
                 StartCoroutine(LabPerformanceReview.Run(this));
@@ -254,21 +400,42 @@ namespace ChemistryLab.Desktop
             }
             else
             {
-                player.SetPausedFromUi(true);
-                hud.ShowMainMenu();
+                if (!automated && HasCommandLineFlag("-openOnboarding"))
+                {
+                    startedLab = true;
+                    onboardingReturnToLobby = false;
+                    hud.HideMenus();
+                    hud.ShowOnboarding(0);
+                    player.SetPausedFromUi(true);
+                }
+                else
+                {
+                    hud.ShowMainMenu();
+                    player.SetPausedFromUi(true);
+                }
             }
         }
 
         private void Update()
         {
+            if (IsLoading) return;
             var paused = Time.timeScale <= 0f;
             if (paused) hud?.TickOperations();
             UpdateVesselPause(paused);
             var dt = Time.deltaTime;
             if (paused || dt <= 0f) return;
             var reduced = LabAccessibility.ReducedMotion;
+            foreach (var transfer in transfers.Values) transfer.Tick(dt, reduced);
+            if (rinseTime >= 0f)
+            {
+                rinseTime += dt;
+                if (reduced || !rinse.Show(rinseTime)) StopRinse();
+            }
             foreach (var visual in vesselVisuals.Values)
                 visual.Tick(dt, reduced, labSafety.FumeHoodFanOn);
+            var activeIntensity = reactionCameraActive ? 1f
+                : currentOutcome != null && currentOutcome.Status == ReactionStatus.Reaction ? 0.55f : 0f;
+            audioSystem?.SetReactionIntensity(activeIntensity);
             TickLabOperations(dt, reduced);
         }
 
@@ -290,11 +457,19 @@ namespace ChemistryLab.Desktop
                 Destroy(worldLabelInk);
             }
             foreach (var visual in vesselVisuals.Values) visual.Dispose();
+            foreach (var transfer in transfers.Values) transfer.Dispose();
+            builderVisuals?.Dispose();
+            rinse?.Dispose();
             foreach (var visual in accidentVisuals.Values) visual.Dispose();
             foreach (var material in materials.Values) if (material != null) Destroy(material);
         }
 
         public void SelectChemical(string chemicalId)
+        {
+            SelectChemical(chemicalId, null);
+        }
+
+        internal void SelectChemical(string chemicalId, Transform source)
         {
             if (OrganicLabChemistry.IsSampleId(chemicalId) && !OrganicLab.IsOpen) return;
             var next = RuntimeChemicalRegistry.GetChemical(chemicalId);
@@ -311,13 +486,18 @@ namespace ChemistryLab.Desktop
             selectedChemical = next;
             selectedBatchId = null;
             UpdateHeldSample();
+            if (source != null && heldBottle != null)
+            {
+                var towardShelf = Vector3.ProjectOnPlane(source.position - player.transform.position, Vector3.up);
+                var facing = towardShelf.sqrMagnitude > .001f ? Quaternion.LookRotation(towardShelf) : player.transform.rotation;
+                player.PickUp(heldBottle, new Pose(source.position, facing));
+            }
             hud.SetSelectedChemical(
                 selectedChemical,
                 selectedAmountGrams,
                 null,
                 SynthesizedBatchCount);
             hud.ShowChemicalSection();
-            ToggleInspector(true);
             var hazard = ChemicalHazardClassifier.Classify(next);
             if (hazard.Severity >= HazardSeverity.Dangerous)
             {
@@ -402,8 +582,11 @@ namespace ChemistryLab.Desktop
                 var placedFormula = selectedChemical.Formula;
                 selectedChemical = null;
                 selectedBatchId = null;
-                UpdateHeldSample();
-                UpdateStagedSampleVisual(station);
+                transfers[station].Place(heldBottle);
+                player.ReleaseToTray(heldBottle);
+                heldBottle = null;
+                heldSampleRoot.gameObject.SetActive(false);
+                guideDirty = true;
                 hud.SetSelectedChemical(null, selectedAmountGrams, null, SynthesizedBatchCount);
                 hud.ShowTransient(
                     LabLocalization.Text("Đã đặt ", "Placed ")
@@ -411,7 +594,6 @@ namespace ChemistryLab.Desktop
                     + LabLocalization.Text(
                         " xuống khay. Bây giờ hãy nhắm vào bình và nhấn E.",
                         " on the tray. Now aim at the vessel and press E."));
-                audioSystem.PlayUiClick();
                 return;
             }
 
@@ -429,8 +611,15 @@ namespace ChemistryLab.Desktop
             selectedBatchId = staged.BatchId;
             selectedAmountGrams = staged.Grams;
             stagedSamples.Remove(station);
-            UpdateStagedSampleVisual(station);
-            UpdateHeldSample();
+            heldSampleRoot.gameObject.SetActive(true);
+            heldBottle = transfers[station].Take();
+            if (heldBottle != null)
+            {
+                var from = new Pose(heldBottle.position, heldBottle.rotation);
+                heldBottle.SetParent(heldSampleRoot, false);
+                player.PickUp(heldBottle, from);
+            }
+            guideDirty = true;
             hud.SetSelectedChemical(
                 selectedChemical,
                 selectedAmountGrams,
@@ -513,15 +702,6 @@ namespace ChemistryLab.Desktop
 
             var organicSample = OrganicLabChemistry.IsSampleId(stagedChemical.Id);
             if (organicSample && !OrganicLab.IsOpen) return;
-            if (additions.Count > 0 && OrganicLabChemistry.IsSampleId(additions[0].ChemicalId) != organicSample)
-            {
-                hud.ShowTransient(LabLocalization.Text(
-                    "Bình đang dùng kho mẫu khác. Dọn bình ở bồn rửa trước khi đổi kho.",
-                    "This vessel uses a different sample catalogue. Clean it at the sink before switching."), true);
-                audioSystem.PlayError();
-                return;
-            }
-
             var additionGrams = staged.Grams;
             var sourceBatch = synthesizedInventory == null || string.IsNullOrWhiteSpace(staged.BatchId)
                 ? null
@@ -529,8 +709,8 @@ namespace ChemistryLab.Desktop
             if (!string.IsNullOrWhiteSpace(staged.BatchId) && sourceBatch == null)
             {
                 hud.ShowTransient(LabLocalization.Text(
-                    "Lô trên khay đã hết hoặc không còn tồn tại. Cầm lại mẫu rồi cất bằng Q.",
-                    "The staged batch is depleted or missing. Retrieve it and return it with Q."), true);
+                    "Lô trên khay đã hết hoặc không còn tồn tại. Cầm lại mẫu rồi cất bằng Backspace.",
+                    "The staged batch is depleted or missing. Retrieve it and return it with Backspace."), true);
                 audioSystem.PlayError();
                 return;
             }
@@ -579,23 +759,36 @@ namespace ChemistryLab.Desktop
             }
             additions.Add(candidate[candidate.Count - 1]);
             stagedSamples.Remove(station);
-            UpdateStagedSampleVisual(station);
             bool committedNow;
             var nextOutcome = GetVesselLifecycle(station).Advance(additions, station, environment, out committedNow);
+            if (economy.HasModule(LabModuleId.AutoFumeScrubber) && station == LabStation.FumeHood && !labSafety.FumeHoodFanOn)
+            {
+                var loadHazard = ChemicalHazardClassifier.Classify(stagedChemical);
+                var needsFan = loadHazard.Severity >= HazardSeverity.Caution
+                    || (nextOutcome.Hazard != null && nextOutcome.Hazard.IsHazardous)
+                    || nextOutcome.SafetyViolation;
+                if (needsFan)
+                {
+                    labSafety.ToggleFumeHoodFan();
+                    hud.SetSafetySystem(labSafety);
+                    hud.ShowTransient(LabLocalization.Text(
+                        "Hệ lọc tự động đã bật quạt tủ hút.",
+                        "Auto fume scrubber started the hood fan."));
+                }
+            }
             currentVesselStation = station;
             currentOutcome = nextOutcome;
-            UpdateVesselVisual(station, additions, nextOutcome);
+            transfers[station].Load(stagedChemical, GetChemicalMaterial(stagedChemical), nextOutcome, additions.Count, committedNow);
+            if (!committedNow) player.PlayReach(false);
             AssessStationRisk(station, nextOutcome, additions, environment);
-            audioSystem.PlayPour(GetVesselPosition(station));
             hud.SetVessel(additions, nextOutcome, station);
             hud.SetTemperature(nextOutcome.TemperatureC);
             hud.SetSafety(!nextOutcome.SafetyViolation, nextOutcome.Safety);
             hud.ShowVesselSection();
-            ToggleInspector(true);
 
             if (committedNow)
             {
-                ApplyCommittedReaction(station, nextOutcome);
+                ApplyCommittedReaction(station, nextOutcome, soundOnContact: true);
             }
             else
             {
@@ -695,6 +888,8 @@ namespace ChemistryLab.Desktop
             lifecycle.MarkCollected(batch.AvailableGrams);
             progression.RecordCollection(batch);
             SaveOperations();
+            var previousHeld = selectedChemical != null && string.IsNullOrEmpty(selectedBatchId)
+                ? selectedChemical.Formula : null;
             selectedBatchId = batch.BatchId;
             selectedChemical = RuntimeChemicalRegistry.GetChemical(batch.ChemicalId);
             currentVesselStation = station;
@@ -706,15 +901,17 @@ namespace ChemistryLab.Desktop
                 batch,
                 SynthesizedBatchCount);
             hud.ShowChemicalSection();
-            ToggleInspector(true);
             hud.ShowTransient(
                 LabLocalization.Text("Đã lưu lô ", "Saved batch ") + batch.Formula + " · "
                 + batch.AvailableGrams.ToString("0.000")
                 + LabLocalization.Text(" g · độ tinh khiết ", " g · purity ")
-                + (batch.PurityFraction * 100f).ToString("0.0") + "%. "
+                + (batch.PurityFraction * 100f).ToString("0.0") + "%."
+                + (previousHeld != null
+                    ? LabLocalization.Text(" Đã cất mẫu ", " Put away ") + previousHeld + "."
+                    : string.Empty)
                 + LabLocalization.Text(
-                    "Phần còn lại được giữ trong bình; đến bồn rửa để dọn trước lần thử tiếp theo.",
-                    "Remaining mixture stays in the vessel; clean up at the sink before the next experiment."));
+                    " Phần còn lại được giữ trong bình; đến bồn rửa để dọn trước lần thử tiếp theo.",
+                    " Remaining mixture stays in the vessel; clean up at the sink before the next experiment."));
             RefreshGuidance();
             audioSystem.PlaySamplePickup();
         }
@@ -748,11 +945,12 @@ namespace ChemistryLab.Desktop
                         : LabLocalization.Text("Đã làm nguội · ", "Cooled · "))
                     + environment.TemperatureC.ToString("0.#") + " °C.");
             }
-            audioSystem.PlayUiClick();
+            audioSystem?.PlayThermalAdjust(deltaC >= 0f);
         }
 
         public void AdjustVesselTemperature(LabStation station, float deltaC)
         {
+            if (!EnsureCanOperateVesselStation(station, deltaC >= 0f ? "gia nhiệt" : "làm nguội")) return;
             currentVesselStation = station;
             AdjustVesselTemperature(deltaC);
         }
@@ -823,7 +1021,6 @@ namespace ChemistryLab.Desktop
                 batch,
                 SynthesizedBatchCount);
             hud.ShowChemicalSection();
-            ToggleInspector(true);
             hud.ShowTransient(
                 LabLocalization.Text("Kho ", "Inventory ")
                 + (nextIndex + 1) + "/" + synthesizedInventory.Count + " · "
@@ -835,6 +1032,7 @@ namespace ChemistryLab.Desktop
         public void WashVessels()
         {
             lastCleanupUnallocatedGrams = 0d;
+            var blockedStations = new List<string>();
             foreach (var pair in vesselAdditions)
             {
                 var committed = GetVesselLifecycle(pair.Key).CommittedOutcome;
@@ -857,23 +1055,41 @@ namespace ChemistryLab.Desktop
                     environment.Reset(BaselineTemperatureC, .100d);
                 }
                 UpdateVesselVisual(pair.Key, pair.Value, null);
-                catastrophes.ResetVessel(pair.Key);
-                RepairStation(pair.Key);
+                catastrophes.ResetVessel(pair.Key, true);
+                if (catastrophes.Broken(pair.Key))
+                {
+                    if (catastrophes.TimeToRepair(pair.Key) > 0f)
+                    {
+                        var secs = Mathf.CeilToInt(catastrophes.TimeToRepair(pair.Key));
+                        blockedStations.Add(ZoneLabel(pair.Key) + " (" + secs + " s)");
+                    }
+                    else
+                    {
+                        RepairStation(pair.Key);
+                    }
+                }
             }
 
             currentVesselStation = LabStation.Workbench;
             RefreshOutcome(currentVesselStation);
             hud.ShowVesselSection();
-            ToggleInspector(true);
-            hud.ShowTransient(LabLocalization.Text(
-                "Đã dọn hỗn hợp còn lại ở cả hai bình và đưa về 24 °C. Có thể lặp lại thí nghiệm.",
-                "Remaining mixtures in both vessels were cleared and reset to 24 °C. Ready to repeat an experiment.")
-                + LabLocalization.Text(" Chênh lệch khối lượng ghi nhận: ", " Recorded mass difference: ")
+            var summary = LabLocalization.Text(
+                "Đã dọn hỗn hợp còn lại ở cả hai bình và đưa về 24 °C. ",
+                "Remaining mixtures in both vessels were cleared and reset to 24 °C. ")
+                + (blockedStations.Count > 0
+                    ? LabLocalization.Text("Trạm còn hỏng, chờ: ", "Damaged station still locked: ")
+                        + string.Join(", ", blockedStations)
+                        + LabLocalization.Text(" (hoặc thay bình dự phòng trong Tab). ", " (or replace using a spare in Tab). ")
+                    : LabLocalization.Text("Có thể lặp lại thí nghiệm. ", "Ready to repeat an experiment. "))
+                + LabLocalization.Text("Chênh lệch khối lượng ghi nhận: ", "Recorded mass difference: ")
                 + lastCleanupUnallocatedGrams.ToString("0.000")
-                + LabLocalization.Text(" g (chưa mô hình hóa dung môi/sản phẩm phụ).", " g (solvent/byproducts are not modelled)."));
+                + LabLocalization.Text(" g (chưa mô hình hóa dung môi/sản phẩm phụ).", " g (solvent/byproducts are not modelled).");
+            hud.ShowTransient(summary, blockedStations.Count > 0);
             RefreshGuidance();
             SaveOperations();
-            audioSystem.PlayWash(new Vector3(-5.75f, 1.1f, 3.9f));
+            audioSystem.PlayWash(tap.position);
+            player.PlayReach(false);
+            if (!LabAccessibility.ReducedMotion) rinseTime = 0f;
         }
 
         public void InspectElement(int atomicNumber)
@@ -881,15 +1097,13 @@ namespace ChemistryLab.Desktop
             var element = HighSchoolPeriodicTable.Get(atomicNumber);
             if (element == null)
             {
-                hud.ShowTransient("Không tìm thấy dữ liệu nguyên tố Z = " + atomicNumber + ".", true);
+                hud.ShowTransient(LabLocalization.Text("Không tìm thấy nguyên tố Z = ", "No element data for Z = ") + atomicNumber + ".", true);
                 audioSystem.PlayError();
                 return;
             }
 
             hud.SetSelectedElement(element);
             ToggleInspector(true);
-            hud.ShowTransient(
-                element.Symbol + " · " + element.Name + " · " + element.Appearance);
             audioSystem.PlaySamplePickup();
         }
 
@@ -900,6 +1114,12 @@ namespace ChemistryLab.Desktop
 
         public void ToggleInspector(bool visible)
         {
+            if (inspectorOpen != visible && player != null && !hud.TouchControlsEnabled && Time.timeScale > 0f)
+            {
+                if (visible) restoreInspectorLock = Cursor.lockState == CursorLockMode.Locked;
+                if (restoreInspectorLock) player.SetCursorLocked(!visible);
+            }
+            if (inspectorOpen == visible && hud.InspectorVisible == visible) return;
             inspectorOpen = visible;
             hud.SetInspectorVisible(visible);
         }
@@ -908,14 +1128,17 @@ namespace ChemistryLab.Desktop
         {
             Time.timeScale = paused ? 0f : 1f;
             UpdateVesselPause(paused);
-            if (hud != null && !hud.OperationsVisible)
+            if (!IsLoading && hud != null && !hud.OperationsVisible && !hud.OnboardingVisible
+                && !(paused && (hud.MainMenuVisible || hud.SettingsVisible)))
             {
                 hud.SetPaused(paused);
             }
 
             if (audioSystem != null)
             {
-                audioSystem.SetPaused(paused);
+                var showPauseCue = paused && !IsLoading && hud != null && hud.PauseMenuVisible
+                    && !hud.OnboardingVisible && !hud.OperationsVisible && !hud.MainMenuVisible;
+                audioSystem.SetPaused(paused, showPauseCue);
             }
         }
 
@@ -924,31 +1147,135 @@ namespace ChemistryLab.Desktop
             if (player != null)
             {
                 hud.HideMenus();
+                var firstEntry = !startedLab;
+                startedLab = true;
+                if (firstEntry && !automated && LabOnboardingOverlay.ShouldShowOnFirstPlay)
+                {
+                    onboardingReturnToLobby = false;
+                    // Show onboarding BEFORE pausing so SetPaused sees OnboardingVisible and never opens Pause underneath.
+                    hud.ShowOnboarding(0);
+                    player.SetPausedFromUi(true);
+                    return;
+                }
                 player.SetPausedFromUi(false);
             }
         }
 
         public void OpenHelpFromUi()
         {
+            if (hud != null)
+            {
+                OpenOnboarding(0);
+            }
+        }
+
+        public void OpenHelpFromUiPause()
+        {
             if (player != null)
             {
+                onboardingReturnToLobby = false;
+                hud.HideOnboarding();
                 player.SetPausedFromUi(true);
                 hud.ShowPauseMenu();
             }
         }
 
+        public void OpenOnboarding(int tab = 0)
+        {
+            if (hud == null || player == null) return;
+            onboardingReturnToLobby = hud.MainMenuVisible;
+            hud.HideMenus();
+            ToggleInspector(false);
+            // Set OnboardingVisible first so SetPaused suppresses Pause Menu underneath.
+            hud.ShowOnboarding(tab, onboardingReturnToLobby);
+            player.SetPausedFromUi(true);
+            audioSystem?.PlayUiClick();
+        }
+
+        public void ToggleOnboarding()
+        {
+            if (hud == null || player == null) return;
+            if (hud.OnboardingVisible)
+            {
+                hud.HideOnboarding();
+                if (onboardingReturnToLobby)
+                {
+                    onboardingReturnToLobby = false;
+                    hud.ShowMainMenu();
+                    player.SetPausedFromUi(true);
+                }
+                else if (!hud.MainMenuVisible && !hud.PauseMenuVisible && !hud.SettingsVisible && !hud.OperationsVisible)
+                {
+                    player.SetPausedFromUi(false);
+                }
+                audioSystem?.PlayUiClick();
+                return;
+            }
+            OpenOnboarding(0);
+        }
+
+        public void SetLobbyCameraPreset(int preset)
+        {
+            player?.SetTitleViewPreset(preset);
+            audioSystem?.PlayUiClick();
+        }
+
+        public void CycleGraphicsPreset()
+        {
+            LabGraphicsSettings.CyclePreset();
+            LabGraphicsSettings.ApplyQuality(player?.ViewCamera, worldRoot);
+            hud?.RefreshSettingsValues();
+            hud?.RefreshLobbySummary();
+            audioSystem?.PlayUiClick();
+        }
+
+        public void CycleFrameRateTarget()
+        {
+            LabGraphicsSettings.CycleFrameRateTarget();
+            LabGraphicsSettings.ApplyQuality(player?.ViewCamera, worldRoot);
+            hud?.RefreshSettingsValues();
+            audioSystem?.PlayUiClick();
+        }
+
+        public void CycleRenderScale()
+        {
+            LabGraphicsSettings.CycleRenderScale();
+            LabGraphicsSettings.ApplyQuality(player?.ViewCamera, worldRoot);
+            hud?.RefreshSettingsValues();
+            audioSystem?.PlayUiClick();
+        }
+
+        public void ToggleAdaptive60()
+        {
+            LabGraphicsSettings.Adaptive60Enabled = !LabGraphicsSettings.Adaptive60Enabled;
+            LabGraphicsSettings.ApplyQuality(player?.ViewCamera, worldRoot);
+            hud?.RefreshSettingsValues();
+            audioSystem?.PlayUiClick();
+        }
+
+        public void SetAudioBusVolume(AudioBus bus, float value01)
+        {
+            audioSystem?.SetBusVolume(bus, value01);
+        }
+
+        public void SetMouseSensitivity(float value)
+        {
+            FirstPersonChemistController.MouseSensitivity = value;
+        }
+
         public void ReturnToMainMenuFromUi()
         {
-            if (player != null)
-            {
-                player.SetPausedFromUi(true);
-            }
-
             hud.ShowMainMenu();
+            player?.SetPausedFromUi(true);
         }
 
         public void HandleEscape()
         {
+            if (hud != null && hud.OnboardingVisible)
+            {
+                ToggleOnboarding();
+                return;
+            }
             if (hud.OperationsVisible)
             {
                 CloseOperations();
@@ -994,6 +1321,13 @@ namespace ChemistryLab.Desktop
         public void ToggleReducedMotion()
         {
             LabAccessibility.ReducedMotion = !LabAccessibility.ReducedMotion;
+            if (LabAccessibility.ReducedMotion)
+            {
+                foreach (var transfer in transfers.Values) transfer.Finish();
+                StopRinse();
+                player.ClearMotionOffsets();
+                if (reactionCameraActive) SkipReactionCamera();
+            }
             hud.SetAccessibilityState(LabAccessibility.ReducedMotion);
         }
 
@@ -1012,6 +1346,7 @@ namespace ChemistryLab.Desktop
 
         public void SkipReactionCamera()
         {
+            if (reactionCameraActive) transfers[currentVesselStation].EndPour();
             skipReactionCamera = true;
         }
 
@@ -1024,21 +1359,11 @@ namespace ChemistryLab.Desktop
             hud.SetFullscreenState(fullscreen);
         }
 
-        private static void ConfigureDesktopPresentation()
+        private void ConfigureDesktopPresentation()
         {
-            QualitySettings.vSyncCount = 1;
-            Application.targetFrameRate = -1;
-            QualitySettings.pixelLightCount = 4;
-            QualitySettings.antiAliasing = 4;
-            QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
-            QualitySettings.shadows = ShadowQuality.All;
-            QualitySettings.shadowResolution = ShadowResolution.High;
-            QualitySettings.shadowProjection = ShadowProjection.StableFit;
-            QualitySettings.shadowDistance = 22f;
-            QualitySettings.shadowCascades = 2;
-            QualitySettings.softParticles = false;
-            QualitySettings.realtimeReflectionProbes = true;
-            ScalableBufferManager.ResizeBuffers(1f, 1f);
+            LabGraphicsSettings.ApplyQuality(null, null);
+            // Preserve the test runner's window size instead of applying the user's fullscreen setting.
+            if (automated) return;
 
             var fullscreen = PlayerPrefs.GetInt(FullscreenPreferenceKey, 1) == 1;
             ApplyDisplayMode(fullscreen);
@@ -1199,11 +1524,8 @@ namespace ChemistryLab.Desktop
             hud.SetAccessibilityState(LabAccessibility.ReducedMotion);
             hud.SetFullscreenState(Screen.fullScreenMode != FullScreenMode.Windowed);
             hud.SetSafetySystem(labSafety);
-            hud.SetSelectedChemical(
-                selectedChemical,
-                selectedAmountGrams,
-                GetSelectedBatch(),
-                SynthesizedBatchCount);
+            if (!hud.RefreshElement())
+                hud.SetSelectedChemical(selectedChemical, selectedAmountGrams, GetSelectedBatch(), SynthesizedBatchCount);
 
             List<VesselAddition> additions;
             if (currentOutcome != null
@@ -1276,9 +1598,9 @@ namespace ChemistryLab.Desktop
             RenderSettings.fogEndDistance = 32f;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
             // Balanced bright architectural daylight bounce for Linear Color Space + ACES
-            RenderSettings.ambientSkyColor = new Color(0.56f, 0.64f, 0.74f);
-            RenderSettings.ambientEquatorColor = new Color(0.44f, 0.45f, 0.44f);
-            RenderSettings.ambientGroundColor = new Color(0.24f, 0.25f, 0.25f);
+            RenderSettings.ambientSkyColor = new Color(.64f, .73f, .84f);
+            RenderSettings.ambientEquatorColor = new Color(.44f, .50f, .55f);
+            RenderSettings.ambientGroundColor = new Color(.28f, .30f, .32f);
             RenderSettings.ambientIntensity = 0.92f;
             RenderSettings.reflectionIntensity = 1.05f;
         }
@@ -1558,6 +1880,7 @@ namespace ChemistryLab.Desktop
             var fanLight = CreatePrimitive(PrimitiveType.Cube, "Fan Switch Focus", fanSwitch.transform,
                 new Vector3(0f, 0.04f, -0.07f), new Vector3(0.16f, 0.025f, 0.02f),
                 GetMaterial("Focus", LabTheme.Focus, 0f, 0.66f), false);
+            guideFan = fanSwitch.transform;
             fanSwitch.AddComponent<HoodVentilationInteractable>().Initialise(this, fanLight);
             proceduralReferencePropCount++;
             var hoodLabel = CreateWorldLabel("Fume hood", hood,
@@ -1762,6 +2085,9 @@ namespace ChemistryLab.Desktop
                 false);
 
             var interactable = bottle.AddComponent<ChemicalBottleInteractable>();
+            // Prefer the starter bottle on the bench over a duplicate on a shelf.
+            if (facePlayer || !guideBottles.ContainsKey(chemical.Id))
+                guideBottles[chemical.Id] = collider;
             interactable.ChemicalId = chemical.Id;
             interactable.Initialise(this, highlight);
 
@@ -1932,6 +2258,7 @@ namespace ChemistryLab.Desktop
                 GetMaterial("Focus", LabTheme.Focus, 0f, 0.66f),
                 false);
             var interactable = interaction.AddComponent<SinkInteractable>();
+            guideSink = collider;
             interactable.Initialise(this, highlight);
         }
 
@@ -2226,7 +2553,7 @@ namespace ChemistryLab.Desktop
 
             var visualRoot = new GameObject("Placed Sample Visual").transform;
             visualRoot.SetParent(root.transform, false);
-            visualRoot.localPosition = new Vector3(0f, 0.045f, 0f);
+            visualRoot.localPosition = new Vector3(0f, 0.032f, 0f);
             visualRoot.gameObject.SetActive(false);
             stagedSampleVisualRoots[station] = visualRoot;
 
@@ -2235,48 +2562,38 @@ namespace ChemistryLab.Desktop
             interactable.Initialise(this, focus);
         }
 
-        private void UpdateStagedSampleVisual(LabStation station)
+        private void BuildTransfers()
         {
-            Transform visualRoot;
-            if (!stagedSampleVisualRoots.TryGetValue(station, out visualRoot) || visualRoot == null)
-            {
-                return;
-            }
+            var steel = GetMaterial("Steel", LabTheme.Steel, .82f, .7f);
+            var teal = GetMaterial("Dosing clamp", new Color(.04f, .39f, .43f), .25f, .52f);
+            foreach (var station in ReactionStations)
+                transfers.Add(station, new SampleTransferVisual(station, stagedSampleVisualRoots[station],
+                    vesselVisuals[station], audioSystem, PlayReactionEffect, steel, teal));
 
-            for (var index = visualRoot.childCount - 1; index >= 0; index--)
-            {
-                Destroy(visualRoot.GetChild(index).gameObject);
-            }
+            // Coordinates are relative to the authored Sink (nozzle and basin in metres).
+            var sink = worldRoot.Find("Sink Station/Authored Sink");
+            tap = new GameObject("Tap outlet").transform;
+            tap.SetParent(sink != null ? sink : worldRoot, false);
+            tap.localPosition = new Vector3(0f, 1.307f, .22f);
+            if (sink == null) tap.position = new Vector3(5.25f, 1.307f, 3.57f);
+            rinse = new LabFlowVisual(tap, Vector3.zero, true);
+            rinse.Begin(GetMaterial("Running water", new Color(.66f, .89f, .97f, .73f), .06f, .95f, true),
+                false, -.53f, .78f);
+        }
 
-            StagedSample staged;
-            if (!stagedSamples.TryGetValue(station, out staged))
-            {
-                visualRoot.gameObject.SetActive(false);
-                return;
-            }
-
-            var chemical = RuntimeChemicalRegistry.GetChemical(staged.ChemicalId);
-            if (chemical == null)
-            {
-                visualRoot.gameObject.SetActive(false);
-                return;
-            }
-
-            visualRoot.gameObject.SetActive(true);
-            var model = ModernLabArt.Attach(visualRoot,"ReagentBottle",Vector3.zero);
-            if(model != null)
-            {
-                CreateChemicalContents(model.transform,chemical,new Vector3(0f,.105f,0f),.11f);
-                CreateSampleLabel(model.transform, chemical);
-            }
+        private void StopRinse()
+        {
+            rinseTime = -1f;
+            rinse.Hide();
         }
 
         private void BuildPlayer()
         {
             var playerObject = new GameObject("First Person Chemist");
             playerObject.transform.SetParent(transform, false);
-            playerObject.transform.position = new Vector3(starterBottleAim.x, 0.02f, 3.24f);
-            playerObject.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            playerObject.transform.position = new Vector3(.38f, .02f, 2.72f);
+            var heading = Vector3.ProjectOnPlane(starterBottleAim - playerObject.transform.position, Vector3.up);
+            playerObject.transform.rotation = Quaternion.LookRotation(heading);
 
             var character = playerObject.AddComponent<CharacterController>();
             character.height = 1.82f;
@@ -2311,7 +2628,7 @@ namespace ChemistryLab.Desktop
         {
             var root = new GameObject("POV Chemist Arms").transform;
             root.SetParent(cameraTransform, false);
-            root.localPosition = new Vector3(0f, -0.48f, 0.83f);
+            root.localPosition = new Vector3(0f, -0.52f, 0.83f);
 
             var coat = GetMaterial("Coat", LabTheme.Coat, 0f, 0.32f);
             var glove = GetMaterial("Glove", LabTheme.Glove, 0f, 0.29f);
@@ -2321,8 +2638,8 @@ namespace ChemistryLab.Desktop
 
             heldSampleRoot = new GameObject("Held Sample").transform;
             heldSampleRoot.SetParent(right, false);
-            heldSampleRoot.localPosition = new Vector3(-0.045f, 0.275f, 0.048f);
-            heldSampleRoot.localRotation = Quaternion.Euler(4f, 0f, -6f);
+            heldSampleRoot.localPosition = ChemistGrip.Anchor;
+            heldSampleRoot.localRotation = Quaternion.Euler(0f, 27f, 0f);
             heldSampleRoot.gameObject.SetActive(false);
             return root;
         }
@@ -2379,41 +2696,30 @@ namespace ChemistryLab.Desktop
 
         private void UpdateHeldSample()
         {
-            if (heldSampleRoot == null)
+            guideDirty = true;
+            if (heldBottle != null)
             {
-                return;
+                heldBottle.gameObject.SetActive(false);
+                Destroy(heldBottle.gameObject);
+                heldBottle = null;
             }
+            heldSampleRoot.gameObject.SetActive(selectedChemical != null);
+            player.PlayReach(selectedChemical != null);
+            if (selectedChemical == null) return;
 
-            for (var index = heldSampleRoot.childCount - 1; index >= 0; index--)
-            {
-                Destroy(heldSampleRoot.GetChild(index).gameObject);
-            }
-
-            if (selectedChemical == null)
-            {
-                heldSampleRoot.gameObject.SetActive(false);
-                return;
-            }
-
-            heldSampleRoot.gameObject.SetActive(true);
-            var model = ModernLabArt.Attach(heldSampleRoot,"ReagentBottle",new Vector3(0f,-.12f,0f));
-            if(model != null)
-            {
-                CreateChemicalContents(model.transform,selectedChemical,new Vector3(0f,.105f,0f),.11f);
-                CreateSampleLabel(model.transform, selectedChemical, true);
-            }
-        }
-
-        private void CreateSampleLabel(Transform bottle,ChemicalDefinition chemical,bool held = false)
-        {
-            var side=held ? -1f : 1f;
-            var labelPlate = CreatePrimitive(PrimitiveType.Cube,"Sample formula label",bottle,
-                new Vector3(0f,.135f,0f),Vector3.one,
-                GetMaterial("BottleLabel",LabTheme.PaperRaised,0f,.22f),false);
-            ModernLabArt.ApplyCurvedLabelMesh(labelPlate, held ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity);
-            var label=CreateWorldLabel(chemical.Formula,bottle,new Vector3(0f,.135f,side*.0472f),
-                Quaternion.Euler(0f,held ? 0f : 180f,0f),LabTheme.Ink,.0088f);
-            FitFormulaLabel(label,.068f);
+            var model = ModernLabArt.Attach(heldSampleRoot, "ReagentBottle", ChemistGrip.BottleOffset);
+            if (model == null) return;
+            heldBottle = model.transform;
+            var contents = new GameObject("Measured contents").transform;
+            contents.SetParent(heldBottle, false);
+            CreateChemicalContents(contents, selectedChemical, new Vector3(0f, .058f, 0f), .11f);
+            var labelPlate = CreatePrimitive(PrimitiveType.Cube, "Sample formula label", heldBottle,
+                new Vector3(0f, .135f, 0f), Vector3.one,
+                GetMaterial("BottleLabel", LabTheme.PaperRaised, 0f, .22f), false);
+            ModernLabArt.ApplyCurvedLabelMesh(labelPlate, Quaternion.Euler(0f, 180f, 0f));
+            var label = CreateWorldLabel(selectedChemical.Formula, heldBottle, new Vector3(0f, .135f, -.0472f),
+                Quaternion.identity, LabTheme.Ink, .0088f);
+            FitFormulaLabel(label, .068f);
         }
 
         private static void FitFormulaLabel(TextMesh label,float width)
@@ -2540,7 +2846,7 @@ namespace ChemistryLab.Desktop
             return false;
         }
 
-        private void ApplyCommittedReaction(LabStation station, ReactionOutcome outcome)
+        private void ApplyCommittedReaction(LabStation station, ReactionOutcome outcome, bool soundOnContact = false)
         {
             committedReactionCount++;
             var incident = labSafety.Apply(outcome, station);
@@ -2556,7 +2862,7 @@ namespace ChemistryLab.Desktop
             if (!outcome.OrganicLab) progression.RecordReaction(outcome);
             SaveOperations();
             hud.SetSafetySystem(labSafety);
-            PlayReactionEffect(station, outcome);
+            if (!soundOnContact) PlayReactionEffect(station, outcome);
             StartReactionPresentation(station, outcome);
             if (!incident.Controlled)
             {
@@ -2565,8 +2871,7 @@ namespace ChemistryLab.Desktop
             }
             else
             {
-                hud.ShowTransient(LabLocalization.Text("Phản ứng đã xảy ra · ", "Reaction committed · ")
-                    + outcome.Equation);
+                hud.ShowTransient(LabLocalization.Text("Đã ghi nhận phản ứng  ·  V xem chi tiết", "Reaction recorded  ·  V for details"));
             }
             if (outcome.Reaction != null
                 && string.Equals(outcome.Reaction.Id, MissionReactionId, StringComparison.Ordinal))
@@ -2578,31 +2883,15 @@ namespace ChemistryLab.Desktop
 
         private void RefreshGuidance()
         {
-            var task = progression?.PinnedObjective;
-            deskDocuments?.Refresh(task, economy.Receipts);
-            var title = task == null ? MissionTitle() : task.Name + " · " + task.Formula;
-            var campaign = task != null && ReferenceEquals(task, progression.Current);
-            var status = campaign
-                ? LabLocalization.Text("Chiến dịch ", "Campaign ") + (progression.CampaignIndex + 1) + "/" + progression.CampaignLength
-                : LabLocalization.Text("Nhiệm vụ đang ghim", "Pinned objective");
-            var lifecycle = GetVesselLifecycle(currentVesselStation);
-            if (lifecycle.RequiresCleanup)
+            deskDocuments?.Refresh(progression?.PinnedObjective, economy.Receipts);
+            if (progression != null && progression.CampaignIndex > lastKnownCampaignIndex)
             {
-                title += "\n" + (lifecycle.CanCollect
-                    ? LabLocalization.Text("Thu sản phẩm (E / C)", "Collect product (E / C)")
-                    : LabLocalization.Text("Dọn ở bồn rửa", "Clear at the sink"));
+                lastKnownCampaignIndex = progression.CampaignIndex;
+                audioSystem?.PlayMissionComplete();
             }
-            else if (campaign && progression.CampaignIndex == 0)
-            {
-                status += " · " + ZoneLabel(LabStation.Workbench);
-                title += "\n" + LabLocalization.Text("Đặt từng mẫu lên khay rồi nạp vào bình.",
-                    "Stage each sample, then load it into the vessel.");
-            }
-            else if (task?.RequiresHood == true)
-            {
-                status += " · " + ZoneLabel(LabStation.FumeHood);
-            }
-            hud.SetMission(title, status, false);
+            guideDirty = true;
+            hud.RefreshOperations();
+            hud.RefreshLobbySummary();
         }
 
         private bool RefreshOutcome(LabStation station)
@@ -2634,6 +2923,7 @@ namespace ChemistryLab.Desktop
         private void UpdateVesselVisual(
             LabStation station, IReadOnlyList<VesselAddition> additions, ReactionOutcome outcome)
         {
+            transfers[station].EndPour(discard: outcome == null);
             if (vesselVisuals.TryGetValue(station, out var visual))
                 visual.SetOutcome(outcome, additions.Count);
         }
@@ -2684,21 +2974,22 @@ namespace ChemistryLab.Desktop
 
             if (!LabAccessibility.ReducedMotion)
             {
-                var vesselPosition = visual.Root.position + new Vector3(0f, 0.09f, 0f);
-                var targetPosition = vesselPosition + new Vector3(0.24f, 0.21f, 0.40f);
-                var targetRotation = Quaternion.LookRotation(
-                    vesselPosition - targetPosition,
-                    Vector3.up);
-                yield return MoveReactionCamera(
-                    camera,
-                    camera.transform.position,
-                    camera.transform.rotation,
-                    camera.fieldOfView,
-                    targetPosition,
-                    targetRotation,
-                    42f,
-                    0.58f);
-                yield return WaitForReactionPresentation(2.35f);
+                var vesselPosition = visual.Root.position;
+                var pouring = transfers[station].IsPouring;
+                if (pouring)
+                {
+                    // Keep the bottle, lip and liquid in frame until the last drops.
+                    hud.SetEquationVisibility(0f);
+                    yield return MoveReactionCamera(camera, vesselPosition + new Vector3(.29f, .415f, .60f),
+                        vesselPosition + new Vector3(-.056f, .202f, 0f), 46f, .54f);
+                    yield return WaitForReactionPresentation(.28f);
+                }
+                var surface = VesselContentsGeometry.SurfaceForVolume((float)outcome.VolumeLitres);
+                // Keep the 0.18 m flask and its rim below the equation band, even at low fill.
+                var focus = vesselPosition + Vector3.up * (.134f + surface * .03f);
+                yield return MoveReactionCamera(camera, focus + new Vector3(.17f, .15f, .40f),
+                    focus, 42f, pouring ? .56f : .65f, revealBoard: pouring);
+                yield return WaitForReactionPresentation(2.25f);
                 if (!skipReactionCamera)
                 {
                     yield return RestoreReactionCamera(
@@ -2722,20 +3013,23 @@ namespace ChemistryLab.Desktop
 
         private IEnumerator MoveReactionCamera(
             Camera camera,
-            Vector3 startPosition,
-            Quaternion startRotation,
-            float startFov,
             Vector3 targetPosition,
-            Quaternion targetRotation,
+            Vector3 focus,
             float targetFov,
-            float duration)
+            float duration,
+            bool revealBoard = false)
         {
+            var startPosition = camera.transform.position;
+            var startRotation = camera.transform.rotation;
+            var startFov = camera.fieldOfView;
+            var targetRotation = Quaternion.LookRotation(focus - targetPosition, Vector3.up);
             var elapsed = 0f;
             while (elapsed < duration && !skipReactionCamera)
             {
                 if (LabAccessibility.ReducedMotion) { skipReactionCamera = true; yield break; }
                 elapsed += Time.deltaTime;
                 var t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+                if (revealBoard) hud.SetEquationVisibility(Mathf.SmoothStep(0f, 1f, t * 1.6f));
                 camera.transform.position = Vector3.Lerp(startPosition, targetPosition, t);
                 camera.transform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
                 camera.fieldOfView = Mathf.Lerp(startFov, targetFov, t);
@@ -2807,8 +3101,8 @@ namespace ChemistryLab.Desktop
             if (hud != null)
             {
                 hud.ShowTransient(
-                    "Không thể " + operation
-                    + " từ xa. Hãy đứng cạnh bình/cốc đặt trên bàn hoặc trong tủ hút.",
+                    LabLocalization.Text("Không thể " + operation + " từ xa. Hãy đứng cạnh bình trên bàn hoặc trong tủ hút.",
+                        "Out of reach. Move closer to the vessel at the bench or fume hood."),
                     true);
             }
 
@@ -2874,6 +3168,7 @@ namespace ChemistryLab.Desktop
                 var collider = instance.GetComponent<Collider>();
                 if (collider != null)
                 {
+                    collider.enabled = false;
                     Destroy(collider);
                 }
             }
@@ -3177,10 +3472,59 @@ namespace ChemistryLab.Desktop
                 player.SetPausedFromUi(true);
                 hud.ShowPauseMenu();
             }
-            else if (string.Equals(captureView, "main", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(captureView, "main", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(captureView, "lobby", StringComparison.OrdinalIgnoreCase))
             {
                 player.SetPausedFromUi(true);
                 hud.ShowMainMenu();
+            }
+            else if (string.Equals(captureView, "onboarding", StringComparison.OrdinalIgnoreCase))
+            {
+                hud.HideMenus();
+                hud.ShowOnboarding(0);
+                player.SetPausedFromUi(true);
+            }
+            else if (string.Equals(captureView, "onboarding-controls", StringComparison.OrdinalIgnoreCase))
+            {
+                hud.HideMenus();
+                hud.ShowOnboarding(1);
+                player.SetPausedFromUi(true);
+            }
+            else if (string.Equals(captureView, "shop", StringComparison.OrdinalIgnoreCase))
+            {
+                OpenOperationsFromLobby(LabOperationsPage.Store);
+            }
+            else if (string.Equals(captureView, "builder", StringComparison.OrdinalIgnoreCase))
+            {
+                labProfile.Data.Credits = 2500;
+                labProfile.Data.Experience = 1200;
+                BuildLabModule(LabModuleId.PrecisionHotplate);
+                BuildLabModule(LabModuleId.SafetyAlarmBeacon);
+                BuildLabModule(LabModuleId.QuickReagentCarousel);
+                OpenOperationsFromLobby(LabOperationsPage.Store);
+                hud.ShowStoreBuilderMode();
+            }
+            else if (string.Equals(captureView, "builder3d", StringComparison.OrdinalIgnoreCase))
+            {
+                labProfile.Data.Credits = 9999;
+                labProfile.Data.Experience = 5000;
+                foreach (var offer in LabEconomySystem.Modules) BuildLabModule(offer.Id);
+                player.SetPausedFromUi(false);
+                player.transform.position = new Vector3(3.9f, 0.02f, 2.85f);
+                player.ViewCamera.transform.position = new Vector3(3.9f, 1.68f, 2.85f);
+                player.ViewCamera.transform.LookAt(new Vector3(-0.35f, 1.15f, -1.2f));
+                player.ViewCamera.fieldOfView = 62f;
+            }
+            else if (string.Equals(captureView, "alert", StringComparison.OrdinalIgnoreCase))
+            {
+                labProfile.Data.Credits = 2500;
+                labProfile.Data.Experience = 1200;
+                BuildLabModule(LabModuleId.SafetyAlarmBeacon);
+                player.SetPausedFromUi(false);
+                hud.SetStationWarning(LabStation.Workbench, LabWarningStage.Critical, CatastropheTrigger.ViolentExothermicRunaway);
+                hud.SetStationWarningProgress(LabWarningStage.Critical, 0.68f, 1.05f, LabWarningStage.Clear, 0f, 0f);
+                hud.TickStationWarning(true, 1f);
+                builderVisuals?.SetAlarmBeaconState(LabWarningStage.Critical, LabWarningStage.Clear, true, 1f);
             }
             else if (string.Equals(captureView, "settings", StringComparison.OrdinalIgnoreCase))
             {
@@ -3307,6 +3651,8 @@ namespace ChemistryLab.Desktop
         private IEnumerator RunSmokeTest()
         {
             yield return null;
+            var bootReady = loadingScreen != null && !IsLoading && player.IsPaused
+                && hud.MainMenuVisible && !hud.PauseMenuVisible;
             var originalLanguage = LabLocalization.Current;
             LabLocalization.Current = LabLanguage.Vietnamese;
             RefreshLocalizedPresentation();
@@ -3321,9 +3667,18 @@ namespace ChemistryLab.Desktop
             LabLocalization.Current = LabLanguage.Vietnamese;
             RefreshLocalizedPresentation();
 
-            player.SetPausedFromUi(true);
-            hud.ShowMainMenu();
-            var mainMenuReady = hud.MainMenuVisible && !hud.SettingsVisible && !hud.PauseMenuVisible;
+            OpenOnboarding();
+            var helpOpened = hud.OnboardingVisible && player.IsPaused && !hud.PauseMenuVisible;
+            yield return new WaitForEndOfFrame();
+            var helpClick = hud.VerifyLobbyGuidePointerRouting();
+            var helpReturned = helpClick && !hud.OnboardingVisible && player.IsPaused && hud.MainMenuVisible;
+            OpenOperationsFromLobby(LabOperationsPage.Store);
+            var storeOpened = hud.OperationsVisible && player.IsPaused && !hud.PauseMenuVisible;
+            HandleEscape();
+            var mainMenuReady = bootReady && helpOpened && helpReturned && storeOpened
+                && player.IsPaused && hud.MainMenuVisible && !hud.OperationsVisible
+                && !hud.SettingsVisible && !hud.PauseMenuVisible;
+            Debug.Log($"LAB_BOOT_FLOW {Screen.width}x{Screen.height} ready={bootReady} help={helpOpened} click={helpClick} returned={helpReturned} store={storeOpened} lobby={mainMenuReady}");
             hud.ShowSettingsFromMainMenu();
             var mainSettingsReady = hud.SettingsVisible;
             HandleEscape();
@@ -3447,7 +3802,7 @@ namespace ChemistryLab.Desktop
                 || outcome.EstimatedProductGrams <= 0d
                 || audioSystem == null
                 || !audioSystem.Ready
-                || audioSystem.ClipCount != 18
+                || audioSystem.ClipCount != DesktopLabAudio.ExpectedClips
                 || hud == null
                 || !hud.RuntimeUiReady
                 || labSafety == null

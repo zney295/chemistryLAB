@@ -8,8 +8,8 @@ namespace ChemistryLab.Desktop
     /// <summary>Preallocated headspace puffs, composited by a single camera-facing draw.</summary>
     internal sealed class VesselCloudParticles : IDisposable
     {
-        private const int GasCapacity = 9;
-        private const int Capacity = 12;
+        private const int GasCapacity = 16;
+        private const int Capacity = 20;
         private static readonly int Centers = Shader.PropertyToID("_CloudCenters");
         private static readonly int Weights = Shader.PropertyToID("_CloudWeights");
         private static readonly int CountId = Shader.PropertyToID("_CloudCount");
@@ -22,7 +22,6 @@ namespace ChemistryLab.Desktop
         {
             public Vector3 Position;
             public float Age, Life, Radius, Opacity, Seed;
-            public bool Released;
         }
 
         private readonly Puff[] puffs = new Puff[Capacity];
@@ -31,8 +30,10 @@ namespace ChemistryLab.Desktop
         private readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
         private readonly MeshRenderer renderer;
         private readonly Mesh quad;
-        private float gasBudget, hazeBudget;
-        private int gasCursor, hazeCursor, sequence;
+        private static readonly int VisualTime = Shader.PropertyToID("_VisualTime");
+        private float gasLevel, hazeLevel, bend, clock;
+        private int sequence;
+        private bool debris;
         public int Count { get; private set; }
 
         public VesselCloudParticles(Transform root, string objectName = "GasPlume")
@@ -57,25 +58,28 @@ namespace ChemistryLab.Desktop
         public void Clear()
         {
             Array.Clear(puffs, 0, puffs.Length);
-            gasBudget = hazeBudget = 0f;
-            gasCursor = hazeCursor = sequence = Count = 0;
+            gasLevel = hazeLevel = bend = clock = 0f;
+            sequence = Count = 0;
+            debris = false;
             renderer.enabled = false;
         }
 
         public void SeedDebris(bool reduced)
         {
             Clear();
-            var count = reduced ? 4 : 8;
+            debris = true;
+            var budgetScale = Mathf.Max(0.30f, LabGraphicsSettings.ParticleBudgetScale);
+            var baseCount = reduced ? 4 : 10;
+            var count = Mathf.Max(reduced ? 2 : 3, Mathf.RoundToInt(baseCount * budgetScale));
             for (var i = 0; i < count; i++)
             {
                 var seed = i * 2.3999632f;
-                var puff = Spawn(.027f + i * .012f, reduced ? .24f : .65f, false);
-                puff.Position.x = Mathf.Cos(seed) * .038f;
-                puff.Position.z = Mathf.Sin(seed) * .038f;
-                puff.Position.y += Mathf.Abs(Mathf.Sin(seed)) * .065f;
-                puff.Radius *= 2.8f;
-                puff.Released = true;
-                puff.Seed = seed;
+                var puff = new Puff
+                {
+                    Position = new Vector3(Mathf.Cos(seed)*.038f, .024f + .011f*i, Mathf.Sin(seed)*.038f),
+                    Radius = .033f + .005f*(i%4), Life = 1.6f + .19f*(i%5),
+                    Opacity = reduced ? .19f : .46f, Seed = seed
+                };
                 puffs[i] = puff;
             }
         }
@@ -84,97 +88,104 @@ namespace ChemistryLab.Desktop
             float activity, float elapsed, float dt, bool reduced, bool extraction)
         {
             if (dt <= 0f) return;
-            var motion = reduced ? .38f : 1f;
-            // Arriving steam is a separate and deliberately faint white channel.
-            gasBudget += gas.GasVisiblePlume ? activity * 5.0f * motion * dt : 0f;
-            hazeBudget += thermal * 6.0f * motion * dt;
-            while (gasBudget >= 1f)
+            // Advect a continuous column, sampled by overlapping kernels. Vary the
+            // centreline rather than respawning independent spheres in the neck.
+            clock += reduced ? 0f : dt;
+            bend = Mathf.MoveTowards(bend, extraction ? 1f : 0f, dt * 1.65f);
+            var target = gas.GasVisiblePlume ? activity * gas.Plume.Visibility : 0f;
+            gasLevel = Mathf.MoveTowards(gasLevel, target, dt * (target > gasLevel ? 2.5f : .32f));
+            hazeLevel = Mathf.MoveTowards(hazeLevel, thermal, dt * .6f);
+            var reach = Mathf.Clamp01(elapsed / (reduced ? 1f : 2.15f));
+            if (!debris && gasLevel <= .001f && hazeLevel <= .001f)
             {
-                gasBudget -= 1f;
-                var aerosol = gas.Plume.Appearance == AirborneAppearance.SolidAerosol;
-                var fromMouth = aerosol || gas.HasBubbles && elapsed > 1.18f && gasCursor % 3 == 2;
-                var height = fromMouth ? VesselContentsGeometry.Mouth + .004f : surface + .012f;
-                puffs[gasCursor] = Spawn(height, gas.Plume.Visibility, false);
-                gasCursor = (gasCursor + 1) % GasCapacity;
-            }
-            while (hazeBudget >= 1f)
-            {
-                hazeBudget -= 1f;
-                puffs[GasCapacity + hazeCursor] = Spawn(VesselContentsGeometry.Mouth + .008f, thermal * .15f, true);
-                hazeCursor = (hazeCursor + 1) % (Capacity - GasCapacity);
+                renderer.enabled = false;
+                Count = 0;
+                return;
             }
 
             var minimum = Vector3.one;
             var maximum = -Vector3.one;
             var heavy = Mathf.InverseLerp(1f, 2.7f, gas.Plume.RelativeDensity);
             Count = 0;
-            for (var i = 0; i < puffs.Length; i++)
+            var steamOnly = gasLevel <= .001f;
+            var budgetScale = Mathf.Max(0.30f, LabGraphicsSettings.ParticleBudgetScale);
+            var activeSteamCount = Mathf.Max(6, Mathf.RoundToInt(Capacity * budgetScale));
+            var activeGasCount = Mathf.Max(5, Mathf.RoundToInt(GasCapacity * budgetScale));
+            var activeHazeCount = Mathf.Max(2, Mathf.RoundToInt((Capacity - GasCapacity) * budgetScale));
+            var loopCount = debris ? puffs.Length : (steamOnly ? activeSteamCount : activeGasCount + activeHazeCount);
+            for (var idx = 0; idx < loopCount; idx++)
             {
+                var i = idx;
+                var haze = false;
+                if (!debris && !steamOnly)
+                {
+                    haze = idx >= activeGasCount;
+                    i = haze ? GasCapacity + (idx - activeGasCount) : idx;
+                }
                 ref var puff = ref puffs[i];
-                if (puff.Life <= 0f) continue;
-                var haze = i >= GasCapacity;
-                puff.Age += dt * motion;
-                if (puff.Age >= puff.Life)
+                if (!debris) haze |= steamOnly;
+                float radius, intensity;
+                if (debris)
                 {
-                    puff.Life = 0f;
-                    continue;
+                    if (puff.Life <= 0f) continue;
+                    puff.Age += dt;
+                    var life = Mathf.Clamp01(puff.Age / puff.Life);
+                    puff.Position.y = Mathf.Max(.004f, puff.Position.y - dt*(.023f + .08f*life));
+                    if (!reduced) puff.Position += new Vector3(Mathf.Cos(puff.Seed), 0f,
+                        Mathf.Sin(puff.Seed)-bend) * (dt*.058f*(1f-life));
+                    radius = puff.Radius*(1f+.65f*life);
+                    intensity = puff.Opacity*(1f-life)*(1f-life);
                 }
-                puff.Released |= puff.Position.y >= VesselContentsGeometry.Mouth;
-                var inside = !puff.Released;
-                var rise = haze ? .043f : inside ? Mathf.Lerp(.102f, .059f, heavy) : Mathf.Lerp(.044f, -.010f, heavy);
-                var flow = new Vector3(Mathf.Sin(puff.Seed + puff.Age * 2.4f) * .015f, rise, -.005f);
-                if (!inside && extraction)
-                    flow = Vector3.Lerp(flow, (ExtractionSlot - puff.Position).normalized * .29f, haze ? .53f : .84f);
-                puff.Position += flow * (dt * motion);
-                var radius = puff.Radius + puff.Age * (inside ? .011f : .021f);
-                if (inside)
+                else
                 {
-                    var wall = VesselContentsGeometry.RadiusAt(puff.Position.y);
-                    radius = Mathf.Min(radius, wall * .79f);
-                    var radial = new Vector2(puff.Position.x, puff.Position.z);
-                    radial = Vector2.ClampMagnitude(radial, Mathf.Max(.001f, wall - radius - .0005f));
-                    puff.Position.x = radial.x;
-                    puff.Position.z = radial.y;
+                    var u = steamOnly
+                        ? (idx + .5f) / activeSteamCount
+                        : (haze ? (idx - activeGasCount + .5f) / activeHazeCount : (idx + .5f) / activeGasCount);
+                    var mouth = VesselContentsGeometry.Mouth;
+                    var insideHeight = mouth - surface;
+                    var length = insideHeight + Mathf.Lerp(.116f,.245f,bend);
+                    var distance = u * length;
+                    var outside = Mathf.Max(0f, distance-insideHeight);
+                    var phase = distance*37f - clock*(1.6f-.55f*heavy);
+                    var curl = reduced ? 0f : .002f + outside*.096f;
+                    var y = surface + distance;
+                    var z = 0f;
+                    if (outside > 0f)
+                    {
+                        var lift = outside*(1f-heavy*.48f);
+                        var suction = bend * Mathf.SmoothStep(0f,1f,outside/.085f);
+                        y = mouth + Mathf.Lerp(lift,.046f + outside*(ExtractionSlot.y-mouth),suction);
+                        z = suction*outside*Mathf.Sign(ExtractionSlot.z);
+                    }
+                    puff.Position = new Vector3(curl*Mathf.Sin(phase), y, z+curl*.64f*Mathf.Cos(phase*.83f));
+                    radius = outside <= 0f ? VesselContentsGeometry.RadiusAt(y)*1.06f
+                        : .016f + .050f*Mathf.SmoothStep(0f,1f,outside/.145f);
+                    intensity = (haze ? hazeLevel*(steamOnly ? .58f : .35f) : gasLevel*.86f)
+                        * Mathf.SmoothStep(0f,1f,(reach-u+.06f)*7f) * (1f-Mathf.Pow(u,4f));
+                    if (reduced) intensity *= .51f;
                 }
-                var lifetime = puff.Age / puff.Life;
-                var fade = Mathf.SmoothStep(0f, 1f, lifetime * 9f)
-                    * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.48f, 1f, lifetime)));
-                var intensity = fade * puff.Opacity * (reduced ? .53f : 1f);
                 if (intensity <= .001f) continue;
-                var padding = Vector3.one * (radius + .002f);
+                var padding = new Vector3(radius, radius*1.65f,
+                    radius*1.18f + Mathf.Min(.027f, Mathf.Abs(puff.Position.z)*.65f));
                 minimum = Vector3.Min(minimum, puff.Position - padding);
                 maximum = Vector3.Max(maximum, puff.Position + padding);
                 centers[Count] = new Vector4(puff.Position.x, puff.Position.y, puff.Position.z, radius);
-                weights[Count] = new Vector4(intensity, haze ? 1f : 0f, puff.Seed, 0f);
+                weights[Count] = new Vector4(intensity, haze ? 1f : 0f, 0f, 0f);
                 Count++;
             }
 
             renderer.enabled = Count > 0;
             if (Count == 0) return;
             var center = (maximum + minimum) * .5f;
-            var extent = (maximum - minimum).magnitude * .63f;
+            var extent = (maximum - minimum).magnitude * .54f;
             properties.SetVector(CloudRect, new Vector4(center.x, center.y, center.z, extent));
             properties.SetVectorArray(Centers, centers);
             properties.SetVectorArray(Weights, weights);
             properties.SetFloat(CountId, Count);
+            properties.SetFloat(VisualTime, reduced ? 0f : clock);
             properties.SetFloat(VesselSurface, surface);
             properties.SetColor(ColorId, gas.Plume.Color);
             renderer.SetPropertyBlock(properties);
-        }
-
-        private Puff Spawn(float height, float opacity, bool haze)
-        {
-            var seed = ++sequence * 2.3999632f;
-            var radial = haze ? .008f : height >= VesselContentsGeometry.Mouth ? .007f : .010f;
-            return new Puff
-            {
-                Position = new Vector3(Mathf.Cos(seed) * radial, height, Mathf.Sin(seed) * radial),
-                Radius = haze ? .019f : .012f + Mathf.Abs(Mathf.Sin(seed * .37f)) * .010f,
-                Opacity = opacity,
-                Life = haze ? 1.7f : 3.5f + Mathf.Sin(seed) * .54f,
-                Seed = seed,
-                Released = height >= VesselContentsGeometry.Mouth
-            };
         }
 
         public void Dispose() => Object.Destroy(quad);

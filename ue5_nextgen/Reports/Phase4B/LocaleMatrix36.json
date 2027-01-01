@@ -1,0 +1,3803 @@
+{
+  "groups": 36,
+  "screens": 432,
+  "labels": 16452,
+  "candidates": 5,
+  "method": "Slate desired versus allocated size, 3 px tolerance. Inspect flags for wrapping, scrolling and clipping.",
+  "fonts": {
+    "status": "passed",
+    "languages": 12,
+    "keys_per_language": 407,
+    "translations": 4884,
+    "missing": 0,
+    "empty": 0,
+    "corrupt": 0,
+    "glyphs": {
+      "en": {
+        "unique": 91,
+        "missing": []
+      },
+      "vi": {
+        "unique": 154,
+        "missing": []
+      },
+      "zh-Hans": {
+        "unique": 667,
+        "missing": []
+      },
+      "ja": {
+        "unique": 597,
+        "missing": []
+      },
+      "ko": {
+        "unique": 478,
+        "missing": []
+      },
+      "de": {
+        "unique": 97,
+        "missing": []
+      },
+      "fr": {
+        "unique": 99,
+        "missing": []
+      },
+      "es": {
+        "unique": 93,
+        "missing": []
+      },
+      "pt-BR": {
+        "unique": 103,
+        "missing": []
+      },
+      "ru": {
+        "unique": 137,
+        "missing": []
+      },
+      "pl": {
+        "unique": 98,
+        "missing": []
+      },
+      "tr": {
+        "unique": 94,
+        "missing": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "language": "en",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Title.png": "4d459e00118863fb091311bad5c464022ce892f794f7dfe4ee2023ff1f76d090",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Sandbox_HUD.png": "1fcfade5a6d5a02df0f1fd3b9bb0709c654c5976e16d8d6f6e91a98609b970aa",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Shop.png": "5892f2e7fc8ba01a9ca8f87dff7cd7fbda4c8eaf6e0467c6708f98548e9131f9",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Settings.png": "64497e718c751ccc4dbaf83f857d067a5721c265889f596d6e0959ef0dfb2004",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Career1.png": "b132c7012ce228f5f898b07a3335362e5aa17dbccac9e67959930e89bc9bf6bb",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Career2.png": "d932d0dbc3d48a158665aa10e3dc2437c4463295f6f0e15d37e7837568d39b40",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Career3.png": "ec912142fcde607c609b85dad045949cf5b5d5df147ac040d1eb5d6ded1de353",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Career4.png": "0e9450a68f3b45dd52a046adbeefdd5f297a124a090c06690202f8500210bf8c",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Career5.png": "967522196937ac9587eba246b0ad0498d1fab337ef4da031b710f0b1855f535b",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Endless.png": "3619c489ece7f2a162df1da0a76b1f699cda93f1fb8583fb71f7085efbb7dc7a",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/UV_Vis.png": "a26ff665354afb785673384298a40c5fcd62980d75f8cbdd273eeaaf7eec3e1f",
+        "VisualReview/Phase4B_Matrix_1920x1080/en/Titration.png": "c725fa4faead514a26238e42697226054bf7869fb445a6af4b4d1879cc445804"
+      }
+    },
+    {
+      "language": "vi",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": [
+            "457x40/454x40 Bảo hộ bắt buộc   ·   Áo choàng, Găng tay, Kính bảo hộ, Ủng, Mặt nạ lọc khí"
+          ]
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Title.png": "7d100427d224e99fd51d4c3706ea201f2ac35a82a8cd8549b2fe9dad08c44905",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Sandbox_HUD.png": "daf5387eef560a8bdd67e8090c3bc1aa15478ef0991aed20479e6fa22a796605",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Shop.png": "464035366355ba500b1d4cc1a3eb46b4784983e08f243952ab9ed3734a6dda7b",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Settings.png": "8c72d0f9fb65bfcfab5773a68857c45c2fb02896f3e6849e468d4c1da9cb0fb2",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Career1.png": "fdec9293d17ec03bff0a1f68c544ef91ee270e35fff88f888d586121e97ed7ca",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Career2.png": "b97d05a541cf50f0139886ddacd332151546fa18f11a8f11e90179ffa8bf0b03",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Career3.png": "fcc7dc89e0aa288b0c9a3deccc2c00aa4be0638f9a12d31acdcd5f9491c56a2f",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Career4.png": "3fb5b212288abe5d1452760b703237fe873c4ad0ae7f79e9c8e83e7a038d1620",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Career5.png": "299ffe6b43c3378b98c3934c437791f2fae78828cce2002c408c2e8d2599b175",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Endless.png": "2775909f74952bc34315936bd94d338439dabf479c61f08de225058425a8eecb",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/UV_Vis.png": "e995b04e718352ccd01ee5bed436f1efbd2883707f1d203cbd8980251bbaeb7f",
+        "VisualReview/Phase4B_Matrix_1920x1080/vi/Titration.png": "8c4f5c7701ca8427203801cd15b11e0f2ab2bc6ee5982fddfc9c6fbd61c65d5f"
+      }
+    },
+    {
+      "language": "zh-Hans",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Title.png": "8d53369b8fc8a8cde36033edfea1f7d59ded73584dd05f56fad5e518d0af0628",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Sandbox_HUD.png": "bc75ee439aa36be697535d28768e14836a7c983e5af05f01c2f6964e3e36087f",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Shop.png": "606a738ac26693a67cf0b0076036cbba3493aff5cda12e355e13dc514d6dd7d5",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Settings.png": "622ac739c5b5990b51a9fef102cfa4dfccb32a7cb68f0efd19e9eb4322d0183e",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Career1.png": "b6efd4484d0adfb86b311201b063210f427abc61be6b28d33e62e9858ced668d",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Career2.png": "18de1c0a775461cb1e5a832a24dfc836b9b0fe2fd8e07261a0d5282f711daa5e",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Career3.png": "0d83eaecc891f1f2e904273f07c3e1c06ade4812c536252db7ce68514d15f80b",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Career4.png": "b1cd4ee4f17dccf16a11058b685ed83db71ab2af26070c3777e20689c7373958",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Career5.png": "1f12af3697c6a467c193c7865219d25a74de45d2a98049cb8b008881212f9297",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Endless.png": "4fe235a1081d2383bd8efe49492e074fdb7fe9aecc2fe0839b28748ceb1ac2ad",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/UV_Vis.png": "e9aa3f44546c0e88b62a3f74ddbcf7150cf2763b5668cffd9ef3b37bae73440e",
+        "VisualReview/Phase4B_Matrix_1920x1080/zh-Hans/Titration.png": "168b35be0c45d0383c8d436ef235b1f2e4e9ad9b4da13d2ca00f31049be642d3"
+      }
+    },
+    {
+      "language": "ja",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Title.png": "646b9042611cd1ea9aa7fb4ccb56dccaff5a4de9396e6d6e3562bb64a0e9b8d0",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Sandbox_HUD.png": "2962e14c29c3857c7a5bdcd8b15847ed3a7a0302f18a51f60deaa947df5570e6",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Shop.png": "7eeaba00ff0f3a2847830777c109e730846dc7781cbba38295aaa1b674200100",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Settings.png": "55d065ebb9bf2441df3f6022c63531cacf9e16b5d75d4c17c89146d8d678a83a",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Career1.png": "febd2a55ff2d1d03fc897f79ff9de6e4e3952e314977f58e16c76f972fe68f5c",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Career2.png": "29115a333a2d82e5bb78173d4d05548e014fd6461c6564fa854a1fab6c4c621a",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Career3.png": "3c2e2e13fcb43170b3bcfd322593ee61ede13df90ca431604b3b0ea43b7ecc2e",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Career4.png": "5d51a2cc4188d9115a09a1eeecb1854b16129f3e4d3e0f63bf5a7722d749ecfd",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Career5.png": "54c615d7495e8448dc0c62c0e97bdc875e23ec12e3be4c244a09e92f43387fbe",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Endless.png": "8fdabf28609d4454fb1afc2334bfd3259aaee1bc923d76390b8aef5c35b49710",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/UV_Vis.png": "862f6bae067b69eb2c52e7c3e757039d13205518e4664556116183e41c32fb7a",
+        "VisualReview/Phase4B_Matrix_1920x1080/ja/Titration.png": "ca6e0b7e85dd6b8a6257eea7828a15c3202481553ac4b8c29a341244e4f921b5"
+      }
+    },
+    {
+      "language": "ko",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Title.png": "c7eba7d2f7a03771b6eca862e35b7ecbac0c76020451313cfc538f75f46753ab",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Sandbox_HUD.png": "92625336831f7b7a4c3f737fc937bd30e9059bd16e137450fd3f72c2ccdc8a2c",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Shop.png": "dd09da0d2842bd41e336e446fecd29900782bc104360c7203c906391570f4023",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Settings.png": "fba98681c5f7902ec5814da271e0ce6fe60f68642e59052f18c3ec6ecaa7873f",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Career1.png": "85a0585794e18d38f82b0fdb3503f017f655436d6c692a82dcc305255d1a7539",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Career2.png": "3be13533525d925f4a104a7b973dc3227936ce8c609f77184bcacb6810e9e6a2",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Career3.png": "17a78fc811e5842f45e5b674fe3a41b96c70c096382d1a2e00f01bd693343d90",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Career4.png": "cf7aca7282db6a051a85d53833ac95d1b1566d73b2619569e7f1e38e7c799775",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Career5.png": "7285cfba77f0456493a10fa15fb21ed5e3e8706d26bf19b6ec0548644a4971e7",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Endless.png": "d58c38946acb2c3ba10fb67b5d28efa65c475c4c621a120eae7967fae5533d8a",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/UV_Vis.png": "0ca95705aa17b18a9701de9d3bdd22e1b24ff0e60bc22a32fab678c34b51b913",
+        "VisualReview/Phase4B_Matrix_1920x1080/ko/Titration.png": "f0bd3fcf64f63357022da517ded05686525d432f688f51c1af3b9a7b0ed165bc"
+      }
+    },
+    {
+      "language": "de",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Title.png": "cf4b4a064fe0a5c3c0ad2fbf7dd89458e3f1def944a80928a36558462b3ecaea",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Sandbox_HUD.png": "42454f8e3e85463e6e075e6762c7e9c2b9a84b2716ddbe97d8edb37a65f61a24",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Shop.png": "fed9619696f64c344de9b1037f93b4de411b3c6b1f94cebf431333b1f733117f",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Settings.png": "701872906df7811164f3b0b7d8705e882d6eda2dad5a94fe293cac96a54263b4",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Career1.png": "127b6eb6db7de7977fa98d91b6fa90e479ab1fd12fb36061d3f71900c66ea22d",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Career2.png": "ff7fbacac57f88b5236e95688039cc5b4d1178ae62eeaf96aae38ba886d0092e",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Career3.png": "7c3d5acc0141b6c074103f6b96bd106b27b45d500dc15698b7ebcb82ef2589c1",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Career4.png": "6f10a7c651b033bbeacddebf2b74c5ba8c83e3c6b3faad5953325d1c504d64ed",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Career5.png": "6d31872b24b79c7bd278cd874ad530f30cc7757f8344415bf599dfe6ee472888",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Endless.png": "c500cca00e729bcd7012dd3db2c58293c864ac6ec64b0bdc7e24d6916c7264cd",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/UV_Vis.png": "3eba31433dec648b9fa98a62a9e770541dcc198a70225731fc84d8b053d93719",
+        "VisualReview/Phase4B_Matrix_1920x1080/de/Titration.png": "2bfe862769389a4d9395a301e42bb4eb7474666219c369df3625e03158e80b70"
+      }
+    },
+    {
+      "language": "fr",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": [
+            "525x44/521x44 Préparez un échantillon selon la quantité, la concentration et la pureté demandé"
+          ]
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Title.png": "19297953d5603bf7f3b30ea251fe21cdd030f68bc72c61bf3b6d2a8443c874af",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Sandbox_HUD.png": "f8b48be61903e7f9ae1cf1de209b0b0bb837851930b92995c24c0a0655e77d75",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Shop.png": "6d98de3c5ee5b8215db9ad429d98d8225be24f18381466a3599e9cd712915c92",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Settings.png": "322c75f46001a2e805a7d26445286b1e79a2a61e4c5595cf9caea7fdfdfe721a",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Career1.png": "18c256b64cc3975f614372c30b9f78dc3806d65a625e192e84af738a7100cd75",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Career2.png": "dfebfd2e065f7fdb11d5d819d437ce6afbf66f39bd27cfaa6cae77c14a40d7eb",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Career3.png": "97a3ea3068b1c221cc9c0d7244f9f2a54b2ab92b263a1f0797d46b9b44b2938a",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Career4.png": "a7e247065b15685048e094a881928c2211dccd1be9ce3e95a0b1edd69a461ab6",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Career5.png": "23018983ff9426cbf4f947b79f331e4cacd2acac498c8a2acf63f0aa3c5726f5",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Endless.png": "7180eccab7784c40f8a9078926b7d794c3984ccbfadfe5abb587e5de97f4ceaa",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/UV_Vis.png": "34130bc64c793cbe5db525c849f84a2956a054d4eb1948910825d4cb43642243",
+        "VisualReview/Phase4B_Matrix_1920x1080/fr/Titration.png": "13e7fe3cf56e4ba6f56bb7da040bfbfb25ec437a43880e0b274d88110c5adea6"
+      }
+    },
+    {
+      "language": "es",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Title.png": "6f3526b68f38a1dcca1c5d78c04deaab04e9c029f9d6876521ba39ac84effd7e",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Sandbox_HUD.png": "f871f5ebb8e5e2c5348b2ef925502034eab49c5b1b4c5e48f4f1bac420d4d570",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Shop.png": "96888dc9b8c8af0233caa651922dd5a4a3b5500883bf03377986d830dcb7ce91",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Settings.png": "171f5582ab8e0e8920f7d2071b82e1302553c2289d3e6338f95d0f42da0fe9f8",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Career1.png": "83dfe12dbe0f472865060c1601495fd349252b1d2e0788ce6e802e040ee1e684",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Career2.png": "e5bf0ee8a2d73fcf80da15c284e36d9b2ee5eb1770681bdee1e07ad34425ebc2",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Career3.png": "73676a595faa583f6cf9d84a75365b5d27a56c20d0bc6d79d39e40f5a373ab05",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Career4.png": "c6d85275cf2b8257ef861bff672ed01e7a8de22d28988795c910c2c1f956d46a",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Career5.png": "006e799634bce1cf7099694d9a8c6dc3bec047e26dfe3ac62133536e8f9737cb",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Endless.png": "239ae3e1022fe23b91faefb3150d6025ca18cf116974cb3cbb6723eeccc326ab",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/UV_Vis.png": "225f42f955dcae49f8e2bbb2a6231a49cea6ec1445b6e1bec5c407094b1bb933",
+        "VisualReview/Phase4B_Matrix_1920x1080/es/Titration.png": "beb0e311758af93cef53ce5c865be5d581317978f13357a61bb0f57b69a135cf"
+      }
+    },
+    {
+      "language": "pt-BR",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Title.png": "e8d04e0d3b1d0d1f77668a58f36ab64b88be9bf2deff05e06ffeeb7b052899fc",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Sandbox_HUD.png": "9543573bb763d8c0aa4909f9bc76b53c405219e64bd6bcc69fb7330750fc0514",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Shop.png": "104e95165f87af90ae96fe41aec241cf4229e7d53e0a90c9fc3cf30aa6eab43c",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Settings.png": "825ad708a2d0b33a6da80d76a70ceac323f56380de7511af8ce9b6e95b6f95a0",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Career1.png": "43935a96e10b06ee13a2d56cc20c1d4f91ce1aec27a4460a60b6a15054bff112",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Career2.png": "a8712bccc3a3a4e7e2d7cd724ced5a7a296d0f051a48fa6199103ad1ba64bb51",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Career3.png": "13f08af42bc1cf9ed26c073f9ed37a0124bfaf1b79062100120a80a28058983f",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Career4.png": "a6e0599e7639d3636a413a7811ad388d0834a6641168d8f23408ae0398717ac9",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Career5.png": "09a8067295e335fd4322c38f15b1b54350818b5d301d96edf17d4fdc9432d921",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Endless.png": "999528afb45b57be7d966835393c305f809414d38115a86b3fe17d27a9ebe43d",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/UV_Vis.png": "c1fc65c3129c18859172aea55518dc65fc21533bf31d2597ef28e57785b96fa0",
+        "VisualReview/Phase4B_Matrix_1920x1080/pt-BR/Titration.png": "8b2681a83efbeda6de2325e422b2d25372c5e2b41741cc1d4867d180cbbba036"
+      }
+    },
+    {
+      "language": "ru",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Title.png": "12c9ce8a60ab55dfd2be994326ac032565783e6b7e7bc225abc599fb71b8c895",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Sandbox_HUD.png": "cf0776ee72a9f7bc7c3785f0cbbb6abfbd17544d7e197de470434144ec48bf9c",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Shop.png": "fb8d52b0351317b2267f8be06d1c18b7dee22997ce15c1c70a190da182bdcd5d",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Settings.png": "afeb70e6d4e831110c10d9d36ec0dc518a3f929924b72dbe35780dff55dccf28",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Career1.png": "84f0ee71dec3ba326a3ea81e19496c8bb5ab6f9d6f63f9ecfbf19eff59526bde",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Career2.png": "d0519a6b74bae3ed36795b3a6595c4801f9758aea6ea844eb00b3d6fb42e0da8",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Career3.png": "0972ed5c8c9dc9dec6113667b19b36a01e13c4a3461f82c30552983127e1f75d",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Career4.png": "2be0e0733aff3648e8d3851daf5e775216ad30a0ae71b60096a1eeabf983363c",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Career5.png": "4da45873c63c6ec2e63c0a6d46a310fd9adab7dedee6c1dc2f3a277b804b55ce",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Endless.png": "5f8649226896db08b5ba5d1a0524f8dfefa206681726bfd070d809c4eb1b72c9",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/UV_Vis.png": "f5392830d189e8ae8a8e6f9b1af9e2b333b941e05381ffaab22ebf437e1b29cf",
+        "VisualReview/Phase4B_Matrix_1920x1080/ru/Titration.png": "c814eead83594e7663807b1efc31e2a656a9c34c514477d6b5a82a9d8ea4d1d9"
+      }
+    },
+    {
+      "language": "pl",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Title.png": "7141f0eb9b68fd531c4f4946fdeb7a4d2268c798100d97ae140ee6056faae7a6",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Sandbox_HUD.png": "f6fe25304f723d0f518a699705b417af4eb57a211a3c35aa4057f2a6c3d0c9f9",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Shop.png": "60a9139d3e1e10b38d62cd46b34f363683a8ac3cff990aa292d7f46045898e5c",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Settings.png": "f9961387db0e528388d9750dd158b0f8f920cf10a1683115fbaa5f4a72482ad2",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Career1.png": "e27e9ed7a553150d07109b6050ce88ed154709726f89e91428d5550ee1305210",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Career2.png": "2cab80f9368427c12e84312f5df19133de8ee6cb246359b10cc523fb2432fee7",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Career3.png": "195f70aa9ab5a2ad102dc3c9b50ea86753eb169f57d5817a75a0b5b5875c6cf3",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Career4.png": "453a94f611e174eb823487d0b2e6d4790d4995b3c2a1c97b000ba2ffc99d74d3",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Career5.png": "c92eddbd9fbae28a37d7ec3c586a8e0c29c37ecf973458917e94d73b51128968",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Endless.png": "b5a63692e9489b030d54446539e2f958ef143ff1448a352b79a0b708dbb9d321",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/UV_Vis.png": "07c1162a34b383074d3517959aaec900185f1d129390690f33ee6b832b12c788",
+        "VisualReview/Phase4B_Matrix_1920x1080/pl/Titration.png": "c9a533971a11230c16c6a2d4ffdd955ff96e13ad09917a9d75c31f53099e7418"
+      }
+    },
+    {
+      "language": "tr",
+      "size": "1920x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Title.png": "e69db79d2a2cda6557a016af25d0341024b3852cb3a38f18a31d40f357481117",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Sandbox_HUD.png": "2f6e8322a1537b1d1708b648c6efa373a65af6db7917b5113ae81f1cfa4eab99",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Shop.png": "19aa72f199815711fe45d67addd1d438bec00bba3e79960fadcbb463b2ce6dbf",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Settings.png": "cef4371ddba26935bb0977d266ff3e95e37e1078185c598f2c1855938c1874ef",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Career1.png": "b954b86a83dacf5e1cbc232f9ce2f76b1ec7abac88b7e20432cc91a6bc6eb15a",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Career2.png": "e61eb8ff9c7c2bb3c67420f82b68dc2ee202b7004df5846058cb1a2e70b0d2ad",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Career3.png": "4786241f342adf2508f1f2b7d9de567ae1c59ea720ad6584ffddf6c3f476cea7",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Career4.png": "e4f9097524d38f681dc35196142ce52665ac6a1177603a750bad7817a7c69b1f",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Career5.png": "9c1ae74787e0f4b201fb7213c9fec8ccbdba136fc5974e071f4b7f438dd61a8a",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Endless.png": "37c8c5fe50cb81080ba98da23942192c7308d2297940c00dd2a346526fc26fa2",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/UV_Vis.png": "e50d2807683063ed02b4bfaf61d0973ea26f9b06208582f611e7a2a50c0ae5ce",
+        "VisualReview/Phase4B_Matrix_1920x1080/tr/Titration.png": "02348bccb343e3f80db80e678abf645d4546b363f41fa5664f6f7dc6b7e78a36"
+      }
+    },
+    {
+      "language": "en",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Title.png": "677b6d524993b7b5e081acf0ada3f5611b64d54569e53eef0a0ac9cceec2a822",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Sandbox_HUD.png": "af38fcfd15b29cb248339157c68cddeaf0693b40118a477bc2728af99be06385",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Shop.png": "e4a64708d3035d1747a925e076bd9e818b6ba89c9510150669756f6347fc0934",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Settings.png": "00ab65dcbb9f0ba9d765bdb0419ea4eb962a7eef9afb344b40bebdd5cf387c62",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Career1.png": "4ba821862afd894180d096fbbd63699a0453eee6712e803fd1fcaea13fa9727b",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Career2.png": "724937877301080c3b511f78a4d39f1dc78201b6f4795058086d0c9810141d07",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Career3.png": "e47133193daaceca357d42b9e698722b830949d3bb91a34f7037c3a1f07b0084",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Career4.png": "e87cc689546c3df72791ab424dcd695bf30b5bcc0cbf3c022c224758e3586af8",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Career5.png": "19eb2d56106b92488ab941b4264d8bde1e17169f32ec9761b81dcb501e90c66e",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Endless.png": "96691b3b00a5f9c043828b5004e3bec24ace36a8dd5e1dd3dddf43543b09d87e",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/UV_Vis.png": "e324bfc7373147f6382735121f92d2338ab5b0bcff4dbd557f6ad8ab15ab66d0",
+        "VisualReview/Phase4B_Matrix_1920x1200/en/Titration.png": "2cd2008d57ae9ba15be36df6b36cdb585873b0991e2fff444c5d07f2877c73bf"
+      }
+    },
+    {
+      "language": "vi",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Title.png": "ccee04daea2688583af7250344cece0576833416b1e0de2c1a76c4906024fd0a",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Sandbox_HUD.png": "076a090515fc45074eabfcef1a679524d900f02c94fd422d9bba9c21ff2a6eb1",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Shop.png": "4ae7654310be9ff0275f29219e02c0af8fb83e24cc558006c71c277c9200beff",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Settings.png": "c69830ac27d8cdb71afa27154034ccb95f73128ace1057de58b0869498a041c5",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Career1.png": "893dc615b5fb0edf03230aecf82f97c1aae9e32938520f1a1acd117dabe675f6",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Career2.png": "f9c732785c7e48d9fb1eeaab27cea16bd01a4fcfb60b83b28b6c5b3d104195cb",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Career3.png": "9741172378c27fa624e6d8ecae5fb35a7a35194ca0b2c57623ba78a850cd9688",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Career4.png": "bd28c7f0f837cfe7f54a8afd5d3c07730ad435c618754ad2844a70a05b375166",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Career5.png": "699656059bcef1b75931413ad10a110072ecb3ed8d0b4479be8d292cb6ec4849",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Endless.png": "a1a7c695c8c379f89324099beb97ac49dfbe26e6f6e8b86925a0ca20f06a77b1",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/UV_Vis.png": "288cc0e2c0d4edf444d346c482a3680a1a7abe6017ce4834be32d96c306c3886",
+        "VisualReview/Phase4B_Matrix_1920x1200/vi/Titration.png": "959ae4f0df14bae9e87ecda0ea0199384e91ae36fec42aa5df4930b00abd6158"
+      }
+    },
+    {
+      "language": "zh-Hans",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Title.png": "c2b157d1d39ff28273c7d894c6bac0b53bf4f76934be63389d833249ccc846d5",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Sandbox_HUD.png": "4b7ff424cf5d020091a7e78b64fea17b15f33586bf87c2bd067b77a93a051188",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Shop.png": "364f0112097007b4dd18194680b218c6234a4531229b44fb59f6d1097d3fe1b4",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Settings.png": "44ac5e5132ea36c3c3bb91a7d617f7b051c5a40402232023046bd8960901cf32",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Career1.png": "0d3720dd890072da15be5d934f4ae8a56390ff09fcdae84c587f79d5d168493a",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Career2.png": "5fa5e268923f4642402c9d9bedb7749c311ea3df34912c60814f5f3ad1badd07",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Career3.png": "508428f7be9cbf1ba83a4f86b44012f203665290b28a382b7651b8c08b279f7d",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Career4.png": "9437035e01581164e8c65381f4da0afae536d00a260014e2cef2d1d33065469e",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Career5.png": "7af7b935fd9f738f53e4eb5b3389ee8041a726420f066f76c8fa99048c50b9bc",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Endless.png": "9c753aa6cc4c9f0929bfaf76a9aaf45070cf3c83df7159676a4421448d146b79",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/UV_Vis.png": "2e40ffb93f80a7b01e4b4beb4913b98535188e2a18eeb8478cbbedaf24f43789",
+        "VisualReview/Phase4B_Matrix_1920x1200/zh-Hans/Titration.png": "afefbd0cc5f5e2d05bc53104c7eb815f39426f353719b7a8ec4f3a490b8bf990"
+      }
+    },
+    {
+      "language": "ja",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Title.png": "ed672514fd7d4725cdc9d4837cf9ee61f17335c4a9fbfe6aa8eac4c3fe93e065",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Sandbox_HUD.png": "ef20819214be47738ccc845b869ed3475536904eecd9fb2b6902cc1d46c6b61b",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Shop.png": "e3b509c6826a8a8886ee8c29c3b9ecaf50809492eaa61ab3797c06d37a965e03",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Settings.png": "4509396f6e00af764a5575ed86e8bfbcaecf2168d94bebba8f53a67342e29bd9",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Career1.png": "3b7254fc15f16d6e61502a02f849d15c3b75247b13e34235cf8cd5e0a5b756da",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Career2.png": "4516f9c439151c9dd08c12b434710cc4c2b572457eb52603509298c9be95acbf",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Career3.png": "34e23764ccb8a39681c76234c4c27c702f6b7d10a6b0d86dfd8ac1c171f5b4fe",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Career4.png": "008cfe5c82c499bce7ee690bb226cb397ffb768f9df3042e03205ed712d22176",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Career5.png": "6e69a03e3791e063da0892eeb13c370d834b2baa41685302d5213ce34d98f270",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Endless.png": "3e5869633e2ba52b4434b316add5fb6878490fc73c9e02a4200438b8b620de6a",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/UV_Vis.png": "54fa3bee9ab9b4cf83067bfe986cfd2ba336271e81a5956b1539fa6af27c60d5",
+        "VisualReview/Phase4B_Matrix_1920x1200/ja/Titration.png": "bd72498ddf8173ca569948eee4e121d3c298026426354cbed8d7d27d6a012241"
+      }
+    },
+    {
+      "language": "ko",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Title.png": "9f969fa473cbda69caa9a598aaa553f7007ab7d9cac8819620157f36ce9c1419",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Sandbox_HUD.png": "347501d8f2f14bda5bc930e105455be9aecb32421abd2cc59c8a76ddc03f29b1",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Shop.png": "32ae43b4122f775446513947007a4eadf6261790054851ec1b6cab757f3c350e",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Settings.png": "1ffd19a4d7bfb13d6c84cee5c5fa236d38b27455b6ccabb332d5b81462e999c9",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Career1.png": "aaefb0012346bb2cdca7221c706e917df98d794788d778e9fd5818d1a268afbf",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Career2.png": "2ee06998020b9ba82ef912ac3a56376b9d0b7a4cf08b4f430c768c7050bbcc5d",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Career3.png": "36a1afb64c1f87a93b0d703645c58018e2242085af83c50413e36022e163eb97",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Career4.png": "5a3219568c5b13e53c34ba23ce3b2cfa78bffc99c3603bb2ef18e756ea9edc33",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Career5.png": "ef69ddf747e71a5d8552ff0bfb151f475f9dfb97ea6a658aa7f9c49d5b9036cc",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Endless.png": "f014b062b4411f8b07735ee7f9d7dff7792a1722dd9e764f2b480d964da051a3",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/UV_Vis.png": "0511a211227fe2a58f2d0ba3ff53e747478d3b8b486246d2aa8124a9ad989d9d",
+        "VisualReview/Phase4B_Matrix_1920x1200/ko/Titration.png": "da8aab72688e3b7ca3dbfabb37fca20a66176fae12ebcef5e33073c19a1da136"
+      }
+    },
+    {
+      "language": "de",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Title.png": "5d668f15311193cd26eaf8d43b888d718daf717a8a67de850a79d2204d318223",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Sandbox_HUD.png": "0f58e1ad9e4f17e2864da87bcbc1e1034f73430ea92db062f442406583bddbc0",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Shop.png": "ae803737f712a0af80b52532f821e36bb6bcc5690735d341ddfedf05b1ed19c3",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Settings.png": "0b109a888af3e1338efdaf029aab465ef694633d9b1c09d0aa6901f3985e7cd2",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Career1.png": "93f56712936f397408b3be3e4808e1138f7bdd479b4cb83783463dc5f189014a",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Career2.png": "a85b93cd0d205fb6c2442b2b869eafdd8a901acefd649582862f8ceb3490c35d",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Career3.png": "4e9865c926a7afbb7413ac4bef0379f15ccea2e036aca3011ed824ab0100a0c6",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Career4.png": "8a99ae2411960ac3c77cf1d6041cfc7cb20abb167f204a218191d9cbbc12ce12",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Career5.png": "2bfab66cdf921a56c38d86554a83185542dab4fd79557aa4086c0bccf7b62530",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Endless.png": "7cbf29a8b719ca0c973c37095555246bde739b8ed5d854ab4888fc5e10d9893a",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/UV_Vis.png": "af55f1aadb9b28a36aa09fb0a0de4dee9ed09a56cc6cf0fa18b565b637f741fa",
+        "VisualReview/Phase4B_Matrix_1920x1200/de/Titration.png": "2760159d2ef19bcb29ef0af346d36c402a947343cf74e143d08b3f6ef1cd5ef8"
+      }
+    },
+    {
+      "language": "fr",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Title.png": "73593268c3f685e4cce445c55286f72d19b2cea9d1eaaa426c365a3903b3b898",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Sandbox_HUD.png": "635fb2a9b5ca72db69f9b06c7c8c735937b060c726afeed11916084e96dc683b",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Shop.png": "7bee5b3b77ad002550ae3f9c0ebced300fb00f18c1e5f4f7e3b02dfea6f9ff59",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Settings.png": "733204e9ebc9b14db746e9a1fc827423d3e55ee55ed5df5ba24a2df5f80ea2e1",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Career1.png": "dfb80e6789e40d4624c75c707b2955f384bb25d89b95593ec869ade885e09d0e",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Career2.png": "a195d84d966b6f0b41f9dfc49c6affdce7db6e276434c74e8273110f6f709479",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Career3.png": "48b4b6638958a2d418698709ff54d00268c2dd272ae8de49673042c2d3917c65",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Career4.png": "a3fe9d2da2da4c0c7314119d81118869c625bb716b4274f75a98f19e7b2174fd",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Career5.png": "94675999e6e3a9939c76d9b227fe45e9fc095efeef31ccc344089ae4cd1dc691",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Endless.png": "892f0756990c4bdd8305e633a4b6749a1afb492dcf89e3531fbc755afca3f348",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/UV_Vis.png": "5ea797fd5a2e0c36a8f1bf3cc7bccee8731a28179652cbb7c844af5b8af6d927",
+        "VisualReview/Phase4B_Matrix_1920x1200/fr/Titration.png": "b0985c063e7331fe14df5de69e424a19dfa27100e80f6100e3f43e2e18c46b00"
+      }
+    },
+    {
+      "language": "es",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": [
+            "525x45/521x45 Prepara una muestra con la cantidad, concentración y pureza requeridas."
+          ]
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Title.png": "c3a18b16256af56365e540b09d061d4ad8a7c9b4f7be7532510279866c9683f1",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Sandbox_HUD.png": "7e8915b0fb0a3f34201e3f4e1cbbd6b30dc2936f9cec01cfa2dfadca905e37d0",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Shop.png": "ba32e5302e2b3fd579521cea9515cb4d4f495eddfd4237c6ff903daf9eccb661",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Settings.png": "c043f87dda9041ddd01d9e4f39897ff05591e670d56ea99aa622b512d75a0a41",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Career1.png": "29b4c1e750043a22083d8df1e4e3c84e23b345b8b95b5437210146fed8627b85",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Career2.png": "b1484ef6f2ef19429d009da5704d27117b9243a50a5e1fa298b90ad2b0a44597",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Career3.png": "744cf0540884de816b6e09c12a9e4f52e2ad1ff79c519555fae6e120b62d75c1",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Career4.png": "25993fa0194e3536bc5c828dbfe31e8fe462e9e71a2f312aae257e2ef0e1f1f6",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Career5.png": "9ec6b1fecb2b8d7395d70d55b90d490b96ce8a15d1c5f6a41ccb050e3ecff9d2",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Endless.png": "a43cb1d914dee187f7cbaca951216eb76c0fe86c38a70002e5592a12789e588b",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/UV_Vis.png": "46b2d243cbc04a642c2daad7a4e0b408f5289a15d4a4a50732327e1e08ae93f4",
+        "VisualReview/Phase4B_Matrix_1920x1200/es/Titration.png": "545557c06c982ea83edb28ad71687c6396b29ea23d55d3b9ff1aa4a8c6c2d182"
+      }
+    },
+    {
+      "language": "pt-BR",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Title.png": "0dbdcc9313114598f7dfc0a78bb1906a4f90eac77f34659047a145996890fc50",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Sandbox_HUD.png": "a8deaacfbfae4d30460a9ff531b1ba7f809cf51441e0a680d61feffbbec8df2b",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Shop.png": "2b708824a1e3d840460cada43227067db9f673dcea52b287144aa574152e9248",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Settings.png": "98833762a97fa43c5fd77f5605e90455b7753ef0e7909add9f3259865cd15f1b",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Career1.png": "ce5b500395ed21460fcbd6f8a3ae6c88ae8da2b3cc4a84ade06b1a1446d3df90",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Career2.png": "76af504eedc89367d3b0b2c2af44725ca55de8ad31d9ba86961cee4f97c8360d",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Career3.png": "bd03af69a0beca10f617c1c7124f47d59b5440ddd121b9440290aa267a676010",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Career4.png": "a1358d55476b3ec12efc08938bba7f454a5c59d5890ddd4c971018dce1131a4f",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Career5.png": "f6eca076f665274e7505ce30aa60370abc3600ec284e9ff1ee8b14acf1d1df47",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Endless.png": "7cf13b8266e86293abac8f57479ca138b36be66a072c458f6dde913a5766ddef",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/UV_Vis.png": "d02c0a2d1395c9e14781d4eeb98dd3d56e6f31fe8861d458ec7f110131837d74",
+        "VisualReview/Phase4B_Matrix_1920x1200/pt-BR/Titration.png": "2e32ed873899c92a7876fd2c4ad787a75791980524cb7b9506cc689436d8d390"
+      }
+    },
+    {
+      "language": "ru",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Title.png": "570be0fcae96917e5460600394f033e3e9922956c810e87fbd4cc994e353b791",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Sandbox_HUD.png": "3f57423b2cacdb1b125e6dc7109c4c286a5f1024d2a1e657f7b3b8776bc0d2b2",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Shop.png": "a8641448b8cc534c0794a98a402ebeebcf8558925e9f2bf855a22ff9941d4d5e",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Settings.png": "d7cccc55c4e6129eb0a282bee96a2cc8e3797cfbc5f106a49e5bd35fd27d34bb",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Career1.png": "463a2b936330b1bf5988bb005609932e78de60b4e4d9eb47c9fd9c56fb916292",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Career2.png": "01b34383b0d8a927ae1d4652308a0055fc1f66656c941b5336814dac47490fce",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Career3.png": "63fa4afa7ec39f7fd68e399114010788dd618d070f5f74e60a4214a028884487",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Career4.png": "dee9549aa29fbc5ec37a6079042ff2a2e65059324ad77e8b29765d6403001ce7",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Career5.png": "5a5ca71d8c7586aeb77347f46ca1eb6813a04001df268b547362d9592561ee69",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Endless.png": "50bd58e4876cb6e6df02fa4c4d3f7612f96dc69dd745d4ab4a00835fe3539616",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/UV_Vis.png": "1234f73f8dcf2021f1e32e633b646c3c7b5e644a4dbcda7d821c4f9e6fa215ad",
+        "VisualReview/Phase4B_Matrix_1920x1200/ru/Titration.png": "964ce021e839e191b7185e7848f17f02601efd5032b7f08cac41cb8d245129e1"
+      }
+    },
+    {
+      "language": "pl",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Title.png": "2e108577939400aa4ffa34c6910e6448ce98fc633254e1eb453cd8f5c6f7211d",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Sandbox_HUD.png": "ad0c90a3d37a88b45a42d46dd043dd341ec26b0239adf6e0db92da4df73d2a10",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Shop.png": "9966e22b27076936b7056e5d9df1661bd97e27964d8607771bdab3729588a476",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Settings.png": "e9fd06e30f9c16cb9e3ab682338a0aa0fc5303a113e2863a097eceffed9f0402",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Career1.png": "0979710eba43ebaf7bc04764d0a64b7f5ff6ac990ce54f875eed88195312c8b2",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Career2.png": "cf0bc952064cb19d5ad2346c6389247600a83e91b2c60ae8718cb580c5cf074a",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Career3.png": "3212174f18bd4eae0c221a46cc6037b19e4a162effc9646186bc96aad0667980",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Career4.png": "81e0ea7d6a3bd8ee5c69de52dbc53b6be5a214f142470bf04e31bcc42dbc90a8",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Career5.png": "86b1f16ad2df620286247e397f30a9b8f99c143170ea1b2af983dfcd18a0f951",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Endless.png": "7318e84aa513e8159201e3541cd2ea44a6c0a9ff8d8717fa1e8158e5e3dc457f",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/UV_Vis.png": "6af4426e9059b5c335b93d5276c9da295655e6638cf95451a3922eb8b5485ad1",
+        "VisualReview/Phase4B_Matrix_1920x1200/pl/Titration.png": "204f80b2998d9507a224ec0db1baa2325b690a8eac66bd42729fbed881a37e4d"
+      }
+    },
+    {
+      "language": "tr",
+      "size": "1920x1200",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Title.png": "53c894f0b344c128389c8db3dfdc39124ba2e7b894e95d6b26e76c1487cc2f52",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Sandbox_HUD.png": "d0644204460d38d885b6d16c88b269778747c78cc030075075d8d41351677622",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Shop.png": "731d4f3e38e74e6170d4851a8c8dea05dfa9d75a77b834eb5e79f3ccb01b86d3",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Settings.png": "0862b281d26955a6585611512034a71b99e2614417b1b0f2f40bb4f74556000b",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Career1.png": "e295152f3df8057a89d64bd5c12a723fe334e915ff1136e9e79f629f2144ebd3",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Career2.png": "95528c43309153936fe29adc28ab9891af56ddf2b793e185cd25309beba29b2d",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Career3.png": "290f43621f487d55eb7f164d546f67980c067925a9ec7af429b3c478526374e3",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Career4.png": "b0304fa8185edd87567a0f152486977027cadf959ba9c10760e634471e568793",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Career5.png": "8255a13663625ab061ebe3dd9b423f1e2317b1bf0e4964a84327c4f5d26e0558",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Endless.png": "ffbf39582d9c30f2cfc332f9b709ec2848df147a00be6729591a852b807b0f7c",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/UV_Vis.png": "bb6a049e819895ab1961b87a9756d20e035330f44b7039551f3e68773a84ded5",
+        "VisualReview/Phase4B_Matrix_1920x1200/tr/Titration.png": "e2c37ba933630c85b8e83dc373aef35b83266c1c6d0cdfb8bb3ad40f864e5e92"
+      }
+    },
+    {
+      "language": "en",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Title.png": "fbd98c7ddbdae753f6f68ac1ad98e259bdd00a34ffc245e1d34d82dba38a70aa",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Sandbox_HUD.png": "9b897efeaf6d886cfd332f08757f322bf4729ba4bae704ead833934de581b3d1",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Shop.png": "0ddf8f2bc67aa6ec083e5c14be3da8d1693c80150c43556274240c34250071cc",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Settings.png": "338743dfc09fc1d97b47e6166f22567191efdac643fcc09c9d8c58f850be423d",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Career1.png": "ecf3c5c9ee606523568c28187cb6bba4e3e40f517fddf87a7674c18fdd1000f9",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Career2.png": "8a85acc453ff2ada8fa1c306137b79a900405c35db623ea0b1e3180e52e2c387",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Career3.png": "6263a4585fe929e01107d07b1a18360a772f5435217aaffc5f96a9cdcd154a2f",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Career4.png": "3411bb1622ee109cde8891b57bb89d38a2ef5602b178d20d4f19c10a1346d40b",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Career5.png": "370fc86a42a2e6173419154e67a6780f38e21cf13883cd2a0b024f38ef40f105",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Endless.png": "582f87b1839953afd8254c6a48e68a1721020febfde5b60cbb242dd286d97b38",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/UV_Vis.png": "20ce0674ff08a2b05d6d01efe742f55a18e460a14b8d2a5ba5ac1399358aa85b",
+        "VisualReview/Phase4B_Matrix_2560x1080/en/Titration.png": "c59e273eabec3972be656cbbcc1e3e80a5abde2a6b7b31d06115df7d751454f6"
+      }
+    },
+    {
+      "language": "vi",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": [
+            "457x40/454x40 Bảo hộ bắt buộc   ·   Áo choàng, Găng tay, Kính bảo hộ, Ủng, Mặt nạ lọc khí"
+          ]
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Title.png": "8843fe6d3a4eea97063332157b0277814db8072e53a9ed962ab17c5465704a0b",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Sandbox_HUD.png": "2224b48c1d7e219d7cb556d405fe2b537dd9f22c57e6ca16cc505f6a79286514",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Shop.png": "fede58dceb69e9c362402238115084a17f4f6fec13e58e898f915bcf301d011d",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Settings.png": "74e2c3c1b023b85555ba4aaa420c78b29aaa1753095f1708f3e777f5db6f8995",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Career1.png": "f8ade20b6a044992c6c6e7fd4b8f2aa8997a3c195960ae8dae831bc0d934f370",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Career2.png": "8708fce03e8c42ec4f1c5587a58e1f9029411bd69a69ab7ca6650915d5335753",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Career3.png": "437ffa33be129f7b7f4e45de02607bd78e282e757f4112f2aa08da54ed83d5e4",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Career4.png": "984a59951d26df65d23df0f3d287f6e4642b386efc7f696b8e676990dad00e67",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Career5.png": "fec13b5cb463505b8d16d4c3a3977ccb4c275c86e371764583f08a9bfb6734f7",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Endless.png": "001fd176269fdf321ce2913de8929dba94000ab813e137929230b0bdf2b8bb2f",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/UV_Vis.png": "5797245379fce9bdfb97fb0bff6ce14ef97008fb4116a948ad19c33cdf422b13",
+        "VisualReview/Phase4B_Matrix_2560x1080/vi/Titration.png": "92b112f5c33a62e98ade8a063b15de76abe9571f8c3637195718a4eaef03e4ea"
+      }
+    },
+    {
+      "language": "zh-Hans",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Title.png": "439746e98c20ce085bd2cc682224948b20bccf9fb476ffb62ce9dd2396166c05",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Sandbox_HUD.png": "37995c175c06a0b3101e366dc8d3ace5bf766c80ec2c1f0eeefc700d20b80876",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Shop.png": "638bd2804f947b9f636695c78b50e7276528c74533a6aea104b72f3a5d40c0f4",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Settings.png": "8e0095e2425f7b6b959f0ae563e2390aef38f89654e621aa5e58a923ad2142db",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Career1.png": "864336236a996ad760ab826910d38dfc6e38a397214cf4d30e89cd3888dd119e",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Career2.png": "a9cb05deb99e252b5b75997015d6f4ba6214193d85481cb682c4e00df937d73a",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Career3.png": "3a38155fb3c28d2567ae66454327c589ab5420d35c343b71aab4623a5ef2213e",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Career4.png": "e1965afa9e466f1b256a36c4c593a052d2761555e057138637d36ceb6d74ba76",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Career5.png": "7caa8fa8b845f8695675d81860d2c372fdb21b06bb2ccff33407d93e15c8f130",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Endless.png": "63e102a4fa90ea26c68efa7068f24092404761bdeadff0f253cb39308db28f2b",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/UV_Vis.png": "5b6434f7c2b2272d3df8c0bd0cd580763d42027878d2b19760e3fe4034068469",
+        "VisualReview/Phase4B_Matrix_2560x1080/zh-Hans/Titration.png": "d531f438e3add738eb6c1d3a0e1c844a7e2bfae09423e29e04666c0dfbd959d8"
+      }
+    },
+    {
+      "language": "ja",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Title.png": "d4112a9bf93dbdd1f8f292172c550ef683e79f9bfb7f6097a4eac94035af401a",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Sandbox_HUD.png": "958135ced2513f6c36dfb9b813e8b188b3978856652cd3f544369e754ef506d6",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Shop.png": "69ba79b4b9c880435f91d0c043f9505af67ea74f995bed5b4e4b326e49b8aa93",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Settings.png": "6a254d2c5fce922907cdce68bd35287650ca565fd8aa8b255cc0dee6538ba460",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Career1.png": "8d2bad15806e213d358b47d5e6d1d73f9f237ba80727c4c9349023b39960df88",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Career2.png": "c22be71e67a5c67fee66153e7d0cc4e47b36aa89878ffaaa875f2470ad673737",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Career3.png": "fccf1f4325385f156f9136ef74b74654011c0efaa424d7ca1a5a01b18f3d3a5d",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Career4.png": "17598f762c7f94f1844a01c6ff3e117480f9880ac8ddf5c7ab4858e375ac7050",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Career5.png": "260e644e03910ba10672b5b41d85e1da3fbd724f27d979e8bd0bd536acd6f52c",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Endless.png": "cef9cc615f36d03c79a8b9b915692e15b0295632e13ea27af12c8caa88cb0cef",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/UV_Vis.png": "877276e888113586210a17c62c014d2479fc4870ea49c23bcaeb879c8ac49401",
+        "VisualReview/Phase4B_Matrix_2560x1080/ja/Titration.png": "503b1314419c21b3a2a89cbddc5f3e7e7ac526aa2d599636343355640e65284c"
+      }
+    },
+    {
+      "language": "ko",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Title.png": "3f6c0725a2e69112b0b105b0b510baa1f1b1254dcda7fe6d991d6483a43a01c1",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Sandbox_HUD.png": "957fd51ca79d1a175f98670522b03459ae82f00f5e68f0d54a19a7d0a360cc24",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Shop.png": "6ac4af12f24ee779a95d1092ed1f3f5c308a101ad480e11715c32404eba972b9",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Settings.png": "073b28b202284134132b07c31f08b127df21deb8d694eae436157a14babffd5c",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Career1.png": "1326e036e527c8d33343ac3955621869a7ea21a67ba04d94789755d996377ff8",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Career2.png": "3c886d3f33e6ea877e174b0991a4983e162ca7ac69db43cce5751327774af28b",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Career3.png": "a3e5340e31a85375f9d161f7b3721273315e4cb807e57217ddbf0aac7f7f9b96",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Career4.png": "24bc2a99178749bcb611eb279250296b91bccde55b18262fe5a9d21c092211cd",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Career5.png": "2660c0082ec24c37c51116ddf810df2a8404ee348aaff058e10fc703f537b835",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Endless.png": "5b20d25f05617fcc45813082a038b7a41f76763d75c82eb7008106b9319f21be",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/UV_Vis.png": "10ef879dbe23ad5bf6e0424087c48ab937f42398eaea041c471d1b95777925c1",
+        "VisualReview/Phase4B_Matrix_2560x1080/ko/Titration.png": "d2d588c8e6b00db19d5bf47ee646f13c214269cacf8cc6f880bd2ab43ba03314"
+      }
+    },
+    {
+      "language": "de",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Title.png": "18f78ecb8fa5379d70925f92e4ea3494c4f0a2e5bc4f4569e3797fc3dcc722b9",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Sandbox_HUD.png": "2960ab0b6241753a9d58436281abc3496871a6d0eb6adb8548b9c193a993f7c8",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Shop.png": "620cb278e0c38a338e8b2eee01054dc210fa5868097621f6af7600323edae297",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Settings.png": "5a38c1a34bf972d92aa5c585ca9f4cef2e70cc9d5cba9a76db42533a600e8f77",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Career1.png": "c55b8ebd76cd546afdacb9fd227849d7c99ddc68d2367b0f751f53a82e6a46cc",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Career2.png": "595905961e602c0c54292b44462e9d58674ec18820ddb0ceb4fd5b57a5330851",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Career3.png": "1d1803feb4c1c64edbd0299c9a277a4ac29318681187b92988658f194b4b4650",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Career4.png": "13ed373e5b156a698df7d7f13b6abe16250fdb5679b3ff1cf7110240ef1551c2",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Career5.png": "2a8147a2561099c78c3c90ea84cbdedb09c0cddaf836457d612e117388965cf1",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Endless.png": "98202e0549d6a92066c7bcaa193615b16fe3d64ee41b77d0413393dad2a22d4c",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/UV_Vis.png": "ae11966b45651d9b58fd7b76af20e15f498adac60f55d4d3b1ab150fd12b0666",
+        "VisualReview/Phase4B_Matrix_2560x1080/de/Titration.png": "73915dc8622ff0d06a7fb75fdd6465e4298b1b7f4d1ffbe1ad53c3402f48bb3f"
+      }
+    },
+    {
+      "language": "fr",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": [
+            "525x44/521x44 Préparez un échantillon selon la quantité, la concentration et la pureté demandé"
+          ]
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Title.png": "c672e21d6e2e2337cb089a0ba281e897baf72dfa7ce11f68cd21255d880eb787",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Sandbox_HUD.png": "4e2b8aa30debd6f05e9f2623ff8723180e2db4c93c7f42def975e64ff9588da1",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Shop.png": "a829833fb575f91fb61f7d8dabe27a61b525be28179884c8dfd967f99a1e26fa",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Settings.png": "d99fffa48c236e4deac00fa68041bf0bfaf93ea362315c5caed97535b2e745be",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Career1.png": "a44d7a29c1530ef996783b57303f057d1314be543359c1a315dc83c693134535",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Career2.png": "ba1c309be062199e869d04d42952062c3826b1582b17edae0553333a0cef8313",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Career3.png": "8aad5beaa2abc63130e727f412510cce55068839f6fb40a69f94a24a13817762",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Career4.png": "73a9fc89038ee56c201d5e76fab8f64529d3e1604a1c2a4f2107fc5423911a5b",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Career5.png": "1e8359f5c55320f574111db60fe39c875f7788ac016eb36dfdf54fe4c119e70c",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Endless.png": "077433176edc2794e952b3d90e7be4e1ce282a08d60ab866fafa1ec259d7f6a6",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/UV_Vis.png": "d1bcb1dede2a991f098cdbc1eb9eee1686c10691ce8f2b014e6f00eb73d87ebe",
+        "VisualReview/Phase4B_Matrix_2560x1080/fr/Titration.png": "75232b2ca3b303ff1adb25a49a840ac1b4b86415b81a8a3bde6829c47aa85695"
+      }
+    },
+    {
+      "language": "es",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Title.png": "7c51c86edf13c6bc0af4ba3b27d41ffc1dff08d78cdfa9e0a466fd3b3eae0568",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Sandbox_HUD.png": "aa5afda88a3b815a21382533aa39658a1777b841b9821c2d37c65034f8f95ee8",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Shop.png": "ef856e5cbe92bbbd04929adaac6b358b703873da6565cf69485a55b4fc9feea6",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Settings.png": "27dda02a150183d0d0e789819f1a317a33b0ae2dae315b0ab3f5400513657c59",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Career1.png": "407571a70d6631089f4adb42e22d76dd683672f4f652b8dcc27a765d96bc45af",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Career2.png": "36d75ee8d38a17e2237b1b29b5fc936d7bb1a0773a81764a95d91ce2c16267e0",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Career3.png": "62776a512d2e51880a6bfceb48796caea06c385da0ea7769b492cd9a6e3118bd",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Career4.png": "32016a6269f302727ae74158d7a2844055ac6dbc200e3df78624a01c1624a92d",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Career5.png": "7990d2351c669934464f60b23f4734ffe4e10e012089a1455e1578b62e94ba31",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Endless.png": "7f6c5ec1d9f6a6b7d925e8bd17684860fff98f9a600ee28b8c60e573e560bd36",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/UV_Vis.png": "3f2ab3262633b0b3ae1cf675c5e4e24a8e51a96b061460f8e3d49198dc17de95",
+        "VisualReview/Phase4B_Matrix_2560x1080/es/Titration.png": "f626ff2f7e546172d6e22e70860b74e7a42e1ab52f91a319dfe760c13bd0c369"
+      }
+    },
+    {
+      "language": "pt-BR",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Title.png": "0908356446baff902d9060ac512afe083b7495f7b4cc624af36e0d139d620ce9",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Sandbox_HUD.png": "dad260772f8c3a62b2568da8e727f96bdefe0904ffb464ffc1998ad1ff5f78eb",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Shop.png": "f9f5f426f77a48ffc0914b0e23f229b1101e851e504554908407f6da2b6462a6",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Settings.png": "af725f4af2e69fa7487bedad4b782c14fb0c121a70cd2d8b92a36de38d6931c6",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Career1.png": "35eecc69fd26279589c9644ffee156a0ff9d669e73b785f365d3ae4549919626",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Career2.png": "a3e6e85d7089da07936980aacefb6fc54c50706fb3fea227d293b374d90a0c22",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Career3.png": "89d77c846fce957b8cab91dc4e804441995130ff62a55dbb299ce41cf2755664",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Career4.png": "3a5ce5c90e541b4e6b7a8131897677f62e0ad766e97343f70ce0487b7978c278",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Career5.png": "555986aba52c4761bfe42cf0837339e798524abd85741a998ef199efa69e0a27",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Endless.png": "93d08de4def34119bb4d78b00554f3c4a4b423ff0d6ef3119b800acb482e2cba",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/UV_Vis.png": "7466ff93e6f7f0d2c4433d03aabe84f652846d9206ee5b9ecc7866c9fbaf5517",
+        "VisualReview/Phase4B_Matrix_2560x1080/pt-BR/Titration.png": "b0410ba86b098e553bf3c31276e9874f002534a57672467c2a75e340855cb545"
+      }
+    },
+    {
+      "language": "ru",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Title.png": "f9136903a21fd6fe0f576cc21717979bd259bf334431b101be0e634be3967cc5",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Sandbox_HUD.png": "f0ebde7fa13deaef84020ef792749f18f801bb5c445dcee67e01e263dd5df6e8",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Shop.png": "2a45f64a1e7ae793ac7b8d8527e4c54f315e300c899618c97a72927502da6c81",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Settings.png": "10b733102559e42d973290fdc4f2f5100b2ec2db11be7478dca6ba9ac61049e1",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Career1.png": "c3e01ebcbaeceab6fde9e5c045f54b46b973eb6d642dc95518d97d183b3f0810",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Career2.png": "f0892383e79d05c73f30ed0f3cd7cbfe95b326e53c8ef7540edc4a396d0f9add",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Career3.png": "2293dd6599f44abea3be3a396da70fa3d63a04e970122c36cc9a5f4c5ec87df9",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Career4.png": "f05aec6624d8a16d3a88f650989d5f76351a71d25f72e36ca910a56ba7bef6a7",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Career5.png": "35a74d96fb5205d8d16c58ff6100ab06a90ca32ca98840bb1b404bc58d841df0",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Endless.png": "89d9d4d2b17e0005b84f46c83a752b67b7ab2c1cc1177a74d64a4be0a28a19cf",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/UV_Vis.png": "379df99f22ef904c751d78789c72a9a85f6aae5bfb08f6f85bda9afbe7480325",
+        "VisualReview/Phase4B_Matrix_2560x1080/ru/Titration.png": "6a71442a6b18b5101e9eb5142017b24e348703202bd1e12f5b8fab95e10d985b"
+      }
+    },
+    {
+      "language": "pl",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Title.png": "98b2a722b7338170a5bb65521ceb1beb5bad27b6051b39601734f280fb2a7c4b",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Sandbox_HUD.png": "da9cf438320a1c93c2537519fbcf9159de34d8abbb2277a408ed838998ca5146",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Shop.png": "5b159fcfd12ca5b4a79968ba81c3bc9d1aa474744e70b27e10476a322cf7c2d6",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Settings.png": "ae555cf384872a6e35efd6da63632e62dc36d3e8207db2e273a59979ffaa94bc",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Career1.png": "7bcb8ad1eddc9140a51c24fc33d6cb26f552ded5cc98ea0a9041cc65003763f2",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Career2.png": "a1b7ad9ed526d777f1b14bbb557c13bba8e9403037e4d7af1b8bdb3b7cbdf907",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Career3.png": "ccea6c94069744443ddddddcad999a6434c95173b1a22dcf8845abbc7a6e6fb9",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Career4.png": "5c7729cd4be87281052d63d838caa9027cba24be0e2729b6a0cb2b99d664ea26",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Career5.png": "c26631270b7f5ba1b502d8b3630376b728b00464a4e548dc0c0d23a778ee4595",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Endless.png": "258b700451d3228c0188f6c560a950d73bd9c570e8e8e453e7aaf391b37edfbe",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/UV_Vis.png": "e514c01159412586c4bab0bddca3cefb8935f5c4ce2fae2cfa89842204d1dc31",
+        "VisualReview/Phase4B_Matrix_2560x1080/pl/Titration.png": "4bc1c0d4952f64f46b89bd6a3bb9fcc168402fe4a9fc9cc8c86ae5c9ce9dcf4d"
+      }
+    },
+    {
+      "language": "tr",
+      "size": "2560x1080",
+      "layout": [
+        {
+          "view": "Title",
+          "labels": 12,
+          "flags": []
+        },
+        {
+          "view": "Shop",
+          "labels": 63,
+          "flags": []
+        },
+        {
+          "view": "Settings",
+          "labels": 31,
+          "flags": []
+        },
+        {
+          "view": "Career1",
+          "labels": 66,
+          "flags": []
+        },
+        {
+          "view": "Career2",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career3",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career4",
+          "labels": 55,
+          "flags": []
+        },
+        {
+          "view": "Career5",
+          "labels": 58,
+          "flags": []
+        },
+        {
+          "view": "Endless",
+          "labels": 27,
+          "flags": []
+        },
+        {
+          "view": "UV_Vis",
+          "labels": 18,
+          "flags": []
+        },
+        {
+          "view": "Titration",
+          "labels": 17,
+          "flags": []
+        }
+      ],
+      "images": {
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Title.png": "edbcd1ffd5d84c710fb4c06b56214037e4902480104c63f2196aa7634cf8a2c6",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Sandbox_HUD.png": "6b0f52d6b0c01d695c99e1223b2441aee39fccedf382581f935510c498bccec9",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Shop.png": "be151a7565d4d0a1eaf6927a881471ddcb47702f4b35c20aae42ffa01c8208a4",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Settings.png": "dddba7dfbcc2df385369fa622e8cf093f9529c7b1b7b7f53beb90fd708bd27c6",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Career1.png": "f8a91a29d9f772f26b400f31a59e9284f64db98155aa6b379c797766ddc49730",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Career2.png": "53232f24647fb71bd02616989f50e712b4da7296616ef2137a9bcd917ff6ed2a",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Career3.png": "6d9893602323d9135c84c1ea7195a9e78c9294053d37b65fe3c94f54de7c4906",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Career4.png": "d24b1fc039bb1b84d89b31da3617ab59f7a0c895639bcf79e0c40a1648bf764d",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Career5.png": "b327f9a27df6b0f9f583a87aa868ebcb5dea89c523ee0a74ca892d0f77d7f432",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Endless.png": "9bd8bb93b058618d3e654ef521901a76102b28ccbabb1a24b21aca0cf88f2473",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/UV_Vis.png": "118712520a3ee5780a22211ddfc53a283f0954ad9b7e2a0860280a25d60f2cd1",
+        "VisualReview/Phase4B_Matrix_2560x1080/tr/Titration.png": "ad6d34d48ba707e322032cde1a8b56bacbceffeb570e720f5dfcca4790d95a14"
+      }
+    }
+  ],
+  "potato": {
+    "groups": 12,
+    "screens": 144,
+    "labels": 4944,
+    "candidates": 1,
+    "method": "Slate desired versus allocated size, 3 px tolerance. Inspect flags for wrapping, scrolling and clipping.",
+    "fonts": {
+      "status": "passed",
+      "languages": 12,
+      "keys_per_language": 407,
+      "translations": 4884,
+      "missing": 0,
+      "empty": 0,
+      "corrupt": 0,
+      "glyphs": {
+        "en": {
+          "unique": 91,
+          "missing": []
+        },
+        "vi": {
+          "unique": 154,
+          "missing": []
+        },
+        "zh-Hans": {
+          "unique": 667,
+          "missing": []
+        },
+        "ja": {
+          "unique": 597,
+          "missing": []
+        },
+        "ko": {
+          "unique": 478,
+          "missing": []
+        },
+        "de": {
+          "unique": 97,
+          "missing": []
+        },
+        "fr": {
+          "unique": 99,
+          "missing": []
+        },
+        "es": {
+          "unique": 93,
+          "missing": []
+        },
+        "pt-BR": {
+          "unique": 103,
+          "missing": []
+        },
+        "ru": {
+          "unique": 137,
+          "missing": []
+        },
+        "pl": {
+          "unique": 98,
+          "missing": []
+        },
+        "tr": {
+          "unique": 94,
+          "missing": []
+        }
+      }
+    },
+    "cases": [
+      {
+        "language": "en",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/en/Title.png": "175ef91f6ca5850a342b91fca5a191fc6aac08d50a046e0b3a5020f651f0d38e",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Sandbox_HUD.png": "a44b01e655dad503e65023c13589cba9fd612e523f3b4c28d6442ab3fe5dddc2",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Shop.png": "201b4d2499464a39250bf230659a08ac4bfbb887e67629594397985c43cb745b",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Settings.png": "3dbc6bd4d6e797d5eca74702826128529bea4528d942d9202ee2493d6615a223",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Career1.png": "16c6cf78d2e07ad72569b67823815c764971009555fe7bc00532a5e4da279a40",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Career2.png": "ea76edaeff75cc0a6787236ad38890b19bc9019fe07a9c6cf12f9aa84f30149d",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Career3.png": "82e9394527c16f6f3f03f0afcb8f09c068fd72c7a49f005800a4b98c852f9dc5",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Career4.png": "1eb7107f3f42bdf61db33799772d8f820122a3876ff8807f46acd2dc6558dc71",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Career5.png": "459b2dab4efd90c1174fe776eadde0a7ccadc170203abc415fb056d923fe17b2",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Endless.png": "e7ea0225b466d803074e8821dbf19a26b31aaacf193eab1e7801a3c024db4dab",
+          "VisualReview/Phase4B_Matrix_1280x720/en/UV_Vis.png": "35ea27e6d042b5223e852d792a665323edc87053db694c921ec6dfd0d0aa8680",
+          "VisualReview/Phase4B_Matrix_1280x720/en/Titration.png": "73655575aeefb73edf248307fc47eabc75db2abcd4e170cc4cb950b3978e9219"
+        }
+      },
+      {
+        "language": "vi",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Title.png": "a728d65ecbf3807a63f28acecb4bd2cabe4c0156f3a85f82cbf6b53f4e252424",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Sandbox_HUD.png": "ee1eba7253e453463fa1fe523b0dec5719ba8bd8963341a1f24af2b99f53d168",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Shop.png": "f62f6b8d4a4503b0d6ae90d8869aca440c5e8678fe8ae17f097ee4cea06f4d78",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Settings.png": "7e6c6d44779e8c3cc9ed54502846b81e2eadb0de457157a66bbb51f633467684",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Career1.png": "272d1a19e75ccaffc28f1d03a4fb0be566576ab146c6b06c4b151795175aea19",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Career2.png": "dec7ce8bcdeb8dc27ed3d52e66e17fde4bfff4d41ff3644c313a25fc422cba75",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Career3.png": "f5dfed0e00aee64623feaea8d402ba70220d5eba98e94e906889cc459decd5a8",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Career4.png": "81944ad4b3bfbb53e952374ebf77e83145473b56581f9ab5fd74e361f238ca47",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Career5.png": "eed8c4f2257fa09ee6a3ee335d6e89c100144fd8aff341f82b82cb5793cee732",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Endless.png": "d22d602b17073700595122d9bde8067392159e48186594f17edb314b5c2d6ea8",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/UV_Vis.png": "3ae3aa332a7d476857680c3e1741e8b644ee5c5ee91cda6fb95c97f9d4556872",
+          "VisualReview/Phase4B_Matrix_1280x720/vi/Titration.png": "c75172b4f0a30144cb87d725fee2d2904faa7eb51e6e6f34cc553df9d36cd77c"
+        }
+      },
+      {
+        "language": "zh-Hans",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Title.png": "3ad47f77c48897ce16f5e37b7fff4cf30b570b15f431e065830c7f4b3a163a3d",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Sandbox_HUD.png": "ee3e0f1a088fb9fe0fbb4b0b90bd30edb0f24374e9bfb736bf535de01e5ba13a",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Shop.png": "5f39955078c51e1a5392f81c82521abc9abc873244dc46053fe3b089bf9ae3e4",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Settings.png": "011455ad07a1990f61d9a30edeea92720a33ca69d64550a3bbceb67a08bb5baa",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Career1.png": "ad691f05aca9655a439ea5d138c1024da603c20fbaf28db0845817e04587b143",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Career2.png": "63c95ba2d5bf791d73c99a167b729f34b8eb8ac3fbe0ffba73513d17bad13732",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Career3.png": "3388cecc1f6a7c4591f881380f9e5333169d3b3bd442e7f02d30393dd7a744ed",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Career4.png": "58f03a8ab5ce7be4a51ab9479a17e141b7f140aa806ffd527bdcc210aad1828d",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Career5.png": "f6ea5005251d30d76dbb6c3cf2dc13d0ec21aa1bf35498b91743556c74ed19e2",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Endless.png": "4a43f8bc3d022a70e10d7886ea9e451fbe3d80e0003973ff98fb654353c8734e",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/UV_Vis.png": "8ee90b010e122a4f6962adbe31b2c47e66da96b092c101be5faba8d8bf4471f0",
+          "VisualReview/Phase4B_Matrix_1280x720/zh-Hans/Titration.png": "7bb104e494d4998a9c31e9d1772924161bb515b86a2774c9b58ea3ee0dcc4701"
+        }
+      },
+      {
+        "language": "ja",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Title.png": "a46edcf0dc45ba630b20d9246376136dd32b3657ea53600f6285f87545b01eea",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Sandbox_HUD.png": "25254aeb317fa6a7a906cd975a1707c9de416cb11b4512b16832f09045dc6b54",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Shop.png": "b819799b9c02339ca87253b68dd2be26a88f1defd36582a1e808723393a35cc5",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Settings.png": "20983023991408424489ca9a63f448ffd245499ecf3dcaa679dce9e3fe6dd926",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Career1.png": "762d9297795b3b326a84d5b6788aca385a20c02cdc30d46e21f2b93922d2f6f3",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Career2.png": "1cddf352ca911e1d4a5064cfeb5e2f743ee6c50bc06cd62ec1d6d2127393beb2",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Career3.png": "84c1fe435a9201eb0fc46fd7967d90dc522ddcafdf9e9f5becb4829f07a061cd",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Career4.png": "c719be701ec79ca60a4b214b12059cba84961c7dc9b75fd557ecdc2eafb2871b",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Career5.png": "89bc6b579e89e95e767602ffe4f5d270e9f0073718465c0d2b913e29b3b1814a",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Endless.png": "23e8f4e6de34ea1a5fe47c87a0557b02e0be1576e94420478566c81b41706e93",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/UV_Vis.png": "eb817eb00ed34652c5a0b8aaea4d67ff4b8c0b44c865c434ef5795057fa32f51",
+          "VisualReview/Phase4B_Matrix_1280x720/ja/Titration.png": "40b301fb48ad26284b25c5306713991e835e0461f0bf68a2f8a8392dfe4a8d6d"
+        }
+      },
+      {
+        "language": "ko",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Title.png": "107f28d6665bf0fcbed83540dd2e98d72f9f07cd492a1be10f04b02bd9d5dce6",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Sandbox_HUD.png": "a5104f410a4eb1eb0d945b94024c3d018128e658f802f773c981df2ecbd6e1f5",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Shop.png": "74f54daa820284464976ede01f6e56a6c7ce8fd04a948a2de91383e38f342465",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Settings.png": "f3788509ec73407a3d2d1982c238891c3b3ff77b2b6d163120d1804315357e7b",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Career1.png": "be72baad8c22884a1cb8fc3860e12436d26ca9fa53f8775dd4d4ce63b09cccc4",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Career2.png": "9ea29c98389301adb8db2f11e9019b0614029b9fa162404320f35070c3deab92",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Career3.png": "f51038e6d1db1a72231b3527efb4ae0649738c8103d9a9439106684189b20f3c",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Career4.png": "f5fd12604aa66076af819e4ba8119d6c9904743db5495998ab08327c7eed54c5",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Career5.png": "3c90e7b4957419c8b30336324ca791f446c7c97aa03e314c880c15856a0f0705",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Endless.png": "93f46af7bcdfdb647229d058a21ed779fe8a023b17e45919ca0a77a1f35ad78c",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/UV_Vis.png": "a1ab689b9a64251e3545696ac9a59c5f75c0b97d4cb306df7f1e4cd208fd5f6d",
+          "VisualReview/Phase4B_Matrix_1280x720/ko/Titration.png": "248fa5abab811a79869f7d297c6f75d2e81a88b7ac1134a9cfc2cd53c053da16"
+        }
+      },
+      {
+        "language": "de",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/de/Title.png": "28ea1b5d09517ce54aef6cfafb7591a4069f656e46913d7f122f4d968f007efd",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Sandbox_HUD.png": "48d24f49d14a1b8b3ab7cc023f33da6a9f04d6b04f0187cb8ba8c0c7b7dc51ad",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Shop.png": "522574a01cd7145391e37127df654c667e4c3558a1e8e7b95a05a74d24531dfc",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Settings.png": "54767e00106feb2c13e995b4a3bdb08570d091896ee2e0878d11308a0a329b99",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Career1.png": "a5b66203b5337031139ce34cb9eb55c1f35c2d5ddc4f8723abc9db182ae8da83",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Career2.png": "b5a4ea38934b86677744d8ac0e3a1aaef67e2a3f7ce9a74a93747423c50a0f43",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Career3.png": "0fbc9e93fb4115d855b875b59b6a182161a6a768ffb01dbd153c8a32aa29b6a3",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Career4.png": "2f3d1ce78096ee37066037d4564df1d18bf8739173eaf861e74e6580393de4a2",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Career5.png": "e1840570d17d0a946060ed9895881754b8c200f5d42c6bcf1a3a57b4630fb9f6",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Endless.png": "5c6640a2bd38155ff210aa4602ebbbc02d15b8eca25444d71dcef9ef931a761a",
+          "VisualReview/Phase4B_Matrix_1280x720/de/UV_Vis.png": "5708fe4665167eb52ab3be1274d768c865a696168360b4d7058a106011187869",
+          "VisualReview/Phase4B_Matrix_1280x720/de/Titration.png": "e5599c28c4426fc8f8cf4489bb9e33fc7451fba8e1c6e3c361f63706bc7420fd"
+        }
+      },
+      {
+        "language": "fr",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Title.png": "c243fa97337718fb9b72b644ff8d8fee0258c0f4d996438060cec9755f550593",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Sandbox_HUD.png": "5863271e264f5f708986b3969c07ee256d81dffd981cfb190acc3d163db38b40",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Shop.png": "5d275683ad6b80cfe5338cd7a2cf790afc13b43bb3c83494e2ba5dfdffdd59a0",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Settings.png": "bc0baa32dd84f0a1d9b9748d854e8c1bfee342ad602e72af6283c25b2ca5778e",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Career1.png": "bd2a6eb210c192d369a21cf10a25a1c7a65d759980d3ecb8767ca17d57825725",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Career2.png": "4a91da5f53c2e502293f9635af7efbbd5b6ad177f2925bf0c3d84c8cf67ff652",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Career3.png": "c93b40f2cd6002efe7d6cfb1dc6055565238ccde4290194559369d87daeae050",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Career4.png": "46ba4ad62b2f2aabeca298e9f8207be76121e0b908d2b29be2d4d0503887cf8a",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Career5.png": "858e956ee16cadadffd3ac700b2306e6acc49aaf8b1d7f3caf3db5eb793d2788",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Endless.png": "7d119e2278f0f9e3a3e1ef82a3299100f1b297619a426357929e93d2d8883756",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/UV_Vis.png": "c6c5f949893c9ad57a3ba1ebb3e67c0080fb73e480d2e5452b1844c9df5798ce",
+          "VisualReview/Phase4B_Matrix_1280x720/fr/Titration.png": "c7765337954024a4fd5a4b8a6bac91eb5f1fca976efb2fd533f36a6fa5a15756"
+        }
+      },
+      {
+        "language": "es",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/es/Title.png": "c49b5a550040c60b13b06449c86e594a6b6353ce5fda7eb0970e1ec9387766cd",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Sandbox_HUD.png": "660b8ce0fbfafc1c89c13d874183a0685ef80361ecd3654e5613fef6bc081a20",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Shop.png": "efc304d07c5ba1800104e0fc27d05db76073b1bffc6d024f6d4ac97a275029d0",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Settings.png": "4376de34d39b73dd241dde5c91fd417c2dc2adea31b2a4ad532bc7a19153d707",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Career1.png": "663b832c9bc810b16c6dbe7b7ce6eb4b4d219878cff6b24adbf4f3ab00457f3b",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Career2.png": "97fc8e51445b5642b8c8a0ebc1c5cd354f4f236d6b5f995694d7f313b49b2a2b",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Career3.png": "86a2df1cd8696a74c87136da954e060a348c25dd1f902e02d9e034663a85fb1f",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Career4.png": "2f61079e10d315fe252ff665430bf121389a91ce8675055c06ba0da9c96a6c7d",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Career5.png": "289419b9616b68f0f39964ab661e6bdc383a82ecb78e3554f561efa71f294707",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Endless.png": "451d20a7e381e1d56c0615988fc5f34d8685ba98ef28aeada8b4952ac8fba8a0",
+          "VisualReview/Phase4B_Matrix_1280x720/es/UV_Vis.png": "d35dcaa7cac31d2968f9b8efe44fe4911b36200d2a246d74a78be6ca9f2ddc12",
+          "VisualReview/Phase4B_Matrix_1280x720/es/Titration.png": "b4762802b85837cd5b7733946d176c042b17e7ed996c2cb3b94c9074adbb32c4"
+        }
+      },
+      {
+        "language": "pt-BR",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Title.png": "820d56626882d41b9e89ce51446fbc5300a8d394c1d4de9bca21039cf9464896",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Sandbox_HUD.png": "e13f8a36066f9e3a0084c2fc85c09880b44d4d056bea13aedf435b7c687c23ff",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Shop.png": "a191813fb2eb60ad8b72ac01567f9aac0864681be5137d0b73cf010d34cf8110",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Settings.png": "322f261489cd9dd8ee605a83cf864b3f41375d6010f9cc19c090c918e7cf2320",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Career1.png": "025b8e9c81d803a5e3aea1d3a8ab1114f52e27894eeb09cee3ed70504fa16eb8",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Career2.png": "d4de23d63dad483a9dcba3850894cde7cb36b432b9e015ba22f12b139057ed2b",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Career3.png": "4e2ce934202f91da99361f10696745a6ed6747080c55bfc9b8bcddeca53ab761",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Career4.png": "57b23035e63083ae58406344e40c30ce1b005d6e7d30f6e6f27bedcc93a0713f",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Career5.png": "aa5e8087d46769cbcdf49a13b8f5c36c0fd134d394b0db3494322a274910db3e",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Endless.png": "0c6bdf00dbb668d53bfa0d1e98d41b4889720247e9d80115100e39de2f3d70ab",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/UV_Vis.png": "cd5fc0de2aa7d671ba9e53da1e3c0ff0479541c410f105e0e5f97fa0bb2c4d87",
+          "VisualReview/Phase4B_Matrix_1280x720/pt-BR/Titration.png": "f6efa4ed18bde229d13085c2972d463491c04f432f74634a826f215833522eec"
+        }
+      },
+      {
+        "language": "ru",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Title.png": "0efbbf826adf977535fe3f579b9d71b51534cc7f66ffc95dc713627f5c7fb3d9",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Sandbox_HUD.png": "d9c424e36536dc92c350095bdd0bd1d1d2c4bbd10ef41be79d119452a755b3c2",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Shop.png": "005a0f3e2c4e9609bbec2041703436afb5b3fbfa74f7f9a63935e073efa77e02",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Settings.png": "c2e3fe7ffb7744723ac6e95231eb80443b36e8cc21b224e200dbeaa98f1caf3f",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Career1.png": "c36ce3b248e4fd45436b8be1a6b087ee77bc4236739948d0e6d81a30a266c049",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Career2.png": "fbd6b9c3d2b9d552e78ae9607339ea6809dab35d703babdd0d4611a8fcc4fee5",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Career3.png": "6105d5b9b51897ad16d5c9e6dae619d5ebe95a7661d173d4e8567e147da99061",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Career4.png": "aeb7f839e447fe03c14185a39c35e9524c7e61c1e4755c67b0804b02249a3563",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Career5.png": "869875bdd4d10d82ce884ad21b42d905c9f0166439147ae4d63d343f9f8ed8db",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Endless.png": "0ee1e7a1654f105ec762d0413c4214b1f78833de6389104f3aac767d87583f09",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/UV_Vis.png": "14bcb6944cfffe68ed14fb14a11a93cab830394397caf7c24706e24507aa0a29",
+          "VisualReview/Phase4B_Matrix_1280x720/ru/Titration.png": "b2ed687ec4c33e6b4b52ad02edf7aee8eb7922da3ec3874fda1b4e74499ed8d2"
+        }
+      },
+      {
+        "language": "pl",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": [
+              "392x41/388x41 Wymagana ochrona   ·   Fartuch, Rękawice, Gogle, Buty, Maska ochronna"
+            ]
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Title.png": "c5da42f0bc5030e9436453768132e0ef2eca46847776cbf1c81ab08f9b3f9086",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Sandbox_HUD.png": "22887795d011951fe222b9d6d07cfc441ccdcf318a865cdce6e532347783a3bf",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Shop.png": "af2a3c88296ead21c19d48650e6e46919bdd3f22bf1fb1c5346907ae242d85ae",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Settings.png": "6b4e01f3e76b164266e9ea6a44b99fae3e041701af2facaa332a2c0dac9c81b4",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Career1.png": "de95452c721bb0e401f0962b6ff738dfde30f64edae3a2b1c3192516e42a14dc",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Career2.png": "3265067a22c78872abeab5e5558dd5a70f55924095eca6bb0ea452f0a4a3e2c1",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Career3.png": "5a7865dff17ce044bd4e78c1035e13259b024f53019fc22be26eb16d5b8cbc3f",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Career4.png": "79e7de855221cd53c64b777578d5a2ca0fe5b101b978f4761edec6c4e542860f",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Career5.png": "04f52a8e502642cc5287b5ce2cfab870127bd5e34f3cacbcc2c7d17978bb73f9",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Endless.png": "8e46b956ceb59aab065c7bfb10b9f92d73fa094aed64ac66f92275a66b159a93",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/UV_Vis.png": "05c04ba9e0008b43949681f11b36e3994cc9c0d8d847385b1a2b541124e4cbfe",
+          "VisualReview/Phase4B_Matrix_1280x720/pl/Titration.png": "1bdfea30bf59258ac1b4c19ea9895f8df510c3bf7a8e3e28066aaedea422be82"
+        }
+      },
+      {
+        "language": "tr",
+        "size": "1280x720",
+        "layout": [
+          {
+            "view": "Title",
+            "labels": 12,
+            "flags": []
+          },
+          {
+            "view": "Shop",
+            "labels": 43,
+            "flags": []
+          },
+          {
+            "view": "Settings",
+            "labels": 31,
+            "flags": []
+          },
+          {
+            "view": "Career1",
+            "labels": 61,
+            "flags": []
+          },
+          {
+            "view": "Career2",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career3",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career4",
+            "labels": 50,
+            "flags": []
+          },
+          {
+            "view": "Career5",
+            "labels": 53,
+            "flags": []
+          },
+          {
+            "view": "Endless",
+            "labels": 27,
+            "flags": []
+          },
+          {
+            "view": "UV_Vis",
+            "labels": 18,
+            "flags": []
+          },
+          {
+            "view": "Titration",
+            "labels": 17,
+            "flags": []
+          }
+        ],
+        "images": {
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Title.png": "6b9cbd01f06559098b0675e952760570d347ae65d7744c66fd08992a72273408",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Sandbox_HUD.png": "9fe0a2aeff3ca1c40b78bfd50022c3e9c383e40da9dcf5a572e8a564f653897f",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Shop.png": "29c3664257554c6c2aeb7782456b26498197ec572540101996eece183d306007",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Settings.png": "fd48cf3dab46d2d0c6f502ecb705c2553ef8b1d286d0b4f3a7d6450cc9f82c52",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Career1.png": "dd4886f67cf8496a8e586a22f0cf0b1cf163db5f7a2c69cbb839194f666d520d",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Career2.png": "36f0a66a88cca2ee3195c32d3790403416e497ffd4854386d04339d2bfb10e74",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Career3.png": "6a51a640c590cb614c353eaec9ecb8b2cc9a57e0223c7aaf05426b16778dfcfc",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Career4.png": "e44ce5f281215588a4487a4674b1a4f4f5ccba8241cddbaa8e745a68c5124e7c",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Career5.png": "52492b2db1328ecc83fd5b9d540e2ef08a394f2bd8419271810b291ab8bbf217",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Endless.png": "576665cb6ed119a90961234ef4c930360c71ae3430b6a5c862d3acf1e5048339",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/UV_Vis.png": "4b66da711b79662f6e1f3defc9fde4458769ac1f956f810aa33b99f0821a0e35",
+          "VisualReview/Phase4B_Matrix_1280x720/tr/Titration.png": "9a7cd9a171a3fe0866a5b18f05c93a564c18bef995d78dc445f3bc058601dcff"
+        }
+      }
+    ]
+  },
+  "screen_scan": {
+    "file": "GlyphScreen.json",
+    "flagged_screens": 301
+  },
+  "review": "Không thấy ký tự thay thế hay cắt chữ nghiêm trọng trong các ảnh đã xem. Cả 6 cảnh báo của Slate ở chương 1 đều là xuống dòng hợp lệ. Ở 720p, cuộn danh sách để xem hết nhiệm vụ và phần thưởng.",
+  "visual_review": {
+    "method": "Kiểm tra 84 ảnh kịch bản theo nhóm, mở cận cảnh các chi tiết. Xem mẫu cả 48 cặp ngôn ngữ và độ phân giải, mở riêng mọi cảnh báo bố cục và kiểm tra các vùng nghi ngờ ô vuông trên toàn bộ 576 ảnh. Không duyệt thủ công từng chữ của mọi ảnh.",
+    "labels_measured": 21396,
+    "screen_scan": {
+      "file": "GlyphScreen.json",
+      "regions": 1297,
+      "unique_thresholded_crops": 738,
+      "confirmed_missing_glyphs": 0,
+      "note": "Các khung sáng trùng nét chữ, chữ số, dấu và biểu tượng giao diện. Dò đường viền chỉ là phép sàng lọc bổ sung cho kiểm tra bảng mã phông."
+    },
+    "confirmed_severe_clipping": 0,
+    "reviewed_wraps": [
+      [
+        "1280x720",
+        "pl",
+        "Career1",
+        "Danh sách bảo hộ"
+      ],
+      [
+        "1920x1080",
+        "vi",
+        "Career1",
+        "Danh sách bảo hộ"
+      ],
+      [
+        "1920x1080",
+        "fr",
+        "Career1",
+        "Mô tả nhiệm vụ"
+      ],
+      [
+        "1920x1200",
+        "es",
+        "Career1",
+        "Mô tả nhiệm vụ"
+      ],
+      [
+        "2560x1080",
+        "vi",
+        "Career1",
+        "Danh sách bảo hộ"
+      ],
+      [
+        "2560x1080",
+        "fr",
+        "Career1",
+        "Mô tả nhiệm vụ"
+      ]
+    ]
+  }
+}

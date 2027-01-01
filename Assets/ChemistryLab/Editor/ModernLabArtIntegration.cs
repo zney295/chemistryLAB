@@ -39,7 +39,7 @@ namespace ChemistryLab.Desktop.Editor
             importer.importAnimation = false;
             importer.generateSecondaryUV = true;
             importer.meshCompression = ModelImporterMeshCompression.Off;
-            importer.isReadable = false;
+            importer.isReadable = true;
             importer.importNormals = ModelImporterNormals.Import;
             importer.importTangents = ModelImporterTangents.CalculateMikk;
             importer.SaveAndReimport();
@@ -149,7 +149,7 @@ namespace ChemistryLab.Desktop.Editor
             }
 
             ValidateShader("Glass", "ChemistryLab/ReadableGlass", 1);
-            ValidateShader("Liquid", "ChemistryLab/ChemicalLiquid", 1);
+            ValidateShader("Liquid", "ChemistryLab/ChemicalLiquid", 2);
             ValidateShader("Precipitate", "ChemistryLab/Precipitate", 1);
             ValidateShader("ReactionSolid", "ChemistryLab/Precipitate", 1);
             ValidateShader("ReactionParticle", "ChemistryLab/ReactionParticle", 1);

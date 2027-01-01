@@ -1,0 +1,44 @@
+{
+  "note": "Phase 4A used staged mesh effects only. Phase 4B includes active Niagara emitters. GPU load can vary.",
+  "poses": [
+    {
+      "view": "01_Lab_Overview",
+      "old_development": 107.21,
+      "Development": 106.01,
+      "Shipping": 118.69,
+      "delta_dev_fps": -1.2
+    },
+    {
+      "view": "02_Bench_Glassware_Labels",
+      "old_development": 95.92,
+      "Development": 94.54,
+      "Shipping": 108.0,
+      "delta_dev_fps": -1.38
+    },
+    {
+      "view": "03_Reaction_Color_Plume_Flame",
+      "old_development": 98.88,
+      "Development": 95.7,
+      "Shipping": 108.91,
+      "delta_dev_fps": -3.18
+    },
+    {
+      "view": "04_FPS_Hands_View",
+      "old_development": 93.73,
+      "Development": 91.72,
+      "Shipping": 105.76,
+      "delta_dev_fps": -2.01
+    },
+    {
+      "view": "05_HUD_And_Menu",
+      "old_development": 93.48,
+      "Development": 92.47,
+      "Shipping": 100.61,
+      "delta_dev_fps": -1.01
+    }
+  ],
+  "other_runs": [
+    "DevelopmentWarmRun.json",
+    "DevelopmentSharedGPU.json"
+  ]
+}

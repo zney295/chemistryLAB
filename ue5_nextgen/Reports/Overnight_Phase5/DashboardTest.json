@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "galleries": 25,
+  "matrix_links": 96,
+  "comparisons": 7,
+  "widths": [
+    1440,
+    1024,
+    390
+  ],
+  "errors": []
+}

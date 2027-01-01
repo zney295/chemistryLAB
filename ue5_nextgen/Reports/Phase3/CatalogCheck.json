@@ -1,0 +1,455 @@
+{
+  "status": "passed",
+  "count": 28,
+  "items": {
+    "ammonia": {
+      "label": "Amoniac",
+      "sha256": "8f63cf7a82e62fad5c62ddb510e68e90a1e06d0acde602a748b5a6ad2cf705e1",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        159,
+        56,
+        353,
+        457
+      ],
+      "max_span_pct": 78.32
+    },
+    "AnalyticalScale": {
+      "label": "Cân phân tích",
+      "sha256": "c03627d62823c8442393833773ac4f8e4c55fe506efad163482d0df2dc876bf0",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        58,
+        124,
+        453,
+        387
+      ],
+      "max_span_pct": 77.15
+    },
+    "Boots": {
+      "label": "Ủng",
+      "sha256": "04e54ddbd5d1195bb35960a86549db8c778d9f39be77ddc6c9e25c6296d1fd2d",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        68,
+        61,
+        445,
+        451
+      ],
+      "max_span_pct": 76.17
+    },
+    "Burette": {
+      "label": "Buret · NaOH",
+      "sha256": "97950094d4bfb1eeeaff50b496e98e881a194804034c2e1e8ec190de1e677a38",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        201,
+        58,
+        313,
+        451
+      ],
+      "max_span_pct": 76.76
+    },
+    "Burner": {
+      "label": "Đèn Bunsen",
+      "sha256": "95bc20fc324b740649d67dadbfbc10b1c9cbe2191d77e5423f1bff0753a7d6db",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        147,
+        56,
+        365,
+        455
+      ],
+      "max_span_pct": 77.93
+    },
+    "calcium_chloride": {
+      "label": "Canxi clorua",
+      "sha256": "fd4076c8247f14fac65f211dc0a696c500e3e2ed9bda57dc29bf01df2e3d7be8",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        131,
+        56,
+        382,
+        457
+      ],
+      "max_span_pct": 78.32
+    },
+    "Coat": {
+      "label": "Áo choàng",
+      "sha256": "41148c3fb5e095353704e802f1a92166164bd4657944e5274aa799a18c3aba46",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        65,
+        67,
+        447,
+        450
+      ],
+      "max_span_pct": 74.8
+    },
+    "Colorimeter": {
+      "label": "Máy đo màu",
+      "sha256": "a30d7bd3eb2636b47c435a14f13377ce9b59bdabc5e873fb501507f53bf2961a",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        56,
+        96,
+        456,
+        417
+      ],
+      "max_span_pct": 78.12
+    },
+    "Distiller": {
+      "label": "Bộ sinh hàn",
+      "sha256": "334afc4965f31f6bef24b0be538aefe8d657798212cc1b0b163409405e7fc5a9",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        58,
+        146,
+        455,
+        360
+      ],
+      "max_span_pct": 77.54
+    },
+    "Drawer": {
+      "label": "Ngăn kéo",
+      "sha256": "b67cd164c49156dc0ad9196370c66c2de91229cd41d35ee1d3a536761fd8508b",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        56,
+        107,
+        457,
+        405
+      ],
+      "max_span_pct": 78.32
+    },
+    "FilterFunnel": {
+      "label": "Phễu lọc",
+      "sha256": "005fb2b2edb646fee146c4b382e0de26648774dd71bfd1b6e189edfe6ea1e00e",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        103,
+        56,
+        410,
+        456
+      ],
+      "max_span_pct": 78.12
+    },
+    "Flask": {
+      "label": "Bình tam giác",
+      "sha256": "d25411c12376abaa922a64f716176740fada716133765abe9591bae288537448",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        143,
+        56,
+        369,
+        452
+      ],
+      "max_span_pct": 77.34
+    },
+    "Gloves": {
+      "label": "Găng tay",
+      "sha256": "7a2aaf15cf2f46b31d70d5bf9a14494b0ce101ccebdc668a8e80cb22c73c07df",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        63,
+        61,
+        449,
+        453
+      ],
+      "max_span_pct": 76.56
+    },
+    "glucose": {
+      "label": "Glucose",
+      "sha256": "795ade84ad3f72c8916f5379d10b1d1ab885f0933cd11155b65062595948d4cc",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        131,
+        56,
+        382,
+        457
+      ],
+      "max_span_pct": 78.32
+    },
+    "Goggles": {
+      "label": "Kính bảo hộ",
+      "sha256": "ee9b68db51b09b1e09f58142ca8834f24975f01601a550473e19a30b292f0880",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        62,
+        144,
+        453,
+        365
+      ],
+      "max_span_pct": 76.37
+    },
+    "Hotplate": {
+      "label": "Bếp khuấy từ",
+      "sha256": "15731c45739d3895e5449dede999d601927da13e2eb7daea8847414ee8a30dca",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        57,
+        124,
+        453,
+        387
+      ],
+      "max_span_pct": 77.34
+    },
+    "lithium_chloride": {
+      "label": "Liti clorua",
+      "sha256": "32fcff8a2007c45d380f55c8f50ce944f5bd9c2f96316f922876004db882b6cb",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        131,
+        56,
+        382,
+        457
+      ],
+      "max_span_pct": 78.32
+    },
+    "Microscope": {
+      "label": "Kính hiển vi",
+      "sha256": "259e3e3a8151699ba1ce4075fc0da1d6d31fae57f4d5d221b81b2c173964abcb",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        102,
+        57,
+        411,
+        452
+      ],
+      "max_span_pct": 77.15
+    },
+    "Mortar": {
+      "label": "Cối và chày",
+      "sha256": "c877223311e7cd15b0220dbde9c6ce66eceece0f166fb5931e2ef85335a1aacd",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        97,
+        55,
+        415,
+        455
+      ],
+      "max_span_pct": 78.12
+    },
+    "PhProbe": {
+      "label": "Đầu dò pH điện tử",
+      "sha256": "82beb56500c75641762ba822cfd1d601ebacc66a5fb3dac2cfaa1f56e8962b2d",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        56,
+        105,
+        456,
+        407
+      ],
+      "max_span_pct": 78.12
+    },
+    "potassium_iodide": {
+      "label": "Kali iodua",
+      "sha256": "9fe75dc0f81ebf8203eb68d6b5a367c5d1cc194a625380247ef05cd975adb3b3",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        131,
+        56,
+        382,
+        457
+      ],
+      "max_span_pct": 78.32
+    },
+    "Rack": {
+      "label": "Ống nghiệm",
+      "sha256": "11ed96294ca14e9aa33c50e88e09dcf31c314dde9210379d6372e3d0451a0036",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        59,
+        56,
+        452,
+        442
+      ],
+      "max_span_pct": 76.76
+    },
+    "Respirator": {
+      "label": "Mặt nạ lọc khí",
+      "sha256": "ecd4effd8c7149ce1425f2b6fa53eac270d515007a997d402bf32e93a6a065e5",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        69,
+        127,
+        432,
+        389
+      ],
+      "max_span_pct": 70.9
+    },
+    "sodium_hydroxide": {
+      "label": "Natri hiđroxit",
+      "sha256": "c4f45c6c7c5722f379a08abbfe5a11c2c7472caf18982688335353d9009e212f",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        159,
+        56,
+        353,
+        457
+      ],
+      "max_span_pct": 78.32
+    },
+    "Terminal": {
+      "label": "Bàn nhiệm vụ",
+      "sha256": "3c83a792ef4cb9a07ec28d8cde819240e731d3e9c61c68e06d135a9561c02adc",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        68,
+        60,
+        444,
+        446
+      ],
+      "max_span_pct": 75.39
+    },
+    "Thermometer": {
+      "label": "Nhiệt kế",
+      "sha256": "7d3454f79e15b598007fb6efc4c47d19ed2159d70c9740d07e40370552bd3bb7",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        199,
+        55,
+        313,
+        455
+      ],
+      "max_span_pct": 78.12
+    },
+    "TransferPipette": {
+      "label": "Pipet bầu",
+      "sha256": "41f14ac2d3d7024fa7cdbc0922fb765391387d736529755d507333bed53f35c7",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        56,
+        63,
+        456,
+        448
+      ],
+      "max_span_pct": 78.12
+    },
+    "water": {
+      "label": "H₂O",
+      "sha256": "40dc2b2df73032a9c5938500a11d6fd039ccd17daa50855846a4be7f5ee2b03c",
+      "edge_median_rgb": [
+        16,
+        24,
+        36
+      ],
+      "bounds": [
+        159,
+        56,
+        353,
+        457
+      ],
+      "max_span_pct": 78.32
+    }
+  },
+  "method": "PNG median RGB over [48,3,464,28]. Largest bounding box edge above 31/255 contrast in any channel."
+}

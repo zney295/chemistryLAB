@@ -39,6 +39,12 @@ namespace ChemistryLab.Desktop
         {
             if (Mathf.Approximately(litres, lastVolume)) return;
             lastVolume = litres;
+            Surface = SurfaceForVolume(litres);
+            BuildLiquid();
+        }
+
+        internal static float SurfaceForVolume(float litres)
+        {
             var low = Bottom + .002f;
             var high = MaximumFill;
             for (var i = 0; i < 18; i++)
@@ -47,8 +53,14 @@ namespace ChemistryLab.Desktop
                 if (VolumeBelow(mid) < Mathf.Max(.002f, litres) * .001f) low = mid;
                 else high = mid;
             }
-            Surface = (low + high) * .5f;
-            BuildLiquid();
+            return (low + high) * .5f;
+        }
+
+        internal float LayerHeightFraction(float fraction)
+        {
+            if (fraction <= 0f || fraction >= 1f) return Mathf.Clamp01(fraction);
+            var lowerLitres = VolumeBelow(Surface) * (1f - fraction) * 1000f;
+            return Mathf.Clamp01((Surface - SurfaceForVolume(lowerLitres)) / (Surface - Bottom));
         }
 
         private static float VolumeBelow(float y)
@@ -74,6 +86,9 @@ namespace ChemistryLab.Desktop
             var radius = RadiusAt(Surface);
             rings.Add(new Vector2(Surface + .00055f, radius));
             rings.Add(new Vector2(Surface, radius - .0012f));
+            // Give waves interior vertices while keeping the meniscus fixed.
+            for (var i = 11; i > 0; i--)
+                rings.Add(new Vector2(Surface, (radius - .0012f) * (i / 12f)));
             var vertices = new Vector3[rings.Count * segments + 2];
             var triangles = new List<int>(rings.Count * segments * 6);
             for (var ring = 0; ring < rings.Count; ring++)
@@ -122,16 +137,17 @@ namespace ChemistryLab.Desktop
 
         private static Mesh BuildFragment(bool nail)
         {
-            const int segments = 8;
-            var rings = nail ? new[] { -.5f, -.42f, -.36f, .30f, .50f } : new[] { -.5f, -.19f, .24f, .49f };
-            var widths = nail ? new[] { .40f, .5f, .22f, .19f, .016f } : new[] { .13f, .5f, .41f, .11f };
+            const int segments = 12;
+            var rings = nail ? new[] { -.5f, -.42f, -.36f, .30f, .50f } : new[] { -.5f, -.37f, -.16f, .12f, .38f, .49f };
+            var widths = nail ? new[] { .40f, .5f, .22f, .19f, .016f } : new[] { .18f, .36f, .48f, .49f, .32f, .12f };
             var vertices = new Vector3[segments * rings.Length + 2];
             var triangles = new List<int>();
             for (var ring = 0; ring < rings.Length; ring++)
                 for (var point = 0; point < segments; point++)
                 {
                     var angle = point * 2f * Mathf.PI / segments;
-                    var width = widths[ring] * (nail ? 1f : .86f + .14f * Mathf.Sin((ring + 1) * point * 1.71f));
+                    if (!nail) angle += .17f * ring + .07f * Mathf.Sin(point * 3.7f);
+                    var width = widths[ring] * (nail ? 1f : .90f + .10f * Mathf.Sin((ring + 1) * point * 1.71f));
                     vertices[ring * segments + point] = new Vector3(rings[ring], width * Mathf.Cos(angle), -width * Mathf.Sin(angle));
                     if (ring > 0) AddQuad(triangles, ring, point, segments);
                 }

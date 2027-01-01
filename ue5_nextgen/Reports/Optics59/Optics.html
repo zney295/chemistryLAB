@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thử quang học · Chemistry Lab 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161e;color:#e6eef8;font:16px/1.5 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:4vw 24px}h1{font-size:clamp(25px,4vw,42px);line-height:1.2;margin:10px 0}p,small{color:#b7c8db}strong,output,a{color:#83e9cf}header{letter-spacing:.15em;font-size:12px;font-weight:700;color:#83e9cf}section{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:28px;align-items:center}canvas{width:100%;display:block}aside{background:#1b2533;padding:20px;border-radius:14px}label{display:block;margin:8px 0 16px}output{float:right;font-variant-numeric:tabular-nums}input,select{width:100%;accent-color:#83e9cf}select,button{background:#28374a;color:inherit;border:1px solid #52677b;border-radius:6px;padding:8px;font:inherit;cursor:pointer}select{margin-top:6px}footer{border-top:1px solid #36465a;padding-top:14px;margin-top:20px}#report{font-variant-numeric:tabular-nums;min-height:75px}button:hover{background:#385269}@media(max-width:710px){section{grid-template-columns:1fr;gap:8px}main{padding:22px 15px}}
+</style>
+<main><header>CHEMISTRY LAB 3D &nbsp; / &nbsp; UE 5.9</header>
+<h1>Từ thể tích đến màu truyền qua</h1>
+<p>Thay độ thuôn của bình và kéo tia ngang từ tâm ra mép. Hai hình cùng tỉ lệ. Tiết diện tròn được lấy ở nửa chiều cao phần chất lỏng.</p>
+<section><div><canvas id="fig" width="1120" height="680" aria-label="Mặt cắt đứng, đường truyền qua tiết diện tròn và dải truyền sáng"></canvas><div id="report" aria-live="polite"></div></div>
+<aside><form id="controls">
+<label>Bán kính miệng <output id="or"></output><input id="r" type="range" min="1" max="5" step=".1" value="2"></label>
+<label>Thể tích <output id="of"></output><input id="f" type="range" min="0" max="100" value="50"></label>
+<label>Tỉ lệ pha trên <output id="oo"></output><input id="o" type="range" min="0" max="100" value="20"></label>
+<label>Độ lệch tia / R <output id="oy"></output><input id="y" type="range" min="0" max="100" value="0"></label>
+<label>Hấp thụ A tại 1 cm <output id="oa"></output><input id="a" type="range" min="0" max="1.5" step=".01" value=".3"></label>
+<label>Quy ước cho cả hai pha<select id="base"><option value="1">exp(−A · d) — game hiện tại</option><option value="10">10^(−A · d) — README core</option></select></label>
+<button type="reset">Về mẫu ban đầu</button></form></aside></section>
+<footer><small>R đáy 4 cm, H 10 cm. Pha trên có A bằng ¼ pha dưới để minh họa. Dải sáng dùng T đơn sắc trên nền trắng và chuyển sang sRGB. Hình học bỏ qua meniscus, khúc xạ và tán xạ. Đây là đồ thị giải tích, không phải ảnh GPU của UE.</small>
+<p><a href="README.md">Đặc tả</a> · <a href="Path.hlsl">Path.hlsl</a> · <a href="Liquid.hlsl">Liquid.hlsl</a> · <a href="GPU.txt">Số đo GPU</a></p></footer></main>
+<script>
+const el=id=>document.getElementById(id),ctx=el('fig').getContext('2d');
+ctx.scale(2,2);
+function update(){
+ const [r,f,o,y,a,base]=['r','f','o','y','a','base'].map(id=>+el(id).value);
+ for(const [id,v] of Object.entries({r:r.toFixed(1)+' cm',f:f+'%',o:o+'%',y:y+'%',a:a.toFixed(2)}))el('o'+id).textContent=v;
+ const k=(r-4)/10,R=z=>4+k*z,V=z=>Math.PI*z*(16+4*k*z+k*k*z*z/3);
+ function height(u){if(u<=0)return 0;if(u>=1)return 10;let l=0,h=10;for(let i=0;i<35;i++){let m=(l+h)/2;if(V(m)<u*V(10))l=m;else h=m}return (l+h)/2}
+ const h=height(f/100),b=height(f/100*(1-o/100)),z=h/2,rho=R(z),X=132,Y=260,S=21;
+ const len=t=>f?2*rho*Math.sqrt(Math.max(0,1-t*t)):0, tau=a*(base===10?Math.LN10:1), T=t=>Math.exp(-tau*len(t)*(z>b?.25:1));
+ const text=(s,x,y,c='#c5d4e4')=>{ctx.fillStyle=c;ctx.font='15px system-ui';ctx.fillText(s,x,y)};
+ function draw(p,c,fill=false){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineWidth=2;if(fill){ctx.fillStyle=c;ctx.fill()}else{ctx.strokeStyle=c;ctx.stroke()}}
+ const left=u=>[X-S*R(u),Y-S*u],right=u=>[X+S*R(u),Y-S*u];
+ ctx.clearRect(0,0,560,340);text('Mặt cắt đứng',58,24);text('Tiết diện ngang',344,24);
+ if(h>b)draw([left(b),left(h),right(h),right(b)],'#bc8944',true);
+ if(b>0)draw([left(0),left(b),right(b),right(0)],'#24609a',true);
+ draw([left(10),left(0),right(0),right(10)],'#d1e3f5');
+ ctx.setLineDash([4,4]);draw([[14,Y-S*z],[248,Y-S*z]],'#83e9cf');ctx.setLineDash([]);
+ const cx=406,cy=151;ctx.beginPath();ctx.arc(cx,cy,S*rho,0,2*Math.PI);ctx.fillStyle=f?(z>b?'#bc8944':'#24609a'):'#1b2533';ctx.fill();ctx.strokeStyle='#d1e3f5';ctx.stroke();
+ const dx=S*len(y/100)/2,yy=cy-S*rho*y/100;
+ draw([[cx-dx,yy],[cx+dx,yy]],'#83e9cf');
+ text('h = '+h.toFixed(3)+' cm',62,288,'#83e9cf');text('d = '+len(y/100).toFixed(3)+' cm',339,288,'#83e9cf');
+ for(let i=0;i<260;i++){let t=T(i/129.5-1),g=Math.round(255*(t<=.0031308?12.92*t:1.055*t**(1/2.4)-.055));ctx.fillStyle='rgb('+g+','+g+','+g+')';ctx.fillRect(276+i,303,1,19)}
+ const tx=406+129*y/100;draw([[tx,299],[tx,327]],'#83e9cf');text('Truyền sáng từ mép tới mép',22,318);
+ const v=(V(h)).toFixed(1),p=(100*T(y/100)).toFixed(2),vert=100*Math.exp(-tau*(b+.25*(h-b)));
+ el('report').innerHTML='<strong>'+v+' mL</strong> · '+(o>0&&o<100&&f?'Phân pha tại '+b.toFixed(3)+' cm':'Không có mặt phân pha')+'<br>T ngang <strong>'+p+'%</strong> · T dọc trục qua toàn bình <strong>'+vert.toFixed(2)+'%</strong>';
+}
+el('controls').oninput=update;el('controls').onreset=()=>setTimeout(update,0);update();
+</script></html>

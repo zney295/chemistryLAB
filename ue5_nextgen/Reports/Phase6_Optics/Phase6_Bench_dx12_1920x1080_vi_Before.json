@@ -1,0 +1,50 @@
+{
+  "build": "Development",
+  "rhi": "D3D12",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "scale": 85.0,
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 58.66,
+      "p95_ms": 20.6,
+      "max_ms": 22.79
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 51.29,
+      "p95_ms": 23.4,
+      "max_ms": 26.28
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 49.96,
+      "p95_ms": 25.88,
+      "max_ms": 53.46
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 52.31,
+      "p95_ms": 27.66,
+      "max_ms": 39.75
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 49.04,
+      "p95_ms": 27.92,
+      "max_ms": 39.02
+    }
+  ],
+  "recovered_from": "Phase6_Bench_dx12_1920x1080_vi_Before-1798530128936197000",
+  "all_poses_at_target": false
+}

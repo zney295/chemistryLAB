@@ -1,0 +1,67 @@
+// Directional backdrop beyond the modelled tree line. Input V points towards camera.
+struct Field {
+    float hash(float2 p) {
+        float3 q = frac(float3(p.xyx)*.1031);
+        q += dot(q,q.yzx+33.33);
+        return frac((q.x+q.y)*q.z);
+    }
+    float noise(float2 p) {
+        float2 i=floor(p), f=frac(p);
+        f=f*f*(3.-2.*f);
+        return lerp(lerp(hash(i),hash(i+float2(1,0)),f.x),
+                    lerp(hash(i+float2(0,1)),hash(i+1),f.x),f.y);
+    }
+    float fbm(float2 p) {
+        float a=.54, val=0;
+        [unroll] for(int j=0;j<5;++j){
+            val+=noise(p)*a;
+            p=mul(float2x2(1.64,1.23,-1.23,1.64),p)+19.;
+            a*=.48;
+        }
+        return val;
+    }
+};
+Field F;
+float3 d=-normalize(V);
+float2 uv=float2(atan2(d.y,d.x),asin(clamp(d.z,-1.,1.)));
+// Light direction and sky radiance come from UE SkyAtmosphere. Only the thin
+// cloud layer, star field and distant ridgelines are drawn on this backdrop.
+float3 sunDir=normalize(SunDirection.xyz);
+float day=smoothstep(-.14,.14,sin(A));
+float noon=smoothstep(.055,.53,sin(A));
+float dusk=(1.-noon)*day;
+float3 air=max(Atmosphere.rgb,0.);
+float3 night=float3(.009,.019,.051)+float3(.020,.045,.077)*exp(-6.*max(d.z,0.));
+float3 sky=air*lerp(float3(1.,1.,1.),float3(.58,.83,1.05),noon)+night*(1.-day);
+sky+=dusk*float3(.17,.14,.26)*(1.-saturate(d.z));
+sky+=noon*float3(.012,.055,.165)*saturate(d.z*2.);
+float solar=length(d-sunDir);
+float3 disk=lerp(float3(.71,.84,1.),lerp(float3(1.,.51,.17),float3(1.,.9,.73),noon),day);
+sky+=disk*(lerp(1.25,9.,day)*(1.-smoothstep(.008,.010,solar))+
+           lerp(.032,.84,day)*exp(-15.*solar));
+if (day<.5 && d.z>.05) {
+    float2 stars=uv*115.;
+    float seed=F.hash(floor(stars));
+    float2 offset=float2(frac(seed*27.),frac(seed*51.))*.65+.175;
+    sky+=(1.-day)*step(.88,seed)*1.2*(1.-smoothstep(.018,.128,length(frac(stars)-offset)));
+}
+float2 cloudPos=d.xy/max(.06,d.z+.14)+float2(sin(A)*.73,cos(A)*.47);
+float clouds=smoothstep(.49,.79,F.fbm(cloudPos*float2(1.4,2.35)))*smoothstep(.055,.26,d.z);
+float3 vapor=lerp(night*1.22,lerp(float3(1.6,.68,.31),float3(1.23,1.46,1.75),noon),day);
+sky=lerp(sky,vapor,clouds*.51);
+if (uv.y < .39) {
+    float3 haze=lerp(float3(.022,.049,.101),lerp(float3(.95,.41,.24),float3(.56,.86,1.24),noon),day);
+    [unroll] for(int k=0;k<3;k++){
+        float x=uv.x*(4.+k*2.)+k*17.;
+        float ridge=(.011+.32*F.fbm(float2(x,3.2+k)))*(1.-k*.31);
+        float depth=ridge-uv.y;
+        float grain=F.fbm(float2((x+uv.y*1.8)*7.,uv.y*21.));
+        float snow=smoothstep(.173,.192,uv.y+grain*.071-depth*.53);
+        float3 base=lerp(float3(.18,.29,.39),float3(.027,.086,.079),k*.5);
+        float3 cliff=lerp(base,lerp(float3(1.45,.85,.51),float3(1.72,1.93,2.1),noon),snow);
+        cliff*=(.32+grain*1.11)*lerp(float3(.022,.039,.078),float3(1.,1.,1.),day);
+        float mist=saturate(.49-.16*k+depth*2.45);
+        sky=lerp(sky,lerp(cliff,haze,mist),smoothstep(-.00065,.00065,depth));
+    }
+}
+return sky;

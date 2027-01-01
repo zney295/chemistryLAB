@@ -1,0 +1,35 @@
+{
+  "scope": "PC M1-M5, equal milestone weights. Manual scores in roadmap_audit_vi.md",
+  "percent_by_milestone": [
+    75.0,
+    87.5,
+    66.67,
+    16.46,
+    10.0
+  ],
+  "percent_pc": 51.12,
+  "percent_M1_M3": 76.39,
+  "sensitivity_percent": {
+    "0.25": 45.26,
+    "0.5": 51.12,
+    "0.75": 56.99
+  },
+  "reagents": 47,
+  "missing_reagents": 33,
+  "contracts": {
+    "forensic": 3,
+    "synthesis": 9
+  },
+  "missing_contracts": 18,
+  "languages": 12,
+  "keys": 229,
+  "aspect_language_pairs": 36,
+  "gpu_sets": 37,
+  "high_1080p_fps": [
+    42.73,
+    57.25
+  ],
+  "benchmark_build": "Development -game",
+  "benchmark_gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "high_pass": false
+}

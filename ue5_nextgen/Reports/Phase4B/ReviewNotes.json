@@ -1,0 +1,24 @@
+{
+  "matrix": "Không thấy ký tự thay thế hay cắt chữ nghiêm trọng trong các ảnh đã xem. Cả 6 cảnh báo của Slate ở chương 1 đều là xuống dòng hợp lệ. Ở 720p, cuộn danh sách để xem hết nhiệm vụ và phần thưởng.",
+  "limits": "Ảnh tĩnh lấy mẫu các pha chuyển động. Bọt và hơi nước nhạt hơn ở Potato. Kết quả trên RTX 3050 Laptop không thay thế kiểm thử trên iGPU. Gói RC kèm tệp PDB phục vụ gỡ lỗi.",
+  "visual_review": {
+    "method": "Kiểm tra 84 ảnh kịch bản theo nhóm, mở cận cảnh các chi tiết. Xem mẫu cả 48 cặp ngôn ngữ và độ phân giải, mở riêng mọi cảnh báo bố cục và kiểm tra các vùng nghi ngờ ô vuông trên toàn bộ 576 ảnh. Không duyệt thủ công từng chữ của mọi ảnh.",
+    "labels_measured": 21396,
+    "screen_scan": {
+      "file": "GlyphScreen.json",
+      "regions": 1297,
+      "unique_thresholded_crops": 738,
+      "confirmed_missing_glyphs": 0,
+      "note": "Các khung sáng trùng nét chữ, chữ số, dấu và biểu tượng giao diện. Dò đường viền chỉ là phép sàng lọc bổ sung cho kiểm tra bảng mã phông."
+    },
+    "confirmed_severe_clipping": 0,
+    "reviewed_wraps": [
+      ["1280x720","pl","Career1","Danh sách bảo hộ"],
+      ["1920x1080","vi","Career1","Danh sách bảo hộ"],
+      ["1920x1080","fr","Career1","Mô tả nhiệm vụ"],
+      ["1920x1200","es","Career1","Mô tả nhiệm vụ"],
+      ["2560x1080","vi","Career1","Danh sách bảo hộ"],
+      ["2560x1080","fr","Career1","Mô tả nhiệm vụ"]
+    ]
+  }
+}

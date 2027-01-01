@@ -29,6 +29,17 @@
     "en": "Create blue Cu(OH)2 precipitate from CuSO4·5H2O and NaOH.",
     "equation": "CuSO4 + 2NaOH -> Cu(OH)2 + Na2SO4"
   },
+  "batchInspector": {
+    "priority": ["availableGrams", "purityFraction", "sourceEquation"],
+    "matrixGenerated": ["family", "solubility", "molarMass", "hazards", "confidence", "appearance"]
+  },
+  "missionGuide": {
+    "toggle": "G",
+    "defaultEnabled": true,
+    "preference": "chemistryLab.desktop.missionGuide",
+    "vi": "Theo dõi các mẫu đã nạp ở đúng trạm và chỉ vị trí thao tác tiếp theo. Mở Tab để xem yêu cầu của lô trung gian.",
+    "en": "Track samples loaded at the intended station and point to the next interaction. Open Tab to check intermediate batch requirements."
+  },
   "physicalWorkflow": [
     {
       "id": "pick-up",
@@ -97,13 +108,23 @@
     },
     {
       "key": "Right mouse / Z",
-      "vi": "Giữ để phóng to cận cảnh",
-      "en": "Hold for close zoom"
+      "vi": "Giữ để nhìn gần và đi chậm",
+      "en": "Hold to zoom in and walk slowly"
     },
     {
       "key": "Shift",
       "vi": "Chạy",
       "en": "Sprint"
+    },
+    {
+      "key": "Ctrl",
+      "vi": "Giữ để đi chậm và hạ tầm nhìn gần mặt bàn. Khi bật giảm chuyển động, tầm nhìn giữ nguyên.",
+      "en": "Hold to walk slowly and lower your viewpoint towards the bench. Reduced motion keeps the view level."
+    },
+    {
+      "key": "F10",
+      "vi": "Bật/tắt giảm chuyển động",
+      "en": "Toggle reduced motion"
     },
     {
       "key": "E",
@@ -124,6 +145,11 @@
       "key": "R",
       "vi": "Gia nhiệt bình hoặc bếp đang ngắm thêm 25 °C",
       "en": "Heat the aimed vessel or hotplate by 25 °C"
+    },
+    {
+      "key": "G",
+      "vi": "Bật/tắt chỉ dẫn nhiệm vụ và dấu vị trí",
+      "en": "Toggle mission steps and waypoint"
     },
     {
       "key": "V",

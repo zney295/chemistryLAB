@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thí nghiệm 3D · Duyệt quang học</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101417;color:#eef2f5;font:15px/1.5 system-ui,sans-serif}main{max-width:1320px;padding:20px 3vw 50px;margin:auto}header,nav,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #34424c;padding-bottom:14px}a{color:#8ddacf;text-underline-offset:4px}h1{font-size:clamp(22px,3vw,34px);font-weight:620;letter-spacing:-.035em;margin:14px 0}h2{font-size:21px;margin:26px 0 8px}.eyebrow{color:#99b6bd;letter-spacing:.13em;font-size:12px}select,button{font:inherit;background:#202931;color:inherit;border-radius:6px;border:1px solid #49616c;padding:7px 12px;max-width:100%}button{cursor:pointer}.bar{margin-bottom:14px}.stage{background:#161b22;position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #44545d;border-radius:8px;--pct:50%}.stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.stage #before{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}#divider{position:absolute;left:var(--pct);top:0;height:100%;border-left:2px solid #fff;box-shadow:0 0 5px #000}#divider:after{content:"‹  ›";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:100%;display:grid;place-items:center;font:bold 20px system-ui;color:#101417;background:#f7fffa;box-shadow:0 2px 6px #0006}input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}.stage:focus-within{outline:3px solid #a9f4e8}.tag{background:#101417e3;padding:5px 10px;position:absolute;top:12px;border-radius:4px;font-size:13px;pointer-events:none}#lt{left:12px}#rt{right:12px}p{color:#b8c9d0;margin:10px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #33424b;padding:10px 8px}td:first-child,th:first-child{text-align:left}th{font-size:13px;font-weight:500;color:#99b6bd}.pass{color:#8ddacf}.low{color:#ffbb8c}#scene{flex:1;min-width:190px}#links{margin-top:8px}#links a:last-child{margin-left:auto}label{color:#b8c9d0}strong{color:white}button:hover,select:hover{border-color:#8ddacf}
+</style>
+<main>
+<header><span class="eyebrow">CHEMISTRY LAB 3D &nbsp; / &nbsp; PHASE 6</span><nav><a href="Summary.md">Báo cáo</a><a href="BenchmarkComparison.json">Dữ liệu đo</a><a href="Geometry.json">Hình học</a></nav></header>
+<h1>Kính và dung dịch</h1>
+<div class="bar">
+<select id="pair" aria-label="Hai phiên bản"><option>High DX12 · Trước / Sau</option><option>Potato DX11 · Trước / Sau</option><option>High DX12 · Sorted / AVBOIT</option><option>Phase 6 · DX11 / DX12</option><option>DX12 · High / Ultra</option></select>
+<select id="scene" aria-label="Góc chụp"></select>
+<button id="prev" aria-label="Góc trước">←</button><button id="next" aria-label="Góc sau">→</button>
+</div>
+<div class="stage" id="stage">
+<img id="after" alt="Bản bên phải"><img id="before" alt="Bản bên trái">
+<span id="divider"></span><span class="tag" id="lt"></span><span class="tag" id="rt"></span>
+<input id="slider" aria-label="Tỷ lệ hiển thị ảnh bên trái" type="range" min="0" max="100" step=".1" value="50">
+</div>
+<nav id="links"><a id="left" target="_blank">Mở ảnh bên trái</a><a id="right" target="_blank">Mở ảnh bên phải</a></nav>
+<p id="note"></p>
+<p><strong>Điểm cần kiểm tra</strong> · 125 mL tương ứng 34,90% chiều cao thân nón. Khi so sánh Sorted và AVBOIT, mở góc xuyên chai để xem dải màu sát đáy và chữ trên nhãn phía sau. Mở bình rỗng và cảnh ban đêm để kiểm tra khi tụ quang tắt.</p>
+<h2>High DX12 · 1920 × 1080 · 85%</h2>
+<label>Mốc so sánh <select id="benchmark"><option value="Phase5Dev">Phase 5 Development · 96,46 FPS</option><option value="_Before">Trước tích hợp · Lượt 1</option><option value="_Control">Trước tích hợp · Lượt 2</option></select></label>
+<p>RTX 3050 Laptop 6 GB · Development · 120 khung hình làm nóng và 300 khoảng thời gian giữa các lần cập nhật mỗi góc. P95 tính bằng ms.</p>
+<div class="scroll"><table><thead><tr><th>Góc</th><th>Trước</th><th>P95</th><th>Sorted</th><th>Δ FPS</th><th>P95</th><th>Δ ms</th><th>AVBOIT</th><th>P95</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="verdict"></p>
+<h2>Giao diện tiếng Việt</h2>
+<nav><a href="../VisualReview/Phase6_Shell_dx12_1920x1080_vi/Settings_GoldFrame.png">Cài đặt · THOÁT</a><a href="../VisualReview/Phase6_Shell_dx12_1920x1080_vi/DemoEnd.png">Hoàn thành Demo · 1080p</a><a href="../VisualReview/Phase6_Shell_dx11_1280x720_vi/DemoEnd.png">Hoàn thành Demo · 720p</a></nav>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), pick=el('scene'), pair=el('pair');
+const dx='dx12_1920x1080_vi',lo='dx11_1280x720_vi', av=dx+'_AVB';
+const pairs=[[dx+'_Before',dx,'Trước','Sorted'],[lo+'_Before',lo,'Trước','Sau'],[dx,av,'Sorted','AVBOIT'],[lo,dx,'Potato · 720p','High · 1080p'],[dx,dx+'_Ultra','High · 85%','Ultra · 100%']];
+function update(){
+ const [a,b,l,r]=pairs[pair.selectedIndex],f=pick.value;
+ const path=s=>'../VisualReview/Phase6_Optics_'+s+'/'+f+'.png';
+ el('left').href=el('before').src=path(a);el('right').href=el('after').src=path(b);
+ el('lt').textContent=l;el('rt').textContent=r;
+ el('note').textContent=data.scenes.find(x=>x[0]===f)[2];
+}
+function choices(){
+ const wanted=pick.value;pick.replaceChildren();
+ for(const [file,name,note,extra] of data.scenes)if(!extra||pair.selectedIndex>=2)pick.add(new Option(name,file));
+ if([...pick.options].some(x=>x.value===wanted))pick.value=wanted;
+ update();
+}
+pair.onchange=choices;pick.onchange=update;
+for(const [key,d] of [['prev',-1],['next',1]])el(key).onclick=()=>{pick.selectedIndex=(pick.selectedIndex+pick.length+d)%pick.length;update()};
+el('slider').oninput=e=>el('stage').style.setProperty('--pct',e.target.value+'%');
+choices();
+function score(){
+el('metrics').replaceChildren();
+for(const row of data.comparisons[el('benchmark').value]){
+ const tr=el('metrics').insertRow();
+ row.forEach((v,i)=>{const td=tr.insertCell();td.textContent=i?(i===4||i===6? v>0?'+':'':'')+v.toFixed(2):v;if(i===3||i===7)td.className=v>=60?'pass':'low'});
+}
+}
+el('benchmark').onchange=score;score();
+el('verdict').textContent=data.verdict;
+</script>
+</html>

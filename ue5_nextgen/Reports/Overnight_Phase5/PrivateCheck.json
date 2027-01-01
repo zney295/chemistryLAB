@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "editions": 2,
+  "key_bits": 256,
+  "distinct": true,
+  "excluded_paths": 6,
+  "temporary_ini_remaining": 0,
+  "tracked_build_files": 0,
+  "text_files_checked": 696,
+  "scope": "Git-visible project text, overnight reports and shipping text files. Excludes compiled binaries and private UAT build trees."
+}

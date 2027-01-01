@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#aa5fc638d623f56178d50329d9ad8c541a57fe66",
+    "com.unity.test-framework": "1.7.0",
     "com.unity.textmeshpro": "5.0.0",
     "com.unity.ugui": "2.5.0",
     "com.unity.modules.accessibility": "1.0.0",

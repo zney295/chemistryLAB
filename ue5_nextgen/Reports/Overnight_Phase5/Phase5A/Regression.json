@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "content": {
+    "chemicals": 102,
+    "labels": 102,
+    "kits": 3,
+    "chapters": [
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "contracts": 30,
+    "compiler": "MSVC 14.38",
+    "runtime": "Release /MD",
+    "legacy_jobs": 12,
+    "optical_models": 18,
+    "campaign_executed": 30,
+    "localization": {
+      "status": "passed",
+      "languages": 12,
+      "keys_per_language": 483,
+      "translations": 5796,
+      "missing": 0,
+      "empty": 0,
+      "corrupt": 0
+    },
+    "tests": [
+      "[doctest] test cases:    67 |    67 passed | 0 failed | 0 skipped",
+      "[doctest] assertions: 13227 | 13227 passed | 0 failed |",
+      "[doctest] Status: SUCCESS!"
+    ],
+    "c99": "passed",
+    "legacy_header_sha256": "8acce505ff7530603678827788e3cce6fd66aa49df273236f9923c06a4f13d43",
+    "synced": true,
+    "brief_privacy": "passed"
+  },
+  "game": {
+    "spectra": {
+      "water": {
+        "nm": 0.0,
+        "au": 0.0
+      },
+      "CuSO4": {
+        "nm": 750.0,
+        "au": 0.00485
+      },
+      "KMnO4": {
+        "nm": 526.0,
+        "au": 1.08322
+      },
+      "KSCN": {
+        "nm": 480.0,
+        "au": 0.97369
+      }
+    },
+    "portable_uv": true,
+    "titration": {
+      "points": 401,
+      "ml": 9.975,
+      "slope": 86.51
+    },
+    "campaign": [
+      "unknown-acid",
+      "neutral-salt",
+      "glucose-standard",
+      "glucose-dilution",
+      "salt-standard",
+      "fine-glucose",
+      "unknown-silver",
+      "unknown-iron",
+      "golden-rain",
+      "chalk-filter",
+      "brine-recovery",
+      "barite",
+      "schweizer",
+      "permanganate",
+      "chromium",
+      "blood-red",
+      "prussian",
+      "tollens",
+      "starch-iodine",
+      "phenol-test",
+      "citrate",
+      "extraction",
+      "iodometry",
+      "organic-unknown",
+      "case-01",
+      "case-02",
+      "case-03",
+      "case-04",
+      "case-05",
+      "case-06"
+    ],
+    "progression": true,
+    "dispatch": {
+      "tiers": [
+        1,
+        2,
+        3
+      ],
+      "wrong": true,
+      "streak": 3,
+      "xp": 600,
+      "best": 100,
+      "restart": true
+    },
+    "cabinet": {
+      "slots": 3,
+      "labels": 83,
+      "capped": true,
+      "restock": true,
+      "debit": true,
+      "trace": true,
+      "pickup": true,
+      "feed": true,
+      "jar": true,
+      "pipette_ml": 5
+    },
+    "migration": {
+      "status": "passed",
+      "schemas": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "current": 5,
+      "fields_checked": 32,
+      "legacy_observations": 0
+    },
+    "real_profile_unchanged": true
+  }
+}

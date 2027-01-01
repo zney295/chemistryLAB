@@ -1,0 +1,23 @@
+{
+  "Demo": {
+    "files": 30,
+    "sha256": "2a20fd11da92dc64bdd08d016e8a5892ab6b4c0a9e15df863706fca4a1c977a8",
+    "pak_sha256": "ad5e4b0bcbc56d8b5483d394c6de34b703d9a436fa89efb3ee6a1565e2431af3",
+    "bytes": 665598714,
+    "loose_json": 0,
+    "debug_symbols": 0,
+    "keys_per_locale": 448,
+    "status": "passed"
+  },
+  "Full": {
+    "files": 30,
+    "sha256": "82e3519e5d1bb79974e1e9c4d2948ef1489e00a0a331fe8417e4114555c02166",
+    "pak_sha256": "f769d941bbd470dbe85c2ed0ec388d76d294787cc10faa19bc8ec8066edf8b84",
+    "bytes": 667236436,
+    "loose_json": 0,
+    "debug_symbols": 0,
+    "keys_per_locale": 485,
+    "status": "passed"
+  },
+  "profile_hashes_unchanged": true
+}

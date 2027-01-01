@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace ChemistryLab.Desktop
 {
-    public sealed class DesktopLabHud : MonoBehaviour
+    public sealed partial class DesktopLabHud : MonoBehaviour
     {
         private DesktopLabGame game;
         private Font bodyFont;
@@ -16,19 +16,50 @@ namespace ChemistryLab.Desktop
         private Canvas rootCanvas;
         private Text zoneText;
         private Text temperatureText;
-        private Text safetyText;
+        private Text safetyText, statusDot;
+        private string heldMass;
         private Text missionText;
         private Text missionStatusText;
         private Text quickSelectionText;
         private Text promptText;
         private Image crosshairHorizontal, crosshairVertical;
         private string interactionPrompt;
-        private Text selectedFormulaText;
-        private Text selectedNameText;
-        private Text selectedDetailsText;
-        private Text vesselTitleText;
-        private Text vesselEquationText;
-        private Text vesselDetailsText;
+        private readonly Sheet sampleSheet = new Sheet();
+        private readonly Sheet vesselSheet = new Sheet();
+        private Sheet activeSheet;
+        private Text identity, identityName, identityStructure, identityTags;
+        private readonly Text[] metricNames = new Text[3], metricValues = new Text[3];
+        private readonly List<Text> facts = new List<Text>();
+        private ScrollRect factScroll;
+        private Button overviewTab, specsTab;
+        private bool showSpecs;
+        private PeriodicElementDefinition inspectedElement;
+
+        private sealed class Sheet
+        {
+            internal string Formula = "—", Name, Structure, Tags;
+            internal readonly (string label, string value)[] Metrics = new (string, string)[3];
+            internal readonly List<(string label, string value, bool warning)> Overview = new List<(string, string, bool)>();
+            internal readonly List<(string label, string value, bool warning)> Specs = new List<(string, string, bool)>();
+
+            internal void Reset(string formula, string name, string tags = "", string structure = "")
+            {
+                Formula = formula;
+                Name = name;
+                Tags = tags;
+                Structure = structure;
+                System.Array.Clear(Metrics, 0, Metrics.Length);
+                Overview.Clear();
+                Specs.Clear();
+            }
+
+            internal void Fact(string vi, string en, string value, bool details = false, bool warning = false)
+            {
+                if (!string.IsNullOrWhiteSpace(value) && value != "—")
+                    (details ? Specs : Overview).Add((LabLocalization.Text(vi, en), value, warning));
+            }
+        }
+
         private Text transientText;
         private Text audioButtonText;
         private Text reducedMotionButtonText;
@@ -41,27 +72,53 @@ namespace ChemistryLab.Desktop
         private Text respiratorButtonText;
         private Text gasTrapButtonText;
         private LabEquationBoard reactionBoard;
+        private CanvasGroup boardVisibility;
+        private GameObject firstPersonControls;
         private Text reactionSkipText;
         private Text languageButtonText;
         private GameObject inspectorPanel;
         private CanvasGroup inspectorGroup;
         private RectTransform inspectorRect;
+        private CanvasGroup gameplayHud;
         private GameObject pauseOverlay;
         private GameObject mainMenuOverlay;
         private GameObject settingsOverlay;
         private GameObject reactionOverlay;
         private GameObject debugPanel;
         private LabOperationsConsole operations;
+        private LabOnboardingOverlay onboarding;
         private Text stationWarningText;
+        private Text stationWarningHintText;
+        private GameObject stationWarningGroup;
+        private RectTransform stationWarningFill;
+        private Image stationWarningFillImage;
+        private int displayedWarningStation = -1;
+        private int displayedWarningTenths = -1;
+        private Image hazardVignette;
+        private Text lobbySummaryText;
+        private Text graphicsPresetButtonText;
+        private Text fpsTargetButtonText;
+        private Button renderScaleButton;
+        private Text renderScaleButtonText;
+        private Text adaptive60ButtonText;
+        private readonly Slider[] audioSliders = new Slider[4];
+        private readonly Text[] audioSliderValues = new Text[4];
+        private readonly Text[] audioSliderLabels = new Text[4];
+        private Slider mouseSensitivitySlider;
+        private Text mouseSensitivityValue;
+        private Text mouseSensitivityLabel;
         private readonly LabWarningStage[] warningStages = new LabWarningStage[2];
         private readonly CatastropheTrigger[] warningCauses = new CatastropheTrigger[2];
+        private readonly float[] warningProgresses = new float[2];
+        private readonly float[] warningSecondsLeft = new float[2];
+        private float currentHealthRatio = 1f;
+        private bool playerWarning, sampleWarning;
+        private readonly Button[] lobbyCameraButtons = new Button[3];
         private static Sprite roundedSprite;
         private static Sprite roundedBorderSprite;
         private Button resumeButton;
         private Button mainMenuStartButton;
         private Button settingsBackButton;
-        private GameObject selectedSection;
-        private GameObject vesselSection;
         private Coroutine inspectorAnimation;
         private Coroutine transientAnimation;
         private bool inspectorVisible;
@@ -199,8 +256,8 @@ namespace ChemistryLab.Desktop
                     && quickSelectionText != null
                     && reactionOverlay != null
                     && LanguageUiReady
-                    && PauseButtonCount == 3
-                    && MenuButtonCount == 11
+                    && PauseButtonCount >= 3
+                    && MenuButtonCount >= 11
                     && PointerInputReady;
             }
         }
@@ -305,22 +362,19 @@ namespace ChemistryLab.Desktop
         {
             if (temperatureText != null)
             {
-                temperatureText.text = LabLocalization.Text("Nhiệt độ bình  ", "Vessel temp  ") + temperatureC.ToString("0.#") + " °C";
+                temperatureText.text = LabLocalization.Text("Nhiệt độ bình  ", "Vessel temp  ") + temperatureC.ToString("0.0") + " °C";
             }
         }
 
         public void SetSafety(bool safe, string message)
         {
-            if (safetyText == null)
-            {
-                return;
-            }
-
-            safetyText.text = safe
+            if (safetyText == null) return;
+            // A hazardous sample is still usable. Station lockouts have their own banner.
+            var warning = !safe || playerWarning || sampleWarning;
+            safetyText.text = !warning
                 ? LabLocalization.Text("AN TOÀN", "SAFE")
-                : LabLocalization.Text("ĐÃ KHÓA", "LOCKED");
-            safetyText.color = safe ? LabTheme.UiSuccess : LabTheme.UiHazard;
-            safetyText.gameObject.name = message;
+                : LabLocalization.Text("CẢNH BÁO", "WARNING");
+            statusDot.color = safetyText.color = warning ? LabTheme.UiHazard : LabTheme.UiSuccess;
         }
 
         public void SetSafetySystem(LabSafetySystem state)
@@ -336,13 +390,15 @@ namespace ChemistryLab.Desktop
                 && (incident.Severity >= HazardSeverity.Dangerous || incident.HealthLost > 0f || incident.CreditsLost > 0);
             playerSafetyText.text = LabLocalization.Text("Sức khỏe  ", "Health  ") + Mathf.RoundToInt(state.Health) + "/100";
             creditsText.text = LabLocalization.Text("Tín dụng  ", "Credits  ") + state.Credits.ToString("N0");
-            healthFill.anchorMax = new Vector2(Mathf.Clamp01(state.Health / 100f), 1f);
-            healthFillImage.color = warning ? LabTheme.UiHazard : LabTheme.UiSuccess;
+            currentHealthRatio = Mathf.Clamp01(state.Health / 100f);
+            healthFill.anchorMax = new Vector2(currentHealthRatio, 1f);
+            healthFillImage.color = warning ? LabTheme.UiHazard : state.Health < 100f ? LabTheme.UiAccent : LabTheme.UiSuccess;
+            playerSafetyText.color = warning ? LabTheme.UiHazard : LabTheme.UiText;
 
             if (respiratorButtonText != null)
             {
                 respiratorButtonText.text = !state.RespiratorOwned
-                    ? LabLocalization.Text("Mua mặt nạ\n", "Buy respirator\n") + LabSafetySystem.RespiratorPrice + LabLocalization.Text(" tín dụng", " credits")
+                    ? LabLocalization.Text("Mặt nạ · ", "Mask · ") + LabSafetySystem.RespiratorPrice + LabLocalization.Text(" tín dụng", " credits")
                     : state.RespiratorEquipped
                         ? LabLocalization.Text("Tháo mặt nạ", "Remove respirator")
                         : LabLocalization.Text("Đeo mặt nạ", "Wear respirator");
@@ -355,13 +411,8 @@ namespace ChemistryLab.Desktop
                     : LabLocalization.Text("Nối bình rửa khí", "Connect gas trap");
             }
 
-            if (safetyText != null)
-            {
-                safetyText.text = warning
-                    ? LabLocalization.Text("CẢNH BÁO", "WARNING")
-                    : LabLocalization.Text("AN TOÀN", "SAFE");
-                safetyText.color = warning ? LabTheme.UiHazard : LabTheme.UiSuccess;
-            }
+            playerWarning = warning;
+            SetSafety(game.CurrentOutcome?.SafetyViolation != true, game.CurrentOutcome?.Safety);
         }
 
         public void SetMission(string title, string status, bool completed)
@@ -371,19 +422,71 @@ namespace ChemistryLab.Desktop
                 return;
             }
 
-            missionText.text = title;
+            missionText.text = completed ? ChemicalFormulaFormatter.FormatEquation(title) : title;
             missionStatusText.text = status;
             missionText.color = completed ? LabTheme.UiSuccess : LabTheme.UiText;
-            operations?.Refresh(false);
         }
 
+        internal void RefreshOperations() => operations?.Refresh(false);
+
         public bool OperationsVisible => operations != null && operations.Visible;
+        public bool OperationsOpenedFromLobby => operations != null && operations.OpenedFromLobby;
+        public void ClearLobbyReturn() => operations?.ClearLobbyReturn();
         public LabOperationsPage OperationsPage => operations.Page;
         public bool OperationsEditingText => LabOperationsConsole.EditingText;
+        public bool OnboardingVisible => onboarding != null && onboarding.Visible;
+        internal bool VerifyLobbyGuidePointerRouting() => onboarding != null && onboarding.VerifyLobbyPointerRouting();
+        public void ShowOnboarding(int tab = 0, bool fromLobby = false)
+        {
+            touchControlsRoot?.SetActive(false);
+            moveTouchZone?.ResetPointer();
+            lookTouchZone?.ResetPointer();
+            gameplayHud.alpha = 0f;
+            gameplayHud.interactable = gameplayHud.blocksRaycasts = false;
+            onboarding?.Show(tab, fromLobby);
+        }
+        public void HideOnboarding()
+        {
+            onboarding?.Hide();
+            var show = !MainMenuVisible && !PauseMenuVisible && !SettingsVisible && !OperationsVisible;
+            touchControlsRoot?.SetActive(show && touchControlsEnabled && !ReactionPresentationVisible);
+            gameplayHud.alpha = show ? 1f : 0f;
+            gameplayHud.interactable = gameplayHud.blocksRaycasts = show;
+        }
+        public bool HandleOnboardingKeyDown() => onboarding != null && onboarding.HandleKeyDown();
+        public bool DefocusOperationsSearch() => operations != null && operations.DefocusSearch();
 
         public void ToggleMissionBoard() => game.OpenOperations(LabOperationsPage.Missions);
-        public void ShowOperations(LabOperationsPage page) => operations.Show(page);
-        public void HideOperations() => operations.Hide();
+        public void ShowOperations(LabOperationsPage page)
+        {
+            touchControlsRoot?.SetActive(false);
+            gameplayHud.alpha = 0f;
+            gameplayHud.interactable = gameplayHud.blocksRaycasts = false;
+            moveTouchZone?.ResetPointer();
+            lookTouchZone?.ResetPointer();
+            EventSystem.current?.SetSelectedGameObject(null);
+            operations.Show(page);
+        }
+        public void ShowOperationsFromLobby(LabOperationsPage page)
+        {
+            touchControlsRoot?.SetActive(false);
+            gameplayHud.alpha = 0f;
+            gameplayHud.interactable = gameplayHud.blocksRaycasts = false;
+            moveTouchZone?.ResetPointer();
+            lookTouchZone?.ResetPointer();
+            EventSystem.current?.SetSelectedGameObject(null);
+            operations.OpenFromLobby(page);
+        }
+        public void ShowStoreBuilderMode() => operations?.SelectStoreBuilderMode();
+        public void HideOperations()
+        {
+            EventSystem.current?.SetSelectedGameObject(null);
+            operations.Hide();
+            var show = !MainMenuVisible && !PauseMenuVisible && !SettingsVisible;
+            touchControlsRoot?.SetActive(show && touchControlsEnabled && !ReactionPresentationVisible);
+            gameplayHud.alpha = show ? 1f : 0f;
+            gameplayHud.interactable = gameplayHud.blocksRaycasts = show;
+        }
         public void SetOperationsNotice(string message, bool error) => operations.SetNotice(message, error);
         internal void TickOperations() => operations?.TickOrganicAccess();
 
@@ -395,42 +498,105 @@ namespace ChemistryLab.Desktop
             RefreshStationWarnings();
         }
 
+        public void SetStationWarningProgress(
+            LabWarningStage benchStage, float benchProgress, float benchSeconds,
+            LabWarningStage hoodStage, float hoodProgress, float hoodSeconds)
+        {
+            warningProgresses[0] = benchStage == LabWarningStage.Warning || benchStage == LabWarningStage.Critical ? benchProgress : 0f;
+            warningProgresses[1] = hoodStage == LabWarningStage.Warning || hoodStage == LabWarningStage.Critical ? hoodProgress : 0f;
+            warningSecondsLeft[0] = Mathf.Max(0f, benchSeconds);
+            warningSecondsLeft[1] = Mathf.Max(0f, hoodSeconds);
+        }
+
         public void TickStationWarning(bool reduced, float visualClock)
         {
-            if (stationWarningText == null || !stationWarningText.gameObject.activeSelf) return;
             var urgent = warningStages[0] == LabWarningStage.Critical || warningStages[1] == LabWarningStage.Critical;
-            stationWarningText.color = !urgent || reduced ? LabTheme.UiHazard
-                : Color.Lerp(LabTheme.UiHazard, new Color(1f, .48f, .26f),
-                    .20f + .20f * Mathf.Sin(visualClock * 6.3f));
+            var activeWarning = warningStages[0] == LabWarningStage.Warning || warningStages[1] == LabWarningStage.Warning || urgent;
+            if (hazardVignette != null)
+            {
+                var lowHp = currentHealthRatio < 0.45f ? Mathf.InverseLerp(0.45f, 0.05f, currentHealthRatio) * 0.24f : 0f;
+                var warnAlpha = urgent ? (reduced ? 0.18f : 0.14f + 0.10f * Mathf.Sin(visualClock * 6.5f))
+                    : activeWarning ? 0.08f : 0f;
+                var targetAlpha = Mathf.Clamp01(Mathf.Max(lowHp, warnAlpha));
+                var c = hazardVignette.color;
+                c.a = targetAlpha;
+                hazardVignette.color = c;
+            }
+            if (stationWarningGroup == null || !stationWarningGroup.activeSelf) return;
+            if (stationWarningText != null)
+            {
+                stationWarningText.color = activeWarning && !urgent ? LabTheme.UiWarningAmber
+                    : !urgent || reduced ? LabTheme.UiHazard
+                    : Color.Lerp(LabTheme.UiHazard, new Color(1f, .48f, .26f),
+                        .20f + .20f * Mathf.Sin(visualClock * 6.3f));
+            }
+            if (stationWarningFill != null && activeWarning)
+            {
+                // Upgrades can give simultaneous warnings different countdown lengths.
+                var bench = warningStages[0] == LabWarningStage.Warning || warningStages[0] == LabWarningStage.Critical;
+                var hood = warningStages[1] == LabWarningStage.Warning || warningStages[1] == LabWarningStage.Critical;
+                var index = !bench || (hood && warningSecondsLeft[1] < warningSecondsLeft[0]) ? 1 : 0;
+                stationWarningFill.anchorMax = new Vector2(Mathf.Clamp01(warningProgresses[index]), 1f);
+                if (stationWarningFillImage != null)
+                    stationWarningFillImage.color = urgent ? LabTheme.UiHazard : LabTheme.UiWarningAmber;
+                var tenths = Mathf.CeilToInt(warningSecondsLeft[index] * 10f);
+                if (stationWarningHintText != null &&
+                    (displayedWarningTenths != tenths || displayedWarningStation != index))
+                {
+                    displayedWarningTenths = tenths;
+                    displayedWarningStation = index;
+                    var station = index == 0 ? LabStation.Workbench : LabStation.FumeHood;
+                    var action = station == LabStation.FumeHood && warningCauses[index] == CatastropheTrigger.FlammableGasIgnition
+                        ? LabLocalization.Text("Ngắm công tắc quạt và nhấn F", "Aim at the hood fan switch and press F")
+                        : LabLocalization.Text("Ngắm bình và nhấn Shift+R để hạ nhiệt", "Aim at the vessel and press Shift+R to cool it");
+                    stationWarningHintText.text = LabOperationsConsole.Station(station) + " · "
+                        + (tenths * .1f).ToString("0.0") + " s · " + action;
+                }
+            }
         }
 
         private void RefreshStationWarnings()
         {
-            if (stationWarningText == null) return;
+            if (stationWarningText == null || stationWarningGroup == null) return;
+            displayedWarningStation = -1;
             var display = new StringBuilder();
+            var anyCountdown = false;
             for (var i = 0; i < warningStages.Length; i++)
             {
                 var stage = warningStages[i];
                 if (stage == LabWarningStage.Clear) continue;
                 if (display.Length > 0) display.Append("  |  ");
-                display.Append(LabOperationsConsole.Station(i == 0 ? LabStation.Workbench : LabStation.FumeHood)).Append(" ? ");
-                if (stage == LabWarningStage.Damaged) display.Append(LabLocalization.Text("C?n d?n v? thay b?nh", "Clean up and replace vessel"));
+                display.Append(LabOperationsConsole.Station(i == 0 ? LabStation.Workbench : LabStation.FumeHood)).Append(" · ");
+                if (stage == LabWarningStage.Damaged) display.Append(LabLocalization.Text("Cần dọn và thay bình", "Clean up and replace vessel"));
                 else
                 {
+                    anyCountdown = true;
                     display.Append(stage == LabWarningStage.Critical
-                        ? LabLocalization.Text("NGUY C?P", "CRITICAL")
-                        : LabLocalization.Text("C?NH B?O NHI?T / KH?", "HEAT / AIR WARNING"));
-                    display.Append(" ? ").Append(LabCatastropheSystem.TriggerName(warningCauses[i]));
+                        ? LabLocalization.Text("NGUY CẤP", "CRITICAL")
+                        : LabLocalization.Text("CẢNH BÁO NHIỆT / KHÍ", "HEAT / AIR WARNING"));
+                    display.Append(" · ").Append(LabCatastropheSystem.TriggerName(warningCauses[i]));
                 }
             }
             stationWarningText.text = display.ToString();
-            stationWarningText.gameObject.SetActive(display.Length > 0);
+            stationWarningGroup.SetActive(display.Length > 0);
+            if (stationWarningFill != null && stationWarningFill.parent != null)
+                stationWarningFill.parent.gameObject.SetActive(anyCountdown);
+            if (stationWarningHintText != null)
+            {
+                stationWarningHintText.gameObject.SetActive(display.Length > 0);
+                if (!anyCountdown)
+                {
+                    stationWarningHintText.text = LabLocalization.Text(
+                        "Đến bồn rửa (E) hoặc mở Tab → An toàn để thay bình",
+                        "Visit the sink (E) or open Tab → Safety to replace the vessel");
+                }
+            }
         }
 
         public void SetQuickSelection(int slot, string formula)
         {
             if (quickSelectionText != null)
-                quickSelectionText.text = (slot + 1) + "  " + formula;
+                quickSelectionText.text = ChemicalFormulaFormatter.FormatFormula(formula) + heldMass;
         }
 
         public void SetInteractionPrompt(string prompt)
@@ -442,7 +608,13 @@ namespace ChemistryLab.Desktop
             interactionPrompt = prompt;
             var focused = !string.IsNullOrWhiteSpace(prompt);
             promptText.text = prompt;
-            promptText.transform.parent.gameObject.SetActive(focused);
+            if (focused)
+            {
+                var surface = (RectTransform)promptText.transform.parent;
+                surface.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+                    Mathf.Clamp(promptText.preferredWidth + 32f, 126f, 490f));
+            }
+            promptText.transform.parent.gameObject.SetActive(focused && !ReactionPresentationVisible);
             crosshairHorizontal.color = crosshairVertical.color = focused ? LabTheme.UiEquation : LabTheme.UiText;
         }
 
@@ -465,14 +637,30 @@ namespace ChemistryLab.Desktop
             if (moveTouchZone != null) moveTouchZone.ResetPointer();
             if (lookTouchZone != null) lookTouchZone.ResetPointer();
 
-            reactionBoard.Write(LabLocalization.Text("Phương trình phản ứng", "Reaction equation") + "   ·   "
-                + DesktopLabGame.ZoneLabel(station), outcome.Equation,
-                LabLocalization.Text("Điều kiện  ", "Conditions  ") + LocalizeCondition(outcome) + "\n"
-                + LabLocalization.Text("Xúc tác  ", "Catalyst  ") + LocalizeCatalyst(outcome.CatalystSummary) + "\n"
-                + LabLocalization.Text("Hiện tượng  ", "Observation  ") + LocalizeObservation(outcome));
+            var family = LabLocalization.Text(outcome.ReactionFamilyLabelVi, outcome.ReactionFamilyLabelEn);
+            if (string.IsNullOrWhiteSpace(family)) family = outcome.IsRedox
+                ? LabLocalization.Text("Oxi hóa–khử", "Redox") : DesktopLabGame.ZoneLabel(station);
+            var context = family + "   ·   " + outcome.TemperatureC.ToString("0.#") + " °C   ·   "
+                + (outcome.VolumeLitres * 1000d).ToString("0") + " mL";
+            if (!string.IsNullOrEmpty(outcome.OrganicAroma))
+                context += LabLocalization.Text("   ·   Hương trái cây", "   ·   Fruity");
+            var observation = LocalizeObservation(outcome).Replace('\n', ' ').Trim();
+            var end = observation.IndexOf(". ", System.StringComparison.Ordinal);
+            reactionBoard.Write(context, outcome.Equation, end < 0 ? observation : observation.Substring(0, end + 1), outcome);
             reactionSkipText.text = LabLocalization.Text("Bỏ qua  ·  Space / E", "Skip  ·  Space / E");
+            objectiveRail.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 42);
+            guideCard.gameObject.SetActive(false);
+            guideSafetyPanel.gameObject.SetActive(false);
+            promptText.transform.parent.gameObject.SetActive(false);
             reactionOverlay.SetActive(true);
+            firstPersonControls.SetActive(false);
+            SetEquationVisibility(1f);
             SetInspectorVisible(inspectorVisible, true);
+        }
+
+        internal void SetEquationVisibility(float alpha)
+        {
+            boardVisibility.alpha = LabAccessibility.ReducedMotion ? 1f : Mathf.Clamp01(alpha);
         }
 
         public void HideReactionPresentation()
@@ -480,13 +668,48 @@ namespace ChemistryLab.Desktop
             if (ReactionPresentationVisible)
             {
                 reactionOverlay.SetActive(false);
+                objectiveRail.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 114 + guideCard.rect.height);
+                guideCard.gameObject.SetActive(true);
+                guideSafetyPanel.gameObject.SetActive(true);
+                promptText.transform.parent.gameObject.SetActive(!string.IsNullOrWhiteSpace(interactionPrompt));
+                firstPersonControls.SetActive(true);
                 SetInspectorVisible(inspectorVisible, true);
             }
 
-            if (touchControlsRoot != null && !MainMenuVisible && !PauseMenuVisible && !SettingsVisible)
+            if (touchControlsRoot != null && !MainMenuVisible && !PauseMenuVisible && !SettingsVisible && !OperationsVisible)
             {
                 touchControlsRoot.SetActive(touchControlsEnabled);
             }
+        }
+
+        private static (string name, string appearance, string solubility, string hazards, string handling, string use)
+            ChemicalCopy(ChemicalDefinition chemical)
+        {
+            if (LabLocalization.IsEnglish)
+                switch (chemical.Id)
+                {
+                    case "water": return ("Distilled water", "Clear, colourless liquid", "Miscible with many polar solvents", "Low risk under typical simulation conditions", "Keep equipment clean to avoid ion contamination.", "Solvent and control");
+                    case "sodium-chloride": return ("Sodium chloride", "White cubic crystals", "35.9 g/100 mL H₂O · 25 °C", "Dust may cause mild irritation", "Avoid dust and close the container.", "Chloride solutions");
+                    case "hydrochloric-acid": return ("Hydrochloric acid", "Clear solution, may fume", "Miscible with water", "Corrosive, irritating vapour", "Use the simulated hood and PPE.", "Acid–base titration");
+                    case "sodium-hydroxide": return ("Sodium hydroxide", "White hygroscopic pellets", "Dissolves in water with heat release", "Strongly corrosive to skin and eyes", "Keep closed and watch for heat release.", "Base titration and hydroxide precipitation");
+                    case "copper-sulfate": return ("Copper(II) sulfate pentahydrate", "Blue crystals", "≈ 32 g/100 mL H₂O · 20 °C", "Harmful if swallowed, hazardous to aquatic life", "Use gloves and separate heavy-metal waste.", "Cu(OH)₂ precipitation");
+                    case "sulfuric-acid": return ("Sulfuric acid", "Colourless viscous liquid", "Mixing with water releases intense heat", "Highly corrosive, reacts vigorously with water and organics", "Use the simulated shield and monitor heat.", "Sulfate precipitation and acid catalysis");
+                    case "potassium-permanganate": return ("Potassium permanganate", "Dark purple crystals", "≈ 6.4 g/100 mL H₂O · 20 °C", "Oxidizer, burn and environmental hazard", "Keep separate from reducing agents and organics.", "Redox titration");
+                    case "barium-chloride": return ("Barium chloride dihydrate", "White crystals", "Readily soluble in water", "Toxic if swallowed", "Avoid skin contact and use the designated tray.", "Sulfate detection");
+                    case "silver-nitrate": return ("Silver nitrate", "Light-sensitive colourless crystals", "Highly soluble in water", "Corrosive oxidizer, damages eyes and stains skin", "Protect from light and collect silver separately.", "Halide detection");
+                    case "potassium-iodide": return ("Potassium iodide", "White crystals, sometimes yellowish", "≈ 144 g/100 mL H₂O · 25 °C", "Low risk in the model, avoid prolonged exposure", "Keep dry and away from strong oxidizers.", "PbI₂ precipitation");
+                    case "lead-nitrate": return ("Lead(II) nitrate", "White crystals", "≈ 52 g/100 mL H₂O · 20 °C", "Toxic oxidizer, reproductive and environmental hazard", "Use the lead tray, avoid dust and separate waste.", "Lead iodide precipitation");
+                    case "iron-chloride": return ("Iron(III) chloride hexahydrate", "Hygroscopic yellow-brown crystals", "Highly soluble in water", "Corrosive, irritating and staining", "Use gloves and close the container.", "Fe(OH)₃ precipitation");
+                    case "ammonia": return ("Aqueous ammonia", "Colourless solution, pungent odour", "Miscible with water", "Corrosive, toxic and irritating vapour", "Use the simulated fume hood.", "Complex formation and acid–base reactions");
+                    case "hydrogen-peroxide": return ("Hydrogen peroxide", "Clear liquid", "Miscible with water", "Oxidizer, burn hazard, releases O₂ on decomposition", "Avoid light and catalytic contamination.", "Oxygen evolution");
+                    case "acetic-acid": return ("Acetic acid", "Colourless liquid, vinegar odour", "Miscible with water", "Concentrated solution is corrosive and flammable", "Check ventilation and heat sources.", "Weak acid titration");
+                    case "calcium-carbonate": return ("Calcium carbonate", "White powder", "Almost insoluble in water", "Dust may irritate", "Avoid dust and keep closed.", "CO₂ evolution with acid");
+                    case "zinc": return ("Zinc", "Blue-grey metal", "Insoluble in water, soluble in acid", "Flammable dust, releases H₂ with acids", "Avoid fine powder.", "Metal–acid reactions");
+                    case "copper": return ("Copper", "Orange-red metal", "Insoluble in water", "Low risk in bulk, collect dust and copper salts separately", "Keep surfaces clean and avoid dust.", "Displacement with AgNO₃");
+                    case "magnesium": return ("Magnesium", "Bright silver metal", "Very low solubility in cold water", "Ribbon and powder are flammable, releases H₂ with acids", "Keep water and CO₂ away from simulated magnesium fires.", "Metal reactivity");
+                    case "manganese-dioxide": return ("Manganese(IV) oxide", "Dark brown powder", "Insoluble in water", "Harmful dust, neurological risk with prolonged exposure", "Avoid airborne dust.", "Catalytic decomposition of H₂O₂");
+                }
+            return (chemical.Name, chemical.Appearance, chemical.Solubility, chemical.Hazards, chemical.Handling, chemical.Use);
         }
 
         public void SetSelectedChemical(
@@ -495,285 +718,325 @@ namespace ChemistryLab.Desktop
             SynthesizedBatch batch = null,
             int inventoryCount = 0)
         {
-            if (quickSelectionText != null)
-            {
-                quickSelectionText.text = chemical?.Formula ?? "";
-                quickSelectionText.transform.parent.gameObject.SetActive(chemical != null);
-            }
-            if (selectedFormulaText == null)
-            {
-                return;
-            }
-
+            inspectedElement = null;
+            var sheet = sampleSheet;
+            var amount = batch == null ? amountGrams : System.Math.Min(amountGrams, batch.AvailableGrams);
+            var formula = ChemicalFormulaFormatter.FormatFormula(chemical?.Formula);
+            sampleWarning = chemical != null && ChemicalHazardClassifier.Classify(chemical).Severity >= HazardSeverity.Dangerous;
+            SetSafety(game.CurrentOutcome?.SafetyViolation != true, game.CurrentOutcome?.Safety);
+            heldMass = "  ·  " + amount.ToString("0.###") + " g";
+            quickSelectionText.text = formula + heldMass;
+            quickSelectionText.transform.parent.gameObject.SetActive(chemical != null);
+            var inventory = inventoryCount + LabLocalization.Text(" lô  ·  I để chọn", " batches  ·  I to select");
             if (chemical == null)
             {
-                selectedFormulaText.color = LabTheme.UiFormula;
-                selectedFormulaText.text = "—";
-                selectedNameText.text = LabLocalization.Text("Chưa cầm mẫu", "No sample in hand");
-                selectedDetailsText.text =
-                    LabLocalization.Text(
-                        "Đến tủ hóa chất, đặt tâm ngắm lên một chai và nhấn E.\n\n"
-                        + "KHO ĐIỀU CHẾ\n" + inventoryCount
-                        + " lô · nhấn I để chọn lô đã lưu.",
-                        "Go to chemical storage, aim at a bottle and press E.\n\n"
-                        + "SYNTHESIZED INVENTORY\n" + inventoryCount
-                        + " batch(es) · press I to select a saved batch.");
+                sheet.Reset("—", LabLocalization.Text("Chưa cầm mẫu", "No sample in hand"));
+                sheet.Fact("Kho hóa chất", "Storage", LabLocalization.Text("Nhắm vào chai và nhấn E.", "Aim at a bottle and press E."));
+                sheet.Fact("Kho điều chế", "Inventory", inventory);
+                sheet.Fact("Quy trình", "Workflow", LabLocalization.Text("Đặt mẫu lên khay trước khi nạp.", "Stage a sample on the tray before loading."));
+                sheet.Fact("Kho điều chế", "Inventory", inventory, true);
+                RefreshSheet(sheet);
                 return;
             }
 
-            selectedFormulaText.color = LabTheme.UiFormula;
-            selectedFormulaText.text = chemical.Formula;
             var organic = OrganicLabChemistry.GetSample(chemical.Id);
-            if (organic != null)
+            var matrix = batch != null && batch.MatrixBacked && chemical.Id.StartsWith("synth-", System.StringComparison.Ordinal);
+            var family = chemical.FamilyLabel;
+            if (LabLocalization.IsEnglish) family = family switch
             {
-                selectedNameText.text = organic.Name + " · " + organic.Family;
-                selectedDetailsText.text = LabLocalization.Text("ĐỊNH LƯỢNG\n", "AMOUNT\n")
-                    + amountGrams.ToString("0.#") + LabLocalization.Text(" g · [ / ] để đổi\n\n", " g · [ / ] to adjust\n\n")
-                    + LabLocalization.Text("NGUỒN THƯỜNG GẶP\n", "EVERYDAY SOURCE\n") + organic.Source + "\n\n"
-                    + (chemical.MolarMass > 0d ? LabLocalization.Text("KHỐI LƯỢNG MOL\n", "MOLAR MASS\n")
-                        + chemical.MolarMass.ToString("0.000") + " g/mol\n\n" : "")
-                    + LabLocalization.Text("CẢNH BÁO\n", "HAZARDS\n") + organic.Hazard + "\n\n"
-                    + LabLocalization.Text("Đặt mẫu lên khay bằng E trước khi nạp vào bình.",
-                        "Press E at the tray to stage the sample before loading it.");
-                return;
+                "Axit" => "Acid", "Bazơ" => "Base", "Muối" => "Salt", "Kim loại" => "Metal",
+                "Dung môi" => "Solvent", _ => "Oxide / peroxide"
+            };
+            var copy = ChemicalCopy(chemical);
+            var name = organic?.Name ?? (batch == null ? copy.name : LabLocalization.Text("Lô ", "Batch ") + batch.BatchId.Substring(0, Mathf.Min(8, batch.BatchId.Length)));
+            sheet.Reset(formula, name, organic == null ? family : LabOperationsConsole.FunctionalTags(organic),
+                ChemicalFormulaFormatter.FormatFormula(organic?.structuralFormula));
+            sheet.Metrics[0] = (LabLocalization.Text("Định lượng  [ / ]", "Amount  [ / ]"), amount.ToString("0.###") + " g");
+            sheet.Metrics[1] = (LabLocalization.Text("Khối lượng mol", "Molar mass"),
+                chemical.MolarMass > 0 ? chemical.MolarMass.ToString("0.###") + " g/mol" : "—");
+            sheet.Metrics[2] = batch == null
+                ? (LabLocalization.Text("Trạng thái", "Phase"), LabLocalization.Text(chemical.PhaseLabel, chemical.Phase.ToString()))
+                : (LabLocalization.Text("Độ tinh khiết", "Purity"), (batch.PurityFraction * 100).ToString("0.0") + "%");
+            if (batch != null)
+            {
+                sheet.Fact("Còn lại", "Remaining", batch.AvailableGrams.ToString("0.###") + " g");
+                sheet.Fact("Phản ứng nguồn", "Source reaction", ChemicalFormulaFormatter.FormatEquation(batch.SourceEquation), true);
+                sheet.Fact("Lô", "Batch", batch.BatchId + LabLocalization.Text(" · Bậc ", " · Depth ") + batch.SynthesisDepth, true);
             }
-            selectedNameText.text = chemical.Name + " · " + chemical.PhaseLabel;
-            selectedDetailsText.text =
-                LabLocalization.Text("ĐỊNH LƯỢNG\n", "AMOUNT\n")
-                + amountGrams.ToString("0.#") + LabLocalization.Text(" g  ·  [ / ] để thay đổi\n\n", " g  ·  [ / ] to adjust\n\n")
-                + LabLocalization.Text("PHÂN LOẠI\n", "CLASS\n") + chemical.FamilyLabel + "\n\n"
-                + LabLocalization.Text("KHỐI LƯỢNG MOL\n", "MOLAR MASS\n") + chemical.MolarMass.ToString("0.000") + " g/mol\n\n"
-                + LabLocalization.Text("KHỐI LƯỢNG RIÊNG\n", "DENSITY\n") + chemical.Density + "\n\n"
-                + LabLocalization.Text("NÓNG CHẢY\n", "MELTING POINT\n") + chemical.MeltingPoint + "\n\n"
-                + LabLocalization.Text("SÔI / PHÂN HỦY\n", "BOILING / DECOMPOSITION\n") + chemical.BoilingPoint + "\n\n"
-                + LabLocalization.Text("NGOẠI QUAN\n", "APPEARANCE\n") + chemical.Appearance + "\n\n"
-                + LabLocalization.Text("ĐỘ TAN\n", "SOLUBILITY\n") + chemical.Solubility + "\n\n"
-                + LabLocalization.Text("TÍNH PHẢN ỨNG\n", "REACTIVITY\n") + chemical.ReactivitySummary + "\n\n"
-                + LabLocalization.Text("CẢNH BÁO\n", "HAZARDS\n") + chemical.Hazards + "\n\n"
-                + LabLocalization.Text("THAO TÁC\n", "HANDLING\n") + chemical.Handling + "\n\n"
-                + LabLocalization.Text("ỨNG DỤNG\n", "USE\n") + chemical.Use
-                + LabLocalization.Text("\n\nKHO ĐIỀU CHẾ\n", "\n\nSYNTHESIZED INVENTORY\n")
-                + (batch == null
-                    ? inventoryCount + LabLocalization.Text(
-                        " lô · nhấn I để chọn lô đã lưu.",
-                        " batch(es) · press I to select a saved batch.")
-                    : LabLocalization.Text("Lô ", "Batch ")
-                      + batch.BatchId.Substring(0, Mathf.Min(8, batch.BatchId.Length))
-                      + LabLocalization.Text(" · còn ", " · remaining ") + batch.AvailableGrams.ToString("0.000") + " g"
-                      + LabLocalization.Text(" · tinh khiết ", " · purity ") + (batch.PurityFraction * 100f).ToString("0.0") + "%\n"
-                      + LabLocalization.Text("Nguồn: ", "Source: ") + batch.SourceEquation);
+            if (matrix) MatrixBatchDetails(sheet, batch);
+            else if (organic != null)
+            {
+                sheet.Fact("Nguồn", "Source", organic.Source);
+                sheet.Fact("Mùi", "Aroma", organic.Aroma);
+                sheet.Fact("Độ tan trong nước", "Water solubility", OrganicSolubility(organic.waterSolubility));
+                sheet.Fact("Họ chất", "Family", organic.Family, true);
+                sheet.Fact("Nhóm chức", "Functional groups", sheet.Tags, true);
+                sheet.Fact("An toàn", "Safety", organic.Hazard, warning: !string.IsNullOrEmpty(organic.hazard));
+                sheet.Fact("An toàn", "Safety", organic.Hazard, true);
+            }
+            else
+            {
+                sheet.Fact("Ngoại quan", "Appearance", copy.appearance);
+                sheet.Fact("Độ tan", "Solubility", copy.solubility);
+                sheet.Fact("Tính phản ứng", "Reactivity", LabLocalization.Text(chemical.ReactivitySummary, family switch
+                {
+                    "Acid" => "Neutralizes bases. Carbonates can release CO₂.",
+                    "Base" => "Neutralizes acids. Some metal salts form hydroxide precipitates.",
+                    "Salt" => "Ion exchange may form a precipitate, gas or weak electrolyte.",
+                    "Metal" => "Displacement depends on the metal activity series.",
+                    _ => copy.use
+                }));
+                sheet.Fact("An toàn", "Safety", copy.hazards, warning: sampleWarning);
+                sheet.Fact("Thao tác", "Handling", copy.handling, true);
+                sheet.Fact("Khối lượng riêng", "Density", PhysicalValue(chemical.Density), true);
+                sheet.Fact("Nóng chảy", "Melting point", PhysicalValue(chemical.MeltingPoint), true);
+                sheet.Fact("Sôi / phân hủy", "Boiling / decomposition", PhysicalValue(chemical.BoilingPoint), true);
+                sheet.Fact("Ứng dụng", "Use", copy.use, true);
+            }
+            sheet.Fact("Kho điều chế", "Inventory", inventory, true);
+            RefreshSheet(sheet);
+        }
+
+        private static string OrganicSolubility(string value) => LabLocalization.IsEnglish ? value : value switch
+        {
+            "Soluble" => "Tan", "Insoluble" => "Không tan", "Miscible" => "Trộn lẫn",
+            "Poor" => "Khó tan", "Limited" => "Tan hạn chế", "SlightlySoluble" => "Ít tan", "Immiscible" => "Không trộn lẫn", _ => value
+        };
+
+        private static void MatrixBatchDetails(Sheet sheet, SynthesizedBatch batch)
+        {
+            var english = LabLocalization.IsEnglish;
+            string Label(string vi, string en) => english ? en : vi;
+            var family = batch.Family switch
+            {
+                GeneratedCompoundFamily.BinarySalt => Label("Muối nhị nguyên", "Binary salt"),
+                GeneratedCompoundFamily.OxySalt => Label("Muối chứa oxi", "Oxysalt"),
+                GeneratedCompoundFamily.Acid => Label("Axit", "Acid"),
+                GeneratedCompoundFamily.Hydroxide => Label("Hiđroxit", "Hydroxide"),
+                GeneratedCompoundFamily.MetalOxide => Label("Oxit kim loại", "Metal oxide"),
+                GeneratedCompoundFamily.NonmetalOxide => Label("Oxit phi kim", "Nonmetal oxide"),
+                GeneratedCompoundFamily.AmmoniumSalt => Label("Muối amoni", "Ammonium salt"),
+                GeneratedCompoundFamily.Molecular => Label("Hợp chất phân tử", "Molecular compound"),
+                _ => "—"
+            };
+            var solubility = batch.Solubility switch
+            {
+                CompoundSolubility.Soluble => Label("Tan", "Soluble"),
+                CompoundSolubility.SlightlySoluble => Label("Ít tan", "Slightly soluble"),
+                CompoundSolubility.Insoluble => Label("Không tan", "Insoluble"),
+                CompoundSolubility.ReactsWithWater => Label("Phản ứng với nước", "Reacts with water"),
+                _ => Label("Chưa xác định", "Unknown")
+            };
+            var hazards = new List<string>();
+            void Flag(ChemicalHazardFlags flag, string vi, string en)
+            {
+                if ((batch.Hazards & flag) != 0) hazards.Add(Label(vi, en));
+            }
+            Flag(ChemicalHazardFlags.Corrosive, "Ăn mòn", "Corrosive");
+            Flag(ChemicalHazardFlags.Toxic, "Độc", "Toxic");
+            Flag(ChemicalHazardFlags.Oxidizer, "Chất oxi hóa", "Oxidizer");
+            Flag(ChemicalHazardFlags.EnvironmentalHazard, "Nguy hại môi trường", "Environmental hazard");
+            Flag(ChemicalHazardFlags.WaterReactive, "Phản ứng với nước", "Water reactive");
+            Flag(ChemicalHazardFlags.GasReleasePotential, "Có thể sinh khí", "Possible gas release");
+            Flag(ChemicalHazardFlags.HeavyMetal, "Kim loại nặng", "Heavy metal");
+            Flag(ChemicalHazardFlags.Carcinogenic, "Gây ung thư", "Carcinogenic");
+            sheet.Tags = family + " · " + solubility;
+            sheet.Fact("Ngoại quan", "Appearance", batch.Appearance);
+            sheet.Fact("An toàn", "Safety", hazards.Count == 0 ? Label("Chưa có cờ nguy hại", "No hazard flags recorded")
+                : string.Join(" · ", hazards), warning: hazards.Count > 0);
+            sheet.Fact("Dữ liệu ma trận", "Matrix data", batch.Confidence == CompoundConfidence.Reviewed
+                ? Label("Tính chất đã duyệt", "Reviewed properties") : Label("Suy diễn từ quy tắc", "Rule-derived properties"), true);
+        }
+
+        internal bool RefreshElement()
+        {
+            if (inspectedElement == null || activeSheet != sampleSheet || !inspectorVisible) return false;
+            SetSelectedElement(inspectedElement);
+            return true;
+        }
+
+        private static (string name, string appearance, string properties, string source) ElementCopy(PeriodicElementDefinition e)
+        {
+            if (LabLocalization.IsEnglish)
+                switch (e.Symbol)
+                {
+                    case "H": return ("Hydrogen", "Colourless", "Burns to form H₂O and reduces some metal oxides.", "Water, organic matter and traces in air");
+                    case "He": return ("Helium", "Colourless", "Inert under ordinary conditions.", "Natural gas and radioactive decay");
+                    case "Li": return ("Lithium", "Soft silver metal", "Reacts with water and halogens, less readily than Na or K.", "Spodumene, lepidolite and brines");
+                    case "Be": return ("Beryllium", "Steel grey", "Amphoteric oxide and hydroxide. Powder and compounds are toxic.", "Beryl");
+                    case "B": return ("Boron", "Dark brown metalloid", "Stable at ambient temperature. Forms B₂O₃ and borates.", "Borax and kernite");
+                    case "C": return ("Carbon", "Black graphite or clear diamond", "Forms CO or CO₂ on burning. A reducing agent at high temperatures.", "Coal, carbonates and organic matter");
+                    case "N": return ("Nitrogen", "Colourless", "N₂ is relatively inert. Catalytic reaction with H₂ requires heat and pressure.", "About 78% of air by volume");
+                    case "O": return ("Oxygen", "Colourless", "An oxidizer that supports combustion and respiration.", "About 21% of air, also oxides and water");
+                    case "F": return ("Fluorine", "Pale yellow", "Powerful oxidizer that reacts with most elements.", "Compounds such as fluorite");
+                    case "Ne": return ("Neon", "Colourless", "Inert. Glows red-orange in a discharge.", "Traces in air");
+                    case "Na": return ("Sodium", "Soft silver metal", "Reacts vigorously with water to form NaOH and H₂.", "Rock salt and seawater");
+                    case "Mg": return ("Magnesium", "Bright silver metal", "Burns white to form MgO. Releases H₂ with dilute acids.", "Dolomite, magnesite and seawater");
+                    case "Al": return ("Aluminium", "Silvery white", "Protective oxide film. Al₂O₃ and Al(OH)₃ are amphoteric.", "Bauxite");
+                    case "Si": return ("Silicon", "Blue-grey metalloid", "Stable at ambient temperature. Reacts with halogens, alkalis and O₂ on heating.", "Silicates, sand and quartz");
+                    case "P": return ("Phosphorus", "Waxy white or dark red", "White phosphorus is reactive and toxic. Forms P₄O₁₀ on burning.", "Phosphorite and apatite");
+                    case "S": return ("Sulfur", "Yellow crystals", "Burns blue to form SO₂ and forms sulfides with metals.", "Native sulfur, sulfides and sulfates");
+                    case "Cl": return ("Chlorine", "Yellow-green", "Toxic oxidizer. Reacts with H₂ and many metals.", "Chlorides, especially NaCl");
+                    case "Ar": return ("Argon", "Colourless", "Inert under ordinary conditions.", "About 0.93% of air");
+                    case "K": return ("Potassium", "Soft silver metal", "Reacts vigorously with water. Violet flame.", "Sylvite and carnallite");
+                    case "Ca": return ("Calcium", "Silvery white", "Water produces Ca(OH)₂ and H₂. Orange-red flame.", "Limestone, gypsum and apatite");
+                    case "Sc": return ("Scandium", "Silver metal", "Oxidizes slowly in air and reacts with dilute acids.", "Rare-earth minerals");
+                    case "Ti": return ("Titanium", "Silver grey", "A TiO₂ film resists corrosion. More reactive when hot.", "Ilmenite and rutile");
+                    case "V": return ("Vanadium", "Silver grey", "Different oxidation states give distinct solution colours.", "Vanadinite and titanium–iron ores");
+                    case "Cr": return ("Chromium", "Shiny silver", "Cr(III) is relatively stable. Cr(VI) is oxidizing and toxic.", "Chromite FeCr₂O₄");
+                    case "Mn": return ("Manganese", "Silver grey", "KMnO₄ is a strong oxidizer. MnO₂ catalyses H₂O₂ decomposition.", "Pyrolusite MnO₂");
+                    case "Fe": return ("Iron", "Silver grey", "Reacts with dilute acids and corrodes in moist air.", "Hematite, magnetite and siderite");
+                    case "Co": return ("Cobalt", "Blue grey", "Oxidizes on heating. Co(II) can appear pink or blue depending on ligands.", "Cobaltite and nickel–copper ores");
+                    case "Ni": return ("Nickel", "Silvery white", "Corrosion resistant and catalytic. Ni(II) salts are often green.", "Pentlandite and laterite");
+                    case "Cu": return ("Copper", "Orange red", "Reacts with oxidizers and displaces Ag from AgNO₃.", "Chalcopyrite, malachite and native copper");
+                    case "Zn": return ("Zinc", "Blue grey", "ZnO and Zn(OH)₂ are amphoteric. Dilute acids release H₂.", "Sphalerite ZnS");
+                    case "Ga": return ("Gallium", "Soft silver metal", "Melts near body temperature. Ga(III) predominates.", "Bauxite and zinc ores");
+                    case "Ge": return ("Germanium", "Silver-grey metalloid", "Semiconductor. GeO₂ is weakly acidic.", "Zinc ores and coal");
+                    case "As": return ("Arsenic", "Brittle steel grey", "Many compounds are highly toxic. Forms As₂O₃ and As₂O₅.", "Arsenopyrite FeAsS");
+                    case "Se": return ("Selenium", "Grey or red", "Similar to sulfur. Essential in traces and toxic in excess.", "Metal sulfide ores");
+                    case "Br": return ("Bromine", "Volatile red-brown liquid", "Oxidizing and less reactive than chlorine. Toxic vapour.", "Seawater and brines");
+                    case "Kr": return ("Krypton", "Colourless", "Very inert. Some fluorides form under special conditions.", "Traces in air");
+                    case "Rb": return ("Rubidium", "Soft silver metal", "Ignites in moist air and reacts vigorously with water.", "Lepidolite and pollucite");
+                    case "Sr": return ("Strontium", "Silver metal", "Reacts with water. Salts give a crimson flame.", "Celestine SrSO₄ and strontianite");
+                    case "Ag": return ("Silver", "Bright white metal", "Ag⁺ precipitates with Cl⁻, Br⁻ and I⁻.", "Acanthite and lead–zinc–copper ores");
+                    case "Cd": return ("Cadmium", "Bluish white", "Toxic metal and compounds. CdS is yellow.", "By-product of zinc refining");
+                    case "Sn": return ("Tin", "Silvery white", "SnO₂ is amphoteric. Sn(II) is reducing.", "Cassiterite SnO₂");
+                    case "I": return ("Iodine", "Dark violet crystals", "Sublimes to violet vapour and forms a blue complex with starch.", "Iodides in seawater and brines");
+                    case "Xe": return ("Xenon", "Colourless", "Noble gas that forms fluorides and oxides.", "Traces in air");
+                    case "Cs": return ("Caesium", "Pale gold", "Highly reactive. Explosive contact with water.", "Pollucite");
+                    case "Ba": return ("Barium", "Silvery white", "BaSO₄ is white and poorly soluble. Soluble salts are toxic.", "Barite BaSO₄ and witherite BaCO₃");
+                    case "W": return ("Tungsten", "Steel grey", "Heat resistant. Acidic WO₃ forms tungstates.", "Wolframite and scheelite");
+                    case "Pt": return ("Platinum", "Grey white", "Stable noble metal and catalyst. Dissolves in aqua regia.", "Nickel–copper sulfide ores and placer deposits");
+                    case "Au": return ("Gold", "Yellow metal", "Very unreactive. Dissolves in aqua regia.", "Native gold and sulfide ores");
+                    case "Hg": return ("Mercury", "Silver droplets", "Forms amalgams. Vapour and compounds are highly toxic.", "Cinnabar HgS");
+                    case "Pb": return ("Lead", "Soft blue grey", "Insoluble salts passivate the surface. Compounds are toxic and bioaccumulative.", "Galena PbS");
+                    case "Ra": return ("Radium", "Radioactive silver white", "Highly radioactive with chemistry similar to barium.", "Traces in uranium ores");
+                    case "U": return ("Uranium", "Radioactive silver grey", "Oxidizes readily. Uranyl compounds are often yellow. Toxic and radioactive.", "Uraninite and phosphate ores");
+                }
+            return (e.Name, e.Appearance, e.ChemicalProperties, e.Occurrence);
+        }
+
+        private static string PhysicalValue(string value)
+        {
+            if (!LabLocalization.IsEnglish || string.IsNullOrEmpty(value)) return value;
+            value = System.Text.RegularExpressions.Regex.Replace(value, @"(?<=\d)\.(?=\d{3}(?:\D|$))", "");
+            return value.Replace("Không đông ở 1 atm", "Does not freeze at 1 atm").Replace("than chì", "graphite")
+                .Replace("P trắng", "white P").Replace("Thăng hoa", "Sublimes").Replace("Khoảng", "≈")
+                .Replace("khoảng", "≈").Replace("Mất nước từ", "Dehydrates from").Replace("mất nước", "dehydration")
+                .Replace("Phân hủy trước khi sôi", "Decomposes before boiling").Replace("Phân hủy", "Decomposes")
+                .Replace("phân hủy", "decomposition").Replace("dung dịch đậm đặc", "concentrated solution")
+                .Replace("dung dịch", "solution").Replace("Phụ thuộc nồng độ", "Concentration dependent")
+                .Replace(',', '.');
         }
 
         public void SetSelectedElement(PeriodicElementDefinition element)
         {
-            if (selectedFormulaText == null || element == null)
-            {
-                return;
-            }
-
-            selectedFormulaText.color = LabTheme.UiFormula;
-            selectedFormulaText.text = element.AtomicNumber + "  " + element.Symbol;
-            selectedNameText.text = element.Name + " · " + element.CategoryLabel;
-            selectedDetailsText.text =
-                LabLocalization.Text("NGUYÊN TỬ KHỐI\n", "ATOMIC MASS\n") + element.AtomicMass.ToString("0.###") + " u\n\n"
-                + LabLocalization.Text("CHU KỲ / NHÓM\n", "PERIOD / GROUP\n") + element.Period + " / "
-                + (element.Group <= 0 ? LabLocalization.Text("họ actini", "actinide") : element.Group.ToString()) + "\n\n"
-                + LabLocalization.Text("CẤU HÌNH ELECTRON\n", "ELECTRON CONFIGURATION\n") + element.ElectronConfiguration + "\n\n"
-                + LabLocalization.Text("TRẠNG THÁI · 25 °C\n", "PHASE · 25 °C\n") + element.Phase + "\n\n"
-                + LabLocalization.Text("NGOẠI QUAN / MÀU\n", "APPEARANCE / COLOUR\n") + element.Appearance + "\n\n"
-                + LabLocalization.Text("KHỐI LƯỢNG RIÊNG\n", "DENSITY\n") + element.Density + "\n\n"
-                + LabLocalization.Text("NÓNG CHẢY\n", "MELTING POINT\n") + element.MeltingPoint + "\n\n"
-                + LabLocalization.Text("SÔI / THĂNG HOA\n", "BOILING / SUBLIMATION\n") + element.BoilingPoint + "\n\n"
-                + LabLocalization.Text("SỐ OXI HÓA PHỔ BIẾN\n", "COMMON OXIDATION STATES\n") + element.OxidationStates + "\n\n"
-                + LabLocalization.Text("TÍNH CHẤT HÓA HỌC\n", "CHEMICAL PROPERTIES\n") + element.ChemicalProperties + "\n\n"
-                + LabLocalization.Text("TRONG TỰ NHIÊN\n", "OCCURRENCE\n") + element.Occurrence;
+            if (element == null) return;
+            inspectedElement = element;
+            var sheet = sampleSheet;
+            var copy = ElementCopy(element);
+            sheet.Reset(element.AtomicNumber + "   " + element.Symbol, copy.name,
+                LabLocalization.Text(element.CategoryLabel, System.Text.RegularExpressions.Regex.Replace(element.Category.ToString(), "([a-z])([A-Z])", "$1 $2")), element.ElectronConfiguration);
+            sheet.Metrics[0] = (LabLocalization.Text("Nguyên tử khối", "Atomic mass"), element.AtomicMass.ToString("0.###") + " u");
+            sheet.Metrics[1] = (LabLocalization.Text("Chu kỳ", "Period"), element.Period.ToString());
+            sheet.Metrics[2] = (LabLocalization.Text("Nhóm", "Group"), element.Group > 0 ? element.Group.ToString() : "—");
+            sheet.Fact("Trạng thái · 25 °C", "Phase · 25 °C", LabLocalization.Text(element.Phase, element.Phase == "Khí" ? "Gas" : element.Phase == "Lỏng" ? "Liquid" : "Solid"));
+            sheet.Fact("Ngoại quan", "Appearance", copy.appearance);
+            sheet.Fact("Số oxi hóa", "Oxidation states", element.OxidationStates);
+            sheet.Fact("Tính chất", "Properties", copy.properties, true);
+            sheet.Fact("Khối lượng riêng", "Density", PhysicalValue(element.Density), true);
+            sheet.Fact("Nóng chảy", "Melting point", PhysicalValue(element.MeltingPoint), true);
+            sheet.Fact("Sôi / thăng hoa", "Boiling / sublimation", PhysicalValue(element.BoilingPoint), true);
+            sheet.Fact("Trong tự nhiên", "Occurrence", copy.source, true);
             ShowChemicalSection();
         }
 
-        public void SetVessel(
-            IReadOnlyList<VesselAddition> additions,
-            ReactionOutcome outcome,
-            LabStation station)
+        public void SetVessel(IReadOnlyList<VesselAddition> additions, ReactionOutcome outcome, LabStation station)
         {
-            if (vesselTitleText == null || outcome == null)
-            {
-                return;
-            }
-
-            vesselTitleText.text = LabLocalization.IsEnglish
-                ? LocalizeReactionStatus(outcome.Status)
-                : outcome.Title;
-            if (outcome.ProductCollected)
-                vesselTitleText.text = LabLocalization.Text("Đã thu · cần dọn bình", "Collected · cleanup required");
-            vesselEquationText.text = outcome.Equation;
-
-            var builder = new StringBuilder();
-            if (outcome.ReactionCommitted)
-            {
-                builder.Append(LabLocalization.Text("PHẢN ỨNG ĐÃ GHI NHẬN · KHÔNG LẶP LẠI\n", "REACTION COMMITTED · NO REPLAY\n"));
-                builder.Append(outcome.OrganicLab || outcome.ProductCollected
-                    ? LabLocalization.Text("Đến bồn rửa để dọn trước lần thử tiếp theo.\n", "Use the sink before another experiment.\n")
-                    : LabLocalization.Text("Thu sản phẩm một lần, rồi dọn bình.\n", "Collect once, then clean up.\n"));
-                builder.Append(LabLocalization.Text("Đầu vào ghi nhận: ", "Recorded inputs: "));
-                builder.Append(outcome.RecordedInputGrams.ToString("0.000"));
-                builder.Append(LabLocalization.Text(" g · Đã thu: ", " g · Collected: "));
-                builder.Append(outcome.CollectedProductGrams.ToString("0.000"));
-                builder.Append(LabLocalization.Text(" g\nChênh lệch: ", " g\nDifference: "));
-                builder.Append(outcome.UnallocatedInputGrams.ToString("0.000"));
-                builder.Append(LabLocalization.Text(" g (chưa mô hình hóa dung môi/sản phẩm phụ).\n\n", " g (solvent/byproducts not modelled).\n\n"));
-            }
-            builder.Append(LabLocalization.Text("VỊ TRÍ\n", "LOCATION\n"));
-            builder.Append(DesktopLabGame.ZoneLabel(station));
-            builder.Append(outcome.ReactionCommitted
-                ? LabLocalization.Text("\n\nLỊCH SỬ ĐẦU VÀO\n", "\n\nRECORDED INPUTS\n")
-                : LabLocalization.Text("\n\nTHÀNH PHẦN\n", "\n\nCONTENTS\n"));
-            if (additions == null || additions.Count == 0)
-            {
-                builder.Append(LabLocalization.Text(
-                    "Cốc sạch — chưa nạp hóa chất",
-                    "Clean vessel — no chemical loaded"));
-            }
-            else
-            {
-                for (var index = 0; index < additions.Count; index++)
+            if (outcome == null) return;
+            var sheet = vesselSheet;
+            var title = outcome.OrganicLab && outcome.Status == ReactionStatus.Reaction
+                ? LabLocalization.Text(outcome.ReactionFamilyLabelVi, outcome.ReactionFamilyLabelEn)
+                : LabLocalization.Text(outcome.Title, LocalizeReactionStatus(outcome.Status));
+            if (outcome.ProductCollected) title = LabLocalization.Text("Đã thu · cần dọn bình", "Collected · cleanup required");
+            sheet.Reset(ChemicalFormulaFormatter.FormatEquation(outcome.Equation), title, DesktopLabGame.ZoneLabel(station),
+                LabLocalization.Text(outcome.ReactionFamilyLabelVi, outcome.ReactionFamilyLabelEn));
+            sheet.Metrics[0] = (LabLocalization.Text("Nhiệt độ", "Temperature"), outcome.TemperatureC.ToString("0.#") + " °C");
+            sheet.Metrics[1] = (LabLocalization.Text("Thể tích", "Volume"), (outcome.VolumeLitres * 1000).ToString("0.#") + " mL");
+            sheet.Metrics[2] = outcome.OrganicLab
+                ? (LabLocalization.Text("Lý thuyết", "Theoretical"), outcome.TheoreticalProductGrams.ToString("0.###") + " g")
+                : ("pH", outcome.EstimatedPH.ToString("0.00"));
+            var contents = new List<string>();
+            if (additions != null)
+                foreach (var addition in additions)
                 {
-                    var addition = additions[index];
                     var definition = RuntimeChemicalRegistry.GetChemical(addition.ChemicalId);
-                    builder.Append(index + 1);
-                    builder.Append(". ");
-                    builder.Append(definition == null ? addition.ChemicalId : definition.Formula);
-                    builder.Append("  ");
-                    builder.Append(addition.Grams.ToString("0.#"));
-                    builder.Append(" g");
-                    if (definition != null && definition.MolarMass > 0d)
-                    {
-                        builder.Append("  ·  ");
-                        builder.Append((addition.Grams / definition.MolarMass).ToString("0.0000"));
-                        builder.Append(" mol");
-                    }
-
-                    builder.Append('\n');
+                    contents.Add(ChemicalFormulaFormatter.FormatFormula(definition?.Formula ?? addition.ChemicalId)
+                        + "   " + addition.Grams.ToString("0.###") + " g"
+                        + (definition != null && definition.MolarMass > 0 ? "  ·  " + (addition.Grams / definition.MolarMass).ToString("0.####") + " mol" : ""));
                 }
-            }
-
-            builder.Append(LabLocalization.Text("\nĐIỀU KIỆN HIỆN TẠI\n", "\nCURRENT CONDITIONS\n"));
-            builder.Append(LocalizeCondition(outcome));
-            builder.Append(LabLocalization.Text("\nXÚC TÁC\n", "\nCATALYST\n"));
-            builder.Append(LocalizeCatalyst(outcome.CatalystSummary));
-
+            sheet.Fact("Quan sát", "Observation", LocalizeObservation(outcome));
+            sheet.Fact("Thành phần đã nạp", "Loaded inputs", string.Join("\n", contents));
+            if (outcome.ReactionCommitted)
+                sheet.Fact("Tiếp theo", "Next", outcome.ProductCollected || outcome.OrganicLab
+                    ? LabLocalization.Text("Dọn bình tại bồn rửa.", "Clean the vessel at the sink.")
+                    : outcome.Effect == ReactionEffect.Gas
+                        ? LabLocalization.Text("C · cần tủ hút và bình rửa khí.", "C · requires hood and gas trap.")
+                        : LabLocalization.Text("C · thu một lần rồi dọn bình.", "C · collect once, then wash."));
+            if (outcome.Hazard != null)
+                sheet.Fact("Khí / hơi", "Gas / vapour", ChemicalFormulaFormatter.FormatFormula(outcome.Hazard.Formula)
+                    + " · " + outcome.Hazard.Warning,
+                    warning: outcome.Hazard.IsHazardous);
+            sheet.Fact("An toàn", "Safety", LabLocalization.Text(outcome.Safety, "Check PPE, ventilation and isolation warnings."), true, outcome.SafetyViolation);
+            sheet.Fact("Điều kiện", "Conditions", LocalizeCondition(outcome), true);
+            sheet.Fact("Xúc tác", "Catalyst", LocalizeCatalyst(outcome.CatalystSummary), true);
             if (outcome.Status == ReactionStatus.Reaction)
             {
-                var limiting = RuntimeChemicalRegistry.GetChemical(outcome.LimitingChemicalId);
-                builder.Append(LabLocalization.Text("\nNGUỒN MÔ PHỎNG\n", "\nSIMULATION SOURCE\n"));
-                builder.Append(outcome.OrganicLab ? LabLocalization.Text("Mô hình hóa hữu cơ", "Organic chemistry model")
-                    : outcome.GeneratedByRule
-                    ? LabLocalization.Text("Luật suy diễn · ", "Inference rule · ") + outcome.RuleFamily
-                    : LabLocalization.Text("Phản ứng mẫu đã duyệt", "Reviewed reference reaction"));
-                if (outcome.IsRedox)
-                {
-                    builder.Append(LabLocalization.Text("\n\nOXI HÓA–KHỬ\n", "\n\nREDOX\n"));
-                    builder.Append(outcome.ElectronTransferCount);
-                    builder.Append(LabLocalization.Text(
-                        " e⁻ trao đổi sau khi quy đồng hai bán phản ứng",
-                        " e⁻ transferred after balancing both half-reactions"));
-                }
-
-                builder.Append(LabLocalization.Text("\n\nĐỘNG HỌC ƯỚC TÍNH\n", "\n\nESTIMATED KINETICS\n"));
-                builder.Append(outcome.RateClass);
-                builder.Append(LabLocalization.Text(" · hệ số ", " · multiplier "));
-                builder.Append(outcome.RateMultiplier.ToString("0.00"));
-                builder.Append("× · ");
-                builder.Append(outcome.EstimatedCompletionSeconds.ToString("0.0"));
-                builder.Append(" s");
+                sheet.Fact("Nguồn", "Source", outcome.OrganicLab ? LabLocalization.Text("Mô hình hữu cơ", "Organic model")
+                    : outcome.GeneratedByRule ? LabLocalization.Text("Luật suy diễn", "Inference rule")
+                    : LabLocalization.Text("Phản ứng đã duyệt", "Reviewed reaction"), true);
+                sheet.Fact("Động học", "Kinetics", outcome.RateClass + " · " + outcome.RateMultiplier.ToString("0.00")
+                    + "× · " + outcome.EstimatedCompletionSeconds.ToString("0.0") + " s", true);
+                sheet.Fact("Chất giới hạn", "Limiting reagent", ChemicalFormulaFormatter.FormatFormula(
+                    RuntimeChemicalRegistry.GetChemical(outcome.LimitingChemicalId)?.Formula), true);
+                sheet.Fact("Sản lượng lý thuyết", "Theoretical yield", outcome.TheoreticalProductGrams.ToString("0.###")
+                    + " g " + ChemicalFormulaFormatter.FormatFormula(outcome.Reaction?.ProductFormula), true);
+                if (!outcome.OrganicLab)
+                    sheet.Fact("Ước tính thu được", "Estimated recovery", outcome.EstimatedProductGrams.ToString("0.###")
+                        + " g  ·  " + (outcome.ProductPurity * 100).ToString("0.#") + "%", true);
+                if (outcome.IsRedox) sheet.Fact("Trao đổi electron", "Electron transfer", outcome.ElectronTransferCount + " e⁻", true);
                 if (outcome.GeneratedByRule)
                 {
-                    builder.Append(LabLocalization.Text("\n\nĐỘ TIN CẬY SẢN PHẨM\n", "\n\nPRODUCT CONFIDENCE\n"));
-                    builder.Append(outcome.ProductConfidence);
-                    builder.Append(LabLocalization.Text("\n\nCƠ SỞ ƯỚC TÍNH\n", "\n\nESTIMATION BASIS\n"));
-                    builder.Append(outcome.GeneratedPropertyBasis);
+                    sheet.Fact("Cơ sở ước tính", "Estimation basis", outcome.RuleFamily + " · " + outcome.ProductConfidence
+                        + "\n" + outcome.GeneratedPropertyBasis, true);
                     if (outcome.ProductHazards != ChemicalHazardFlags.None)
-                    {
-                        builder.Append(LabLocalization.Text("\n\nCỜ NGUY HẠI SẢN PHẨM\n", "\n\nPRODUCT HAZARD FLAGS\n"));
-                        builder.Append(outcome.ProductHazards);
-                    }
+                        sheet.Fact("Nguy hại", "Product hazards", outcome.ProductHazards.ToString(), true, true);
                 }
-
-                builder.Append(LabLocalization.Text("\n\nCHẤT GIỚI HẠN\n", "\n\nLIMITING REAGENT\n"));
-                builder.Append(limiting == null ? "—" : limiting.Formula);
-                builder.Append(LabLocalization.Text("\n\nSẢN LƯỢNG LÝ THUYẾT\n", "\n\nTHEORETICAL YIELD\n"));
-                builder.Append(outcome.TheoreticalProductGrams.ToString("0.000"));
-                if (outcome.OrganicLab)
-                {
-                    builder.Append(" g ").Append(outcome.Reaction.ProductFormula);
-                }
-                else
-                {
-                    builder.Append(LabLocalization.Text(" g\n\nƯỚC TÍNH THU ĐƯỢC\n", " g\n\nESTIMATED RECOVERY\n"));
-                    builder.Append(outcome.EstimatedProductGrams.ToString("0.000"));
-                    builder.Append(LabLocalization.Text(" g\n\nĐỘ TINH KHIẾT LÔ\n", " g\n\nBATCH PURITY\n"));
-                    builder.Append((outcome.ProductPurity * 100f).ToString("0.0"));
-                    builder.Append(LabLocalization.Text("%\n\nTHU SẢN PHẨM\n", "%\n\nCOLLECT PRODUCT\n"));
-                    builder.Append(outcome.ProductCollected ? LabLocalization.Text("Đã thu; cần dọn bình.", "Already collected; cleanup required.") : outcome.Effect == ReactionEffect.Gas
-                        ? LabLocalization.Text(
-                            "C · cần tủ hút + hệ rửa khí đã nối",
-                            "C · requires fume hood + connected gas trap")
-                        : LabLocalization.Text(
-                            "C hoặc nhấn E tại bình khi tay trống",
-                            "C or press E at the vessel with empty hands"));
-                }
-                builder.Append(LabLocalization.Text("\n\nQUAN SÁT\n", "\n\nOBSERVATION\n"));
-                builder.Append(LocalizeObservation(outcome));
-                if (outcome.Hazard != null)
-                {
-                    builder.Append(LabLocalization.Text("\n\nKHÍ / HƠI NGUY HIỂM\n", "\n\nHAZARDOUS GAS / VAPOUR\n"));
-                    builder.Append(outcome.Hazard.Formula);
-                    builder.Append(" · ");
-                    builder.Append(outcome.Hazard.Severity);
-                    builder.Append("\n");
-                    builder.Append(outcome.Hazard.Warning);
-                }
+                if (outcome.ReactionCommitted)
+                    sheet.Fact("Đầu vào / đã thu / chênh lệch", "Input / collected / difference",
+                        outcome.RecordedInputGrams.ToString("0.###") + " g  /  " + outcome.CollectedProductGrams.ToString("0.###")
+                        + " g  /  " + outcome.UnallocatedInputGrams.ToString("0.###") + " g", true);
             }
-            else
-            {
-                builder.Append(LabLocalization.Text("\n\nTRẠNG THÁI\n", "\n\nSTATUS\n"));
-                builder.Append(LocalizeObservation(outcome));
-            }
-
-            builder.Append(LabLocalization.Text("\n\nAN TOÀN / XỬ LÝ\n", "\n\nSAFETY / HANDLING\n"));
-            builder.Append(LabLocalization.IsEnglish
-                ? "Follow the PPE, ventilation and isolation warnings shown by the safety system."
-                : outcome.Safety);
-            vesselDetailsText.text = builder.ToString();
+            RefreshSheet(sheet);
         }
 
-        public void ShowChemicalSection()
+        public void ShowChemicalSection() => SelectSheet(sampleSheet);
+        public void ShowVesselSection() => SelectSheet(vesselSheet);
+
+        private void SelectSheet(Sheet sheet)
         {
-            if (selectedSection != null)
-            {
-                selectedSection.SetActive(true);
-            }
-
-            if (vesselSection != null)
-            {
-                vesselSection.SetActive(false);
-            }
-        }
-
-        public void ShowVesselSection()
-        {
-            if (selectedSection != null)
-            {
-                selectedSection.SetActive(false);
-            }
-
-            if (vesselSection != null)
-            {
-                vesselSection.SetActive(true);
-            }
+            if (activeSheet != sheet) showSpecs = false;
+            activeSheet = sheet;
+            RefreshSheet(sheet);
         }
 
         public void SetInspectorVisible(bool visible, bool immediate = false)
         {
+            if (visible && !inspectorVisible)
+            {
+                showSpecs = false;
+                RefreshSheet(activeSheet);
+            }
             inspectorVisible = visible;
             visible = visible && !ReactionPresentationVisible;
             if (inspectorGroup == null || inspectorRect == null)
@@ -784,6 +1047,7 @@ namespace ChemistryLab.Desktop
             if (inspectorAnimation != null)
             {
                 StopCoroutine(inspectorAnimation);
+                inspectorAnimation = null;
             }
 
             if (immediate || LabAccessibility.ReducedMotion)
@@ -791,7 +1055,7 @@ namespace ChemistryLab.Desktop
                 inspectorGroup.alpha = visible ? 1f : 0f;
                 inspectorGroup.interactable = visible;
                 inspectorGroup.blocksRaycasts = visible;
-                inspectorRect.anchoredPosition = new Vector2(visible ? 0f : 36f, 0f);
+                inspectorRect.anchoredPosition = InspectorPosition(visible);
                 inspectorPanel.SetActive(visible);
                 return;
             }
@@ -812,6 +1076,7 @@ namespace ChemistryLab.Desktop
 
         public void ShowMainMenu()
         {
+            RefreshLobbySummary();
             SetMenuState(true, false, false);
             settingsReturnToMainMenu = true;
             if (mainMenuStartButton != null)
@@ -865,33 +1130,29 @@ namespace ChemistryLab.Desktop
             SetNamedText("Pause Title", "TẠM DỪNG THỰC HÀNH", "PRACTICAL PAUSED");
             SetNamedText(
                 "Pause Copy",
-                "MỤC TIÊU HIỆN TẠI\n"
-                + "Tạo kết tủa xanh Cu(OH)₂ từ CuSO₄·5H₂O và NaOH trên bàn giữa.\n\n"
+                "CHỈ ĐƯỜNG\n"
+                + "G — bật/tắt gợi ý. H — hướng dẫn nhanh. Tab / Q — nhiệm vụ. B — cửa hàng & xây lab.\n\n"
                 + "QUY TRÌNH VẬT LÝ\n"
-                + "Lấy chai → đặt xuống khay cạnh bình → nhấn E tại bình để nạp.\n"
+                + "Lấy chai → đặt xuống khay → nhấn E / F tại bình để nạp.\n"
                 + "Phản ứng không xảy ra khi hóa chất còn trên tay.\n\n"
                 + "ĐIỀU KHIỂN\n"
-                + "Chuột — nhìn    WASD — đi    Shift — chạy    E — tương tác\n"
-                + "1–9 — chọn mẫu    V — dữ liệu    F — nạp / quạt    R — gia nhiệt\n"
-                + "Page Up / Down — nhiệt độ    F8 — pha loãng    SPACE — bỏ qua góc cận",
-                "CURRENT OBJECTIVE\n"
-                + "Create blue Cu(OH)₂ precipitate from CuSO₄·5H₂O and NaOH at the central bench.\n\n"
+                + "WASD — đi · Shift — chạy · Ctrl — cúi · E — tương tác · 1–9 — mẫu · I — đổi lô\n"
+                + "F6 — mặt nạ · F7 — rửa khí · F8 — pha loãng · R / Shift+R — ±25 °C · C — thu lô\n"
+                + "V — chi tiết · O — Lab tự do · M / F9 — âm thanh · F10 — giảm chuyển động",
+                "MISSION GUIDE\n"
+                + "G — tips. H — quick guide. Tab / Q — missions. B — shop & builder.\n\n"
                 + "PHYSICAL WORKFLOW\n"
-                + "Take bottle → place it on the tray → press E at the vessel to load it.\n"
+                + "Take bottle → place on tray → press E / F at the vessel to load.\n"
                 + "No reaction occurs while a chemical is still in your hand.\n\n"
                 + "CONTROLS\n"
-                + "Mouse — look    WASD — move    Shift — run    E — interact\n"
-                + "1–9 — samples    V — data    F — load / fan    R — heat\n"
-                + "Page Up / Down — temperature    F8 — dilute    SPACE — skip close-up");
-            SetNamedText("Main Menu Eyebrow", "MÔ PHỎNG HÓA HỌC · PHÒNG THÍ NGHIỆM 3D", "CHEMISTRY SIMULATION · 3D LABORATORY");
-            SetNamedText(
-                "Main Menu Copy",
-                "Tự do khám phá hóa chất, điều kiện phản ứng và an toàn phòng thí nghiệm.\n\n"
-                + "NHIỆM VỤ KHỞI ĐẦU\n"
-                + "Lấy CuSO₄·5H₂O và NaOH, đặt từng mẫu lên khay cạnh bình rồi nạp để tạo Cu(OH)₂ màu xanh.",
-                "Freely explore chemicals, reaction conditions and laboratory safety.\n\n"
-                + "STARTER MISSION\n"
-                + "Take CuSO₄·5H₂O and NaOH, stage each sample on the vessel tray, then load them to form blue Cu(OH)₂.");
+                + "WASD — walk · Shift — run · Ctrl — crouch · E — interact · 1–9 — samples · I — batches\n"
+                + "F6 — respirator · F7 — gas trap · F8 — dilute · R / Shift+R — ±25 °C · C — collect\n"
+                + "V — inspector · O — Free Lab · M / F9 — audio · F10 — reduced motion");
+            SetNamedText("Main Menu Eyebrow", "PHÒNG THÍ NGHIỆM 3D", "3D LABORATORY");
+            SetNamedText("Main Menu Mission", "MÔ PHỎNG THỰC HÀNH", "INTERACTIVE SIMULATION");
+            SetNamedText("Main Menu Copy",
+                "Lấy mẫu → đặt lên khay → nạp vào bình → quan sát & thu hồi.\nTheo dõi tiến độ chiến dịch và nâng cấp 3D trong Cửa hàng.",
+                "Pick sample → stage on tray → load vessel → observe & collect.\nTrack campaign progress and install 3D lab upgrades in the Shop.");
             SetNamedText("Settings Title", "CÀI ĐẶT", "SETTINGS");
             SetNamedText(
                 "Settings Copy",
@@ -909,15 +1170,28 @@ namespace ChemistryLab.Desktop
             SetButtonLabel("Resume Button", "BẮT ĐẦU / TIẾP TỤC THỰC HÀNH", "START / RESUME PRACTICAL");
             SetButtonLabel("Settings Button", "CÀI ĐẶT", "SETTINGS");
             SetButtonLabel("Back To Main Menu Button", "VỀ MÀN HÌNH CHÍNH", "BACK TO MAIN MENU");
-            SetButtonLabel("Start Game Button", "BẮT ĐẦU / TIẾP TỤC", "START / CONTINUE");
+            SetButtonLabel("Start Game Button", "VÀO PHÒNG LAB", "ENTER LAB");
+            SetButtonLabel("Lobby Shop Button", "CỬA HÀNG & XÂY DỰNG", "SHOP & BUILDER");
+            SetButtonLabel("Lobby Organic Button", "LAB HỮU CƠ", "FREE LAB");
+            SetButtonLabel("Lobby Guide Button", "HƯỚNG DẪN", "GUIDE");
             SetButtonLabel("Main Menu Settings Button", "CÀI ĐẶT", "SETTINGS");
-            SetButtonLabel("Main Menu Quit Button", "THOÁT RA DESKTOP", "QUIT TO DESKTOP");
+            SetButtonLabel("Main Menu Quit Button", "THOÁT", "QUIT");
+            SetButtonLabel("Lobby Cam 0", "Bàn giữa", "Bench");
+            SetButtonLabel("Lobby Cam 1", "Tủ hút", "Hood");
+            SetButtonLabel("Lobby Cam 2", "Toàn cảnh", "Overview");
+            SetNamedText("Settings Col Display", "HIỂN THỊ & ĐỒ HỌA", "DISPLAY & GRAPHICS");
+            SetNamedText("Settings Col Audio", "ÂM THANH & CHUỘT", "AUDIO & INPUT");
             SetButtonLabel("Settings Back Button", "QUAY LẠI", "BACK");
+            onboarding?.RefreshLanguage();
+            RefreshLobbySummary();
+            RefreshSettingsValues();
             SetButtonLabel("Reaction Skip Button", "BỎ QUA", "SKIP");
             SetButtonLabel("Touch Interact Button", "E · TƯƠNG TÁC", "E · INTERACT");
             SetButtonLabel("Touch Inspect Button", "V · PHÂN TÍCH", "V · INSPECT");
             SetButtonLabel("Touch Put Away Button", "BS · CẤT MẪU", "BS · PUT AWAY");
-            SetNamedText("Inspector Title", "BẢNG PHÂN TÍCH · V ĐỂ ĐÓNG", "ANALYSIS · V TO CLOSE");
+            SetNamedText("Inspector Title", "Phiếu tham khảo", "Lab reference");
+            SetButtonLabel("Sheet Overview", "Tổng quan", "Overview");
+            SetButtonLabel("Sheet Specs", "Chi tiết & An toàn", "Specs & Safety");
             SetButtonLabel("Touch Pause Button", "ESC · DỪNG", "ESC · PAUSE");
             SetButtonLabel("Touch Amount Minus Button", "[ -1g", "[ -1g");
             SetButtonLabel("Touch Amount Plus Button", "] +1g", "] +1g");
@@ -931,7 +1205,7 @@ namespace ChemistryLab.Desktop
             SetButtonLabel("Inspector Cool Button", "-25°C", "-25°C");
             SetButtonLabel("Inspector Dilute Button", "LOÃNG", "DILUTE");
             SetButtonLabel("Inspector Collect Button", "THU HỒI", "COLLECT");
-            SetButtonLabel("Inspector Put Away Button", "CẤT MẪU", "PUT AWAY");
+            SetButtonLabel("Inspector Put Away Button", "CẤT", "STORE");
             SetButtonLabel("Inspector Inventory Button", "KHO", "BATCH");
             if (languageButtonText != null)
             {
@@ -943,6 +1217,13 @@ namespace ChemistryLab.Desktop
 
         public void SetAccessibilityState(bool reducedMotion)
         {
+            if (reducedMotion && inspectorAnimation != null) SetInspectorVisible(inspectorVisible, true);
+            foreach (var button in rootCanvas.GetComponentsInChildren<Button>(true))
+            {
+                var colors = button.colors;
+                colors.fadeDuration = reducedMotion ? 0f : LabTheme.DurationMicro;
+                button.colors = colors;
+            }
             if (reducedMotionButtonText != null)
             {
                 reducedMotionButtonText.text = reducedMotion
@@ -1001,6 +1282,9 @@ namespace ChemistryLab.Desktop
             }
 
             transientText.text = message;
+            var strip = (RectTransform)transientText.transform.parent;
+            strip.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+                Mathf.Clamp(transientText.preferredWidth + 34, 180, 790));
             transientText.color = warning ? LabTheme.UiHazard : LabTheme.UiText;
             transientText.transform.parent.gameObject.SetActive(true);
             transientAnimation = StartCoroutine(HideTransientLater());
@@ -1029,6 +1313,7 @@ namespace ChemistryLab.Desktop
                 typeof(CanvasScaler),
                 typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
+            canvasObject.layer = 5; // UI, excluded from the room probes and HDR scene pass
             rootCanvas = canvasObject.GetComponent<Canvas>();
             rootCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             rootCanvas.sortingOrder = 100;
@@ -1043,123 +1328,48 @@ namespace ChemistryLab.Desktop
                 || System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-touchControls") >= 0;
             // Insets all HUD/menu elements once; child touch zones share this safe rectangle.
             var safeRoot = new GameObject("Safe HUD Content", typeof(RectTransform), typeof(LabSafeAreaHandler));
+            safeRoot.layer = canvasObject.layer;
             safeRoot.transform.SetParent(canvasObject.transform, false);
             safeRoot.GetComponent<LabSafeAreaHandler>().ApplySafeArea();
-            canvasObject = safeRoot;
+            canvasObject = new GameObject("Gameplay", typeof(RectTransform), typeof(CanvasGroup));
+            canvasObject.layer = safeRoot.layer;
+            canvasObject.transform.SetParent(safeRoot.transform, false);
+            Stretch((RectTransform)canvasObject.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            gameplayHud = canvasObject.GetComponent<CanvasGroup>();
 
-            var topBar = CreatePanel(
-                "Edge HUD",
-                canvasObject.transform,
-                new Vector2(0f, 1f),
-                Vector2.one,
-                new Vector2(0f, 1f),
-                new Vector2(16f, -70f),
-                new Vector2(-16f, -16f),
-                LabTheme.UiCard);
-            AddHudOutline(topBar);
-            CreatePanel(
-                "Edge HUD Bottom Rule",
-                topBar.transform,
-                Vector2.zero,
-                new Vector2(1f, 0f),
-                Vector2.zero,
-                Vector2.zero,
-                new Vector2(0f, 1f),
-                LabTheme.WithAlpha(Color.white, 0.08f));
+            var left = new Vector2(0f, 1f);
+            var right = Vector2.one;
+            objectiveRail = (RectTransform)CreatePanel("Objective strip", canvasObject.transform, left, left, left,
+                new Vector2(16f, -258f), new Vector2(438f, -16f), LabTheme.WithAlpha(LabTheme.UiBackground, .86f)).transform;
+            var topBar = CreatePanel("Edge HUD", canvasObject.transform, left, left, left,
+                new Vector2(16f, -58f), new Vector2(438f, -16f), Color.clear);
+            Hairline(topBar.transform, LabTheme.WithAlpha(LabTheme.UiTextDim, .45f));
+            CreateText("Wordmark", topBar.transform, "", displayFont, 21, FontStyle.Bold,
+                LabTheme.UiText, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one,
+                new Vector2(16f, 0f), new Vector2(-146f, 0f));
+            CreateButton("Help Button", topBar.transform, "",
+                new Vector2(304f, 5f), new Vector2(412f, 37f), game.OpenHelpFromUi);
 
-            CreateText(
-                "Wordmark",
-                topBar.transform,
-                "Phòng hóa học 3D",
-                displayFont,
-                20,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.MiddleLeft,
-                new Vector2(0f, 0f),
-                new Vector2(0.42f, 1f),
-                new Vector2(154f, 0f),
-                Vector2.zero);
+            var station = CreatePanel("Station readout", canvasObject.transform, right, right, right,
+                new Vector2(-600f, -56f), new Vector2(-16f, -16f), LabTheme.UiBackground);
+            Hairline(station.transform, LabTheme.UiCyan);
+            zoneText = CreateText("Zone", station.transform, "", bodyFont, 18, FontStyle.Bold,
+                LabTheme.UiText, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one,
+                new Vector2(10f, 0f), new Vector2(-365f, 0f));
+            CreatePanel("Station Rule", station.transform, Vector2.zero, Vector2.zero, Vector2.zero,
+                new Vector2(224f, 8f), new Vector2(225f, 32f), LabTheme.UiButtonHover);
+            temperatureText = CreateText("Temperature", station.transform, "", bodyFont, 17, FontStyle.Normal,
+                LabTheme.UiText, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one,
+                new Vector2(230f, 0f), new Vector2(-142f, 0f));
+            var status = CreatePanel("Safety indicator", station.transform, Vector2.zero, Vector2.one, Vector2.zero,
+                new Vector2(451f, 5f), new Vector2(-9f, -5f), Color.clear);
+            statusDot = CreateText("Status dot", station.transform, "●", bodyFont, 13, FontStyle.Normal,
+                LabTheme.UiSuccess, TextAnchor.MiddleCenter, Vector2.zero, Vector2.zero,
+                new Vector2(439f, 0f), new Vector2(457f, 40f));
+            safetyText = CreateText("Safety", status.transform, "", bodyFont, 16, FontStyle.Bold,
+                LabTheme.UiSuccess, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-            CreateButton(
-                "Help Button",
-                topBar.transform,
-                "Hướng dẫn",
-                new Vector2(10f, 8f),
-                new Vector2(132f, 46f),
-                game.OpenHelpFromUi);
-
-            zoneText = CreateText(
-                "Zone",
-                topBar.transform,
-                "Bàn phản ứng",
-                bodyFont,
-                17,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.MiddleRight,
-                new Vector2(1f, 0f),
-                Vector2.one,
-                new Vector2(-618f, 0f),
-                new Vector2(-362f, 0f));
-
-            temperatureText = CreateText(
-                "Temperature",
-                topBar.transform,
-                "Nhiệt độ bình  24 °C",
-                bodyFont,
-                16,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.MiddleCenter,
-                new Vector2(1f, 0f),
-                Vector2.one,
-                new Vector2(-351f, 0f),
-                new Vector2(-146f, 0f));
-
-            safetyText = CreateText(
-                "Safety",
-                topBar.transform,
-                "AN TOÀN",
-                bodyFont,
-                16,
-                FontStyle.Bold,
-                LabTheme.UiSuccess,
-                TextAnchor.MiddleCenter,
-                new Vector2(1f, 0f),
-                Vector2.one,
-                new Vector2(-143f, 0f),
-                new Vector2(-12f, 0f));
-
-            var missionPanel = CreatePanel(
-                "Mission",
-                canvasObject.transform,
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(16f, -177f),
-                new Vector2(410f, -82f),
-                LabTheme.UiCard);
-            AddHudOutline(missionPanel);
-
-            missionStatusText = CreateText("Mission Progress", missionPanel.transform, "", bodyFont, 15,
-                FontStyle.Bold, LabTheme.UiEquation, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one,
-                new Vector2(15f, 59f), new Vector2(-14f, -5f));
-
-            missionText = CreateText(
-                "Mission Text",
-                missionPanel.transform,
-                "",
-                bodyFont,
-                17,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.MiddleLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(15f, 8f),
-                new Vector2(-14f, -35f));
-
+            CreateMissionGuide(canvasObject.transform);
             CreateSafetyPanel(canvasObject.transform);
             CreateMissionBoard(canvasObject.transform);
 
@@ -1169,10 +1379,10 @@ namespace ChemistryLab.Desktop
                 new Vector2(0.5f, 0.5f),
                 new Vector2(0.5f, 0.5f),
                 new Vector2(0.5f, 0.5f),
-                new Vector2(-365f, -79f),
-                new Vector2(365f, -33f),
+                new Vector2(-160f, -145f),
+                new Vector2(160f, -98f),
                 LabTheme.UiCard);
-            AddHudOutline(promptPanel);
+            Hairline(promptPanel.transform, LabTheme.UiAccent);
             promptPanel.GetComponent<Image>().raycastTarget = false;
 
             promptText = CreateText(
@@ -1188,18 +1398,18 @@ namespace ChemistryLab.Desktop
                 Vector2.one,
                 new Vector2(12f, 0f),
                 new Vector2(-12f, 0f));
+            promptText.resizeTextMinSize = 12;
             promptPanel.SetActive(false);
 
             var transientPanel = CreatePanel(
                 "Transient Surface",
                 canvasObject.transform,
                 Vector2.zero,
-                new Vector2(0.48f, 0f),
+                Vector2.zero,
                 Vector2.zero,
                 new Vector2(20f, 80f),
-                new Vector2(-16f, 136f),
-                LabTheme.UiCard);
-            AddHudOutline(transientPanel);
+                new Vector2(820f, 154f),
+                LabTheme.WithAlpha(LabTheme.UiCard, .86f));
 
             transientText = CreateText(
                 "Transient",
@@ -1212,36 +1422,52 @@ namespace ChemistryLab.Desktop
                 TextAnchor.MiddleLeft,
                 Vector2.zero,
                 Vector2.one,
-                new Vector2(16f, 0f),
-                new Vector2(-12f, 0f));
+                new Vector2(16f, 6f),
+                new Vector2(-14f, -6f));
+            transientText.resizeTextForBestFit = true;
+            transientText.resizeTextMinSize = 12;
+            transientText.resizeTextMaxSize = 16;
             transientPanel.SetActive(false);
 
             CreateDebugPanel(canvasObject.transform);
-            CreateCrosshair(canvasObject.transform);
-            CreateFooter(canvasObject.transform);
+            firstPersonControls = new GameObject("First person controls", typeof(RectTransform));
+            var controls = (RectTransform)firstPersonControls.transform;
+            controls.SetParent(canvasObject.transform, false);
+            controls.anchorMin = Vector2.zero;
+            controls.anchorMax = Vector2.one;
+            controls.offsetMin = controls.offsetMax = Vector2.zero;
+            CreateCrosshair(controls);
+            CreateFooter(controls);
             CreateTouchControls(canvasObject.transform);
             CreateInspector(canvasObject.transform);
             CreateReactionPresentation(canvasObject.transform);
-            CreateMainMenuOverlay(canvasObject.transform);
-            CreatePauseOverlay(canvasObject.transform);
-            CreateSettingsOverlay(canvasObject.transform);
+            CreateMainMenuOverlay(safeRoot.transform);
+            CreatePauseOverlay(safeRoot.transform);
+            CreateSettingsOverlay(safeRoot.transform);
+            onboarding = new LabOnboardingOverlay(safeRoot.transform, bodyFont, displayFont, monoFont,
+                game.ToggleOnboarding, game.OpenHelpFromUiPause);
         }
 
         private void CreateReactionPresentation(Transform parent)
         {
-            reactionBoard = new LabEquationBoard(parent, "Reaction Presentation", bodyFont, monoFont, 57, closeUp: true);
-            var rect = reactionBoard.Root;
-            rect.anchorMin = new Vector2(0f, .643f);
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(435f, 0f);
-            rect.offsetMax = new Vector2(-74f, -87f);
-            reactionOverlay = rect.gameObject;
+            reactionOverlay = new GameObject("Reaction Presentation", typeof(RectTransform));
+            var rect = (RectTransform)reactionOverlay.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(.08f, .72f);
+            rect.anchorMax = new Vector2(.92f, .935f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            // The skip control stays visible and usable while the board fades in.
+            reactionBoard = new LabEquationBoard(rect, "Reaction board", bodyFont, monoFont, 57, closeUp: true);
+            reactionBoard.Root.anchorMin = Vector2.zero;
+            reactionBoard.Root.anchorMax = Vector2.one;
+            reactionBoard.Root.offsetMin = reactionBoard.Root.offsetMax = Vector2.zero;
+            boardVisibility = reactionBoard.Root.gameObject.AddComponent<CanvasGroup>();
             var skipButton = CreateButton("Reaction Skip Button", reactionOverlay.transform,
                 "", Vector2.zero, Vector2.zero,
                 () => { if (game != null) game.SkipReactionCamera(); });
             var skipRect = skipButton.GetComponent<RectTransform>();
-            skipRect.anchorMin = new Vector2(.839f, .079f);
-            skipRect.anchorMax = new Vector2(.969f, .225f);
+            skipRect.anchorMin = new Vector2(.825f, .055f);
+            skipRect.anchorMax = new Vector2(.98f, .285f);
             skipRect.offsetMin = skipRect.offsetMax = Vector2.zero;
             reactionSkipText = skipButton.GetComponentInChildren<Text>();
             reactionOverlay.SetActive(false);
@@ -1251,8 +1477,7 @@ namespace ChemistryLab.Desktop
         {
             var center = new Vector2(.5f, 0f);
             var footer = CreatePanel("Context Controls", parent, center, center, center,
-                new Vector2(-372f, 18f), new Vector2(372f, 62f), LabTheme.UiCard);
-            AddHudOutline(footer);
+                new Vector2(-372f, 18f), new Vector2(372f, 62f), LabTheme.WithAlpha(LabTheme.UiCard, .86f));
             var controls = new[] { "WASD", "1–9", "Tab", "O", "Esc" };
             var widths = new[] { 58f, 42f, 40f, 28f, 40f };
             var labels = new[] { "Di chuyển", "Chọn mẫu", "Nhiệm vụ", "Lab tự do", "Tạm dừng" };
@@ -1269,8 +1494,7 @@ namespace ChemistryLab.Desktop
 
             var bottomRight = new Vector2(1f, 0f);
             var selected = CreatePanel("Held Sample HUD", parent, bottomRight, bottomRight, bottomRight,
-                new Vector2(-224f, 18f), new Vector2(-18f, 62f), LabTheme.UiCard);
-            AddHudOutline(selected);
+                new Vector2(-282f, 18f), new Vector2(-18f, 62f), LabTheme.WithAlpha(LabTheme.UiCard, .86f));
             quickSelectionText = CreateText("Quick Selection", selected.transform, "", bodyFont, 17, FontStyle.Bold,
                 LabTheme.UiEquation, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one,
                 new Vector2(10f, 0f), new Vector2(-10f, 0f));
@@ -1281,25 +1505,51 @@ namespace ChemistryLab.Desktop
         private RectTransform CreateKeycap(Transform parent, string key, Vector2 anchor, float left, float width, float bottom)
         {
             var cap = CreatePanel(key + " Keycap", parent, anchor, anchor, Vector2.zero,
-                new Vector2(left, bottom), new Vector2(left + width, bottom + 26f), LabTheme.UiButtonHover);
+                new Vector2(left, bottom), new Vector2(left + width, bottom + 26f), Color.clear);
             cap.GetComponent<Image>().raycastTarget = false;
             CreateText(key + " Key", cap.transform, key, bodyFont, 15, FontStyle.Bold,
                 LabTheme.UiEquation, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             return (RectTransform)cap.transform;
         }
 
-        private static void AddHudOutline(GameObject panel)
+        private static void Hairline(Transform parent, Color ink)
         {
-            AddOutline(panel, LabTheme.WithAlpha(LabTheme.UiBorderGlow, .48f), new Vector2(1f, -1f));
+            CreatePanel("Rule", parent, Vector2.zero, Vector2.right, Vector2.zero, Vector2.zero, Vector2.up, ink);
         }
 
         private void CreateMissionBoard(Transform parent)
         {
-            operations = new LabOperationsConsole(parent, game, bodyFont);
-            stationWarningText = CreateText("Station instability warning", parent, "", bodyFont, 18, FontStyle.Bold,
-                LabTheme.UiHazard, TextAnchor.MiddleCenter, new Vector2(.18f, .86f), new Vector2(.82f, .925f),
-                Vector2.zero, Vector2.zero);
-            stationWarningText.gameObject.SetActive(false);
+            operations = new LabOperationsConsole(parent.parent, game, bodyFont);
+
+            var vignetteObj = CreatePanel("Hazard Edge Vignette", parent, Vector2.zero, Vector2.one,
+                new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.85f, 0.14f, 0.16f, 0f));
+            hazardVignette = vignetteObj.GetComponent<Image>();
+            hazardVignette.sprite = GetEdgeVignetteSprite();
+            hazardVignette.type = Image.Type.Simple;
+            hazardVignette.raycastTarget = false;
+
+            stationWarningGroup = CreatePanel("Station warning group", parent, Vector2.up, Vector2.one,
+                new Vector2(0.5f, 1f), new Vector2(448f, -64f), new Vector2(-610f, -8f),
+                LabTheme.WithAlpha(LabTheme.UiBackground, 0.90f));
+            Hairline(stationWarningGroup.transform, LabTheme.UiHazard);
+            stationWarningText = CreateText("Station instability warning", stationWarningGroup.transform, "", bodyFont, 17, FontStyle.Bold,
+                LabTheme.UiHazard, TextAnchor.MiddleCenter, new Vector2(0f, 0.5f), Vector2.one,
+                new Vector2(10f, 2f), new Vector2(-10f, -4f));
+            stationWarningText.resizeTextMinSize = 11;
+
+            var track = CreatePanel("Warning countdown track", stationWarningGroup.transform,
+                new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(14f, -3f), new Vector2(-14f, 2f), LabTheme.WithAlpha(Color.white, 0.15f));
+            var fill = CreatePanel("Warning countdown fill", track.transform, Vector2.zero, Vector2.one,
+                Vector2.zero, Vector2.zero, Vector2.zero, LabTheme.UiWarningAmber);
+            stationWarningFill = (RectTransform)fill.transform;
+            stationWarningFillImage = fill.GetComponent<Image>();
+
+            stationWarningHintText = CreateText("Station warning hint", stationWarningGroup.transform, "", bodyFont, 13, FontStyle.Normal,
+                LabTheme.UiText, TextAnchor.MiddleCenter, Vector2.zero, new Vector2(1f, 0.5f),
+                new Vector2(10f, 4f), new Vector2(-10f, -4f));
+            stationWarningHintText.resizeTextMinSize = 10;
+            stationWarningGroup.SetActive(false);
         }
 
         private void CreateDebugPanel(Transform parent)
@@ -1310,8 +1560,8 @@ namespace ChemistryLab.Desktop
                 new Vector2(0f, 1f),
                 new Vector2(0f, 1f),
                 new Vector2(0f, 1f),
-                new Vector2(20f, -614f),
-                new Vector2(390f, -350f),
+                new Vector2(20f, -780f),
+                new Vector2(420f, -404f),
                 LabTheme.WithAlpha(LabTheme.UiCard, 0.94f));
             AddOutline(debugPanel, LabTheme.WithAlpha(Color.white, 0.08f), new Vector2(1f, -1f));
 
@@ -1348,18 +1598,18 @@ namespace ChemistryLab.Desktop
         {
             var topLeft = new Vector2(0f, 1f);
             var panel = CreatePanel("Safety Consequence Panel", parent, topLeft, topLeft, topLeft,
-                new Vector2(16f, -313f), new Vector2(410f, -188f), LabTheme.UiCard);
-            AddHudOutline(panel);
+                new Vector2(16f, -261f), new Vector2(438f, -189f), Color.clear);
+            guideSafetyPanel = (RectTransform)panel.transform;
 
             playerSafetyText = CreateText("Safety State", panel.transform, "", bodyFont, 17, FontStyle.Bold,
                 LabTheme.UiText, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one,
-                new Vector2(15f, 82f), new Vector2(-174f, -9f));
+                new Vector2(15f, 44f), new Vector2(-174f, -2f));
             creditsText = CreateText("Credit Balance", panel.transform, "", bodyFont, 17, FontStyle.Bold,
                 LabTheme.UiText, TextAnchor.MiddleRight, Vector2.zero, Vector2.one,
-                new Vector2(220f, 82f), new Vector2(-15f, -9f));
+                new Vector2(195f, 44f), new Vector2(-15f, -2f));
 
             var track = CreatePanel("Health Track", panel.transform, Vector2.zero, new Vector2(1f, 0f), Vector2.zero,
-                new Vector2(15f, 68f), new Vector2(-15f, 76f), LabTheme.UiButtonHover);
+                new Vector2(15f, 41f), new Vector2(-15f, 44f), LabTheme.UiButtonHover);
             var fill = CreatePanel("Health Fill", track.transform, Vector2.zero, Vector2.one, Vector2.zero,
                 Vector2.zero, Vector2.zero, LabTheme.UiSuccess);
             healthFill = (RectTransform)fill.transform;
@@ -1368,19 +1618,22 @@ namespace ChemistryLab.Desktop
 
             respiratorButtonText = CreateSafetyAction(panel.transform, "Respirator Button", "F6", 15f,
                 () => { if (game.Player != null) game.Player.DispatchRespirator(); });
-            gasTrapButtonText = CreateSafetyAction(panel.transform, "Gas Trap Button", "F7", 201f,
+            gasTrapButtonText = CreateSafetyAction(panel.transform, "Gas Trap Button", "F7", 214f,
                 () => { if (game.Player != null) game.Player.DispatchGasTrap(); });
         }
 
         private Text CreateSafetyAction(Transform parent, string name, string key, float left,
             UnityEngine.Events.UnityAction onClick)
         {
-            var button = CreateButton(name, parent, "", new Vector2(left, 12f), new Vector2(left + 178f, 58f), onClick);
+            var button = CreateButton(name, parent, "", new Vector2(left, 5f), new Vector2(left + 192f, 35f), onClick);
             var label = button.GetComponentInChildren<Text>();
-            label.rectTransform.offsetMin = new Vector2(45f, 0f);
-            label.rectTransform.offsetMax = new Vector2(-6f, 0f);
+            label.resizeTextForBestFit = true;
+            label.resizeTextMaxSize = 14;
+            label.resizeTextMinSize = 10;
+            label.rectTransform.offsetMin = new Vector2(38f, 0f);
+            label.rectTransform.offsetMax = new Vector2(-5f, 0f);
             label.alignment = TextAnchor.MiddleLeft;
-            CreateKeycap(button.transform, key, Vector2.zero, 7f, 31f, 10f);
+            CreateKeycap(button.transform, key, Vector2.zero, 5f, 31f, 2f);
             return label;
         }
 
@@ -1631,6 +1884,8 @@ namespace ChemistryLab.Desktop
             label.rectTransform.offsetMax = new Vector2(-4f, 0f);
         }
 
+        private static Vector2 InspectorPosition(bool visible) => new Vector2(visible ? -16f : 20f, 0f);
+
         private void CreateInspector(Transform parent)
         {
             inspectorPanel = CreatePanel(
@@ -1639,12 +1894,12 @@ namespace ChemistryLab.Desktop
                 new Vector2(1f, 0f),
                 Vector2.one,
                 new Vector2(1f, 0.5f),
-                new Vector2(-430f, 66f),
-                new Vector2(-16f, -16f),
+                new Vector2(-430f, 82f),
+                new Vector2(-16f, -82f),
                 LabTheme.WithAlpha(LabTheme.UiCard, 0.96f));
             inspectorRect = inspectorPanel.GetComponent<RectTransform>();
             inspectorGroup = inspectorPanel.AddComponent<CanvasGroup>();
-            AddOutline(inspectorPanel, LabTheme.WithAlpha(Color.white, 0.10f), new Vector2(1f, -1f));
+
 
             var rule = CreatePanel(
                 "Inspector Header",
@@ -1652,8 +1907,8 @@ namespace ChemistryLab.Desktop
                 new Vector2(0f, 1f),
                 Vector2.one,
                 new Vector2(0f, 1f),
+                new Vector2(0f, -72f),
                 Vector2.zero,
-                new Vector2(0f, 72f),
                 LabTheme.UiCardHeader);
             CreatePanel(
                 "Inspector Header Rule",
@@ -1668,9 +1923,9 @@ namespace ChemistryLab.Desktop
             CreateText(
                 "Inspector Title",
                 rule.transform,
-                "BẢNG PHÂN TÍCH · V ĐỂ ĐÓNG",
+                "BẢNG PHÂN TÍCH",
                 bodyFont,
-                13,
+                17,
                 FontStyle.Bold,
                 LabTheme.UiText,
                 TextAnchor.MiddleLeft,
@@ -1682,105 +1937,64 @@ namespace ChemistryLab.Desktop
             inspectorCloseButton = CreateButton(
                 "Inspector Close Button",
                 rule.transform,
-                "ĐÓNG · F",
+                "ĐÓNG · V",
                 new Vector2(296f, 14f),
                 new Vector2(398f, 58f),
                 () => { if (game != null && game.Player != null) game.Player.DispatchInspect(); });
 
-            selectedSection = new GameObject("Chemical Section", typeof(RectTransform));
-            selectedSection.transform.SetParent(inspectorPanel.transform, false);
-            Stretch(selectedSection.GetComponent<RectTransform>(), new Vector2(0f, 0f), Vector2.one, new Vector2(18f, 70f), new Vector2(-18f, -84f));
+            var top = Vector2.up;
+            Text Heading(string name, int size, int y, int height, Color ink, Font font) =>
+                CreateText(name, inspectorRect, "", font, size, FontStyle.Bold, ink, TextAnchor.MiddleLeft,
+                    top, Vector2.one, new Vector2(18, -y - height), new Vector2(-18, -y));
+            identity = Heading("Chemical Formula", 34, 74, 49, LabTheme.UiText, monoFont);
+            identity.resizeTextMinSize = 12;
+            identityStructure = Heading("Structure", 16, 123, 23, LabTheme.UiTextDim, monoFont);
+            identityName = Heading("Chemical Name", 19, 146, 31, LabTheme.UiText, displayFont);
+            identityTags = Heading("Classification", 15, 177, 26, LabTheme.UiCyan, bodyFont);
+            for (var i = 0; i < 3; i++)
+            {
+                var x = 18 + i * 127;
+                var cell = CreatePanel("Metric", inspectorRect, top, top, top,
+                    new Vector2(x, -274), new Vector2(x + 121, -212), Color.clear);
+                Hairline(cell.transform, LabTheme.WithAlpha(LabTheme.UiTextDim, .45f));
+                metricNames[i] = CreateText("Measure", cell.transform, "", bodyFont, 14, FontStyle.Normal,
+                    LabTheme.UiTextDim, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one,
+                    new Vector2(0, 35), Vector2.zero);
+                metricValues[i] = CreateText("Value", cell.transform, "", monoFont, 17, FontStyle.Bold,
+                    LabTheme.UiText, TextAnchor.MiddleLeft, Vector2.zero, Vector2.one,
+                    new Vector2(0, 3), new Vector2(0, -26));
+                metricValues[i].resizeTextMinSize = 11;
+            }
 
-            selectedFormulaText = CreateText(
-                "Chemical Formula",
-                selectedSection.transform,
-                "—",
-                monoFont,
-                30,
-                FontStyle.Bold,
-                LabTheme.UiFormula,
-                TextAnchor.UpperLeft,
-                new Vector2(0f, 1f),
-                Vector2.one,
-                new Vector2(0f, -50f),
-                Vector2.zero);
+            Button Tab(string name, int x, int width, bool specs)
+            {
+                var button = CreateButton(name, inspectorRect, "", Vector2.zero, Vector2.zero, () =>
+                {
+                    showSpecs = specs;
+                    RefreshSheet(activeSheet);
+                });
+                Stretch((RectTransform)button.transform, top, top, new Vector2(x, -325), new Vector2(x + width, -286));
+                return button;
+            }
+            overviewTab = Tab("Sheet Overview", 18, 152, false);
+            specsTab = Tab("Sheet Specs", 174, 222, true);
 
-            selectedNameText = CreateText(
-                "Chemical Name",
-                selectedSection.transform,
-                "Chưa cầm mẫu",
-                displayFont,
-                18,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.UpperLeft,
-                new Vector2(0f, 1f),
-                Vector2.one,
-                new Vector2(0f, -88f),
-                new Vector2(0f, -54f));
-
-            selectedDetailsText = CreateText(
-                "Chemical Details",
-                selectedSection.transform,
-                "Đến tủ hóa chất và nhấn E để lấy mẫu.",
-                bodyFont,
-                15,
-                FontStyle.Normal,
-                LabTheme.UiTextDim,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(0f, 0f),
-                new Vector2(0f, -96f));
-
-            vesselSection = new GameObject("Vessel Section", typeof(RectTransform));
-            vesselSection.transform.SetParent(inspectorPanel.transform, false);
-            Stretch(vesselSection.GetComponent<RectTransform>(), Vector2.zero, Vector2.one, new Vector2(18f, 70f), new Vector2(-18f, -84f));
-
-            vesselTitleText = CreateText(
-                "Vessel Title",
-                vesselSection.transform,
-                "Cốc phản ứng sạch",
-                displayFont,
-                24,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.UpperLeft,
-                new Vector2(0f, 1f),
-                Vector2.one,
-                new Vector2(0f, -46f),
-                Vector2.zero);
-
-            vesselEquationText = CreateText(
-                "Equation",
-                vesselSection.transform,
-                "—",
-                monoFont,
-                15,
-                FontStyle.Bold,
-                LabTheme.UiEquation,
-                TextAnchor.UpperLeft,
-                new Vector2(0f, 1f),
-                Vector2.one,
-                new Vector2(0f, -86f),
-                new Vector2(0f, -50f));
-
-            vesselDetailsText = CreateText(
-                "Vessel Details",
-                vesselSection.transform,
-                "Cốc sạch — chưa nạp hóa chất.",
-                bodyFont,
-                15,
-                FontStyle.Normal,
-                LabTheme.UiTextDim,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                Vector2.zero,
-                new Vector2(0f, -96f));
-
-            MakeScrollable(selectedDetailsText);
-            MakeScrollable(vesselDetailsText);
+            var viewport = CreatePanel("Reference facts", inspectorRect, Vector2.zero, Vector2.one,
+                top, new Vector2(18, 71), new Vector2(-18, -337), Color.clear);
+            viewport.GetComponent<Image>().raycastTarget = true;
+            viewport.AddComponent<RectMask2D>();
+            factScroll = viewport.AddComponent<ScrollRect>();
+            factScroll.viewport = (RectTransform)viewport.transform;
+            factScroll.horizontal = false;
+            factScroll.movementType = ScrollRect.MovementType.Clamped;
+            factScroll.scrollSensitivity = 36;
+            var rows = CreatePanel("Facts", viewport.transform, top, Vector2.one, top, Vector2.zero, Vector2.zero, Color.clear);
+            factScroll.content = (RectTransform)rows.transform;
+            var layout = rows.AddComponent<VerticalLayoutGroup>();
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandHeight = false;
+            layout.spacing = 7;
+            rows.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             var inspectorActions = CreatePanel(
                 "Inspector Actions Bar",
@@ -1849,6 +2063,13 @@ namespace ChemistryLab.Desktop
                 new Vector2(406f, 53f),
                 () => { if (game != null && game.Player != null) game.Player.DispatchInventory(); });
 
+            foreach (var label in inspectorActions.GetComponentsInChildren<Text>(true))
+            {
+                label.rectTransform.offsetMin = Vector2.right * 3f;
+                label.rectTransform.offsetMax = Vector2.left * 3f;
+                label.resizeTextMaxSize = 14;
+                label.resizeTextMinSize = 11;
+            }
             ShowChemicalSection();
         }
 
@@ -1862,7 +2083,7 @@ namespace ChemistryLab.Desktop
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
                 Vector2.zero,
-                new Color(0.04f, 0.05f, 0.07f, 0.88f));
+                LabTheme.WithAlpha(LabTheme.UiBackground, .62f));
             pauseOverlay.GetComponent<Image>().raycastTarget = true;
 
             var card = CreatePanel(
@@ -1899,7 +2120,7 @@ namespace ChemistryLab.Desktop
                 + "Lấy chai → đặt xuống khay cạnh bình → nhấn E tại bình để nạp.\n"
                 + "Phản ứng không xảy ra khi hóa chất còn trên tay.\n\n"
                 + "ĐIỀU KHIỂN\n"
-                + "Chuột — nhìn    WASD — đi    Shift — chạy    E — tương tác\n"
+                + "WASD — đi    Shift — chạy    Ctrl — đi chậm    E — tương tác\n"
                 + "1–9 — chọn mẫu    V — dữ liệu    F — nạp / quạt    R — gia nhiệt\n"
                 + "Page Up / Down — nhiệt độ    F8 — pha loãng    SPACE — bỏ qua góc cận",
                 bodyFont,
@@ -1940,96 +2161,91 @@ namespace ChemistryLab.Desktop
 
         private void CreateMainMenuOverlay(Transform parent)
         {
-            mainMenuOverlay = CreatePanel(
-                "Main Menu Overlay",
-                parent,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(0.5f, 0.5f),
-                Vector2.zero,
-                Vector2.zero,
-                new Color(0.04f, 0.05f, 0.07f, 0.88f));
-            mainMenuOverlay.GetComponent<Image>().raycastTarget = true;
+            mainMenuOverlay = CreatePanel("Main Menu Overlay", parent, Vector2.zero, Vector2.one,
+                Vector2.zero, Vector2.zero, Vector2.zero, LabTheme.UiBackground);
+            var shade = mainMenuOverlay.GetComponent<Image>();
+            shade.raycastTarget = true;
+            shade.type = Image.Type.Simple;
+            shade.sprite = GetTitleGradient();
 
-            var card = CreatePanel(
-                "Main Menu Card",
-                mainMenuOverlay.transform,
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                new Vector2(-330f, -250f),
-                new Vector2(330f, 250f),
-                LabTheme.WithAlpha(LabTheme.UiCard, 0.96f));
-            AddOutline(card, LabTheme.WithAlpha(Color.white, 0.12f), new Vector2(1f, -1f));
+            var anchor = new Vector2(.06f, .5f);
+            var card = CreatePanel("Main Menu Card", mainMenuOverlay.transform, anchor, anchor,
+                new Vector2(0f, .5f), new Vector2(0f, -330f), new Vector2(540f, 330f), Color.clear).transform;
+            CreatePanel("Title Rule", card, Vector2.zero, Vector2.zero, Vector2.zero,
+                new Vector2(0f, 622f), new Vector2(46f, 626f), LabTheme.UiCyan);
+            CreateText("Main Menu Eyebrow", card, "", bodyFont, 17, FontStyle.Bold, LabTheme.UiCyan,
+                TextAnchor.MiddleLeft, Vector2.zero, Vector2.one, new Vector2(60f, 606f), Vector2.zero);
+            CreateText("Main Menu Title", card, "CHEMISTRY", displayFont, 82, FontStyle.Bold, LabTheme.UiText,
+                TextAnchor.MiddleLeft, Vector2.zero, Vector2.one, new Vector2(-4f, 496f), new Vector2(0f, -40f));
+            CreateText("Main Menu Lab", card, "LAB", displayFont, 82, FontStyle.Bold, LabTheme.UiCyan,
+                TextAnchor.MiddleLeft, Vector2.zero, Vector2.one, new Vector2(-4f, 414f), new Vector2(0f, -122f));
 
-            CreateText(
-                "Main Menu Eyebrow",
-                card.transform,
-                "MÔ PHỎNG HÓA HỌC · PHÒNG THÍ NGHIỆM 3D",
-                bodyFont,
-                13,
-                FontStyle.Bold,
-                LabTheme.UiAccent,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(36f, 410f),
-                new Vector2(-36f, -28f));
+            lobbySummaryText = CreateText("Lobby Summary", card, "", monoFont, 14, FontStyle.Bold, LabTheme.UiEquation,
+                TextAnchor.MiddleLeft, Vector2.zero, Vector2.one, new Vector2(0f, 366f), new Vector2(0f, -252f));
+            lobbySummaryText.resizeTextMinSize = 11;
+            CreateText("Main Menu Copy", card, "", bodyFont, 17, FontStyle.Normal, LabTheme.UiTextDim,
+                TextAnchor.UpperLeft, Vector2.zero, Vector2.one, new Vector2(0f, 294f), new Vector2(0f, -296f));
 
-            CreateText(
-                "Main Menu Title",
-                card.transform,
-                "CHEMISTRY LAB",
-                displayFont,
-                38,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(36f, 334f),
-                new Vector2(-36f, -68f));
+            mainMenuStartButton = CreateButton("Start Game Button", card, "",
+                new Vector2(0f, 224f), new Vector2(512f, 286f), game.ResumeFromUi, true);
+            CreateButton("Lobby Shop Button", card, "",
+                new Vector2(0f, 152f), new Vector2(512f, 208f), () => game.OpenOperationsFromLobby(LabOperationsPage.Store));
+            CreateButton("Lobby Organic Button", card, "",
+                new Vector2(0f, 88f), new Vector2(248f, 138f), () => game.OpenOperationsFromLobby(LabOperationsPage.OrganicLab));
+            CreateButton("Lobby Guide Button", card, "",
+                new Vector2(264f, 88f), new Vector2(512f, 138f), () => game.OpenOnboarding(0));
+            CreateButton("Main Menu Settings Button", card, "",
+                new Vector2(0f, 24f), new Vector2(248f, 74f), ShowSettingsFromMainMenu);
+            CreateButton("Main Menu Quit Button", card, "",
+                new Vector2(264f, 24f), new Vector2(512f, 74f), game.QuitToDesktop);
 
-            CreateText(
-                "Main Menu Copy",
-                card.transform,
-                "Tự do khám phá hóa chất, điều kiện phản ứng và an toàn phòng thí nghiệm.\n\n"
-                + "NHIỆM VỤ KHỞI ĐẦU\n"
-                + "Lấy CuSO₄·5H₂O và NaOH, đặt từng mẫu lên khay cạnh bình rồi nạp để tạo Cu(OH)₂ màu xanh.",
-                bodyFont,
-                16,
-                FontStyle.Normal,
-                LabTheme.UiTextDim,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(36f, 210f),
-                new Vector2(-36f, -146f));
+            var camAnchor = new Vector2(1f, 0f);
+            var camStrip = CreatePanel("Lobby Camera Selector", mainMenuOverlay.transform, camAnchor, camAnchor, camAnchor,
+                new Vector2(-394f, 28f), new Vector2(-28f, 72f), LabTheme.WithAlpha(LabTheme.UiBackground, 0.72f));
+            for (var i = 0; i < 3; i++)
+            {
+                var preset = i;
+                var x = 8f + i * 118f;
+                lobbyCameraButtons[i] = CreateButton("Lobby Cam " + i, camStrip.transform, "",
+                    new Vector2(x, 6f), new Vector2(x + 110f, 38f), () =>
+                    {
+                        game.SetLobbyCameraPreset(preset);
+                        HighlightLobbyCam(preset);
+                    });
+                var label = lobbyCameraButtons[i].GetComponentInChildren<Text>();
+                label.fontSize = 14;
+                label.resizeTextMaxSize = 14;
+            }
+            HighlightLobbyCam(0);
+        }
 
-            mainMenuStartButton = CreateButton(
-                "Start Game Button",
-                card.transform,
-                "BẮT ĐẦU / TIẾP TỤC",
-                new Vector2(36f, 120f),
-                new Vector2(624f, 174f),
-                game.ResumeFromUi,
-                true);
+        private void HighlightLobbyCam(int active)
+        {
+            for (var i = 0; i < lobbyCameraButtons.Length; i++)
+            {
+                if (lobbyCameraButtons[i] == null) continue;
+                var colors = lobbyCameraButtons[i].colors;
+                colors.normalColor = i == active ? LabTheme.UiCyanDim : LabTheme.UiButton;
+                lobbyCameraButtons[i].colors = colors;
+            }
+        }
 
-            CreateButton(
-                "Main Menu Settings Button",
-                card.transform,
-                "CÀI ĐẶT",
-                new Vector2(36f, 50f),
-                new Vector2(314f, 104f),
-                ShowSettingsFromMainMenu);
-
-            CreateButton(
-                "Main Menu Quit Button",
-                card.transform,
-                "THOÁT RA DESKTOP",
-                new Vector2(336f, 50f),
-                new Vector2(624f, 104f),
-                game.QuitToDesktop);
+        private static Sprite titleGradient;
+        private static Sprite GetTitleGradient()
+        {
+            if (titleGradient != null) return titleGradient;
+            const int width = 256;
+            var texture = new Texture2D(width, 1, TextureFormat.RGBA32, false)
+                { name = "Title shading", wrapMode = TextureWrapMode.Clamp };
+            for (var x = 0; x < width; x++)
+            {
+                float t = Mathf.InverseLerp(.25f, .68f, x / (width - 1f));
+                texture.SetPixel(x, 0, LabTheme.WithAlpha(Color.white, Mathf.SmoothStep(.97f, 0f, t)));
+            }
+            texture.Apply(false, true);
+            titleGradient = Sprite.Create(texture, new Rect(0, 0, width, 1), Vector2.zero,
+                100f, 0u, SpriteMeshType.FullRect);
+            return titleGradient;
         }
 
         private void CreateSettingsOverlay(Transform parent)
@@ -2042,7 +2258,7 @@ namespace ChemistryLab.Desktop
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
                 Vector2.zero,
-                new Color(0.04f, 0.05f, 0.07f, 0.88f));
+                LabTheme.WithAlpha(LabTheme.UiBackground, .70f));
             settingsOverlay.GetComponent<Image>().raycastTarget = true;
 
             var card = CreatePanel(
@@ -2051,86 +2267,216 @@ namespace ChemistryLab.Desktop
                 new Vector2(0.5f, 0.5f),
                 new Vector2(0.5f, 0.5f),
                 new Vector2(0.5f, 0.5f),
-                new Vector2(-330f, -285f),
-                new Vector2(330f, 285f),
-                LabTheme.WithAlpha(LabTheme.UiCard, 0.96f));
+                new Vector2(-460f, -320f),
+                new Vector2(460f, 320f),
+                LabTheme.WithAlpha(LabTheme.UiCard, 0.97f));
             AddOutline(card, LabTheme.WithAlpha(Color.white, 0.12f), new Vector2(1f, -1f));
 
-            CreateText(
-                "Settings Title",
-                card.transform,
-                "CÀI ĐẶT",
-                displayFont,
-                32,
-                FontStyle.Bold,
-                LabTheme.UiText,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(36f, 470f),
-                new Vector2(-36f, -34f));
+            CreateText("Settings Title", card.transform, "CÀI ĐẶT", displayFont, 30, FontStyle.Bold,
+                LabTheme.UiText, TextAnchor.UpperLeft, Vector2.zero, Vector2.one,
+                new Vector2(36f, 562f), new Vector2(-36f, -26f));
+            CreateText("Settings Copy", card.transform,
+                "Các thay đổi được lưu tự động cho lần chạy tiếp theo.", bodyFont, 15, FontStyle.Normal,
+                LabTheme.UiTextDim, TextAnchor.UpperLeft, Vector2.zero, Vector2.one,
+                new Vector2(36f, 526f), new Vector2(-36f, -72f));
 
-            CreateText(
-                "Settings Copy",
-                card.transform,
-                "Các thay đổi được lưu tự động cho lần chạy tiếp theo.",
-                bodyFont,
-                15,
-                FontStyle.Normal,
-                LabTheme.UiTextDim,
-                TextAnchor.UpperLeft,
-                Vector2.zero,
-                Vector2.one,
-                new Vector2(36f, 414f),
-                new Vector2(-36f, -92f));
+            CreateText("Settings Col Display", card.transform, "HIỂN THỊ & ĐỒ HỌA", bodyFont, 13, FontStyle.Bold,
+                LabTheme.UiCyan, TextAnchor.MiddleLeft, Vector2.zero, Vector2.zero,
+                new Vector2(36f, 492f), new Vector2(440f, 520f));
+            CreateText("Settings Col Audio", card.transform, "ÂM THANH & CHUỘT", bodyFont, 13, FontStyle.Bold,
+                LabTheme.UiCyan, TextAnchor.MiddleLeft, Vector2.zero, Vector2.zero,
+                new Vector2(480f, 492f), new Vector2(884f, 520f));
 
-            var languageButton = CreateButton(
-                "Language Button",
-                card.transform,
-                "NGÔN NGỮ · TIẾNG VIỆT",
-                new Vector2(36f, 320f),
-                new Vector2(624f, 374f),
-                game.ToggleLanguage);
+            // Left column: Display & Graphics (7 compact buttons)
+            var languageButton = CreateButton("Language Button", card.transform, "NGÔN NGỮ · TIẾNG VIỆT",
+                new Vector2(36f, 434f), new Vector2(440f, 482f), game.ToggleLanguage);
             languageButtonText = languageButton.GetComponentInChildren<Text>();
 
-            var audioButton = CreateButton(
-                "Settings Audio Button",
-                card.transform,
-                "ÂM THANH · BẬT",
-                new Vector2(36f, 250f),
-                new Vector2(624f, 304f),
-                game.ToggleAudio);
-            audioButtonText = audioButton.GetComponentInChildren<Text>();
+            var graphicsButton = CreateButton("Graphics Preset Button", card.transform, "",
+                new Vector2(36f, 378f), new Vector2(440f, 426f), game.CycleGraphicsPreset);
+            graphicsPresetButtonText = graphicsButton.GetComponentInChildren<Text>();
 
-            var reducedMotionButton = CreateButton(
-                "Reduced Motion Button",
-                card.transform,
-                "GIẢM CHUYỂN ĐỘNG · TẮT",
-                new Vector2(36f, 180f),
-                new Vector2(624f, 234f),
-                game.ToggleReducedMotion);
+            var fpsButton = CreateButton("FPS Target Button", card.transform, "",
+                new Vector2(36f, 322f), new Vector2(440f, 370f), game.CycleFrameRateTarget);
+            fpsTargetButtonText = fpsButton.GetComponentInChildren<Text>();
+
+            renderScaleButton = CreateButton("Render Scale Button", card.transform, "",
+                new Vector2(36f, 266f), new Vector2(440f, 314f), game.CycleRenderScale);
+            renderScaleButtonText = renderScaleButton.GetComponentInChildren<Text>();
+
+            var adaptiveButton = CreateButton("Adaptive 60 Button", card.transform, "",
+                new Vector2(36f, 210f), new Vector2(440f, 258f), game.ToggleAdaptive60);
+            adaptive60ButtonText = adaptiveButton.GetComponentInChildren<Text>();
+
+            var reducedMotionButton = CreateButton("Reduced Motion Button", card.transform, "GIẢM CHUYỂN ĐỘNG · TẮT",
+                new Vector2(36f, 154f), new Vector2(440f, 202f), game.ToggleReducedMotion);
             reducedMotionButtonText = reducedMotionButton.GetComponentInChildren<Text>();
 
-            var fullscreenButton = CreateButton(
-                "Fullscreen Button",
-                card.transform,
-                "MÀN HÌNH · TOÀN MÀN HÌNH",
-                new Vector2(36f, 110f),
-                new Vector2(624f, 164f),
-                game.ToggleFullscreen);
+            var fullscreenButton = CreateButton("Fullscreen Button", card.transform, "MÀN HÌNH · TOÀN MÀN HÌNH",
+                new Vector2(36f, 98f), new Vector2(440f, 146f), game.ToggleFullscreen);
             fullscreenButtonText = fullscreenButton.GetComponentInChildren<Text>();
 
-            settingsBackButton = CreateButton(
-                "Settings Back Button",
-                card.transform,
-                "QUAY LẠI",
-                new Vector2(36f, 40f),
-                new Vector2(624f, 94f),
-                ReturnFromSettings);
+            // Right column: Audio Toggle + 4 Bus Sliders + Mouse Sensitivity Slider
+            var audioButton = CreateButton("Settings Audio Button", card.transform, "ÂM THANH · BẬT",
+                new Vector2(480f, 434f), new Vector2(884f, 482f), game.ToggleAudio);
+            audioButtonText = audioButton.GetComponentInChildren<Text>();
+
+            var buses = new[] { AudioBus.Master, AudioBus.Music, AudioBus.Sfx, AudioBus.Ambience };
+            for (var i = 0; i < buses.Length; i++)
+            {
+                var bus = buses[i];
+                var idx = i;
+                var y = 368f - i * 58f;
+                audioSliders[i] = CreateLabeledSlider(card.transform, "AudioSlider_" + bus,
+                    new Vector2(480f, y), 404f, 0f, 1f, 1f,
+                    out audioSliderLabels[i], out audioSliderValues[i],
+                    v =>
+                    {
+                        game.SetAudioBusVolume(bus, v);
+                        if (audioSliderValues[idx] != null) audioSliderValues[idx].text = Mathf.RoundToInt(v * 100f) + "%";
+                    });
+            }
+
+            mouseSensitivitySlider = CreateLabeledSlider(card.transform, "MouseSensitivitySlider",
+                new Vector2(480f, 108f), 404f,
+                FirstPersonChemistController.MinMouseSensitivity,
+                FirstPersonChemistController.MaxMouseSensitivity,
+                FirstPersonChemistController.MouseSensitivity,
+                out mouseSensitivityLabel, out mouseSensitivityValue,
+                v =>
+                {
+                    game.SetMouseSensitivity(v);
+                    if (mouseSensitivityValue != null) mouseSensitivityValue.text = v.ToString("0.0");
+                });
+
+            settingsBackButton = CreateButton("Settings Back Button", card.transform, "QUAY LẠI",
+                new Vector2(36f, 28f), new Vector2(884f, 80f), ReturnFromSettings, true);
+        }
+
+        private Slider CreateLabeledSlider(
+            Transform parent, string name, Vector2 origin, float width,
+            float minVal, float maxVal, float initial,
+            out Text label, out Text readout,
+            UnityEngine.Events.UnityAction<float> onChanged)
+        {
+            var container = CreatePanel(name + "_Row", parent, Vector2.zero, Vector2.zero, Vector2.zero,
+                origin, origin + new Vector2(width, 46f), Color.clear);
+            label = CreateText(name + "_Label", container.transform, "", bodyFont, 14, FontStyle.Normal,
+                LabTheme.UiText, TextAnchor.MiddleLeft, new Vector2(0f, 0.5f), new Vector2(0.75f, 1f),
+                Vector2.zero, Vector2.zero);
+            readout = CreateText(name + "_Value", container.transform, "", monoFont, 14, FontStyle.Bold,
+                LabTheme.UiCyan, TextAnchor.MiddleRight, new Vector2(0.75f, 0.5f), Vector2.one,
+                Vector2.zero, Vector2.zero);
+
+            var sliderGo = new GameObject(name, typeof(RectTransform), typeof(Slider));
+            sliderGo.layer = parent.gameObject.layer;
+            sliderGo.transform.SetParent(container.transform, false);
+            var sRect = sliderGo.GetComponent<RectTransform>();
+            sRect.anchorMin = Vector2.zero;
+            sRect.anchorMax = new Vector2(1f, 0.48f);
+            sRect.offsetMin = Vector2.zero;
+            sRect.offsetMax = Vector2.zero;
+
+            var bg = CreatePanel("Background", sliderGo.transform, new Vector2(0f, 0.30f), new Vector2(1f, 0.70f),
+                new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, LabTheme.UiButton);
+            bg.GetComponent<Image>().raycastTarget = true;
+
+            var fillArea = new GameObject("Fill Area", typeof(RectTransform));
+            fillArea.layer = parent.gameObject.layer;
+            fillArea.transform.SetParent(sliderGo.transform, false);
+            Stretch((RectTransform)fillArea.transform, new Vector2(0f, 0.30f), new Vector2(1f, 0.70f), Vector2.zero, Vector2.zero);
+            var fill = CreatePanel("Fill", fillArea.transform, Vector2.zero, Vector2.one, new Vector2(0f, 0.5f),
+                Vector2.zero, Vector2.zero, LabTheme.UiCyan);
+
+            var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+            handleArea.layer = parent.gameObject.layer;
+            handleArea.transform.SetParent(sliderGo.transform, false);
+            Stretch((RectTransform)handleArea.transform, Vector2.zero, Vector2.one, new Vector2(8f, 0f), new Vector2(-8f, 0f));
+            var handle = CreatePanel("Handle", handleArea.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                new Vector2(0.5f, 0.5f), new Vector2(-8f, -10f), new Vector2(8f, 10f), LabTheme.UiText);
+            handle.GetComponent<Image>().raycastTarget = true;
+
+            var slider = sliderGo.GetComponent<Slider>();
+            slider.minValue = minVal;
+            slider.maxValue = maxVal;
+            slider.value = Mathf.Clamp(initial, minVal, maxVal);
+            slider.fillRect = (RectTransform)fill.transform;
+            slider.handleRect = (RectTransform)handle.transform;
+            slider.targetGraphic = handle.GetComponent<Image>();
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.onValueChanged.AddListener(onChanged);
+            return slider;
+        }
+
+        public void RefreshLobbySummary()
+        {
+            if (lobbySummaryText == null || game == null || game.Progression == null || game.Economy == null || game.SafetySystem == null)
+                return;
+            var chapter = Mathf.Clamp(game.Progression.Current?.Chapter ?? 5, 1, 5);
+            lobbySummaryText.text = LabLocalization.Text(
+                game.Progression.RankTitle + "  ·  Chương " + chapter + "/5  ·  "
+                + game.SafetySystem.Credits.ToString("N0") + " cr  ·  "
+                + game.Economy.BuiltModuleCount + "/" + LabEconomySystem.Modules.Count + " module  ·  "
+                + LabGraphicsSettings.EffectivePresetShortLabel(),
+                game.Progression.RankTitle + "  ·  Ch. " + chapter + "/5  ·  "
+                + game.SafetySystem.Credits.ToString("N0") + " cr  ·  "
+                + game.Economy.BuiltModuleCount + "/" + LabEconomySystem.Modules.Count + " built  ·  "
+                + LabGraphicsSettings.EffectivePresetShortLabel());
+        }
+
+        public void RefreshSettingsValues()
+        {
+            if (graphicsPresetButtonText != null)
+                graphicsPresetButtonText.text = LabLocalization.Text("ĐỒ HỌA · ", "GRAPHICS · ")
+                    + LabGraphicsSettings.PresetLabel(LabGraphicsSettings.SelectedPreset);
+            if (fpsTargetButtonText != null)
+                fpsTargetButtonText.text = LabLocalization.Text("MỤC TIÊU FPS · ", "FPS TARGET · ")
+                    + LabGraphicsSettings.FrameRateLabel();
+            if (renderScaleButtonText != null)
+            {
+                var enabled = LabGraphicsSettings.SsaoEnabled || LabGraphicsSettings.BloomMipLevels > 0;
+                renderScaleButton.interactable = enabled;
+                renderScaleButtonText.color = enabled ? LabTheme.UiText : LabTheme.UiTextDim;
+                renderScaleButtonText.text = LabLocalization.Text("Tỷ lệ hiệu ứng · ", "Effects scale · ")
+                    + (enabled ? LabGraphicsSettings.RenderScaleLabel() : LabLocalization.Text("Không áp dụng", "Not applicable"));
+            }
+            if (adaptive60ButtonText != null)
+                adaptive60ButtonText.text = LabLocalization.Text("ADAPTIVE 60 · ", "ADAPTIVE 60 · ")
+                    + (LabGraphicsSettings.Adaptive60Enabled
+                        ? LabLocalization.Text("BẬT", "ON")
+                        : LabLocalization.Text("TẮT", "OFF"));
+
+            var busNames = new[]
+            {
+                LabLocalization.Text("Tổng (Master)", "Master"),
+                LabLocalization.Text("Nhạc nền", "Music"),
+                LabLocalization.Text("Hiệu ứng (SFX)", "SFX"),
+                LabLocalization.Text("Môi trường", "Ambience")
+            };
+            var buses = new[] { AudioBus.Master, AudioBus.Music, AudioBus.Sfx, AudioBus.Ambience };
+            for (var i = 0; i < audioSliders.Length; i++)
+            {
+                if (audioSliderLabels[i] != null) audioSliderLabels[i].text = busNames[i];
+                if (audioSliders[i] != null && game != null && game.AudioSystem != null)
+                {
+                    var v = game.AudioSystem.GetBusVolume(buses[i]);
+                    audioSliders[i].SetValueWithoutNotify(v);
+                    if (audioSliderValues[i] != null) audioSliderValues[i].text = Mathf.RoundToInt(v * 100f) + "%";
+                }
+            }
+            if (mouseSensitivityLabel != null)
+                mouseSensitivityLabel.text = LabLocalization.Text("Độ nhạy chuột", "Mouse sensitivity");
+            if (mouseSensitivitySlider != null)
+            {
+                var sens = FirstPersonChemistController.MouseSensitivity;
+                mouseSensitivitySlider.SetValueWithoutNotify(sens);
+                if (mouseSensitivityValue != null) mouseSensitivityValue.text = sens.ToString("0.0");
+            }
         }
 
         private void ShowSettings()
         {
+            RefreshSettingsValues();
             SetMenuState(false, false, true);
             if (settingsBackButton != null)
             {
@@ -2140,7 +2486,11 @@ namespace ChemistryLab.Desktop
 
         private void SetMenuState(bool mainMenu, bool pause, bool settings)
         {
-            var inMenu = mainMenu || pause || settings;
+            var inMenu = mainMenu || pause || settings || OperationsVisible;
+            gameplayHud.alpha = inMenu ? 0f : 1f;
+            gameplayHud.interactable = gameplayHud.blocksRaycasts = !inMenu;
+            if (game.Player != null)
+                game.Player.SetTitleView(mainMenu || (settings && settingsReturnToMainMenu));
             if (touchControlsRoot != null)
             {
                 touchControlsRoot.SetActive(touchControlsEnabled && !inMenu && !ReactionPresentationVisible);
@@ -2251,13 +2601,15 @@ namespace ChemistryLab.Desktop
 
         private static string LocalizeObservation(ReactionOutcome outcome)
         {
-            if (outcome != null && outcome.OrganicLab && outcome.Status == ReactionStatus.Reaction && LabLocalization.IsEnglish)
-                return OrganicLabChemistry.EnglishObservation(outcome.Reaction?.Id) ?? outcome.Message;
+            if (outcome != null && outcome.OrganicLab && outcome.Status == ReactionStatus.Reaction)
+                return LabLocalization.Text(outcome.Reaction?.Observation,
+                    outcome.Reaction?.OrganicRule?.ObservationEn ?? OrganicLabChemistry.EnglishObservation(outcome.Reaction?.Id))
+                    ?? outcome.Message ?? "—";
             var extension = outcome?.Reaction == null ? null : ExtendedSynthesisEngine.EnglishObservation(outcome.Reaction.Id);
             if (LabLocalization.IsEnglish && extension != null) return extension;
             if (outcome == null || !LabLocalization.IsEnglish)
             {
-                return outcome == null ? "—" : outcome.Message;
+                return outcome?.Message ?? "—";
             }
 
             if (outcome.Status != ReactionStatus.Reaction)
@@ -2332,7 +2684,7 @@ namespace ChemistryLab.Desktop
             var fromAlpha = inspectorGroup.alpha;
             var toAlpha = visible ? 1f : 0f;
             var fromPosition = inspectorRect.anchoredPosition;
-            var toPosition = new Vector2(visible ? 0f : 36f, 0f);
+            var toPosition = InspectorPosition(visible);
             var elapsed = 0f;
 
             while (elapsed < LabTheme.DurationShort)
@@ -2349,6 +2701,7 @@ namespace ChemistryLab.Desktop
             inspectorRect.anchoredPosition = toPosition;
             inspectorGroup.interactable = visible;
             inspectorGroup.blocksRaycasts = visible;
+            inspectorAnimation = null;
             if (!visible)
             {
                 inspectorPanel.SetActive(false);
@@ -2361,25 +2714,49 @@ namespace ChemistryLab.Desktop
             transientText.transform.parent.gameObject.SetActive(false);
         }
 
-        private static void MakeScrollable(Text text)
+        private void RefreshSheet(Sheet sheet)
         {
-            var oldRect = text.rectTransform;
-            var viewport = new GameObject(text.name + " Viewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D), typeof(ScrollRect));
-            viewport.transform.SetParent(oldRect.parent, false);
-            var rect = viewport.GetComponent<RectTransform>();
-            rect.anchorMin = oldRect.anchorMin; rect.anchorMax = oldRect.anchorMax;
-            rect.offsetMin = oldRect.offsetMin; rect.offsetMax = oldRect.offsetMax;
-            viewport.GetComponent<Image>().color = Color.clear;
-            text.transform.SetParent(viewport.transform, false);
-            oldRect.anchorMin = new Vector2(0f, 1f); oldRect.anchorMax = Vector2.one;
-            oldRect.pivot = new Vector2(.5f, 1f); oldRect.offsetMin = Vector2.zero; oldRect.offsetMax = Vector2.zero;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
-            var fitter = text.gameObject.AddComponent<ContentSizeFitter>();
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            var scroll = viewport.GetComponent<ScrollRect>();
-            scroll.viewport = rect; scroll.content = oldRect; scroll.horizontal = false;
-            scroll.movementType = ScrollRect.MovementType.Clamped;
-            scroll.scrollSensitivity = 35f;
+            if (sheet == null || sheet != activeSheet || identity == null) return;
+            identity.resizeTextMinSize = sheet == vesselSheet ? 9 : 12;
+            identity.text = string.IsNullOrWhiteSpace(sheet.Formula) ? "—" : sheet.Formula;
+            identityName.text = sheet.Name;
+            identityTags.text = sheet.Tags;
+            identityStructure.text = sheet.Structure;
+            for (var i = 0; i < metricNames.Length; i++)
+            {
+                metricNames[i].text = sheet.Metrics[i].label;
+                metricValues[i].text = sheet.Metrics[i].value;
+            }
+            overviewTab.GetComponentInChildren<Text>(true).color = showSpecs ? LabTheme.UiTextDim : LabTheme.UiAccent;
+            specsTab.GetComponentInChildren<Text>(true).color = showSpecs ? LabTheme.UiAccent : LabTheme.UiTextDim;
+            var rows = showSpecs ? sheet.Specs : sheet.Overview;
+            var index = 0;
+            foreach (var row in rows)
+            {
+                Print(row.label, 14, row.warning ? LabTheme.UiHazard : LabTheme.UiTextDim);
+                Print(row.value, 17, row.warning ? LabTheme.UiHazard : LabTheme.UiText);
+            }
+            for (; index < facts.Count; index++) facts[index].gameObject.SetActive(false);
+            factScroll.StopMovement();
+            factScroll.content.anchoredPosition = Vector2.zero;
+
+            void Print(string value, int size, Color color)
+            {
+                if (index == facts.Count)
+                {
+                    var label = CreateText(index % 2 == 0 ? "Fact label" : "Fact value", factScroll.content, "",
+                        bodyFont, size, FontStyle.Normal, color, TextAnchor.UpperLeft,
+                        Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                    label.resizeTextForBestFit = false;
+                    label.supportRichText = false;
+                    label.verticalOverflow = VerticalWrapMode.Overflow;
+                    facts.Add(label);
+                }
+                var field = facts[index++];
+                field.gameObject.SetActive(true);
+                field.color = color;
+                field.text = value;
+            }
         }
 
         private static GameObject CreatePanel(
@@ -2393,6 +2770,7 @@ namespace ChemistryLab.Desktop
             Color colour)
         {
             var panel = new GameObject(name, typeof(RectTransform), typeof(Image));
+            panel.layer = parent.gameObject.layer;
             panel.transform.SetParent(parent, false);
             var rect = panel.GetComponent<RectTransform>();
             rect.anchorMin = anchorMin;
@@ -2402,7 +2780,7 @@ namespace ChemistryLab.Desktop
             rect.offsetMax = offsetMax;
             var image = panel.GetComponent<Image>();
             image.color = colour;
-            if (colour.a > 0.001f && name.IndexOf("Rule", System.StringComparison.Ordinal) < 0)
+            if (colour.a > .9f && name.IndexOf("Rule", System.StringComparison.Ordinal) < 0)
             {
                 image.sprite = GetRoundedSprite();
                 image.type = Image.Type.Sliced;
@@ -2415,7 +2793,7 @@ namespace ChemistryLab.Desktop
         {
             if (roundedSprite != null) return roundedSprite;
             const int size = 64;
-            const float radius = 15f;
+            const float radius = 9f;
             var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
             texture.name = "Lab Rounded Surface";
             texture.filterMode = FilterMode.Bilinear;
@@ -2440,6 +2818,34 @@ namespace ChemistryLab.Desktop
             return roundedSprite;
         }
 
+        private static Sprite edgeVignetteSprite;
+
+        private static Sprite GetEdgeVignetteSprite()
+        {
+            if (edgeVignetteSprite != null) return edgeVignetteSprite;
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            texture.name = "Lab Hazard Vignette";
+            texture.filterMode = FilterMode.Bilinear;
+            texture.wrapMode = TextureWrapMode.Clamp;
+            var pixels = new Color[size * size];
+            for (var y = 0; y < size; y++)
+            for (var x = 0; x < size; x++)
+            {
+                var u = (x + 0.5f) / size * 2f - 1f;
+                var v = (y + 0.5f) / size * 2f - 1f;
+                var d = Mathf.Sqrt(u * u + v * v);
+                var edge = Mathf.Clamp01((d - 0.58f) / 0.68f);
+                pixels[y * size + x] = new Color(1f, 1f, 1f, edge * edge);
+            }
+            texture.SetPixels(pixels);
+            texture.Apply(false, true);
+            edgeVignetteSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size),
+                new Vector2(0.5f, 0.5f), 100f);
+            edgeVignetteSprite.name = "Lab Hazard Vignette";
+            return edgeVignetteSprite;
+        }
+
         private static Sprite GetRoundedBorderSprite()
         {
             if (roundedBorderSprite != null) return roundedBorderSprite;
@@ -2452,8 +2858,8 @@ namespace ChemistryLab.Desktop
             for (var y = 0; y < size; y++)
             for (var x = 0; x < size; x++)
             {
-                var outer = RoundedCoverage(x + 0.5f, y + 0.5f, size, 0f, 15f);
-                var inner = RoundedCoverage(x + 0.5f, y + 0.5f, size, 2.5f, 12.5f);
+                var outer = RoundedCoverage(x + 0.5f, y + 0.5f, size, 0f, 9f);
+                var inner = RoundedCoverage(x + 0.5f, y + 0.5f, size, 1.5f, 7.5f);
                 pixels[y * size + x] = new Color(1f, 1f, 1f, Mathf.Max(0f, outer - inner));
             }
             texture.SetPixels(pixels);
@@ -2488,6 +2894,7 @@ namespace ChemistryLab.Desktop
             Vector2 offsetMax)
         {
             var textObject = new GameObject(name, typeof(RectTransform), typeof(Text));
+            textObject.layer = parent.gameObject.layer;
             textObject.transform.SetParent(parent, false);
             var rect = textObject.GetComponent<RectTransform>();
             rect.anchorMin = anchorMin;
@@ -2515,7 +2922,8 @@ namespace ChemistryLab.Desktop
 
         private static void AddOutline(GameObject target, Color color, Vector2 distance)
         {
-            var border = new GameObject("Glow Border", typeof(RectTransform), typeof(Image));
+            var border = new GameObject("Fine border", typeof(RectTransform), typeof(Image));
+            border.layer = target.layer;
             border.transform.SetParent(target.transform, false);
             var rect = border.GetComponent<RectTransform>();
             rect.anchorMin = Vector2.zero;
@@ -2545,6 +2953,7 @@ namespace ChemistryLab.Desktop
                 typeof(Image),
                 typeof(Outline),
                 typeof(Button));
+            buttonObject.layer = parent.gameObject.layer;
             buttonObject.transform.SetParent(parent, false);
             var rect = buttonObject.GetComponent<RectTransform>();
             rect.anchorMin = Vector2.zero;
@@ -2557,15 +2966,13 @@ namespace ChemistryLab.Desktop
             var pressedBg = isPrimary ? LabTheme.UiButtonPrimaryPressed : LabTheme.UiButtonPressed;
 
             var image = buttonObject.GetComponent<Image>();
-            image.color = normalBg;
+            image.color = Color.white; // Button ColorTint multiplies the base image.
             image.sprite = GetRoundedSprite();
             image.type = Image.Type.Sliced;
             image.raycastTarget = true;
 
             var focusOutline = buttonObject.GetComponent<Outline>();
-            focusOutline.effectColor = isPrimary
-                ? new Color(0.90f, 0.66f, 0.24f, 0.65f)
-                : new Color(1f, 1f, 1f, 0.12f);
+            focusOutline.effectColor = Color.clear;
             focusOutline.effectDistance = new Vector2(1f, -1f);
             focusOutline.useGraphicAlpha = false;
             focusOutline.enabled = true;
@@ -2590,9 +2997,9 @@ namespace ChemistryLab.Desktop
                 buttonObject.transform,
                 label,
                 bodyFont,
-                14,
+                isPrimary ? 18 : 16,
                 FontStyle.Bold,
-                isPrimary ? LabTheme.UiEquation : LabTheme.UiText,
+                isPrimary ? LabTheme.UiBackground : LabTheme.UiText,
                 TextAnchor.MiddleCenter,
                 Vector2.zero,
                 Vector2.one,
@@ -2643,7 +3050,7 @@ namespace ChemistryLab.Desktop
             if (focusOutline != null)
             {
                 focusOutline.effectColor = isPrimary
-                    ? new Color(0.96f, 0.75f, 0.28f, 0.95f)
+                    ? Color.white
                     : new Color(0.90f, 0.66f, 0.24f, 0.75f);
                 focusOutline.effectDistance = new Vector2(1f, -1f);
             }
@@ -2655,9 +3062,7 @@ namespace ChemistryLab.Desktop
         {
             if (focusOutline != null && !isSelected)
             {
-                focusOutline.effectColor = isPrimary
-                    ? new Color(0.90f, 0.66f, 0.24f, 0.65f)
-                    : new Color(1f, 1f, 1f, 0.12f);
+                focusOutline.effectColor = Color.clear;
                 focusOutline.effectDistance = new Vector2(1f, -1f);
             }
         }
@@ -2676,7 +3081,7 @@ namespace ChemistryLab.Desktop
             if (focusOutline != null)
             {
                 focusOutline.effectColor = isPrimary
-                    ? new Color(0.96f, 0.75f, 0.28f, 0.95f)
+                    ? Color.white
                     : new Color(0.90f, 0.66f, 0.24f, 0.85f);
                 focusOutline.effectDistance = new Vector2(1f, -1f);
             }
@@ -2689,16 +3094,14 @@ namespace ChemistryLab.Desktop
             isSelected = false;
             if (focusOutline != null)
             {
-                focusOutline.effectColor = isPrimary
-                    ? new Color(0.90f, 0.66f, 0.24f, 0.65f)
-                    : new Color(1f, 1f, 1f, 0.12f);
+                focusOutline.effectColor = Color.clear;
                 focusOutline.effectDistance = new Vector2(1f, -1f);
             }
         }
 
         private void PlayHover()
         {
-            if (game != null && game.AudioSystem != null)
+            if (game != null && !game.IsLoading && game.AudioSystem != null)
             {
                 game.AudioSystem.PlayUiHover();
             }

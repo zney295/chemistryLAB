@@ -2,302 +2,103 @@
 
 [![Deploy docs to GitHub Pages](https://github.com/psy-zney/chemistryLAB/actions/workflows/deploy-docs-pages.yml/badge.svg)](https://github.com/psy-zney/chemistryLAB/actions/workflows/deploy-docs-pages.yml)
 
-Chemistry Lab 3D is a native Unity/C# desktop game. It is not a web build. The repository root is the canonical Unity project; its production desktop module lives in `Assets/ChemistryLab`. It is a Windows-focused first-person chemistry laboratory where the player walks around a 3D room, picks chemicals, loads vessels, observes reactions, and sees safety consequences when hazardous gases are handled incorrectly.
+**Chemistry Lab 3D** là game mô phỏng phòng thí nghiệm hóa học góc nhìn thứ nhất (First-Person 3D) ưu tiên **Windows PC** trên **Unreal Engine 5.9**, sử dụng lõi mô phỏng hóa học độc lập nền tảng **C++20 / C99 ABI (`ChemSimCore`)**, hỗ trợ cả đồ họa cao cấp **Ultra DX12 Lumen** lẫn chế độ máy yếu **Potato DX11**, và sẵn sàng kiến trúc để mở rộng lên **Mobile** ở giai đoạn sau.
 
-The game is built as an educational simulation, not as real laboratory operating guidance.
+> Sản phẩm được xây dựng cho mục đích giáo dục và giải trí mô phỏng khoa học, **không** phải tài liệu hướng dẫn vận hành hay an toàn phòng thí nghiệm ngoài đời thực.
 
-![First-person 3D chemistry laboratory with starter chemicals](docs/gameplay/desktop-lab-3d.png)
+![Chemistry Lab 3D — UE 5.9 First-Person View](ue5_nextgen/Reports/VisualReview/05_HUD_And_Menu.png)
 
-## Current Feature Set
+## Tài liệu đọc trước
 
-- Native Unity 6 desktop project using C#.
-- First-person 3D laboratory with chemist hands, WASD movement, mouse look, sprint FOV, camera bob, interactable shelves, fume hood, workbench, sink, analysis bench, periodic table, and safety equipment.
-- 52 high-school-relevant periodic elements with physical and chemical descriptions.
-- 40 catalogued chemicals with phase, model type, color, molar mass, density, melting point, boiling point, appearance, solubility, hazards, handling notes, and common use.
-- 38 curated reactions with equations, stoichiometry, product colors, yield estimates, observations, disposal notes, effects, and fume hood requirements.
-- Data-driven compound-generation matrix with 27 high-school element nodes, 46 common ions, 565 accepted coordinates representing 541 unique formulas, 45 reviewed property overrides, and explicit rejection rules for unstable combinations.
-- Dynamic reaction engine that keeps curated reactions authoritative, then derives additional valid reactions from ion/species rules and asks the compound matrix for charge-balanced formulas, solubility, color, hazards, and confidence.
-- 9 dynamic reaction rule families covering acid/base, carbonate, bicarbonate, sulfide, ammonium/base, precipitation, metal displacement, metal/acid, and basic oxide/acid reactions.
-- Reaction-condition engine with independent vessel temperature and volume, molar concentration, acid/base-equivalent pH, catalyst requirements, rate classes, completion-time estimates, condition-dependent yield, and explicit blocked outcomes.
-- 8 oxidation-reduction rules validated by electron least-common-multiple balancing, including acidic permanganate chemistry and concentration-dependent `Cu + HNO3` products.
-- Persistent synthesized-product inventory. Every collected batch records mass, purity, phase, color, hazards, and source equation in JSON; reused material is mass-accounted and generated ionic products re-enter the dynamic reaction engine.
-- Five campaign chapters, rotating research contracts on interactive sheets, a discovery journal, quantitative supplies and brokerage, and recoverable station failures. The analysis desk's clipboard and receipt tray open the bilingual operations console. Trade receipts share the same profile as credits and synthesized batches.
-- Free Lab (**O**) offers 64 everyday organic compounds, six reagents and catalysts, and 19 modelled combinations. A free visit is available every 24 hours. Extra visits use Lab Tokens exchanged for in-game credits.
-- Safety system for toxic, corrosive, flammable, oxidising, and asphyxiant gas outcomes. Unsafe reactions are allowed to happen, but the player pays health and credit consequences if they do not use the fume hood, respirator, or gas trap correctly.
-- Runtime HUD with chemical inspector, vessel inspector, mission state, temperature, safety state, main menu, ESC pause menu, diagnostics, and persistent language, audio, reduced-motion, and window-mode settings.
-- Vessel visuals blend solution colour and opacity with concentration, show gas bubbles rising to the surface, let precipitate settle into a bottom layer, and add restrained thermal or hazardous fumes. Reduced motion lowers emissions and removes colour easing.
-- Physical sample staging: a held chemical must be placed on the preparation
-  tray beside a vessel before it can be loaded; the staged bottle remains
-  visible and remote loading is rejected.
-- Reaction close view with a large slate equation board, live condition and
-  catalyst summary, observation text, skip controls, and reduced-motion fallback.
-  The discovery journal reopens any recorded equation on a larger board.
-- First-run onboarding with a visible help button and a four-bottle starter tray containing water, copper sulfate, sodium hydroxide, and hydrochloric acid.
-- Reviewed real-scale glassware assets: a 0.18 m Erlenmeyer reaction flask and 0.15 m test tubes, baked to lightweight native Unity meshes with simple physics colliders and recorded third-party provenance.
-- Four original procedural reference props: hotplate/stirrer, PPE suit display, reagent-bottle rack, and fume-hood gas-wash train. No unverified downloaded geometry is shipped.
-- Original Blender environment kit: detailed workbench/hood, shelves, recessed sink,
-  framed architecture, preparation trays, shared reagent bottles and bench tools,
-  integrated beneath runtime gameplay anchors. Matte resin/paint, steel and teal
-  materials use 1K textures; readable glass uses bounded reflection and edge opacity.
-- Procedural background audio, UI sounds, footsteps, pour/wash sounds, reaction sounds, and hazard alarm.
-- JSON build, validation, and smoke-test reports under `BuildReports/`.
+- **Kế hoạch tầm nhìn gần/xa, đặc tả kỹ thuật & tiêu chí kiểm tra:** [ue5_nextgen/ROADMAP_AND_SPEC.md](ue5_nextgen/ROADMAP_AND_SPEC.md)
+- **Hướng dẫn nhanh nhánh UE 5.9:** [ue5_nextgen/README.md](ue5_nextgen/README.md)
+- **Quy tắc vận hành cho Coding Agents:** [AGENTS.md](AGENTS.md)
+- **Báo cáo đóng gói & kiểm thử mới nhất:** [ue5_nextgen/Reports/global_release_checklist.md](ue5_nextgen/Reports/global_release_checklist.md)
 
-## Chemistry Matrix — Anion × Cation
+## Tính năng đã triển khai (UE 5.9 Vertical Slice v0.2)
 
-Open the [2D explorer](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-2d.html)
-for **21 anion rows × 25 cation columns**. Cells show stable ion IDs, charges,
-reduced ratios, scoped evidence, descriptive conditions and exclusions.
-The generated JSON comes from the canonical Unity resource;
-`MatrixParityExport` compares actual C# results with the Pages exporter.
-A neutral formula does not establish stability or authorize a reaction.
+- **Lõi mô phỏng `ChemSimCore` (C++20 + C99 ABI):**
+  - 47 thuốc thử với nồng độ dung dịch thương mại thực (`HCl 37%`, `NH₃ 25%`, `HNO₃ 68%`, `H₂O₂ 30%`, `H₂SO₄ 98%`).
+  - Động học phản ứng liên tục & chuẩn độ từng giọt (`0.05 mL`), giải cân bằng điện tích pH, nhiệt lượng kế tỏa/thu nhiệt (`Na`/`K` + `H₂O`, `NH₄NO₃` lạnh `< 10°C`), mưa vàng `PbI₂`, xúc tác phun bọt `H₂O₂ + KI`, gương bạc Tollens, khí nâu `NO₂`, 4 chất chỉ thị pH và 7 màu thử lửa ion kim loại.
+  - 6 hợp đồng Career (`3 Forensic` mẫu ẩn + `3 Synthesis` tổng hợp định lượng), **15 hàm C99 ABI**, **29/29 unit test (781/781 assertions) PASS**.
+- **Đồ họa, Dựng hình & Hoạt ảnh (Blender 5.2 → UE 5.9):**
+  - Tay nhà hóa học 43 xương (`72,384` tris) với 4 animation đơn take bất đối xứng, cầm chắc chai qua socket `tool_grip_r`, nghiêng rót bằng Quaternion, walk-bob/look-sway (tắt khi bật `Reduced Motion`).
+  - Đủ loại bình & dụng cụ: 2 bình Erlenmeyer 250 mL, 1 cốc Griffin Beaker 250 mL, chai trong nắp cobalt GL45, chai hổ phách nút mài, hũ bột miệng rộng, lọ kim loại kiềm ngâm dầu (`Na`, `K`), pipette 10 mL, burette 50 mL, thìa/kẹp gắp, đèn Bunsen có vòng chỉnh gió, đầu dò pH kỹ thuật số.
+  - 16 nhãn hóa chất `512×512` PNG có công thức Unicode & biểu tượng **GHS kim cương đỏ**; 49 vật liệu PBR nối đủ 22 texture phòng lab + 5 màn hình/bảng hiệu phát sáng (`AnalysisScreen`, `SkyWindow`, `ExitSign`, `HoodPanel`, `HotplateScreen`).
+  - Shader quang học Beer–Lambert (`FillFraction` ôm sát thành nón), mesh kết tủa hình nón `SM_Flask250_PrecipitateLayer`, khói khí `PlumeMesh` & lửa Bunsen `FlameMesh` ăn theo màu phản ứng.
+- **Giao diện, Âm thanh & Đa ngôn ngữ:**
+  - **Slate Vector HUD** sắc nét (font TTF `Roboto + DroidSansFallback`), thanh phổ pH 0–14, công thức Unicode (`H₂O`, `Cu²⁺`, `⇌`, `→`), tự ẩn khi mở Menu.
+  - **Slate Menu 4 tab**: `Play · Career` (Chaos Sandbox / Forensic / Synthesis), `Graphics` (4 tier `Ultra DX12 Lumen → Potato DX11` + slider `r.ScreenPercentage 50–100%` + `Reduced Motion`), `Audio · Language` (3 thanh âm lượng + **12 ngôn ngữ × 61 khóa**), `Key bindings` (đổi phím trực tiếp, hỗ trợ AZERTY/QWERTZ).
+  - 10 clip WAV 44.1 kHz 16-bit mono loop mượt (rót nước, nhỏ giọt, sủi bọt, sôi, va kính, mở nắp, lửa Bunsen, pH beep, báo động, tiếng phòng lab).
+- **Ảnh chụp GPU D3D12 thực tế (`1920×1080`):** xem trong [ue5_nextgen/Reports/VisualReview/](ue5_nextgen/Reports/VisualReview/) (`01_Lab_Overview.png` → `06_Menu_Open.png`).
 
-See the [2D data contract](docs/chemistry/compound-generation-matrix.md).
-Four cells have narrowly scoped literature evidence; other nonexcluded cells
-are formal compositions. Legacy property overrides are identified separately.
-The catalogue has not been comprehensively scientifically certified.
-
-The bounded game loop commits one reaction per vessel, applies consequences
-once, allows one collection, then requires cleanup. Recorded inputs remain
-visible after collection. Input-minus-collected mass is bookkeeping; solvent
-and byproduct composition are not a complete mass-balance model.
-
-## Optional 3D Projection
-
-[![Actual Three.js view of the current chemistry compound matrix](docs/chemistry/compound-matrix-3d-preview.png)](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-3d.html)
-
-This legacy Three.js projection rebuilds
-the same charge-balanced space as the Unity `CompoundGenerationMatrix`: **565
-accepted coordinates, 541 unique formulas, 45 reviewed records, and 9 explicit
-exclusions**. Its reviewed/rule-derived labels describe legacy property rules,
-not complete evidence of stability or synthesis. Drag to orbit, use the mouse wheel to zoom, click a node to inspect
-its physical properties and hazards, or press `Ctrl K` to find a formula such as
-`CuSO4`.
-
-For GitHub readers, open the live interactive viewer:
-
-[Open the 3D matrix](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-3d.html).
-
-Repository maintainers must enable Pages once in GitHub:
-`Settings -> Pages -> Build and deployment -> Source -> GitHub Actions`.
-After that, the `Deploy docs to GitHub Pages` workflow publishes the viewer on
-each relevant push to `main`.
-
-When working from a local clone, open
-[`docs/chemistry/compound-matrix-3d.html`](docs/chemistry/compound-matrix-3d.html)
-through a static server:
-
-```powershell
-python -m http.server 4173
-```
-
-Then visit
-`http://127.0.0.1:4173/docs/chemistry/compound-matrix-3d.html`.
-
-The explorer projects the current enriched chemistry space into three axes:
-
-| Axis | Runtime meaning | Examples shown |
-| --- | --- | --- |
-| **X — metal/cation** | Metal activity from strong to weak plus explicit oxidation state | K/Na, Mg/Ca, Al, Zn/Cr/Mn, Fe/Co/Ni, Pb/H, Cu/Ag |
-| **Y — nonmetal/anion** | Nonmetal or reusable anion family | halide, sulfide, carbonate, nitrate, sulfate, phosphate, permanganate |
-| **Z — oxygen/oxidation** | Oxygen count and oxidation-state layer | binary salts at `O = 0`; oxides, hydroxides, oxyacids and oxysalts at `O = 1…4+` |
-
-A coordinate is not just a cell in a literal array. It carries ion charge,
-oxidation state, formula coefficients, molar mass, phase, solubility, color,
-hazards, confidence, and validation notes. Node color comes from the chemistry
-JSON, node geometry identifies the compound family, and reviewed nodes are
-larger than rule-derived nodes. Family, confidence, hazard-only, grid, and
-rejected-coordinate filters can be combined without changing the source data.
-
-This is a chemical relationship map, not a molecular-geometry or orbital model.
-Three.js is used only for this interactive documentation view; the production
-game remains the native Unity/C# desktop project.
-
-## Main Project
+## Cấu trúc thư mục
 
 ```text
 chemistryLAB/
-|-- Assets/
-|   |-- ChemistryLab/
-|   |   |-- Editor/
-|   |   |   |-- BuildPipeline/       Unity validation and Windows build entry points
-|   |   |   `-- *Model*.cs           Model audit and approved-prefab integration
-|   |   |-- ExternalAssets/          Reviewed native model assets and attribution
-|   |   |-- Resources/               Runtime materials, model prefabs, and chemistry JSON
-|   |   |-- Runtime/
-|   |   |   |-- Audio/               Procedural audio system and signal validation
-|   |   |   |-- Bootstrap/           Composition root and procedural 3D lab construction
-|   |   |   |-- Chemistry/           Chemicals, elements, curated reactions, dynamic rules
-|   |   |   |-- Core/                Theme colors, fonts, and accessibility flags
-|   |   |   |-- Diagnostics/         Runtime F3 diagnostics panel
-|   |   |   |-- Environment/         Original procedural lab prop builders
-|   |   |   |-- Player/              First-person controller and interactable objects
-|   |   |   |-- Safety/              Hazard classifier, gas catalog, player consequence model
-|   |   |   `-- UI/                  HUD, main/pause/settings menus, inspector, buttons
-|   |   `-- Scenes/                  DesktopChemistryLab Unity scene
-|   `-- TextMesh Pro/                Required fonts, shaders, and runtime resources
-|-- BuildReports/                    Committed structured JSON reports
-|-- docs/                            Architecture, chemistry, gameplay, design, and release docs
-|-- Packages/                        Unity package manifest and lock file
-|-- ProjectSettings/                 Unity project settings
-|-- SourceAssets/                    Licensed third-party source files and provenance
-|-- .github/workflows/               Documentation deployment
+|-- ue5_nextgen/                     # NHÁNH PHÁT TRIỂN CHÍNH (UE 5.9 + ChemSimCore)
+|   |-- ChemSimCore/                 # Lõi hóa học thuần C++20 + C99 ABI & unit tests
+|   |-- ArtPipeline/                 # Script Blender 5.2, FBX, nhãn 512x512 GHS, audio WAV
+|   |-- UnrealProject/               # Dự án UE 5.9 (C++20, Slate UI, Scripts, L_ChemistryLab)
+|   |-- Builds/Windows-x64/Windows/  # Bản chạy độc lập Win64 Shipping (~886 MB)
+|   |-- Reports/                     # 6 ảnh GPU D3D12, smoke report, SHA-256, release checklist
+|   |-- ROADMAP_AND_SPEC.md          # Kế hoạch tầm nhìn gần/xa & tiêu chí kiểm tra
+|   `-- README.md                    # Hướng dẫn nhanh nhánh UE 5.9
+|-- Assets/                          # Bản Unity 6 cũ được giữ nguyên (ModernLabKit.fbx vẫn được tham chiếu)
+|-- docs/                            # Tài liệu thiết kế cũ & bộ xem ma trận hóa học 2D/3D (GitHub Pages)
+|-- AGENTS.md                        # Hướng dẫn vận hành cho Coding Agents (định hướng UE 5.9)
 `-- README.md
 ```
 
-Open the repository root in Unity and use `Assets/ChemistryLab`. The
-documentation index is [`docs/README.md`](docs/README.md). Coding agents should
-start with [`AGENTS.md`](AGENTS.md), which records the persistent product
-contracts, repository map, skill routing, and validation rules for new sessions.
+## Chơi thử & Mở dự án
 
-## Architecture Notes
+- **Chơi ngay bản đóng gói độc lập (Win64 Shipping):**
+  - Máy có GPU rời (DX12): `ue5_nextgen/Builds/Windows-x64/Windows/Play_Ultra_DX12.cmd`
+  - Máy cấu hình yếu / iGPU (DX11 Potato): `ue5_nextgen/Builds/Windows-x64/Windows/Play_Potato_DX11.cmd`
+- **Mở chỉnh sửa trong Unreal Engine 5.9:** mở [ue5_nextgen/UnrealProject/ChemistryLabUE5.uproject](ue5_nextgen/UnrealProject/ChemistryLabUE5.uproject).
 
-The runtime uses regular Unity `MonoBehaviour` components at the scene edge, while chemistry data and algorithms are kept in plain C# classes where possible.
-
-- `DesktopLabGame` is the composition root. It validates data, creates the HUD, builds the procedural 3D room, owns selected chemical state, owns vessel state, and calls audio/VFX/safety systems.
-- `LabInteractable` is an abstract base class for world objects. `ChemicalBottleInteractable`, `SamplePreparationInteractable`, `VesselInteractable`, `SinkInteractable`, `AnalysisInteractable`, and `ElementTileInteractable` override the prompt and interaction behavior.
-- `ReactionSimulator` evaluates vessel contents. It checks curated reactions, redox rules, then dynamic ionic rules; `ReactionConditionEngine` decides whether the matched reaction can run and scales its kinetics/yield.
-- `ReactionEnvironment` owns temperature and volume for each physical vessel, so heating and dilution persist independently of the ingredient list.
-- `RedoxReactionEngine` selects reviewed redox branches and verifies the shared electron count with a greatest-common-divisor/least-common-multiple algorithm.
-- `SynthesizedInventory` and `RuntimeChemicalRegistry` turn an outcome into a mass-accounted reusable batch, persist it as JSON, and register matrix-backed products as new dynamic species.
-- `CompoundGenerationMatrix` and `CompoundMatrix2D` expose anion rows and cation columns with ratios, evidence scope and exclusions. Element/oxidation-state oxides remain a separate registry; the optional 3D view projects legacy composition/property data.
-- `DynamicReactionEngine` models species, reaction families, activity series, and bounded stoichiometry balancing. It consumes compound-matrix results instead of maintaining a second formula/solubility truth source.
-- `LabSafetySystem` converts hazardous reaction outcomes into player consequences: health loss, credit loss, incident history, and emergency evacuation.
-- `DesktopLabHud` renders the in-game information layer and owns the main, pause, and settings menu states. Settings can return to the menu that opened them; language, audio, reduced-motion, and display preferences persist through `PlayerPrefs`.
-- `ModelAssetAudit` measures imported geometry, scale, materials, embedded scene objects, and collider state, then writes a JSON report. `ApprovedModelIntegration` normalizes reviewed native meshes, assigns the lightweight glass material, adds simple colliders, and regenerates runtime prefabs before a scene or Windows build is created.
-
-A more visual explanation of OOP, data structures, algorithms, and runtime flow is available at:
-
-`docs/architecture/oop-data-algorithms.html`
-
-The current production target for a polished authored Unity lab scene, including
-model requirements, scale rules, collider rules, and the "no reaction in hand"
-gameplay contract, is documented in
-[`docs/gameplay/lab-scene-production-plan.md`](docs/gameplay/lab-scene-production-plan.md)
-and [`docs/gameplay/lab-model-requirements.json`](docs/gameplay/lab-model-requirements.json).
-The latest downloaded-model review and selection record are
-[`docs/gameplay/model-asset-review-2026-07-30.md`](docs/gameplay/model-asset-review-2026-07-30.md)
-and [`docs/gameplay/model-asset-selection.json`](docs/gameplay/model-asset-selection.json).
-The physical sample-placement and reaction-camera contract is recorded in
-[`docs/gameplay/staged-sample-reaction-presentation.md`](docs/gameplay/staged-sample-reaction-presentation.md)
-and its machine-readable
-[`JSON manifest`](docs/gameplay/staged-sample-reaction-presentation.json).
-The bilingual Vietnamese–English in-game workflow and complete control reference are
-available in the
-[`VI/EN player guide`](docs/gameplay/player-guide-vi-en.md)
-and its machine-readable
-[`JSON guide`](docs/gameplay/player-guide-vi-en.json).
-
-## Controls
+## Điều khiển mặc định (có thể đổi phím trong Menu)
 
 ```text
-WASD          Move
-Mouse         Look around
-Wheel         Zoom in/out (camera only; interaction range is unchanged)
-Right mouse/Z  Hold for close zoom
-Shift         Sprint
-E             Pick up, place on preparation tray, load vessel, or interact
-1-9           Select common chemicals (still stage each sample on a tray)
-F             Load a staged sample at the aimed vessel, or toggle the aimed hood fan/gas trap
-R             Heat the aimed vessel or hotplate by 25 °C
-V             Open or close the inspector
-[ / ]         Decrease or increase selected sample mass
-Tab/Q         Open or close the lab operations console
-B             Open supplies and brokerage
-O             Open Free Lab
-Backspace     Put away the selected sample
-Space / E     Skip an active reaction close view
-Page Up/Down  Heat or cool the active vessel by 25 °C
-F8            Add 50 mL solvent / dilute the active vessel
-C             Collect the current product as a reusable batch
-I             Cycle synthesized batches in inventory
-F3            Toggle runtime diagnostics
-F6            Buy/equip/remove respirator
-F7            Connect/disconnect gas isolation trap
-F9            Toggle all audio
-F10           Toggle reduced motion
-Esc           Open pause; return from Settings; resume from pause
+WASD          Di chuyển
+Chuột         Nhìn xung quanh
+E             Nhặt / đặt dụng cụ, tương tác trạm (Bồn rửa, Tủ hút, Bàn hợp đồng, Vòi sen)
+Q             Mở / đậy nắp chai, hũ
+LMB (Chuột trái)  Rót dung dịch / nhỏ giọt / xúc rắn / đốt đèn Bunsen
+Cuộn chuột    Điều chỉnh lưu lượng rót (mL/s)
+RMB (Chuột phải)  Giữ để phóng to quan sát cận cảnh
+R             Rửa sạch bình đang nhìn
+I             Chuyển chất chỉ thị pH (0–4)
+V             Bật / tắt bảng thành phần chất trong bình
+F             Bật / tắt quạt tủ hút (Fume Hood)
+F1            Chuyển nhanh tier đồ họa
+L             Chuyển nhanh ngôn ngữ VI / EN
+Tab / Esc     Mở / đóng Menu (Chế độ chơi, Đồ họa, Âm thanh, 12 Ngôn ngữ, Đổi phím)
 ```
 
-The game opens on its main menu. During play, press `Esc` for Resume, Settings,
-or Back to Main Menu. Settings provides Vietnamese/English, audio,
-reduced-motion, and fullscreen/windowed controls and saves them for the next
-launch.
+## Kiểm thử & Đóng gói (UE 5.9)
 
-See the [desktop progression and economy guide](docs/design/economy-and-progression.md)
-for the campaign, supply storage, contracts and station recovery.
+```powershell
+# 1. Test lõi ChemSimCore (chạy từ ue5_nextgen/ChemSimCore)
+Push-Location ue5_nextgen\ChemSimCore
+.\build\msvc_win64\chemsim_tests.exe
+.\build\msvc_win64\chemsim_abi.exe
+Pop-Location
 
-## Windows Portable Build
+# 2. Kiểm tra Art & Scaffold UE 5.9
+python ue5_nextgen\ArtPipeline\verify_ue5_assets.py
+$env:PYTHONIOENCODING="utf-8"; python ue5_nextgen\UnrealProject\validate_ue5_scaffold.py
 
-Run `Chemistry Lab -> Desktop -> Build Windows x64` in Unity. The pipeline
-cleans the generated build root, produces the game, removes Burst
-`DoNotShip` debug data, validates required Unity runtime files, writes a
-manifest and README, then creates a versioned ZIP and SHA-256 checksum:
+# 3. Biên dịch Editor, lắp map & chụp ảnh duyệt GPU (đóng UnrealEditor trước khi chạy)
+& "C:\Users\admin\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" ChemistryLabUE5Editor Win64 Development -Project="$PWD\ue5_nextgen\UnrealProject\ChemistryLabUE5.uproject" -WaitMutex -FromMsBuild
+powershell -ExecutionPolicy Bypass -File ue5_nextgen\UnrealProject\Scripts\Run_UE5_ImportAndBuildMap.ps1
 
-```text
-Builds/ChemistryLab3D/
-|-- Windows-x64/
-|   |-- ChemistryLab3D.exe
-|   |-- ChemistryLab3D_Data/
-|   |-- MonoBleedingEdge/
-|   |-- UnityPlayer.dll
-|   |-- build-manifest.json
-|   `-- README.txt
-`-- Packages/
-    |-- ChemistryLab3D-Windows-x64-v1.0.zip
-    `-- ChemistryLab3D-Windows-x64-v1.0.zip.sha256
+# 4. Đóng gói Win64 Shipping Standalone
+& "C:\Users\admin\Epic Games\UE_5.9\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="$PWD\ue5_nextgen\UnrealProject\ChemistryLabUE5.uproject" -noP4 -platform=Win64 -clientconfig=Shipping -cook -allmaps -build -stage -pak -archive -archivedirectory="$PWD\ue5_nextgen\Builds\Windows-x64"
+python ue5_nextgen\UnrealProject\Scripts\repair_win64_bootstrap.py "ue5_nextgen\Builds\Windows-x64\Windows"
 ```
 
-Run the local build from
-`Builds/ChemistryLab3D/Windows-x64/ChemistryLab3D.exe`. Distribute the ZIP,
-not the EXE by itself. Unity requires `ChemistryLab3D_Data`, `UnityPlayer.dll`,
-and the managed runtime to remain beside the executable. The ZIP contains one
-top-level `ChemistryLab3D-Windows-x64` folder so extraction stays tidy.
+## Tài liệu tham chiếu & Bản Unity cũ (Archived)
 
-Use `Chemistry Lab -> Desktop -> Validate Windows Package` to recheck an
-existing distribution without rebuilding it. See
-[`docs/release/windows-portable-layout.md`](docs/release/windows-portable-layout.md)
-for the packaging contract and release checks.
-
-## Validation
-
-The latest committed validation report records:
-
-```text
-Unity:                  6000.5.3f1
-Platform:               Windows Standalone x64
-Elements:               52
-Chemicals:              40
-Curated reactions:      38
-Dynamic species:        40
-Dynamic rule families:  9
-Condition profiles:      7
-Redox rules:             8
-Dynamic resolved pairs: 155 / 780
-Matrix elements:        27
-Matrix ions:            46
-Generated compounds:    565
-Unique formulas:        541
-Reviewed overrides:     45
-Fume hood rules:        11
-Effect classes:         4
-Audio signal classes:   5
-Validation result:      Succeeded
-Errors:                 0
-```
-
-Structured reports and documentation artifacts:
-
-- `BuildReports/desktop-validation-report.json`
-- `BuildReports/approved-model-integration.json`
-- `docs/README.md`
-- `docs/chemistry/compound-generation-matrix.md`
-- `docs/chemistry/compound-generation-matrix.json`
-- `docs/chemistry/compound-matrix-3d.html`
-- `docs/chemistry/compound-matrix-3d.tokens.css`
-- `docs/chemistry/compound-matrix-3d-preview.png`
-- `docs/chemistry/reaction-condition-engine.md`
-- `docs/chemistry/reaction-condition-engine.json`
-- `docs/release/windows-portable-layout.md`
-
-Raw Unity logs and local build outputs are temporary and ignored. Commit a
-structured report only when it describes the current source state.
+- Trình khám phá ma trận ion 2D/3D trên GitHub Pages vẫn hoạt động tại [docs/chemistry/compound-matrix-2d.html](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-2d.html) và [docs/chemistry/compound-matrix-3d.html](https://zney295.id.vn/chemistryLAB/docs/chemistry/compound-matrix-3d.html).
+- Dự án Unity `6000.5.3f1` cũ trong `Assets/ChemistryLab/` được giữ nguyên chỉ để tham chiếu và cung cấp nguồn `ModernLabKit.fbx` + texture môi trường; không tiếp tục phát triển tính năng mới trên nhánh Unity trừ khi được yêu cầu rõ.

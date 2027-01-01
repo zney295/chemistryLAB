@@ -1,0 +1,69 @@
+{
+  "build": "Development -game",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "rhi": "DX12",
+  "tier": "High",
+  "scale": 85,
+  "size": [
+    1920,
+    1080
+  ],
+  "warmup_frames_per_pose": 120,
+  "target_fps": 60,
+  "metric": "Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
+  "all_poses_at_target": false,
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "fps": 10.4,
+      "p95_ms": 433.04,
+      "max_ms": 2061.99,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkBusy/01_Lab_Overview.png",
+      "sha256": "d0658d0b751e6cfeaebab42bc4cac1560091ac2657f2799c0e5d8fc676ac8e72"
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "fps": 26.56,
+      "p95_ms": 57.12,
+      "max_ms": 1961.68,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkBusy/02_Bench_Glassware_Labels.png",
+      "sha256": "8304a5db39a29028628746c69675a2192989997b6e019851333e7893d9d539d1"
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "fps": 36.82,
+      "p95_ms": 45.59,
+      "max_ms": 55.12,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkBusy/03_Reaction_Color_Plume_Flame.png",
+      "sha256": "e9102ff99382a476df2b2314e4cba0fced576c9dfa879a788c6fee5dce8fd200"
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "fps": 26.25,
+      "p95_ms": 74.56,
+      "max_ms": 691.2,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkBusy/04_FPS_Hands_View.png",
+      "sha256": "678a546ba29c1a2ce0e293462c5f6e0f15d5cf7cbb0f74c40c82ec26acd25cc1"
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "fps": 9.53,
+      "p95_ms": 588.94,
+      "max_ms": 2163.77,
+      "screenshot": "VisualReview/Phase4A_HighBenchmarkBusy/05_HUD_And_Menu.png",
+      "sha256": "5f7f69d4df4f88c33c82c828f9d82badbce891066052e6d6d657ddbd9b548bf4"
+    }
+  ],
+  "prelaunch_gpu_percent": [
+    100,
+    100,
+    100,
+    100,
+    70
+  ]
+}

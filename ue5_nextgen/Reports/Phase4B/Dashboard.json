@@ -1,0 +1,14 @@
+{
+  "engine": "Edge",
+  "file": true,
+  "groups": 18,
+  "linked_screens": 576,
+  "locale_switches": 12,
+  "screen_switches": 12,
+  "widths": [
+    390,
+    1024,
+    1440
+  ],
+  "errors": []
+}

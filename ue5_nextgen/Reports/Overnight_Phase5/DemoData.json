@@ -1,0 +1,17 @@
+{
+  "reagents": 47,
+  "contracts": 12,
+  "minerals": 6,
+  "locales": 12,
+  "keys": 448,
+  "chapters": [
+    1,
+    2
+  ],
+  "removed_contracts": 18,
+  "sha256": {
+    "contracts.json": "bcaea640f3374e86944f6755873a979f44242f5f4eeda1d709aa29994b4b7297",
+    "localization.json": "587dacff3366819f66027a59fc33bdd41deab0376e64700a837d4086e1d261dd",
+    "reagents.json": "9fa3c0dccd8ef37bbd0d9399ca24f592dacfed682c75ff1605d7f73a9e355736"
+  }
+}

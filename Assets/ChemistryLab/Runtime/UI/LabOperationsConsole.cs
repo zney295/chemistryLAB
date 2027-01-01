@@ -29,15 +29,21 @@ namespace ChemistryLab.Desktop
         private readonly Text pageIndex;
         private const int PageSize = 20;
         private int pageNumber, matchingRows;
+        private enum StoreMode { Supplies, Gear, Builder, Brokerage }
+        private enum SupplyCategory { All, Acid, Base, Salt, Metal, Other }
+
         private int receiptOffset;
         private long lastReceiptSerial;
-        private bool selling;
+        private StoreMode storeMode;
+        private SupplyCategory supplyCategory;
         private bool journalReactions;
         private string selectedReactionId;
         private string storeFilter = "", journalFilter = "", organicFilter = "";
         private bool organicFreeReady;
         private float nextOrganicClockCheck;
+        private GameObject previousSelection;
         public bool Visible => overlay.gameObject.activeSelf;
+        public bool OpenedFromLobby { get; private set; }
         public LabOperationsPage Page { get; private set; }
 
         public static bool EditingText
@@ -57,13 +63,11 @@ namespace ChemistryLab.Desktop
             documentFont = LabTheme.CreateDocumentFont();
             monoFont = LabTheme.CreateMonoFont();
             paperStock = Resources.Load<Texture2D>("Art/Studio/PaperStock");
-            overlay = Box(root, "Lab Operations Overlay", new Color(.026f, .031f, .035f, .52f));
+            overlay = Box(root, "Lab Operations Overlay", new Color(.026f, .031f, .035f, .78f));
             Anchor(overlay, 0f, 0f, 1f, 1f);
             panel = Box(overlay, "Lab Operations Console", new Color(.19f, .208f, .207f));
             Anchor(panel, .10f, .085f, .90f, .923f);
-            var outline = panel.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(.36f, .39f, .39f);
-            outline.effectDistance = new Vector2(1f, -1f);
+
             title = Label(panel, "", 29, LabTheme.UiText);
             Anchor((RectTransform)title.transform, .026f, .902f, .63f, .985f);
             balance = Label(panel, "", 17, LabTheme.UiBorderGlow, TextAnchor.MiddleRight);
@@ -82,7 +86,8 @@ namespace ChemistryLab.Desktop
             for (var i = 0; i < headers.Length; i++)
             {
                 var page = (LabOperationsPage)i;
-                var button = Action(tabs, "", () => Show(page));
+                // Preserve OpenedFromLobby when switching tabs from a Lobby-opened console.
+                var button = Action(tabs, "", () => ShowPageInternal(page));
                 headers[i] = button.GetComponentInChildren<Text>();
                 headerImages[i] = button.GetComponent<Image>();
             }
@@ -157,26 +162,77 @@ namespace ChemistryLab.Desktop
             overlay.gameObject.SetActive(false);
         }
 
+        public void OpenFromLobby(LabOperationsPage page)
+        {
+            OpenedFromLobby = true;
+            ShowPageInternal(page);
+        }
+
+        public void SelectStoreBuilderMode()
+        {
+            storeMode = StoreMode.Builder;
+            pageNumber = 0;
+            Refresh(true);
+        }
+
         public void Show(LabOperationsPage page)
+        {
+            OpenedFromLobby = false;
+            ShowPageInternal(page);
+        }
+
+        public void ClearLobbyReturn() => OpenedFromLobby = false;
+
+        private void ShowPageInternal(LabOperationsPage page)
         {
             Page = page;
             pageNumber = 0;
             if (page == LabOperationsPage.Store || page == LabOperationsPage.Journal)
                 search.SetTextWithoutNotify(page == LabOperationsPage.Store ? storeFilter : journalFilter);
-            else if (page == LabOperationsPage.OrganicLab)
+            else if (Page == LabOperationsPage.OrganicLab)
                 search.SetTextWithoutNotify(organicFilter);
             if (page == LabOperationsPage.Store) receiptOffset = 0;
             overlay.gameObject.SetActive(true);
             overlay.SetAsLastSibling();
             notice.text = "";
             Refresh(true);
+            headerImages[(int)page].GetComponent<Button>().Select();
         }
 
         public void Hide() => overlay.gameObject.SetActive(false);
 
+        public bool DefocusSearch()
+        {
+            if (!EditingText || search == null) return false;
+            if (search.isFocused && !string.IsNullOrEmpty(search.text))
+            {
+                search.text = "";
+            }
+            EventSystem.current?.SetSelectedGameObject(headerImages[(int)Page].gameObject);
+            return true;
+        }
+
         public void TickOrganicAccess()
         {
-            if (!Visible || Page != LabOperationsPage.OrganicLab || game.OrganicLab.IsOpen
+            if (!Visible) return;
+            var selection = EventSystem.current?.currentSelectedGameObject;
+            if (selection != previousSelection)
+            {
+                previousSelection = selection;
+                if (selection != null && selection.transform.IsChildOf(content))
+                {
+                    // Keyboard navigation can select buttons outside the RectMask2D.
+                    var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(view, selection.transform);
+                    var delta = bounds.min.y < view.rect.yMin ? view.rect.yMin - bounds.min.y
+                        : bounds.max.y > view.rect.yMax ? view.rect.yMax - bounds.max.y : 0f;
+                    if (Mathf.Abs(delta) > .1f)
+                    {
+                        scroll.StopMovement();
+                        content.anchoredPosition += Vector2.up * delta;
+                    }
+                }
+            }
+            if (Page != LabOperationsPage.OrganicLab || game.OrganicLab.IsOpen
                 || Time.unscaledTime < nextOrganicClockCheck) return;
             nextOrganicClockCheck = Time.unscaledTime + 1f;
             if (organicFreeReady != (DateTime.UtcNow >= game.OrganicLab.NextFreeUtc)) Refresh(false);
@@ -184,7 +240,7 @@ namespace ChemistryLab.Desktop
 
         public void SetNotice(string message, bool error)
         {
-            Refresh(false);
+            // Do not destroy/rebuild rows just to show a status or error banner (preserves focus & avoids GC hitch).
             notice.color = error ? LabTheme.UiHazard : LabTheme.UiSuccess;
             notice.text = message;
         }
@@ -196,21 +252,23 @@ namespace ChemistryLab.Desktop
             balance.text = game.Progression.RankTitle + "  ·  " + game.Progression.Experience + " EXP  ·  "
                 + game.SafetySystem.Credits + LabLocalization.Text(" tín dụng", " credits");
             headers[0].text = LabLocalization.Text("Nhiệm vụ & hợp đồng", "Campaign & contracts");
-            headers[1].text = LabLocalization.Text("Mua & bán", "Supplies & brokerage");
+            headers[1].text = LabLocalization.Text("Cửa hàng & Xây dựng", "Shop & Builder");
             headers[2].text = LabLocalization.Text("Sổ tay khám phá", "Discovery journal");
             headers[3].text = LabLocalization.Text("An toàn & sự cố", "Safety & incidents");
             headers[4].text = LabLocalization.Text("Lab tự do · O", "Free Lab · O");
             for (var i = 0; i < headers.Length; i++)
-                headerImages[i].color = (int)Page == i ? new Color(.37f, .28f, .16f) : new Color(.15f, .18f, .19f);
+                headerImages[i].color = (int)Page == i ? new Color(.52f, .39f, .20f) : new Color(.22f, .26f, .28f);
             var organic = Page == LabOperationsPage.OrganicLab;
-            search.gameObject.SetActive(Page == LabOperationsPage.Journal || Page == LabOperationsPage.Store
-                || organic && game.OrganicLab.IsOpen);
+            var store = Page == LabOperationsPage.Store;
+            var storeSearchable = store && (storeMode == StoreMode.Supplies || storeMode == StoreMode.Brokerage);
+            var showSearch = Page == LabOperationsPage.Journal || storeSearchable || (organic && game.OrganicLab.IsOpen);
+            search.gameObject.SetActive(showSearch);
             ((Text)search.placeholder).text = organic
                 ? LabLocalization.Text("Tìm theo tên, công thức hoặc nhóm", "Search by name, formula or family")
                 : LabLocalization.Text("Tìm theo công thức", "Filter by formula");
-            var store = Page == LabOperationsPage.Store;
             var missions = Page == LabOperationsPage.Missions;
-            Anchor(view, .023f, .107f, store ? .692f : .977f, missions ? .805f : .733f);
+            var expandView = missions || (store && !storeSearchable);
+            Anchor(view, .023f, .107f, store ? .692f : .977f, expandView ? .805f : .733f);
             Anchor((RectTransform)search.transform, .024f, .745f, store ? .466f : .49f, .811f);
             Anchor((RectTransform)previousPage.transform, store ? .493f : .778f, .745f, store ? .542f : .821f, .811f);
             Anchor((RectTransform)pageIndex.transform, store ? .544f : .824f, .745f, store ? .64f : .933f, .811f);
@@ -218,6 +276,9 @@ namespace ChemistryLab.Desktop
             receiptPanel.gameObject.SetActive(store);
             olderReceipt.transform.parent.gameObject.SetActive(store);
             if (store) RefreshReceipt();
+            var priorFocusName = EventSystem.current?.currentSelectedGameObject != null
+                && EventSystem.current.currentSelectedGameObject.transform.IsChildOf(content)
+                ? EventSystem.current.currentSelectedGameObject.name : null;
             for (var i = content.childCount - 1; i >= 0; i--)
             {
                 var row = content.GetChild(i);
@@ -248,6 +309,13 @@ namespace ChemistryLab.Desktop
             nextPage.interactable = pageNumber + 1 < pages;
             pageIndex.text = (pageNumber + 1) + " / " + pages;
             if (toTop) scroll.verticalNormalizedPosition = 1f;
+            if (!string.IsNullOrEmpty(priorFocusName))
+            {
+                var restored = FindChildByName(content, priorFocusName);
+                if (restored != null && restored.TryGetComponent<Selectable>(out var action) && action.IsInteractable())
+                    EventSystem.current?.SetSelectedGameObject(restored);
+                else EventSystem.current?.SetSelectedGameObject(headerImages[(int)Page].gameObject);
+            }
         }
 
         private void MovePage(int delta)
@@ -316,9 +384,11 @@ namespace ChemistryLab.Desktop
                     16, .064f, .195f, .936f, .289f).color = new Color(.17f, .27f, .21f);
                 var accept = Action(sheet, offer.Accepted ? LabLocalization.Text("Ghim", "Pin") : LabLocalization.Text("Nhận", "Accept"),
                     () => Changed(progress.Accept(id), LabLocalization.Text("Đã ghim hợp đồng.", "Contract pinned.")));
+                accept.gameObject.name = "Accept contract " + offer.Tier;
                 Anchor((RectTransform)accept.transform, .064f, .050f, .484f, .190f);
                 var refresh = Action(sheet, LabLocalization.Text("Đổi · 25", "Refresh · 25"),
                     () => Changed(progress.RefreshOffer(id), LabLocalization.Text("Đã đổi hợp đồng.", "New contract offered.")));
+                refresh.gameObject.name = "Refresh contract " + offer.Tier;
                 Anchor((RectTransform)refresh.transform, .515f, .050f, .936f, .190f);
             }
 
@@ -350,6 +420,28 @@ namespace ChemistryLab.Desktop
                 Row(objective.Formula + LabLocalization.Text(" · Đang chờ lô đạt yêu cầu.", " · Awaiting an eligible batch."), 45f);
         }
 
+        internal static string FunctionalTags(OrganicLabChemistry.Sample sample)
+        {
+            string Tag(string tag) => tag switch
+            {
+                "ReducingSugar" => LabLocalization.Text("Đường khử", "Reducing sugar"),
+                "CarboxylicAcid" => LabLocalization.Text("Axit cacboxylic", "Carboxylic acid"),
+                "HydroxyAcid" => LabLocalization.Text("Axit hydroxy", "Hydroxy acid"),
+                "FattyAcid" => LabLocalization.Text("Axit béo", "Fatty acid"),
+                "AminoAcid" => LabLocalization.Text("Axit amin", "Amino acid"),
+                "Alcohol" => LabLocalization.Text("Ancol", "Alcohol"),
+                "Alkene" => LabLocalization.Text("Anken", "Alkene"),
+                "Solvent" => LabLocalization.Text("Dung môi", "Solvent"),
+                "Ester" => LabLocalization.Text("Este", "Ester"),
+                "Aldehyde" => LabLocalization.Text("Anđehit", "Aldehyde"),
+                "Ether" => LabLocalization.Text("Ete", "Ether"),
+                "Disaccharide" => LabLocalization.Text("Đường đôi", "Disaccharide"),
+                _ => tag
+            };
+            return sample.functionalGroups == null || sample.functionalGroups.Length == 0
+                ? sample.Family : string.Join("  ·  ", Array.ConvertAll(sample.functionalGroups, Tag));
+        }
+
         private void BuildOrganicLab()
         {
             var access = game.OrganicLab;
@@ -377,22 +469,29 @@ namespace ChemistryLab.Desktop
             }
 
             Row(LabLocalization.Text(
-                "Lấy mẫu → E tại khay → E tại bình. Nhấn O để lấy mẫu tiếp theo. Dùng bình sạch khi chuyển kho.",
-                "Take a sample → E at the tray → E at the vessel. Press O for the next sample. Use a clean vessel when switching catalogues."), 53f, true);
+                "Lấy mẫu → E tại khay → E tại bình. Kết hợp với thuốc thử trên kệ. Nhấn O để lấy mẫu tiếp.",
+                "Take a sample → E at the tray → E at the flask. Combine with shelf reagents. Press O for another sample."), 46f, true);
             Row(LabLocalization.Text(
-                "Thử axit citric + baking soda, hoặc saccarose + nước + sucrase. Các mẫu khác giúp khám phá họ chất và nguồn gặp.",
-                "Try citric acid + baking soda, or sucrose + water + sucrase. Use the catalogue to explore other chemical families and sources."), 53f);
+                "Este hóa Fischer · axit + ancol, H₂SO₄ và nhiệt     /     Xà phòng hóa · este + NaOH\n"
+                + "Đường khử · Benedict/Fehling (Cu₂O đỏ gạch) hoặc Tollens (gương Ag)     /     Polyol · phức đồng xanh lam\n"
+                + "Baeyer · KMnO₄ với limonene     /     Phenol · phức phenolat sắt(III) tím với FeCl₃",
+                "Fischer esterification · acid + alcohol, H₂SO₄ and heat     /     Saponification · ester + NaOH\n"
+                + "Reducing sugar · Benedict/Fehling (brick-red Cu₂O) or Tollens (Ag mirror)     /     Polyol · blue copper complex\n"
+                + "Baeyer · KMnO₄ with limonene     /     Phenol · violet ferric phenolate with FeCl₃"), 93f);
 
             var filter = search.text.Trim();
             var language = CultureInfo.GetCultureInfo(LabLocalization.IsEnglish ? "en-US" : "vi-VN").CompareInfo;
             foreach (var sample in OrganicLabChemistry.Samples)
             {
                 if (filter.Length > 0 && !Matches(sample.Chemical.Formula)
-                    && language.IndexOf(sample.Name + " " + sample.Family + " " + sample.Source, filter,
+                    && language.IndexOf(sample.Name + " " + sample.Family + " " + FunctionalTags(sample) + " " + sample.structuralFormula + " " + sample.Source, filter,
                         CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) < 0) continue;
                 if (!InPage()) continue;
-                var formula = sample.molarMass > 0d ? sample.Chemical.Formula + "  ·  " : "";
-                var row = Row(formula + sample.Name + "  ·  " + sample.Family + "\n" + sample.Source, 60f);
+                var formula = ChemicalFormulaFormatter.FormatFormula(sample.Chemical.Formula);
+                var structure = ChemicalFormulaFormatter.FormatFormula(sample.structuralFormula);
+                var row = Row(sample.Name + "   ·   " + formula
+                    + (structure.Length == 0 || structure == formula ? "" : "   /   " + structure)
+                    + "\n" + FunctionalTags(sample) + "   ·   " + sample.Source, 65f);
                 AddAction(row, LabLocalization.Text("Lấy mẫu", "Take sample"),
                     () => game.TakeOrganicSample(sample.Chemical.Id), 130f);
             }
@@ -407,13 +506,73 @@ namespace ChemistryLab.Desktop
 
         private void BuildStore()
         {
-            var mode = Row(LabLocalization.Text("Kho lô ", "Batch storage ") + game.ProductBatches.Count + "/" + game.Economy.Capacity, 49f);
-            AddAction(mode, LabLocalization.Text("Nhập & thiết bị", "Supplies & gear"), () => { selling = false; pageNumber = 0; Refresh(true); });
-            AddAction(mode, LabLocalization.Text("Bán lô", "Sell batches"), () => { selling = true; pageNumber = 0; Refresh(true); });
-            if (selling) { BuildBrokerage(); return; }
+            var builtCount = game.Economy.BuiltModuleCount;
+            var totalModules = LabEconomySystem.Modules.Count;
+            var mode = Row(LabLocalization.Text("Kho lô ", "Storage ") + game.ProductBatches.Count + "/" + game.Economy.Capacity, 49f);
+            AddModeButton(mode, LabLocalization.Text("Nguyên liệu", "Supplies"), StoreMode.Supplies, 122f);
+            AddModeButton(mode, LabLocalization.Text("Thiết bị", "Gear"), StoreMode.Gear, 108f);
+            AddModeButton(mode,
+                LabLocalization.Text("Xây dựng Lab (", "Lab Builder (") + builtCount + "/" + totalModules + ")",
+                StoreMode.Builder, 178f);
+            AddModeButton(mode, LabLocalization.Text("Bán lô", "Sell batches"), StoreMode.Brokerage, 124f);
 
-            if (string.IsNullOrWhiteSpace(search.text)) BuildEquipment();
-            Row(LabLocalization.Text("Nguyên liệu", "Reagents"), 45f, true);
+            switch (storeMode)
+            {
+                case StoreMode.Gear:
+                    BuildEquipment();
+                    return;
+                case StoreMode.Builder:
+                    BuildLabBuilder();
+                    return;
+                case StoreMode.Brokerage:
+                    BuildBrokerage();
+                    return;
+                default:
+                    BuildSupplies();
+                    return;
+            }
+        }
+
+        private void AddModeButton(Transform row, string label, StoreMode target, float width)
+        {
+            var btn = AddAction(row, label, () =>
+            {
+                storeMode = target;
+                pageNumber = 0;
+                Refresh(true);
+            }, width);
+            btn.gameObject.name = "Store mode " + target;
+            var img = btn.GetComponent<Image>();
+            if (img != null)
+                img.color = storeMode == target ? new Color(.37f, .28f, .16f) : new Color(.155f, .177f, .205f);
+            var text = btn.GetComponentInChildren<Text>();
+            if (text != null)
+            {
+                text.resizeTextForBestFit = true;
+                text.resizeTextMinSize = 11;
+                text.resizeTextMaxSize = 15;
+            }
+        }
+
+        private void BuildSupplies()
+        {
+            var filterRow = Box(content, "Supply category pills", new Color(.115f, .135f, .148f));
+            filterRow.gameObject.AddComponent<LayoutElement>().preferredHeight = 40f;
+            var pills = filterRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+            pills.padding = new RectOffset(8, 8, 4, 4);
+            pills.spacing = 6f;
+            pills.childControlWidth = true;
+            pills.childControlHeight = true;
+            pills.childForceExpandWidth = true;
+            pills.childForceExpandHeight = true;
+            AddCategoryPill(filterRow, SupplyCategory.All, LabLocalization.Text("Tất cả", "All"));
+            AddCategoryPill(filterRow, SupplyCategory.Acid, LabLocalization.Text("Axit", "Acids"));
+            AddCategoryPill(filterRow, SupplyCategory.Base, LabLocalization.Text("Bazơ", "Bases"));
+            AddCategoryPill(filterRow, SupplyCategory.Salt, LabLocalization.Text("Muối", "Salts"));
+            AddCategoryPill(filterRow, SupplyCategory.Metal, LabLocalization.Text("Kim loại", "Metals"));
+            AddCategoryPill(filterRow, SupplyCategory.Other, LabLocalization.Text("Khác", "Other"));
+
+            Row(LabLocalization.Text("Nguyên liệu", "Reagents"), 42f, true);
             foreach (var chemical in DesktopChemistryDatabase.AllChemicals) SupplyRow(chemical);
             foreach (var entry in game.Progression.Discoveries)
             {
@@ -421,22 +580,154 @@ namespace ChemistryLab.Desktop
                 var chemical = RuntimeChemicalRegistry.GetChemical(entry.ChemicalId);
                 if (chemical != null) SupplyRow(chemical);
             }
+            if (matchingRows == 0)
+                Row(LabLocalization.Text("Không tìm thấy nguyên liệu phù hợp.", "No matching reagents."), 46f);
+        }
+
+        private void AddCategoryPill(Transform parent, SupplyCategory category, string label)
+        {
+            var btn = Action(parent, label, () =>
+            {
+                supplyCategory = category;
+                pageNumber = 0;
+                Refresh(true);
+            });
+            btn.gameObject.name = "Filter " + category;
+            var img = btn.GetComponent<Image>();
+            if (img != null)
+                img.color = supplyCategory == category ? new Color(.22f, .44f, .41f) : new Color(.14f, .162f, .184f);
+            var text = btn.GetComponentInChildren<Text>();
+            if (text != null)
+            {
+                text.resizeTextForBestFit = true;
+                text.resizeTextMinSize = 11;
+                text.resizeTextMaxSize = 14;
+            }
+        }
+
+        private static SupplyCategory ClassifyChemical(ChemicalDefinition chemical)
+        {
+            if (chemical == null) return SupplyCategory.Other;
+            if (chemical.ModelKind == ChemicalModelKind.Metal) return SupplyCategory.Metal;
+            var id = chemical.Id ?? "";
+            if (id.EndsWith("-acid", StringComparison.Ordinal) || id == "hydrochloric-acid"
+                || id == "sulfuric-acid" || id == "nitric-acid" || id == "acetic-acid")
+                return SupplyCategory.Acid;
+            if (id.EndsWith("-hydroxide", StringComparison.Ordinal) || id == "ammonia")
+                return SupplyCategory.Base;
+            if (id == "water" || id == "hydrogen-peroxide" || id.EndsWith("-dioxide", StringComparison.Ordinal)
+                || id.EndsWith("-oxide", StringComparison.Ordinal))
+                return SupplyCategory.Other;
+            if (chemical.ModelKind == ChemicalModelKind.Crystals
+                || id.EndsWith("-chloride", StringComparison.Ordinal)
+                || id.EndsWith("-sulfate", StringComparison.Ordinal)
+                || id.EndsWith("-sulfide", StringComparison.Ordinal)
+                || id.EndsWith("-phosphate", StringComparison.Ordinal)
+                || id.EndsWith("-nitrate", StringComparison.Ordinal)
+                || id.EndsWith("-carbonate", StringComparison.Ordinal)
+                || id.EndsWith("-iodide", StringComparison.Ordinal)
+                || id.EndsWith("-permanganate", StringComparison.Ordinal)
+                || id.StartsWith("synth-", StringComparison.Ordinal))
+                return SupplyCategory.Salt;
+            return SupplyCategory.Other;
         }
 
         private void BuildEquipment()
         {
+            var credits = game.SafetySystem.Credits;
             var tools = Row(LabLocalization.Text("Thiết bị bảo hộ và bình dự phòng", "Protective equipment and spare vessels"), 52f, true);
-            AddAction(tools, (game.SafetySystem.RespiratorOwned ? "PPE ✓" : "PPE · " + LabSafetySystem.RespiratorPrice),
-                () => Changed(game.Economy.BuyRespirator(), LabLocalization.Text("Đã mua mặt nạ.", "Respirator purchased.")),
-                enabled: !game.SafetySystem.RespiratorOwned);
-            AddAction(tools, LabLocalization.Text("Bình · ", "Spare · ") + LabEconomySystem.SparePrice + " (" + game.Economy.Spares + ")",
-                () => Changed(game.Economy.BuySpare(), LabLocalization.Text("Đã thêm bình dự phòng.", "Spare vessel purchased.")));
+            var ppeOwned = game.SafetySystem.RespiratorOwned;
+            var ppeShort = !ppeOwned && credits < LabSafetySystem.RespiratorPrice;
+            var ppeBtn = AddAction(tools,
+                ppeOwned ? "PPE ✓"
+                    : ppeShort ? ShortfallText(LabSafetySystem.RespiratorPrice - credits)
+                        : "PPE · " + LabSafetySystem.RespiratorPrice,
+                () =>
+                {
+                    if (ppeShort) { ShowShortfall(LabSafetySystem.RespiratorPrice - credits); return; }
+                    Changed(game.Economy.BuyRespirator(), LabLocalization.Text("Đã mua mặt nạ.", "Respirator purchased."));
+                },
+                162f, !ppeOwned);
+            ppeBtn.gameObject.name = "Buy respirator";
+            if (ppeShort) StyleUnaffordable(ppeBtn);
+
+            var spareFull = game.Economy.Spares >= game.Economy.MaxSpares;
+            var spareShort = !spareFull && credits < LabEconomySystem.SparePrice;
+            var spareBtn = AddAction(tools,
+                spareShort ? ShortfallText(LabEconomySystem.SparePrice - credits)
+                    : LabLocalization.Text("Bình · ", "Spare · ") + LabEconomySystem.SparePrice
+                        + " (" + game.Economy.Spares + "/" + game.Economy.MaxSpares + ")",
+                () =>
+                {
+                    if (spareShort) { ShowShortfall(LabEconomySystem.SparePrice - credits); return; }
+                    Changed(game.Economy.BuySpare(), LabLocalization.Text("Đã thêm bình dự phòng.", "Spare vessel purchased."));
+                },
+                182f, !spareFull);
+            spareBtn.gameObject.name = "Buy spare";
+            if (spareShort) StyleUnaffordable(spareBtn);
+
             foreach (var item in LabEconomySystem.Upgrades)
             {
-                var row = Row(item.Name + "  ·  " + LabLocalization.Text("Cấp ", "Rank ") + item.Rank, 45f);
-                AddAction(row, game.Economy.Owns(item.Upgrade) ? "✓" : item.Price.ToString(),
-                    () => Changed(game.Economy.BuyUpgrade(item.Upgrade), LabLocalization.Text("Đã lắp nâng cấp.", "Upgrade installed.")),
-                    115f, !game.Economy.Owns(item.Upgrade) && game.Economy.Rank >= item.Rank);
+                var owned = game.Economy.Owns(item.Upgrade);
+                var unlocked = game.Economy.Rank >= item.Rank;
+                var shortCr = !owned && unlocked && credits < item.Price;
+                var row = Row(item.Name + "  ·  " + LabLocalization.Text("Cấp ", "Rank ") + item.Rank, 48f, owned);
+                var btn = AddAction(row,
+                    owned ? "✓"
+                        : !unlocked ? LabLocalization.Text("Cấp ", "Rank ") + item.Rank
+                            : shortCr ? ShortfallText(item.Price - credits) : item.Price.ToString(),
+                    () =>
+                    {
+                        if (shortCr) { ShowShortfall(item.Price - credits); return; }
+                        Changed(game.Economy.BuyUpgrade(item.Upgrade), LabLocalization.Text("Đã lắp nâng cấp.", "Upgrade installed."));
+                    },
+                    162f, !owned && unlocked);
+                btn.gameObject.name = "Upgrade " + item.Upgrade;
+                if (shortCr) StyleUnaffordable(btn);
+            }
+        }
+
+        private void BuildLabBuilder()
+        {
+            var economy = game.Economy;
+            var credits = game.SafetySystem.Credits;
+            Row(economy.BuiltModuleCount + " / " + LabEconomySystem.Modules.Count
+                + LabLocalization.Text(" module đã xây dựng · hiển thị trực tiếp trong phòng lab 3D",
+                    " modules built · installed live in the 3D laboratory"), 48f, true);
+            foreach (var offer in LabEconomySystem.Modules)
+            {
+                var built = economy.HasModule(offer.Id);
+                var unlocked = economy.Rank >= offer.Rank;
+                var shortCr = !built && unlocked && credits < offer.Price;
+                var badge = built
+                    ? LabLocalization.Text("Đã lắp ✓", "Installed ✓")
+                    : !unlocked ? LabLocalization.Text("Cấp ", "Rank ") + offer.Rank
+                        : shortCr ? ShortfallText(offer.Price - credits)
+                            : LabLocalization.Text("Sẵn sàng", "Ready");
+                var text = offer.Name + "   ·   " + offer.StationLabel + "   ·   " + badge
+                    + "\n" + offer.Benefit;
+                var row = Row(text, 74f, built);
+                var label = built
+                    ? LabLocalization.Text("Đã lắp ✓", "Installed ✓")
+                    : !unlocked ? LabLocalization.Text("Cấp ", "Rank ") + offer.Rank
+                        : shortCr ? ShortfallText(offer.Price - credits)
+                            : LabLocalization.Text("Xây dựng · ", "Build · ") + offer.Price;
+                var btn = AddAction(row, label,
+                    () =>
+                    {
+                        if (shortCr) { ShowShortfall(offer.Price - credits); return; }
+                        Changed(game.BuildLabModule(offer.Id), LabLocalization.Text("Đã xây dựng: ", "Built: ") + offer.Name);
+                    },
+                    182f, !built && unlocked);
+                if (shortCr) StyleUnaffordable(btn);
+                btn.gameObject.name = "Build " + offer.Id;
+                var btnText = btn.GetComponentInChildren<Text>();
+                if (btnText != null)
+                {
+                    btnText.resizeTextForBestFit = true;
+                    btnText.resizeTextMinSize = 11;
+                    btnText.resizeTextMaxSize = 15;
+                }
             }
         }
 
@@ -470,6 +761,8 @@ namespace ChemistryLab.Desktop
                 LabTradeKind.Brokerage => LabLocalization.Text("XUẤT LÔ SẢN PHẨM", "BATCH SALE"),
                 LabTradeKind.SpareVessel or LabTradeKind.Respirator or LabTradeKind.Upgrade =>
                     LabLocalization.Text("NHẬP THIẾT BỊ", "EQUIPMENT PURCHASE"),
+                LabTradeKind.BuildModule =>
+                    LabLocalization.Text("XÂY DỰNG LAB", "LAB MODULE BUILT"),
                 _ => ""
             };
             receiptDetails.text = receipt == null
@@ -491,17 +784,29 @@ namespace ChemistryLab.Desktop
 
         private void SupplyRow(ChemicalDefinition chemical)
         {
+            if (supplyCategory != SupplyCategory.All && ClassifyChemical(chemical) != supplyCategory) return;
             if (!Matches(chemical.Formula) || !InPage()) return;
             var stock = game.Economy.StockFor(chemical.Id);
-            var label = chemical.Formula + "  ·  " + LabLocalization.Text("Tồn ", "Stock ")
+            var credits = game.SafetySystem.Credits;
+            var formatted = ChemicalFormulaFormatter.FormatFormula(chemical.Formula);
+            var label = formatted + "  ·  " + LabLocalization.Text("Tồn ", "Stock ")
                 + (double.IsInfinity(stock) ? "∞" : stock.ToString("0.0") + " g");
             var row = Row(label, 49f);
             foreach (var amount in new[] { 25, 100, 250 })
             {
                 var quote = game.Economy.BuyPrice(chemical.Id, amount);
-                var action = AddAction(row, amount + " g · " + (quote < 0 ? LabLocalization.Text("Khóa", "Locked") : quote.ToString()),
-                    () => Changed(game.Economy.Buy(chemical.Id, amount), LabLocalization.Text("Đã nhập ", "Purchased ") + amount + " g " + chemical.Formula),
-                    126f, quote >= 0);
+                var shortCr = quote >= 0 && credits < quote;
+                var btnText = quote < 0 ? LabLocalization.Text("Khóa", "Locked")
+                    : shortCr ? amount + " g · " + ShortfallText(quote - credits)
+                        : amount + " g · " + quote;
+                var action = AddAction(row, btnText,
+                    () =>
+                    {
+                        if (shortCr) { ShowShortfall(quote - credits); return; }
+                        Changed(game.Economy.Buy(chemical.Id, amount), LabLocalization.Text("Đã nhập ", "Purchased ") + amount + " g " + formatted);
+                    },
+                    shortCr ? 152f : 126f, quote >= 0);
+                if (shortCr) StyleUnaffordable(action);
                 action.gameObject.name = "Buy " + chemical.Id + " " + amount;
             }
             AddAction(row, LabLocalization.Text("Lấy mẫu", "Take sample"),
@@ -563,8 +868,8 @@ namespace ChemistryLab.Desktop
                 if (entry.MatrixBacked)
                     text.Append("  ·  ").Append(LabLocalization.Text("Hồ sơ ma trận", "Matrix profile"));
                 foreach (var step in entry.Lineage)
-                    if (!string.IsNullOrEmpty(step.Equation)) text.Append('\n').Append(step.Equation);
-                if (entry.Lineage.Count == 0) text.Append('\n').Append(entry.SourceEquation);
+                    if (!string.IsNullOrEmpty(step.Equation)) text.Append('\n').Append(ChemicalFormulaFormatter.FormatEquation(step.Equation));
+                if (entry.Lineage.Count == 0) text.Append('\n').Append(ChemicalFormulaFormatter.FormatEquation(entry.SourceEquation));
                 Row(text.ToString(), Mathf.Min(266f, 46f + 25f * Mathf.Max(1, entry.Lineage.Count)));
             }
         }
@@ -584,11 +889,20 @@ namespace ChemistryLab.Desktop
             var board = new LabEquationBoard(content, "Journal equation board", font, monoFont, 66);
             board.Root.gameObject.AddComponent<LayoutElement>().preferredHeight = 268f;
             var heading = LabLocalization.Text("Phương trình đã ghi", "Recorded equation");
-            board.Write(selected == null ? heading : heading + "   ·   " + selected.Product, selected?.Equation,
-                selected == null ? "" : ReactionOrigin(selected) + "   ·   " + DisplayTime(selected.FirstUtc));
+            // History keeps the original equation but no environment snapshot. Only
+            // recover conditions from an unchanged catalogue entry, never re-run it.
+            ReactionOutcome annotations = null;
+            var definition = selected == null ? null : DesktopChemistryDatabase.GetReaction(selected.Id);
+            if (definition != null && definition.Equation == selected.Equation)
+            {
+                annotations = new ReactionOutcome { Reaction = definition, Equation = selected.Equation };
+                ReactionConditionEngine.Annotate(annotations);
+            }
+            board.Write(selected == null ? heading : heading + "   ·   " + ChemicalFormulaFormatter.FormatFormula(selected.Product), selected?.Equation,
+                selected == null ? "" : ReactionOrigin(selected) + "   ·   " + DisplayTime(selected.FirstUtc), annotations);
             foreach (var entry in page)
             {
-                var row = Row(entry.Product + "   ·   " + ReactionOrigin(entry) + "   ·   " + DisplayTime(entry.FirstUtc),
+                var row = Row(ChemicalFormulaFormatter.FormatFormula(entry.Product) + "   ·   " + ReactionOrigin(entry) + "   ·   " + DisplayTime(entry.FirstUtc),
                     49f, entry == selected);
                 var read = AddAction(row, LabLocalization.Text("Đọc trên bảng", "Read on board"), () =>
                 {
@@ -615,8 +929,20 @@ namespace ChemistryLab.Desktop
                 if (!game.Catastrophes.Broken(station)) continue;
                 var seconds = Mathf.CeilToInt(game.Catastrophes.TimeToRepair(station));
                 var repair = Row(Station(station) + " · " + LabLocalization.Text("Cần thay bình", "Vessel replacement required") + " · " + seconds + " s", 52f);
-                AddAction(repair, LabLocalization.Text("Dọn & thay", "Clean & replace"),
-                    () => Changed(game.RepairStation(station), LabLocalization.Text("Đã phục hồi trạm.", "Station restored.")));
+                var useSpare = seconds > 0 && game.Economy.Spares > 0;
+                AddAction(repair, useSpare ? LabLocalization.Text("Dùng 1 bình", "Use 1 spare")
+                    : LabLocalization.Text("Dọn & thay", "Clean & replace"),
+                    () =>
+                    {
+                        if (game.RepairStation(station))
+                            Changed(true, LabLocalization.Text("Đã phục hồi trạm.", "Station restored."));
+                        else
+                        {
+                            var left = Mathf.CeilToInt(game.Catastrophes.TimeToRepair(station));
+                            game.OperationsChanged(false, LabLocalization.Text("Chưa thể thay ngay · chờ ", "Cannot replace yet · wait ")
+                                + left + LabLocalization.Text(" s hoặc mua bình dự phòng trong Cửa hàng.", " s or buy a spare vessel in the Shop."));
+                        }
+                    });
             }
             if (game.Progression.Incidents.Count == 0)
                 Row(LabLocalization.Text("Chưa có sự cố được ghi lại.", "No incidents have been recorded."), 50f);
@@ -624,7 +950,8 @@ namespace ChemistryLab.Desktop
             {
                 var record = game.Progression.Incidents[i];
                 if (!InPage()) continue;
-                var title = LabCatastropheSystem.TriggerName(record.Catastrophe) + " " + record.Formula + " · " + Station(record.Station);
+                var title = LabCatastropheSystem.TriggerName(record.Catastrophe) + " "
+                    + ChemicalFormulaFormatter.FormatFormula(record.Formula) + " · " + Station(record.Station);
                 var cost = LabLocalization.Text("Sức khỏe −", "Health −") + record.HealthLost.ToString("0.0")
                     + " · " + LabLocalization.Text("Tín dụng −", "Credits −") + record.CreditsLost
                     + (record.Protected ? LabLocalization.Text(" · Có bảo vệ", " · Protected") : "")
@@ -677,7 +1004,8 @@ namespace ChemistryLab.Desktop
             }
         }
 
-        private static string BatchLabel(SynthesizedBatch b) => b.Formula + "  ·  " + b.AvailableGrams.ToString("0.###")
+        private static string BatchLabel(SynthesizedBatch b) => ChemicalFormulaFormatter.FormatFormula(b.Formula)
+            + "  ·  " + b.AvailableGrams.ToString("0.###")
             + " g  ·  " + (b.PurityFraction * 100f).ToString("0.0") + "%"
             + LabLocalization.Text("  ·  bậc ", "  ·  depth ") + b.SynthesisDepth;
 
@@ -689,8 +1017,42 @@ namespace ChemistryLab.Desktop
         private bool Matches(string formula) => string.IsNullOrWhiteSpace(search.text)
             || ChemicalOpticalCatalog.FormulaKey(formula).IndexOf(ChemicalOpticalCatalog.FormulaKey(search.text), StringComparison.OrdinalIgnoreCase) >= 0;
 
-        private void Changed(bool success, string message) => game.OperationsChanged(success, success ? message
-            : LabLocalization.Text("Chưa đủ điều kiện hoặc tín dụng. Kiểm tra lô và số dư.", "Check the requirements, batch mass and balance."));
+        private static string ShortfallText(int missing) =>
+            LabLocalization.Text("Thiếu ", "Need ") + missing + " cr";
+
+        private void ShowShortfall(int missing) =>
+            game.OperationsChanged(false, LabLocalization.Text("Không đủ tín dụng · còn thiếu ", "Insufficient credits · need ")
+                + missing + LabLocalization.Text(" tín dụng.", " more credits."));
+
+        private static void StyleUnaffordable(Button button)
+        {
+            if (button == null) return;
+            var img = button.GetComponent<Image>();
+            if (img != null) img.color = new Color(.22f, .16f, .16f, 1f);
+            var text = button.GetComponentInChildren<Text>();
+            if (text != null) text.color = LabTheme.WithAlpha(LabTheme.UiWarningAmber, .92f);
+        }
+
+        private static GameObject FindChildByName(Transform root, string targetName)
+        {
+            for (var i = 0; i < root.childCount; i++)
+            {
+                var child = root.GetChild(i);
+                // Destroy is deferred until end of frame. The old controls still
+                // have the same names during the current refresh.
+                if (!child.gameObject.activeSelf) continue;
+                if (string.Equals(child.name, targetName, StringComparison.Ordinal)) return child.gameObject;
+                var nested = FindChildByName(child, targetName);
+                if (nested != null) return nested;
+            }
+            return null;
+        }
+
+        private void Changed(bool success, string message)
+        {
+            game.OperationsChanged(success, success ? message
+                : LabLocalization.Text("Chưa đủ điều kiện hoặc tín dụng. Kiểm tra lô và số dư.", "Check the requirements, batch mass and balance."));
+        }
 
         private RectTransform Paper(Transform parent, string name, bool torn = false)
         {
@@ -739,6 +1101,9 @@ namespace ChemistryLab.Desktop
             layout.childControlHeight = true;
             layout.spacing = 7f;
             var label = Label(row, text, highlighted ? 18 : 17, highlighted ? LabTheme.UiBorderGlow : LabTheme.UiText);
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 13;
+            label.resizeTextMaxSize = label.fontSize;
             label.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
             return row;
         }
@@ -755,11 +1120,13 @@ namespace ChemistryLab.Desktop
 
         private Button Action(Transform holder, string text, System.Action callback)
         {
-            var rect = Box(holder, "Operations action", new Color(.155f, .177f, .205f));
+            var rect = Box(holder, "Operations action", new Color(.24f, .28f, .31f));
             var button = rect.gameObject.AddComponent<Button>();
             var colors = button.colors;
-            colors.highlightedColor = new Color(1f, .89f, .66f, 1f);
-            colors.selectedColor = colors.highlightedColor;
+            colors.normalColor = new Color(.70f, .72f, .74f, 1f);
+            colors.highlightedColor = new Color(1f, .92f, .68f, 1f);
+            colors.selectedColor = new Color(.74f, 1f, .95f, 1f);
+            colors.pressedColor = new Color(.50f, .54f, .58f, 1f);
             button.colors = colors;
             button.targetGraphic = rect.GetComponent<Image>();
             var label = Label(rect, text, 16, LabTheme.UiText, TextAnchor.MiddleCenter);

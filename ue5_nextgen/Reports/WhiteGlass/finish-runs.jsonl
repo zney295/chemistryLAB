@@ -1,0 +1,12 @@
+﻿{"test":"check_gameplay","script":"ue5_check_gameplay.py","arguments":"","started":"2027-01-01T02:01:23.0966878+07:00","seconds":59.7,"result":0}
+{"test":"check_settings","script":"ue5_check_settings.py","arguments":"","started":"2027-01-01T02:02:22.8550931+07:00","seconds":44.4,"result":0}
+{"test":"check_polish","script":"ue5_check_polish.py","arguments":"","started":"2027-01-01T02:03:07.2781326+07:00","seconds":50.7,"result":0}
+{"test":"guide12","script":"ue5_capture_visual_review.py","arguments":"--guide","started":"2027-01-01T02:03:57.9838542+07:00","seconds":68.2,"result":0}
+{"test":"phase3","script":"ue5_capture_visual_review.py","arguments":"--phase3","started":"2027-01-01T02:05:06.1926946+07:00","seconds":45.7,"result":0}
+{"test":"shell12","script":"phase5_capture.py","arguments":"shell Dev 1920x1080 --revision _WhiteGlass","started":"2027-01-01T02:05:51.9450957+07:00","seconds":42.9,"result":0}
+{"test":"phase4a","script":"ue5_capture_visual_review.py","arguments":"--phase4a","started":"2027-01-01T02:06:34.8069933+07:00","seconds":46.8,"result":0}
+{"test":"guide11","script":"ue5_capture_visual_review.py","arguments":"--guide --potato --720p","started":"2027-01-01T02:07:21.5982403+07:00","seconds":33.4,"result":0}
+{"test":"allmenus11","script":"ue5_check_polish.py","arguments":"--menus --potato","started":"2027-01-01T02:11:16.0664744+07:00","seconds":70.9,"result":0}
+{"test":"allmenus","script":"ue5_check_polish.py","arguments":"--menus","started":"2027-01-01T02:12:27.0351774+07:00","seconds":97.5,"result":0}
+{"test":"matrix11","script":"phase5_capture.py","arguments":"matrix Dev 1280x720 --revision _WhiteGlass","started":"2027-01-01T02:14:04.4952273+07:00","seconds":70.3,"result":0}
+{"test":"matrix12","script":"phase5_capture.py","arguments":"matrix Dev 1920x1080 --revision _WhiteGlass","started":"2027-01-01T02:15:14.8210304+07:00","seconds":114.9,"result":0}

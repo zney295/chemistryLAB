@@ -1,0 +1,660 @@
+{
+  "summary": {
+    "_Before": {
+      "mean_fps": 52.25,
+      "at_target": 0,
+      "highest_pose_p95_ms": 27.92
+    },
+    "_Control": {
+      "mean_fps": 62.71,
+      "at_target": 2,
+      "highest_pose_p95_ms": 30.18
+    },
+    "Sorted": {
+      "mean_fps": 95.69,
+      "at_target": 5,
+      "highest_pose_p95_ms": 12.93
+    },
+    "_AVB": {
+      "mean_fps": 94.66,
+      "at_target": 5,
+      "highest_pose_p95_ms": 13.12
+    },
+    "Phase5Dev": {
+      "mean_fps": 96.46,
+      "at_target": 5,
+      "highest_pose_p95_ms": 12.02
+    }
+  },
+  "runs": {
+    "_Before": {
+      "build": "Development",
+      "rhi": "D3D12",
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "scale": 85.0,
+      "poses": [
+        {
+          "name": "01_Lab_Overview",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 58.66,
+          "p95_ms": 20.6,
+          "max_ms": 22.79
+        },
+        {
+          "name": "02_Bench_Glassware_Labels",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 51.29,
+          "p95_ms": 23.4,
+          "max_ms": 26.28
+        },
+        {
+          "name": "03_Reaction_Color_Plume_Flame",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 49.96,
+          "p95_ms": 25.88,
+          "max_ms": 53.46
+        },
+        {
+          "name": "04_FPS_Hands_View",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 52.31,
+          "p95_ms": 27.66,
+          "max_ms": 39.75
+        },
+        {
+          "name": "05_HUD_And_Menu",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 49.04,
+          "p95_ms": 27.92,
+          "max_ms": 39.02
+        }
+      ],
+      "recovered_from": "Phase6_Bench_dx12_1920x1080_vi_Before-1798530128936197000",
+      "all_poses_at_target": false
+    },
+    "_Control": {
+      "build": "Development",
+      "mode": "benchmark",
+      "seconds": 93.35,
+      "exit": 0,
+      "edition": "Dev",
+      "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "size": [
+        1920,
+        1080
+      ],
+      "rhi": "D3D12",
+      "tier": 2,
+      "scale": 85.0,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "reagents": 102,
+      "contracts": 30,
+      "locales": 12,
+      "images": [
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/01_Lab_Overview.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/02_Bench_Glassware_Labels.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/03_Reaction_Color_Plume_Flame.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/04_FPS_Hands_View.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_Control/05_HUD_And_Menu.png"
+      ],
+      "layout": [],
+      "gpu_before_launch": {
+        "busy_percent": 49,
+        "vram_mib": 2909,
+        "temperature_c": 69
+      },
+      "gpu_after_exit": {
+        "busy_percent": 46,
+        "vram_mib": 2398,
+        "temperature_c": 68
+      },
+      "target_fps": 60,
+      "vsync": false,
+      "audio": false,
+      "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+      "poses": [
+        {
+          "name": "01_Lab_Overview",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 54.6,
+          "p95_ms": 24.67,
+          "max_ms": 37.72
+        },
+        {
+          "name": "02_Bench_Glassware_Labels",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 42.33,
+          "p95_ms": 30.18,
+          "max_ms": 67.13
+        },
+        {
+          "name": "03_Reaction_Color_Plume_Flame",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 55.11,
+          "p95_ms": 25.26,
+          "max_ms": 49.35
+        },
+        {
+          "name": "04_FPS_Hands_View",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 78.89,
+          "p95_ms": 14.96,
+          "max_ms": 38.03
+        },
+        {
+          "name": "05_HUD_And_Menu",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 82.64,
+          "p95_ms": 14.23,
+          "max_ms": 17.43
+        }
+      ],
+      "all_poses_at_target": false
+    },
+    "Sorted": {
+      "build": "Development",
+      "mode": "benchmark",
+      "seconds": 51.84,
+      "exit": 0,
+      "edition": "Dev",
+      "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "size": [
+        1920,
+        1080
+      ],
+      "rhi": "D3D12",
+      "tier": 2,
+      "scale": 85.0,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "reagents": 102,
+      "contracts": 30,
+      "locales": 12,
+      "images": [
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi/01_Lab_Overview.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi/02_Bench_Glassware_Labels.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi/03_Reaction_Color_Plume_Flame.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi/04_FPS_Hands_View.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi/05_HUD_And_Menu.png"
+      ],
+      "layout": [],
+      "gpu_before_launch": {
+        "busy_percent": 11,
+        "vram_mib": 1650,
+        "temperature_c": 64
+      },
+      "gpu_after_exit": {
+        "busy_percent": 4,
+        "vram_mib": 1650,
+        "temperature_c": 65
+      },
+      "target_fps": 60,
+      "vsync": false,
+      "audio": false,
+      "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+      "poses": [
+        {
+          "name": "01_Lab_Overview",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 107.5,
+          "p95_ms": 10.99,
+          "max_ms": 12.65
+        },
+        {
+          "name": "02_Bench_Glassware_Labels",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 90.96,
+          "p95_ms": 12.93,
+          "max_ms": 14.02
+        },
+        {
+          "name": "03_Reaction_Color_Plume_Flame",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 94.11,
+          "p95_ms": 12.66,
+          "max_ms": 15.28
+        },
+        {
+          "name": "04_FPS_Hands_View",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 92.29,
+          "p95_ms": 12.66,
+          "max_ms": 14.61
+        },
+        {
+          "name": "05_HUD_And_Menu",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 93.61,
+          "p95_ms": 12.43,
+          "max_ms": 13.63
+        }
+      ],
+      "all_poses_at_target": true
+    },
+    "_AVB": {
+      "build": "Development",
+      "mode": "benchmark",
+      "seconds": 51.94,
+      "exit": 0,
+      "edition": "Dev",
+      "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "size": [
+        1920,
+        1080
+      ],
+      "rhi": "D3D12",
+      "tier": 2,
+      "scale": 85.0,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "reagents": 102,
+      "contracts": 30,
+      "locales": 12,
+      "images": [
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_AVB/01_Lab_Overview.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_AVB/02_Bench_Glassware_Labels.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_AVB/03_Reaction_Color_Plume_Flame.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_AVB/04_FPS_Hands_View.png",
+        "VisualReview/Phase6_Bench_dx12_1920x1080_vi_AVB/05_HUD_And_Menu.png"
+      ],
+      "layout": [],
+      "gpu_before_launch": {
+        "busy_percent": 9,
+        "vram_mib": 1650,
+        "temperature_c": 64
+      },
+      "gpu_after_exit": {
+        "busy_percent": 11,
+        "vram_mib": 1650,
+        "temperature_c": 64
+      },
+      "target_fps": 60,
+      "vsync": false,
+      "audio": false,
+      "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+      "poses": [
+        {
+          "name": "01_Lab_Overview",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 105.15,
+          "p95_ms": 11.32,
+          "max_ms": 12.59
+        },
+        {
+          "name": "02_Bench_Glassware_Labels",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 89.77,
+          "p95_ms": 13.12,
+          "max_ms": 14.66
+        },
+        {
+          "name": "03_Reaction_Color_Plume_Flame",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 94.42,
+          "p95_ms": 12.18,
+          "max_ms": 33.91
+        },
+        {
+          "name": "04_FPS_Hands_View",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 91.2,
+          "p95_ms": 12.7,
+          "max_ms": 13.75
+        },
+        {
+          "name": "05_HUD_And_Menu",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 92.75,
+          "p95_ms": 12.66,
+          "max_ms": 15.51
+        }
+      ],
+      "all_poses_at_target": true
+    },
+    "Phase5Dev": {
+      "build": "Development",
+      "mode": "benchmark",
+      "seconds": 50.45,
+      "exit": 0,
+      "edition": "Dev",
+      "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+      "size": [
+        1920,
+        1080
+      ],
+      "rhi": "D3D12",
+      "tier": 2,
+      "scale": 85.0,
+      "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "reagents": 102,
+      "contracts": 30,
+      "locales": 12,
+      "images": [
+        "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/01_Lab_Overview.png",
+        "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/02_Bench_Glassware_Labels.png",
+        "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/03_Reaction_Color_Plume_Flame.png",
+        "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/04_FPS_Hands_View.png",
+        "VisualReview/Phase5B_benchmark_dx12_1920x1080_vi_Final/05_HUD_And_Menu.png"
+      ],
+      "layout": [],
+      "gpu_before_launch": {
+        "busy_percent": 0,
+        "vram_mib": 1120,
+        "temperature_c": 55
+      },
+      "gpu_after_exit": {
+        "busy_percent": 0,
+        "vram_mib": 1120,
+        "temperature_c": 61
+      },
+      "target_fps": 60,
+      "vsync": false,
+      "audio": false,
+      "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+      "poses": [
+        {
+          "name": "01_Lab_Overview",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 105.85,
+          "p95_ms": 10.61,
+          "max_ms": 11.69
+        },
+        {
+          "name": "02_Bench_Glassware_Labels",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 93.86,
+          "p95_ms": 11.76,
+          "max_ms": 13.23
+        },
+        {
+          "name": "03_Reaction_Color_Plume_Flame",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 97.61,
+          "p95_ms": 11.33,
+          "max_ms": 13.33
+        },
+        {
+          "name": "04_FPS_Hands_View",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 92.09,
+          "p95_ms": 11.87,
+          "max_ms": 13.97
+        },
+        {
+          "name": "05_HUD_And_Menu",
+          "frames": 300,
+          "warmup": 120,
+          "fps": 92.91,
+          "p95_ms": 12.02,
+          "max_ms": 13.25
+        }
+      ],
+      "all_poses_at_target": true
+    }
+  },
+  "rows": [
+    [
+      "Toàn phòng",
+      105.85,
+      10.61,
+      107.5,
+      1.65,
+      10.99,
+      0.38,
+      105.15,
+      11.32
+    ],
+    [
+      "Bàn kính",
+      93.86,
+      11.76,
+      90.96,
+      -2.9,
+      12.93,
+      1.17,
+      89.77,
+      13.12
+    ],
+    [
+      "Phản ứng",
+      97.61,
+      11.33,
+      94.11,
+      -3.5,
+      12.66,
+      1.33,
+      94.42,
+      12.18
+    ],
+    [
+      "Tay FPS",
+      92.09,
+      11.87,
+      92.29,
+      0.2,
+      12.66,
+      0.79,
+      91.2,
+      12.7
+    ],
+    [
+      "HUD và menu",
+      92.91,
+      12.02,
+      93.61,
+      0.7,
+      12.43,
+      0.41,
+      92.75,
+      12.66
+    ]
+  ],
+  "baseline": "Phase5Dev",
+  "comparisons": {
+    "Phase5Dev": [
+      [
+        "Toàn phòng",
+        105.85,
+        10.61,
+        107.5,
+        1.65,
+        10.99,
+        0.38,
+        105.15,
+        11.32
+      ],
+      [
+        "Bàn kính",
+        93.86,
+        11.76,
+        90.96,
+        -2.9,
+        12.93,
+        1.17,
+        89.77,
+        13.12
+      ],
+      [
+        "Phản ứng",
+        97.61,
+        11.33,
+        94.11,
+        -3.5,
+        12.66,
+        1.33,
+        94.42,
+        12.18
+      ],
+      [
+        "Tay FPS",
+        92.09,
+        11.87,
+        92.29,
+        0.2,
+        12.66,
+        0.79,
+        91.2,
+        12.7
+      ],
+      [
+        "HUD và menu",
+        92.91,
+        12.02,
+        93.61,
+        0.7,
+        12.43,
+        0.41,
+        92.75,
+        12.66
+      ]
+    ],
+    "_Before": [
+      [
+        "Toàn phòng",
+        58.66,
+        20.6,
+        107.5,
+        48.84,
+        10.99,
+        -9.61,
+        105.15,
+        11.32
+      ],
+      [
+        "Bàn kính",
+        51.29,
+        23.4,
+        90.96,
+        39.67,
+        12.93,
+        -10.47,
+        89.77,
+        13.12
+      ],
+      [
+        "Phản ứng",
+        49.96,
+        25.88,
+        94.11,
+        44.15,
+        12.66,
+        -13.22,
+        94.42,
+        12.18
+      ],
+      [
+        "Tay FPS",
+        52.31,
+        27.66,
+        92.29,
+        39.98,
+        12.66,
+        -15.0,
+        91.2,
+        12.7
+      ],
+      [
+        "HUD và menu",
+        49.04,
+        27.92,
+        93.61,
+        44.57,
+        12.43,
+        -15.49,
+        92.75,
+        12.66
+      ]
+    ],
+    "_Control": [
+      [
+        "Toàn phòng",
+        54.6,
+        24.67,
+        107.5,
+        52.9,
+        10.99,
+        -13.68,
+        105.15,
+        11.32
+      ],
+      [
+        "Bàn kính",
+        42.33,
+        30.18,
+        90.96,
+        48.63,
+        12.93,
+        -17.25,
+        89.77,
+        13.12
+      ],
+      [
+        "Phản ứng",
+        55.11,
+        25.26,
+        94.11,
+        39.0,
+        12.66,
+        -12.6,
+        94.42,
+        12.18
+      ],
+      [
+        "Tay FPS",
+        78.89,
+        14.96,
+        92.29,
+        13.4,
+        12.66,
+        -2.3,
+        91.2,
+        12.7
+      ],
+      [
+        "HUD và menu",
+        82.64,
+        14.23,
+        93.61,
+        10.97,
+        12.43,
+        -1.8,
+        92.75,
+        12.66
+      ]
+    ]
+  },
+  "columns": [
+    "pose",
+    "before_fps",
+    "before_p95_ms",
+    "sorted_fps",
+    "delta_fps",
+    "sorted_p95_ms",
+    "delta_p95_ms",
+    "avboit_fps",
+    "avboit_p95_ms"
+  ],
+  "note": "Sorted đạt 5/5 góc ≥ 60 FPS. AVBOIT đạt 5/5. Δ tính so với mốc Development đã chọn. Tải GPU nền thay đổi giữa các lượt, nên Δ bao gồm ảnh hưởng của môi trường."
+}

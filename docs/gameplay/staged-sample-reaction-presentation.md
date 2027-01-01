@@ -15,12 +15,19 @@ Pressing E on the preparation tray again while the hand is empty retrieves the
 staged sample. Each workbench and fume-hood vessel owns an independent tray, so
 a sample staged at one station cannot be loaded remotely into the other.
 
+The glove reaches for a measured sample, closes around the bottle and opens
+when placing it. After a successful load the stand tips the bottle for a
+0.46-second feed of grains or liquid. The leading edge triggers surface waves,
+the optical change and any reaction sound. Gas samples transfer directly from
+the tray without a simulated liquid stream. Washing runs the tap briefly.
+Interrupting these animations preserves the accepted gameplay state.
+
 ## Reaction presentation
 
 When the newly loaded ingredient resolves to a reaction:
 
 - reaction audio and the committed optical profile drive the presentation;
-- a 1.53-second pour disperses into the liquid, followed by concentration-
+- a 1.53-second mixing phase disperses the incoming sample, followed by concentration-
   dependent attenuation and the colour of the dissolved products and excess
   reagents;
 - undissolved reactants occupy the flask bottom and shrink as they are
@@ -34,7 +41,9 @@ When the newly loaded ingredient resolves to a reaction:
   glass and faint thermal haze above the mouth; colourless gases use bubbles
   and the existing safety HUD;
 - the first-person arms are hidden temporarily;
-- the camera eases to a 42-degree close view about 0.51 m from the physical vessel;
+- the camera frames the stream before easing to a 42-degree close view about
+  0.29 m from a focus point that tracks the fill level. The equation fades in
+  during this second move. Skip stays available throughout;
 - a framed slate board above the flask shows the balanced `ReactionOutcome.Equation`
   in up to 57 reference pixels;
 - the inspector resumes its previous open or closed state when the board is dismissed;
@@ -43,7 +52,9 @@ When the newly loaded ingredient resolves to a reaction:
 - **Space**, **E**, or **Esc** skips the close view and restores the exact
   original local camera transform and field of view.
 
-Reduced-motion mode shows the equation board with the camera held stationary.
+Reduced-motion mode shows the equation board immediately with the camera held
+stationary. It skips the bottle, dispenser, wave and tap animations and uses
+static hand poses. Precision walking remains available without a camera dip.
 Recorded reactions can be reopened on the larger board in the Discovery journal.
 It also changes liquid colour immediately and lowers VFX emission while keeping
 gas, precipitate, and fume states visible. Cleaning the vessel clears all

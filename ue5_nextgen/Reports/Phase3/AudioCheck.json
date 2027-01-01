@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "sample_rate": 44100,
+  "source": "PCM16, before runtime gain",
+  "clips": {
+    "SFX_HazardAlarm": {
+      "duration_ms": 1500,
+      "peak_dBFS": -4.2,
+      "rms_dBFS": -13.2
+    },
+    "UI_Achievement": {
+      "duration_ms": 320,
+      "peak_dBFS": -10.2,
+      "rms_dBFS": -24.5
+    },
+    "UI_Back": {
+      "duration_ms": 115,
+      "peak_dBFS": -11.1,
+      "rms_dBFS": -27.2
+    },
+    "UI_Click": {
+      "duration_ms": 75,
+      "peak_dBFS": -10.8,
+      "rms_dBFS": -28.8
+    },
+    "UI_Discovery": {
+      "duration_ms": 190,
+      "peak_dBFS": -11.1,
+      "rms_dBFS": -24.9
+    },
+    "UI_Error": {
+      "duration_ms": 140,
+      "peak_dBFS": -10.2,
+      "rms_dBFS": -26.9
+    },
+    "UI_Purchase": {
+      "duration_ms": 180,
+      "peak_dBFS": -9.9,
+      "rms_dBFS": -24.8
+    },
+    "UI_Toggle": {
+      "duration_ms": 90,
+      "peak_dBFS": -10.8,
+      "rms_dBFS": -27.5
+    }
+  }
+}

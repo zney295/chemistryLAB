@@ -1,0 +1,82 @@
+{
+  "build": "Development",
+  "mode": "benchmark",
+  "seconds": 70.43,
+  "exit": 0,
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1920,
+    1080
+  ],
+  "rhi": "D3D12",
+  "tier": 2,
+  "scale": 85.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 91,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase4B_DevelopmentSharedGPU/01_Lab_Overview.png",
+    "VisualReview/Phase4B_DevelopmentSharedGPU/02_Bench_Glassware_Labels.png",
+    "VisualReview/Phase4B_DevelopmentSharedGPU/03_Reaction_Color_Plume_Flame.png",
+    "VisualReview/Phase4B_DevelopmentSharedGPU/04_FPS_Hands_View.png",
+    "VisualReview/Phase4B_DevelopmentSharedGPU/05_HUD_And_Menu.png"
+  ],
+  "gpu_before_launch": {
+    "busy_percent": 62,
+    "vram_mib": 1414,
+    "temperature_c": 50
+  },
+  "gpu_after_exit": {
+    "busy_percent": 46,
+    "vram_mib": 1643,
+    "temperature_c": 68
+  },
+  "target_fps": 60,
+  "vsync": false,
+  "audio": false,
+  "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 58.24,
+      "p95_ms": 20.53,
+      "max_ms": 23.45
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 71.66,
+      "p95_ms": 20.79,
+      "max_ms": 25.11
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 55.83,
+      "p95_ms": 21.77,
+      "max_ms": 25.49
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 45.48,
+      "p95_ms": 26.1,
+      "max_ms": 28.97
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 47.84,
+      "p95_ms": 25.75,
+      "max_ms": 27.65
+    }
+  ],
+  "all_poses_at_target": false
+}

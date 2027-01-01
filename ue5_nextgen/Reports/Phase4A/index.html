@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry Lab 3D · Nghiệm thu Phase 4A</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--surface:#101824;--line:#263548;--main:#e7eef8;--muted:#a6b7cc;--cyan:#50dfed;--gold:#ffc672;--ok:#68dfb2;--bad:#fc827b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--main);font:16px/1.55 'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1300px,92%);margin:auto}
+a{color:var(--cyan);text-underline-offset:4px}a:hover{color:white}
+nav,nav div,.row,.tabs{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{justify-content:space-between;min-height:72px;border-bottom:1px solid var(--line);padding:12px 0}
+nav div:last-child{gap:23px;font-size:14px}nav a{text-decoration:none;color:#ced9e9}
+mark{color:var(--cyan);background:none;font-weight:650;letter-spacing:1.6px;font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(33px,4.2vw,61px);line-height:1.12;letter-spacing:-.035em;font-weight:610;margin:10px 0 18px}
+h2{font-size:clamp(25px,2.2vw,35px);font-weight:550;letter-spacing:-.025em}h3{font-size:18px;font-weight:600}
+header{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center;padding:55px 0}
+p{color:var(--muted);max-width:72ch}small,.sub{font-size:14px;color:var(--muted)}
+section{padding:33px 0;border-top:1px solid var(--line)}
+.row{justify-content:space-between}.tabs{gap:8px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:25px 16px}
+#stats div{padding-left:17px;border-left:2px solid var(--line)}#stats b{font-size:31px;color:var(--cyan);font-weight:550;display:block;line-height:1.3}
+.panel,button,select,.button{background:var(--surface);border:1px solid var(--line);border-radius:9px;color:inherit}
+.panel{padding:24px}button,select,.button{font:inherit;cursor:pointer;padding:9px 16px;font-size:14px;font-weight:500}
+select{max-width:100%}
+button.selected,button:hover,select:hover,.button:hover{color:var(--cyan);border-color:var(--cyan);background:#102831}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.button{text-decoration:none;display:inline-block}
+section>.row{margin-bottom:22px}.wide{display:grid;grid-template-columns:2.2fr 1fr;gap:25px}
+#figure{display:block;width:100%;margin-top:10px;overflow:visible}
+#figure text{font:14px 'Segoe UI',sans-serif;fill:var(--muted)}#figure .marker{fill:var(--gold);font-weight:600}
+#readout{color:var(--gold);font-size:15px;min-height:24px}
+#peak{font-size:24px;font-weight:560;color:var(--cyan);display:block;margin:13px 0 10px}
+article p+small,article a{display:block;margin-top:16px}
+#scrub{width:100%;accent-color:var(--cyan);margin:0 0 12px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:13px 10px 13px 0}
+th{font-weight:550;color:var(--muted);font-size:13px}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+td:last-child{color:var(--ok)}
+.scroll{overflow-x:auto}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(336px,100%),1fr));gap:20px}
+figure{margin:0}figure a{display:block;background:var(--surface);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+figure a:hover{border-color:var(--cyan)}img{display:block;width:100%;height:auto}
+figcaption{margin-top:9px;font-size:14px;color:#c8d4e5}figcaption span{color:var(--cyan);margin-right:8px}
+#gallery{max-height:1060px;overflow:auto;padding:2px 12px 3px 2px;scrollbar-color:#405973 transparent}
+#gallery:empty{display:none}
+#bench{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:21px 0}
+#bench b{font-size:23px;font-weight:550;display:block}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.foot{padding:30px 0 45px;border-top:1px solid var(--line)}
+#grade{display:inline-block;margin-bottom:10px;color:var(--gold);font-size:13px;font-weight:600}
+#grade.ok{color:var(--ok)}
+footer p{max-width:100ch}#testlinks{display:flex;gap:13px 26px;flex-wrap:wrap;margin:14px 0 22px}
+@media(max-width:860px){header,.wide{grid-template-columns:minmax(0,1fr)}header>*,.wide>*,.row>*{min-width:0}header{padding:36px 0}#bench{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}#gallery{max-height:none}nav div:last-child{gap:15px}#stats b{font-size:25px}}
+@media(max-width:520px){h1{font-size:32px}.panel select{width:100%}nav{padding:20px 0}.tabs button{padding:8px 10px}section{padding:25px 0}.panel{padding:13px}th,td{font-size:13px}#figure text{font-size:18px}}
+</style>
+</head>
+<body>
+<nav><div><svg width="32" height="35" viewBox="0 0 36 38" fill="none" stroke="#50dfed" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h12m-9 0v11L5 30q-2 5 4 5h18q6 0 4-5L21 14V3M10 23c6 4 10-4 16 0"/><circle cx="16" cy="29" r="1"/><path d="M23 9h3m-3 4h2"/></svg><strong>Chemistry Lab 3D</strong><mark>4A</mark></div>
+<div><a href="#instruments">Phân tích</a><a href="#career">Sự nghiệp</a><a href="#photos">Ảnh GPU</a><a href="#benchmark">FPS</a><a href="#proof">Kiểm thử</a></div></nav>
+<main>
+<header><div>
+<div id="grade">UE 5.9 · DEVELOPMENT</div><h1>Chiều sâu hóa học</h1>
+<p>Đọc phổ của từng mẫu, theo dõi pH qua từng giọt và xem cách lõi chấm 30 hợp đồng. Ảnh bên dưới được chụp trực tiếp trong game.</p>
+<div class="tabs" style="margin-top:23px"><a class="button" href="Summary.md">Báo cáo nghiệm thu ↗</a><a class="button" href="Playtest.md">Cách chơi ↗</a></div>
+</div><div id="stats"></div></header>
+<section id="instruments">
+<div class="row"><h2>Đọc số đo từ ChemSimCore</h2>
+<div class="tabs"><button class="selected" id="uv">UV–Vis</button><button id="ph">Chuẩn độ pH</button></div></div>
+<div class="wide">
+<div class="panel"><div class="row"><select id="sample" aria-label="Chọn mẫu"></select><output id="readout" for="scrub"></output></div>
+<svg id="figure" role="img" aria-label="Đường đo từ dữ liệu DLL" viewBox="0 0 760 335"></svg>
+<input id="scrub" type="range" aria-label="Đọc điểm đo">
+<small>Kéo thanh trượt hoặc dùng phím mũi tên để xem từng số đo.</small></div>
+<article class="panel"><mark id="kind">QUANG PHỔ</mark><strong id="peak"></strong><p id="explain"></p>
+<small id="legend"></small><a href="Measurements.json">Dữ liệu gốc ↗</a></article>
+</div>
+</section>
+<section id="career"><div class="row"><h2>Chiến dịch 5 chương</h2><select id="chapter" aria-label="Chọn chương"></select></div>
+<div class="wide"><div class="scroll"><table><thead><tr><th>Hợp đồng</th><th>Kiểm tra bổ sung</th><th>Điểm lõi</th></tr></thead><tbody id="jobs"></tbody></table></div>
+<article class="panel"><mark>GIÁM ĐỊNH VÔ TẬN</mark><strong id="dispatch" style="display:block;margin:12px 0;font-size:22px;font-weight:550"></strong><p id="run"></p><small>Điểm nhận diện tối đa 70. Tiết kiệm thuốc thử và an toàn mỗi mục tối đa 15. Mẫu dùng để kiểm thử được sinh lại từ seed trong một hồ sơ tách biệt.</small><a href="Regression.json">Xem phiên kiểm tra UE ↗</a></article></div>
+<p class="sub" style="margin-top:18px">Bảng hiển thị điểm từ DLL. Phiên kiểm thử UE bắt đầu với 200 tín dụng, mua vật tư, hoàn thành cả 30 hợp đồng rồi mở lại hồ sơ để đối chiếu điểm.</p>
+</section>
+<section id="photos"><div class="row"><h2>Đối chiếu hình ảnh</h2><select id="resolution" aria-label="Chọn chế độ và kích thước ảnh"></select></div>
+<div id="gallery" class="film"></div><p class="sub" style="margin-top:17px">Chọn ảnh để mở ở độ phân giải gốc. Mỗi nhận xét gắn với đúng tệp ảnh trong lần kiểm tra.</p></section>
+<section id="benchmark"><div class="row"><h2>High DX12 · 1920 × 1080</h2><strong id="fps"></strong></div>
+<p id="rig"></p><div id="bench"></div><p class="sub">TAAU 85% theo thiết lập High. Mỗi góc có 120 khung hình khởi động và 300 khung hình ghi số đo. p95 là thời gian mà 95% khung hình không vượt quá.</p>
+<p class="sub">Trước lượt đo trên, GPU ở 210 MHz và khoảng 4,2 W. Ba lượt khác trên cùng bản build đạt <a href="BenchmarkBusy.json">21,91 FPS khi máy bận</a>, <a href="BenchmarkReduced.json">65,06 FPS khi giảm tải</a> và <a href="BenchmarkVariable.json">47,46 FPS khi tải thay đổi</a>.</p></section>
+<section id="proof"><div class="row"><h2>Bằng chứng kiểm thử</h2><a href="VisualReview.json">Biên bản xem ảnh ↗</a></div>
+<p id="facts"></p><div id="testlinks"></div>
+</section><footer class="foot"><p>Chỉ dùng cho mô phỏng giáo dục. Dải Gaussian, hệ số phân bố, độ tan và cảnh báo là các mô hình gần đúng trong trò chơi. Bản duyệt này dừng ở Phase 4A.</p></footer>
+</main><script src="ReviewData.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), m=lab.measurements, b=lab.benchmark, c=lab.content, game=lab.game;
+function el(tag,text,parent){const item=document.createElement(tag);if(text!==undefined)item.textContent=text;parent.append(item);return item}
+const fmt=(num,d=2)=>num.toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
+if(lab.passed){$("grade").className="ok"; $("grade").textContent="ĐẠT CÁC MỐC KIỂM THỬ  /  UE 5.9 DEVELOPMENT"}
+else if(b.poses)$("grade").textContent="CÒN MỐC CHƯA ĐẠT  /  UE 5.9 DEVELOPMENT";
+const poses=b.poses||[], clear=poses.filter(t=>t.fps>=60).length;
+for(const [num,name] of [[c?.chemicals??"—","Thuốc thử"],[m.campaign.length,"Hợp đồng"],[lab.cases+"/"+lab.cases,"Bài test lõi"],[clear+" / "+poses.length,"Góc đạt 60 FPS"]]){
+ const box=el("div",undefined,$("stats"));el("b",num,box);el("small",name,box)
+}
+let ph=false, data=[], X,Y;
+const svg=$("figure"), sample=$("sample"), scrub=$("scrub");
+function draw(){
+ const index=sample.selectedIndex;
+ const t=ph?m.titrations[index]:m.spectra[sample.value];
+ data=ph?t.points:t.samples.map((value,i)=>[380+i,value]);
+ const lo=ph?0:380,hi=ph?data.at(-1)[0]:750,max=ph?14:2.5,steps=ph?7:5;
+ X=x=>54+673*(x-lo)/(hi-lo);Y=y=>274-237*y/max;
+ let s='<defs><linearGradient id="rain"><stop stop-color="#8142dc"/><stop offset=".23" stop-color="#3397ea"/><stop offset=".4" stop-color="#27ba72"/><stop offset=".56" stop-color="#f2df58"/><stop offset=".77" stop-color="#ff6638"/><stop offset="1" stop-color="#921e28"/></linearGradient></defs>';
+ const path=(x,y,u,v,color)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+color+'"/>';
+ const label=(x,y,value,alt='')=>'<text x="'+x+'" y="'+y+'" class="'+alt+'" text-anchor="middle">'+value+'</text>';
+ if(ph)s+='<rect x="54" width="673" y="'+Y(t.indicator[1])+'" height="'+(Y(t.indicator[0])-Y(t.indicator[1]))+'" fill="#41cfa6" opacity=".14"/>';
+ else s+='<rect x="54" y="279" width="673" height="5" rx="2" fill="url(#rain)"/>';
+ for(let i=0;i<=steps;i++){const n=i*max/steps;s+=path(54,Y(n),727,Y(n),"#273648")+label(28,Y(n)+4,fmt(n,ph?0:1))}
+ for(let i=0;i<=5;i++){const n=lo+(hi-lo)*i/5;s+=path(X(n),37,X(n),274,"#273648")+label(X(n),305,fmt(n,0))}
+ s+=label(27,17,ph?"pH":"AU")+label(735,330,ph?"mL":"nm");
+ s+='<polyline fill="none" stroke="#50dfed" stroke-linejoin="round" stroke-width="2.4" points="'+data.map(p=>X(p[0]).toFixed(3)+','+Y(p[1]).toFixed(3)).join(' ')+'"/>';
+ const mark=ph?t.endpoint:t.nm;
+ if(mark>=lo){const px=X(mark);s+=path(px,36,px,274,"#ffc672")+label(Math.max(91,Math.min(689,px)),20,fmt(mark,ph?3:0)+(ph?" mL":" nm"),"marker")}
+ svg.innerHTML=s+'<path id="cursor" stroke="#89a1b9" stroke-dasharray="3 5"/><circle id="point" r="5" fill="#ffc672" stroke="#101824" stroke-width="2"/>';
+ $("kind").textContent=ph?"ĐIỂM UỐN ƯỚC TÍNH":"CỰC ĐẠI TRONG DẢI ĐO";
+ $("peak").textContent=ph?fmt(t.endpoint,3)+" mL":t.nm?fmt(t.nm,0)+" nm · "+fmt(t.au,3)+" AU":"0 AU";
+ $("explain").textContent=ph?"Độ dốc "+fmt(t.slope,2)+" pH/mL. Vùng xanh thể hiện khoảng đổi màu của chỉ thị, từ pH "+fmt(t.indicator[0],1)+" tới "+fmt(t.indicator[1],1)+".":"Độ hấp thụ được cộng theo nồng độ và từng dải Gaussian của các chất trong mẫu. Cực đại sát mép đo có thể là một phần của đỉnh nằm ngoài dải.";
+ $("legend").textContent=ph?data.length+" điểm, gồm mốc đầu và "+(data.length-1)+" lần nhỏ. Mỗi giọt 0,05 mL.":data.length+" bước sóng từ 380 tới 750 nm. Quang lộ quy ước 1 cm.";
+ scrub.max=data.length-1;scrub.value=ph?200:Math.max(0,t.nm-380);cursor()
+}
+function cursor(){const [x,y]=data[Number(scrub.value)];$("cursor").setAttribute("d","M"+X(x)+" 37V274");$("point").setAttribute("cx",X(x));$("point").setAttribute("cy",Y(y));$("readout").textContent=fmt(x,ph?2:0)+(ph?" mL · pH ":" nm · ")+fmt(y,4)+(ph?"":" AU")}
+function switchPlot(isPh){
+ ph=isPh;sample.replaceChildren();
+ for(const key of ph?["pH tăng dần","pH giảm dần"]:Object.keys(m.spectra))sample.add(new Option(key,key));
+ sample.selectedIndex=ph?0:1;
+ for(const id of ["uv","ph"]){const on=(id==="ph")===ph;$(id).classList.toggle("selected",on);$(id).setAttribute("aria-pressed",on)}
+ draw()
+}
+$("uv").onclick=()=>switchPlot(false);$("ph").onclick=()=>switchPlot(true);scrub.oninput=cursor;sample.onchange=draw;
+svg.onpointermove=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const pos=pt.matrixTransform(svg.getScreenCTM().inverse());scrub.value=Math.round((pos.x-54)/673*(data.length-1));cursor()};
+switchPlot(false);
+lab.chapters.forEach((name,i)=>$("chapter").add(new Option((i+1)+" · "+name,i+1)));
+function showJobs(){
+ $("jobs").replaceChildren();for(const j of m.campaign.filter(j=>j.chapter==Number($("chapter").value))){
+ const tr=el("tr",undefined,$("jobs"));el("td",j.title,tr);
+ el("td",j.required?"Đã chặn khi thiếu bước":"—",tr);el("td",fmt(j.score,0)+" / 100",tr)}
+}
+$("chapter").value="5";$("chapter").onchange=showJobs;showJobs();
+if(game){const a=game.dispatch;$("dispatch").textContent=a.tiers.length+" cấp độ · "+a.xp+" XP";$("run").textContent="Đã thử nộp sai và làm đúng liên tiếp "+a.streak+" ca. Kỷ lục "+a.best+"/100 được giữ sau khi mở lại."}
+function photo(parent,path,number,note){
+ const f=el("figure",undefined,parent),a=el("a",undefined,f);a.href="../"+path;a.target="_blank";a.rel="noopener";const img=el("img",undefined,a);img.loading="lazy";img.alt=note;img.src=a.href;
+ const caption=el("figcaption",undefined,f);el("span",number,caption);caption.append(note);return caption
+}
+const res=$("resolution");
+for(const id of Object.keys(lab.galleries).sort((a,b)=>Number(a.endsWith("locales"))-Number(b.endsWith("locales"))||b.localeCompare(a))){
+ res.add(new Option(id.replace("Phase4A_","").replace("locales","12 ngôn ngữ").replace("dx11","Potato DX11").replace("dx12","High DX12").replaceAll("_"," · ").replace(/(\d)x(\d)/,"$1 × $2"),id))}
+function view(){
+ $("gallery").replaceChildren();for(const [i,file] of (lab.galleries[res.value]||[]).entries()){
+ photo($("gallery"),file,String(i+1).padStart(2,"0"),lab.notes[file]||file.split("/").at(-1).split(".")[0])}
+ $("gallery").scrollTop=0
+}
+res.onchange=view;view();
+if(poses.length){
+ const mean=poses.reduce((n,p)=>n+p.fps,0)/poses.length;
+ $("fps").textContent=clear+"/5 góc · Trung bình "+fmt(mean,1)+" FPS";
+ $("rig").textContent=b.gpu+" · "+b.build;
+ for(const p of poses){
+  const cap=photo($("bench"),p.screenshot,p.name.slice(0,2),"p95 "+fmt(p.p95_ms,1)+" ms");el("b",fmt(p.fps,1)+" FPS",cap).className=p.fps>=60?"ok":"bad"
+ }
+}
+if(c)$("facts").textContent=fmt(lab.checks,0)+" phép kiểm tra lõi. "+fmt(c.localization.translations,0)+" chuỗi trong "+c.localization.languages+" ngôn ngữ. "+c.localization.missing+" khóa thiếu, "+c.localization.empty+" chuỗi rỗng. Hồ sơ v1, v2 và v3 đã được kiểm tra khi nâng lên v4.";
+for(const [key,path] of Object.entries({"Lõi C++ và C99":"Core.log","Thư viện /MD":"Directives.log","Dữ liệu đo":"Measurements.json","Blender":"Assets.json","Scaffold":"Scaffold.log","Build UE":"Editor.log","Bản đồ":"Map.json","Smoke":"Smoke.json","Gameplay":"Gameplay.json","Cài đặt":"SettingsRestart.json","Phase 3":"Phase3Regression.json","Phase 4A":"Regression.json","Benchmark":"Benchmark.json"}))el("a",key+" ↗",$("testlinks")).href=path;
+</script></body></html>

@@ -1,0 +1,1065 @@
+{
+  "api": "DX11",
+  "previews": [],
+  "captures": [
+    "de_0",
+    "de_1",
+    "de_2",
+    "de_3",
+    "de_4",
+    "de_5",
+    "de_6",
+    "de_7",
+    "de_8",
+    "de_9",
+    "de_10",
+    "en_0",
+    "en_1",
+    "en_2",
+    "en_3",
+    "en_4",
+    "en_5",
+    "en_6",
+    "en_7",
+    "en_8",
+    "en_9",
+    "en_10",
+    "es_0",
+    "es_1",
+    "es_2",
+    "es_3",
+    "es_4",
+    "es_5",
+    "es_6",
+    "es_7",
+    "es_8",
+    "es_9",
+    "es_10",
+    "fr_0",
+    "fr_1",
+    "fr_2",
+    "fr_3",
+    "fr_4",
+    "fr_5",
+    "fr_6",
+    "fr_7",
+    "fr_8",
+    "fr_9",
+    "fr_10",
+    "ja_0",
+    "ja_1",
+    "ja_2",
+    "ja_3",
+    "ja_4",
+    "ja_5",
+    "ja_6",
+    "ja_7",
+    "ja_8",
+    "ja_9",
+    "ja_10",
+    "ko_0",
+    "ko_1",
+    "ko_2",
+    "ko_3",
+    "ko_4",
+    "ko_5",
+    "ko_6",
+    "ko_7",
+    "ko_8",
+    "ko_9",
+    "ko_10",
+    "pl_0",
+    "pl_1",
+    "pl_2",
+    "pl_3",
+    "pl_4",
+    "pl_5",
+    "pl_6",
+    "pl_7",
+    "pl_8",
+    "pl_9",
+    "pl_10",
+    "pt-BR_0",
+    "pt-BR_1",
+    "pt-BR_2",
+    "pt-BR_3",
+    "pt-BR_4",
+    "pt-BR_5",
+    "pt-BR_6",
+    "pt-BR_7",
+    "pt-BR_8",
+    "pt-BR_9",
+    "pt-BR_10",
+    "ru_0",
+    "ru_1",
+    "ru_2",
+    "ru_3",
+    "ru_4",
+    "ru_5",
+    "ru_6",
+    "ru_7",
+    "ru_8",
+    "ru_9",
+    "ru_10",
+    "tr_0",
+    "tr_1",
+    "tr_2",
+    "tr_3",
+    "tr_4",
+    "tr_5",
+    "tr_6",
+    "tr_7",
+    "tr_8",
+    "tr_9",
+    "tr_10",
+    "vi_0",
+    "vi_1",
+    "vi_2",
+    "vi_3",
+    "vi_4",
+    "vi_5",
+    "vi_6",
+    "vi_7",
+    "vi_8",
+    "vi_9",
+    "vi_10",
+    "zh-Hans_0",
+    "zh-Hans_1",
+    "zh-Hans_2",
+    "zh-Hans_3",
+    "zh-Hans_4",
+    "zh-Hans_5",
+    "zh-Hans_6",
+    "zh-Hans_7",
+    "zh-Hans_8",
+    "zh-Hans_9",
+    "zh-Hans_10"
+  ],
+  "changed_pixels": {},
+  "layout": [
+    {
+      "image": "de_0",
+      "lang": "de",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "de_1",
+      "lang": "de",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "de_2",
+      "lang": "de",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "de_3",
+      "lang": "de",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "de_4",
+      "lang": "de",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "de_5",
+      "lang": "de",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "de_6",
+      "lang": "de",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "de_7",
+      "lang": "de",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "de_8",
+      "lang": "de",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "de_9",
+      "lang": "de",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "de_10",
+      "lang": "de",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "en_0",
+      "lang": "en",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "en_1",
+      "lang": "en",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "en_2",
+      "lang": "en",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "en_3",
+      "lang": "en",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "en_4",
+      "lang": "en",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "en_5",
+      "lang": "en",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "en_6",
+      "lang": "en",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "en_7",
+      "lang": "en",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "en_8",
+      "lang": "en",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "en_9",
+      "lang": "en",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "en_10",
+      "lang": "en",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "es_0",
+      "lang": "es",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "es_1",
+      "lang": "es",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "es_2",
+      "lang": "es",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "es_3",
+      "lang": "es",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "es_4",
+      "lang": "es",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "es_5",
+      "lang": "es",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "es_6",
+      "lang": "es",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "es_7",
+      "lang": "es",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "es_8",
+      "lang": "es",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "es_9",
+      "lang": "es",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "es_10",
+      "lang": "es",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "fr_0",
+      "lang": "fr",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "fr_1",
+      "lang": "fr",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "fr_2",
+      "lang": "fr",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "fr_3",
+      "lang": "fr",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "fr_4",
+      "lang": "fr",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "fr_5",
+      "lang": "fr",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "fr_6",
+      "lang": "fr",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "fr_7",
+      "lang": "fr",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "fr_8",
+      "lang": "fr",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "fr_9",
+      "lang": "fr",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "fr_10",
+      "lang": "fr",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "ja_0",
+      "lang": "ja",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "ja_1",
+      "lang": "ja",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "ja_2",
+      "lang": "ja",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "ja_3",
+      "lang": "ja",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "ja_4",
+      "lang": "ja",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "ja_5",
+      "lang": "ja",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "ja_6",
+      "lang": "ja",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "ja_7",
+      "lang": "ja",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "ja_8",
+      "lang": "ja",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "ja_9",
+      "lang": "ja",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "ja_10",
+      "lang": "ja",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "ko_0",
+      "lang": "ko",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "ko_1",
+      "lang": "ko",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "ko_2",
+      "lang": "ko",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "ko_3",
+      "lang": "ko",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "ko_4",
+      "lang": "ko",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "ko_5",
+      "lang": "ko",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "ko_6",
+      "lang": "ko",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "ko_7",
+      "lang": "ko",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "ko_8",
+      "lang": "ko",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "ko_9",
+      "lang": "ko",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "ko_10",
+      "lang": "ko",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "pl_0",
+      "lang": "pl",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "pl_1",
+      "lang": "pl",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "pl_2",
+      "lang": "pl",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "pl_3",
+      "lang": "pl",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "pl_4",
+      "lang": "pl",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "pl_5",
+      "lang": "pl",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "pl_6",
+      "lang": "pl",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "pl_7",
+      "lang": "pl",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "pl_8",
+      "lang": "pl",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "pl_9",
+      "lang": "pl",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "pl_10",
+      "lang": "pl",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_0",
+      "lang": "pt-BR",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_1",
+      "lang": "pt-BR",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_2",
+      "lang": "pt-BR",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_3",
+      "lang": "pt-BR",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_4",
+      "lang": "pt-BR",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_5",
+      "lang": "pt-BR",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_6",
+      "lang": "pt-BR",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_7",
+      "lang": "pt-BR",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_8",
+      "lang": "pt-BR",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_9",
+      "lang": "pt-BR",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "pt-BR_10",
+      "lang": "pt-BR",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "ru_0",
+      "lang": "ru",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "ru_1",
+      "lang": "ru",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "ru_2",
+      "lang": "ru",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "ru_3",
+      "lang": "ru",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "ru_4",
+      "lang": "ru",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "ru_5",
+      "lang": "ru",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "ru_6",
+      "lang": "ru",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "ru_7",
+      "lang": "ru",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "ru_8",
+      "lang": "ru",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "ru_9",
+      "lang": "ru",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "ru_10",
+      "lang": "ru",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "tr_0",
+      "lang": "tr",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "tr_1",
+      "lang": "tr",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "tr_2",
+      "lang": "tr",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "tr_3",
+      "lang": "tr",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "tr_4",
+      "lang": "tr",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "tr_5",
+      "lang": "tr",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "tr_6",
+      "lang": "tr",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "tr_7",
+      "lang": "tr",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "tr_8",
+      "lang": "tr",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "tr_9",
+      "lang": "tr",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "tr_10",
+      "lang": "tr",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "vi_0",
+      "lang": "vi",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "vi_1",
+      "lang": "vi",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "vi_2",
+      "lang": "vi",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "vi_3",
+      "lang": "vi",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "vi_4",
+      "lang": "vi",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "vi_5",
+      "lang": "vi",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "vi_6",
+      "lang": "vi",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "vi_7",
+      "lang": "vi",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "vi_8",
+      "lang": "vi",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "vi_9",
+      "lang": "vi",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "vi_10",
+      "lang": "vi",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_0",
+      "lang": "zh-Hans",
+      "page": "Home",
+      "labels": 20,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_1",
+      "lang": "zh-Hans",
+      "page": "Video",
+      "labels": 38,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_2",
+      "lang": "zh-Hans",
+      "page": "Audio",
+      "labels": 28,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_3",
+      "lang": "zh-Hans",
+      "page": "Controls",
+      "labels": 60,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_4",
+      "lang": "zh-Hans",
+      "page": "Access",
+      "labels": 30,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_5",
+      "lang": "zh-Hans",
+      "page": "Cabinet",
+      "labels": 51,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_6",
+      "lang": "zh-Hans",
+      "page": "General",
+      "labels": 35,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_7",
+      "lang": "zh-Hans",
+      "page": "Journal",
+      "labels": 13,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_8",
+      "lang": "zh-Hans",
+      "page": "Achievements",
+      "labels": 44,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_9",
+      "lang": "zh-Hans",
+      "page": "TutorialFirst",
+      "labels": 31,
+      "warnings": []
+    },
+    {
+      "image": "zh-Hans_10",
+      "lang": "zh-Hans",
+      "page": "TutorialBurner",
+      "labels": 30,
+      "warnings": []
+    }
+  ]
+}

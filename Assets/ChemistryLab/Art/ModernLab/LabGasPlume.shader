@@ -3,6 +3,7 @@ Shader "ChemistryLab/GasPlume"
     Properties
     {
         _Color ("Reviewed Gas Colour", Color) = (1,1,1,1)
+        [HideInInspector] _VisualTime ("Vessel clock", Float) = 0
         [HideInInspector] _VesselSurface ("Local Meniscus", Float) = 0
     }
     SubShader

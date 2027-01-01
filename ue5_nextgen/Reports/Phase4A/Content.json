@@ -1,0 +1,36 @@
+{
+  "chemicals": 91,
+  "labels": 91,
+  "kits": 3,
+  "chapters": [
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "contracts": 30,
+  "compiler": "MSVC 14.38",
+  "runtime": "Release /MD",
+  "legacy_jobs": 12,
+  "optical_models": 18,
+  "campaign_executed": 30,
+  "localization": {
+    "status": "passed",
+    "languages": 12,
+    "keys_per_language": 407,
+    "translations": 4884,
+    "missing": 0,
+    "empty": 0,
+    "corrupt": 0
+  },
+  "tests": [
+    "[doctest] test cases:    63 |    63 passed | 0 failed | 0 skipped",
+    "[doctest] assertions: 11651 | 11651 passed | 0 failed |",
+    "[doctest] Status: SUCCESS!"
+  ],
+  "c99": "passed",
+  "legacy_header_sha256": "8acce505ff7530603678827788e3cce6fd66aa49df273236f9923c06a4f13d43",
+  "synced": true,
+  "brief_privacy": "passed"
+}

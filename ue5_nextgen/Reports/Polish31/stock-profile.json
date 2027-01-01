@@ -1,0 +1,5060 @@
+{
+  "worst": {
+    "glass": "amber",
+    "tilt": 0.0,
+    "fill": 0.27,
+    "level_cm": 2.788999319,
+    "measured": 0.2699021532,
+    "error": 9.784680000002322e-05
+  },
+  "low102": {
+    "glass": "amber",
+    "tilt": 102.0,
+    "fill": 0.12,
+    "level_cm": -3.05813241,
+    "measured": 0.1200093341,
+    "error": 9.334100000008005e-06
+  },
+  "rows": [
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.001,
+      "level_cm": 0.01009225845,
+      "measured": 0.001085276074,
+      "error": 8.527607399999994e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.01,
+      "level_cm": 0.1008988395,
+      "measured": 0.009948364013,
+      "error": 5.1635987000000355e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.03,
+      "level_cm": 0.3026965261,
+      "measured": 0.03002597138,
+      "error": 2.597137999999985e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.08,
+      "level_cm": 0.807166934,
+      "measured": 0.07994867079,
+      "error": 5.132921000000623e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.12,
+      "level_cm": 1.210762262,
+      "measured": 0.1199230062,
+      "error": 7.699379999999423e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.18,
+      "level_cm": 1.816107869,
+      "measured": 0.179974949,
+      "error": 2.5050999999998158e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.27,
+      "level_cm": 2.724173546,
+      "measured": 0.2700528631,
+      "error": 5.2863099999966856e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.299,
+      "level_cm": 3.016777992,
+      "measured": 0.2989935584,
+      "error": 6.4415999999623e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.45,
+      "level_cm": 4.540305138,
+      "measured": 0.4500278121,
+      "error": 2.7812099999968698e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.6,
+      "level_cm": 6.053763866,
+      "measured": 0.5999767896,
+      "error": 2.321039999997332e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.75,
+      "level_cm": 7.574726582,
+      "measured": 0.7500065844,
+      "error": 6.584400000009261e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.88,
+      "level_cm": 9.296062469,
+      "measured": 0.8800154335,
+      "error": 1.5433499999994993e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.9,
+      "level_cm": 9.665795326,
+      "measured": 0.9000144982,
+      "error": 1.4498199999990469e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.99,
+      "level_cm": 12.1405592,
+      "measured": 0.990002787,
+      "error": 2.7870000000040918e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.0,
+      "fill": 0.999,
+      "level_cm": 12.41905785,
+      "measured": 0.9990002787,
+      "error": 2.786999999671025e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.001,
+      "level_cm": 0.01007339451,
+      "measured": 0.0009984765566,
+      "error": 1.5234434000001122e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.01,
+      "level_cm": 0.1008985043,
+      "measured": 0.009999966533,
+      "error": 3.3466999999412494e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.03,
+      "level_cm": 0.3027004004,
+      "measured": 0.03000134681,
+      "error": 1.3468100000003924e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.08,
+      "level_cm": 0.8071575761,
+      "measured": 0.0799988208,
+      "error": 1.1792000000065972e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.12,
+      "level_cm": 1.210761428,
+      "measured": 0.1200008654,
+      "error": 8.654000000080098e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.18,
+      "level_cm": 1.816119552,
+      "measured": 0.1799993939,
+      "error": 6.060999999946137e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.27,
+      "level_cm": 2.72418046,
+      "measured": 0.2699996254,
+      "error": 3.746000000193206e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.299,
+      "level_cm": 3.016807556,
+      "measured": 0.2990021788,
+      "error": 2.1788000000300123e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.45,
+      "level_cm": 4.540302277,
+      "measured": 0.4499990779,
+      "error": 9.221000000225743e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.6,
+      "level_cm": 6.053769112,
+      "measured": 0.600001828,
+      "error": 1.8280000000370222e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.75,
+      "level_cm": 7.574697495,
+      "measured": 0.7499979063,
+      "error": 2.093700000038723e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.88,
+      "level_cm": 9.296050072,
+      "measured": 0.8799988771,
+      "error": 1.1228999999834954e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.9,
+      "level_cm": 9.665813446,
+      "measured": 0.9000006289,
+      "error": 6.288999999659595e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.99,
+      "level_cm": 12.14052486,
+      "measured": 0.9900001375,
+      "error": 1.3750000005252616e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 0.1,
+      "fill": 0.999,
+      "level_cm": 12.41903591,
+      "measured": 0.9990000295,
+      "error": 2.949999999835029e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.001,
+      "level_cm": -0.004554430954,
+      "measured": 0.001000616712,
+      "error": 6.167119999999152e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.01,
+      "level_cm": 0.1008671671,
+      "measured": 0.009998669925,
+      "error": 1.3300750000000416e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.03,
+      "level_cm": 0.3026222885,
+      "measured": 0.02999804783,
+      "error": 1.9521699999996978e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.08,
+      "level_cm": 0.8070579171,
+      "measured": 0.08000128774,
+      "error": 1.2877399999944306e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.12,
+      "level_cm": 1.21056819,
+      "measured": 0.1200000752,
+      "error": 7.520000000482696e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.18,
+      "level_cm": 1.815833569,
+      "measured": 0.1799982695,
+      "error": 1.7304999999911974e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.27,
+      "level_cm": 2.72377944,
+      "measured": 0.2700002662,
+      "error": 2.661999999875597e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.299,
+      "level_cm": 3.016319513,
+      "measured": 0.2989989124,
+      "error": 1.0876000000048514e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.45,
+      "level_cm": 4.53962326,
+      "measured": 0.4499995305,
+      "error": 4.694999999887983e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.6,
+      "level_cm": 6.052834511,
+      "measured": 0.599999749,
+      "error": 2.5100000000666256e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.75,
+      "level_cm": 7.573747158,
+      "measured": 0.7500007205,
+      "error": 7.204999999954609e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.88,
+      "level_cm": 9.294836044,
+      "measured": 0.8800004796,
+      "error": 4.7960000004732e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.9,
+      "level_cm": 9.664481163,
+      "measured": 0.899999376,
+      "error": 6.240000000046209e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.99,
+      "level_cm": 12.13868427,
+      "measured": 0.9899998245,
+      "error": 1.754999999770135e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 1.0,
+      "fill": 0.999,
+      "level_cm": 12.41716099,
+      "measured": 0.9989997134,
+      "error": 2.865999999546176e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.001,
+      "level_cm": -0.03589083999,
+      "measured": 0.001000453441,
+      "error": 4.5344100000005785e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.01,
+      "level_cm": 0.1006805152,
+      "measured": 0.01000071767,
+      "error": 7.176699999989627e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.03,
+      "level_cm": 0.302503705,
+      "measured": 0.03000002266,
+      "error": 2.2660000001395453e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.08,
+      "level_cm": 0.8066523075,
+      "measured": 0.07999762075,
+      "error": 2.3792500000036076e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.12,
+      "level_cm": 1.210009694,
+      "measured": 0.1199995408,
+      "error": 4.5919999999699534e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.18,
+      "level_cm": 1.814997792,
+      "measured": 0.1799976488,
+      "error": 2.351200000000331e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.27,
+      "level_cm": 2.722552061,
+      "measured": 0.2700019876,
+      "error": 1.9875999999752203e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.299,
+      "level_cm": 3.01495719,
+      "measured": 0.2990004879,
+      "error": 4.879000000124201e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.45,
+      "level_cm": 4.537564278,
+      "measured": 0.4500010737,
+      "error": 1.0736999999649832e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.6,
+      "level_cm": 6.050057888,
+      "measured": 0.5999986526,
+      "error": 1.3474000000179842e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.75,
+      "level_cm": 7.570786953,
+      "measured": 0.7500016686,
+      "error": 1.6685999999488388e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.88,
+      "level_cm": 9.291075706,
+      "measured": 0.8800005761,
+      "error": 5.7610000003816e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.9,
+      "level_cm": 9.660531044,
+      "measured": 0.8999999169,
+      "error": 8.309999999234208e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.99,
+      "level_cm": 12.13316536,
+      "measured": 0.9900007207,
+      "error": 7.20700000012009e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 2.0,
+      "fill": 0.999,
+      "level_cm": 12.41545868,
+      "measured": 0.9989998204,
+      "error": 1.795999999831821e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.001,
+      "level_cm": -0.1522738189,
+      "measured": 0.00100026697,
+      "error": 2.669699999998786e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.01,
+      "level_cm": 0.06836216152,
+      "measured": 0.01000194396,
+      "error": 1.943960000000411e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.03,
+      "level_cm": 0.3015526533,
+      "measured": 0.03000164157,
+      "error": 1.6415700000022015e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.08,
+      "level_cm": 0.8040769696,
+      "measured": 0.07999807015,
+      "error": 1.9298499999986785e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.12,
+      "level_cm": 1.206165075,
+      "measured": 0.1200020412,
+      "error": 2.0412000000108455e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.18,
+      "level_cm": 1.809223652,
+      "measured": 0.180000679,
+      "error": 6.790000000034269e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.27,
+      "level_cm": 2.713835955,
+      "measured": 0.2700010633,
+      "error": 1.0632999999926618e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.299,
+      "level_cm": 3.005287409,
+      "measured": 0.2989977331,
+      "error": 2.266899999991967e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.45,
+      "level_cm": 4.523060799,
+      "measured": 0.4500018588,
+      "error": 1.8587999999764016e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.6,
+      "level_cm": 6.030731678,
+      "measured": 0.6000008844,
+      "error": 8.844000000118868e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.75,
+      "level_cm": 7.550025463,
+      "measured": 0.7500027767,
+      "error": 2.7767000000400444e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.88,
+      "level_cm": 9.26474762,
+      "measured": 0.879999571,
+      "error": 4.2899999996848237e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.9,
+      "level_cm": 9.632850647,
+      "measured": 0.9000010211,
+      "error": 1.0210999999982207e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.99,
+      "level_cm": 12.0943222,
+      "measured": 0.9899994117,
+      "error": 5.882999999373695e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 5.0,
+      "fill": 0.999,
+      "level_cm": 12.41117668,
+      "measured": 0.9990002538,
+      "error": 2.53800000016291e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.001,
+      "level_cm": -0.6002956033,
+      "measured": 0.001000261808,
+      "error": 2.618079999999051e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.01,
+      "level_cm": -0.1975305825,
+      "measured": 0.01000051665,
+      "error": 5.166499999990221e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.03,
+      "level_cm": 0.193502441,
+      "measured": 0.03000259953,
+      "error": 2.5995300000011823e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.08,
+      "level_cm": 0.7791848183,
+      "measured": 0.08000224702,
+      "error": 2.247019999998545e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.12,
+      "level_cm": 1.169503689,
+      "measured": 0.1200007412,
+      "error": 7.412000000012187e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.18,
+      "level_cm": 1.754267931,
+      "measured": 0.1800023837,
+      "error": 2.383699999997102e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.27,
+      "level_cm": 2.631363153,
+      "measured": 0.2699995994,
+      "error": 4.0060000000563534e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.299,
+      "level_cm": 2.914002657,
+      "measured": 0.2990007481,
+      "error": 7.481000000031379e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.45,
+      "level_cm": 4.385604858,
+      "measured": 0.449999292,
+      "error": 7.080000000159181e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.6,
+      "level_cm": 5.847464561,
+      "measured": 0.5999981759,
+      "error": 1.8240999999363794e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.75,
+      "level_cm": 7.34747839,
+      "measured": 0.7500000052,
+      "error": 5.199999986160719e-09
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.88,
+      "level_cm": 9.016280174,
+      "measured": 0.8800022385,
+      "error": 2.23850000002912e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.9,
+      "level_cm": 9.371148109,
+      "measured": 0.900002521,
+      "error": 2.520999999977569e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.99,
+      "level_cm": 11.7392292,
+      "measured": 0.9899998055,
+      "error": 1.944999999947683e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 15.0,
+      "fill": 0.999,
+      "level_cm": 12.22401619,
+      "measured": 0.9989996766,
+      "error": 3.234000000018611e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.001,
+      "level_cm": -1.291969776,
+      "measured": 0.001000286045,
+      "error": 2.860449999999865e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.01,
+      "level_cm": -0.7282939553,
+      "measured": 0.01000135243,
+      "error": 1.3524300000004874e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.03,
+      "level_cm": -0.1922863573,
+      "measured": 0.03000303479,
+      "error": 3.034790000001897e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.08,
+      "level_cm": 0.5714478493,
+      "measured": 0.08000833372,
+      "error": 8.33372000000332e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.12,
+      "level_cm": 1.012964964,
+      "measured": 0.1200085991,
+      "error": 8.599100000006299e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.18,
+      "level_cm": 1.572607875,
+      "measured": 0.1800015611,
+      "error": 1.5611000000192998e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.27,
+      "level_cm": 2.359211922,
+      "measured": 0.2699991718,
+      "error": 8.282000000248146e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.299,
+      "level_cm": 2.612615824,
+      "measured": 0.2989998915,
+      "error": 1.0849999998452375e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.45,
+      "level_cm": 3.932011127,
+      "measured": 0.4499976192,
+      "error": 2.3808000000347107e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.6,
+      "level_cm": 5.247322559,
+      "measured": 0.5999908974,
+      "error": 9.102599999977201e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.75,
+      "level_cm": 6.667181492,
+      "measured": 0.750000411,
+      "error": 4.1100000003346793e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.88,
+      "level_cm": 8.206033707,
+      "measured": 0.8800084778,
+      "error": 8.47780000001741e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.9,
+      "level_cm": 8.516714096,
+      "measured": 0.9000045825,
+      "error": 4.582500000016587e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.99,
+      "level_cm": 10.65747738,
+      "measured": 0.9899992499,
+      "error": 7.501000000020852e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 30.0,
+      "fill": 0.999,
+      "level_cm": 11.31686878,
+      "measured": 0.9989998584,
+      "error": 1.4159999994767247e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.001,
+      "level_cm": -1.929204822,
+      "measured": 0.001000278049,
+      "error": 2.780490000000614e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.01,
+      "level_cm": -1.294290066,
+      "measured": 0.0100013802,
+      "error": 1.380199999999679e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.03,
+      "level_cm": -0.6960344315,
+      "measured": 0.03000300138,
+      "error": 3.0013800000026902e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.08,
+      "level_cm": 0.1427423656,
+      "measured": 0.08000868429,
+      "error": 8.684290000005035e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.12,
+      "level_cm": 0.6163575053,
+      "measured": 0.1200122553,
+      "error": 1.2255299999999747e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.18,
+      "level_cm": 1.195331573,
+      "measured": 0.1800168276,
+      "error": 1.6827600000018927e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.27,
+      "level_cm": 1.918799043,
+      "measured": 0.27001363,
+      "error": 1.3629999999986708e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.299,
+      "level_cm": 2.131944895,
+      "measured": 0.299010039,
+      "error": 1.0039000000017229e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.45,
+      "level_cm": 3.212004423,
+      "measured": 0.449988055,
+      "error": 1.1945000000013195e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.6,
+      "level_cm": 4.33005619,
+      "measured": 0.5999846083,
+      "error": 1.5391699999978137e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.75,
+      "level_cm": 5.586602688,
+      "measured": 0.7500005334,
+      "error": 5.333999999468375e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.88,
+      "level_cm": 6.929749966,
+      "measured": 0.8800054073,
+      "error": 5.407299999982129e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.9,
+      "level_cm": 7.173556328,
+      "measured": 0.9000048932,
+      "error": 4.893199999966846e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.99,
+      "level_cm": 8.942185402,
+      "measured": 0.989998997,
+      "error": 1.0029999999439099e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 45.0,
+      "fill": 0.999,
+      "level_cm": 9.676222801,
+      "measured": 0.998999914,
+      "error": 8.600000001024455e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.001,
+      "level_cm": -2.462795258,
+      "measured": 0.001000205891,
+      "error": 2.0589099999999277e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.01,
+      "level_cm": -1.842326045,
+      "measured": 0.01000126707,
+      "error": 1.2670699999998286e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.03,
+      "level_cm": -1.261431813,
+      "measured": 0.030004537,
+      "error": 4.5370000000023725e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.08,
+      "level_cm": -0.4552845061,
+      "measured": 0.08000838173,
+      "error": 8.38172999999276e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.12,
+      "level_cm": -0.005719643086,
+      "measured": 0.1200133669,
+      "error": 1.3366900000005844e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.18,
+      "level_cm": 0.5360909104,
+      "measured": 0.1800199873,
+      "error": 1.9987299999996155e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.27,
+      "level_cm": 1.197771788,
+      "measured": 0.2700083275,
+      "error": 8.32749999996052e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.299,
+      "level_cm": 1.390120864,
+      "measured": 0.2990093182,
+      "error": 9.318199999996946e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.45,
+      "level_cm": 2.314214945,
+      "measured": 0.4499941556,
+      "error": 5.844400000010186e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.6,
+      "level_cm": 3.203358889,
+      "measured": 0.5999873643,
+      "error": 1.2635699999985484e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.75,
+      "level_cm": 4.206152439,
+      "measured": 0.7499945935,
+      "error": 5.406500000026959e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.88,
+      "level_cm": 5.239517212,
+      "measured": 0.8800004581,
+      "error": 4.581000000447588e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.9,
+      "level_cm": 5.430065632,
+      "measured": 0.9000024215,
+      "error": 2.4214999999605524e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.99,
+      "level_cm": 6.744832993,
+      "measured": 0.9900008219,
+      "error": 8.219000000586618e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 60.0,
+      "fill": 0.999,
+      "level_cm": 7.407373428,
+      "measured": 0.9989998933,
+      "error": 1.0669999994661339e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.001,
+      "level_cm": -2.866502285,
+      "measured": 0.001000197923,
+      "error": 1.979229999999558e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.01,
+      "level_cm": -2.360614538,
+      "measured": 0.01000099627,
+      "error": 9.962699999994246e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.03,
+      "level_cm": -1.889960766,
+      "measured": 0.0300037277,
+      "error": 3.7277000000009164e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.08,
+      "level_cm": -1.242503881,
+      "measured": 0.08000665543,
+      "error": 6.655430000002127e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.12,
+      "level_cm": -0.8765417337,
+      "measured": 0.1200045984,
+      "error": 4.5983999999998915e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.18,
+      "level_cm": -0.4155893326,
+      "measured": 0.1800039554,
+      "error": 3.955400000005271e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.27,
+      "level_cm": 0.1753979623,
+      "measured": 0.2700034276,
+      "error": 3.427599999994424e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.299,
+      "level_cm": 0.3499891758,
+      "measured": 0.2990037619,
+      "error": 3.7619000000099767e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.45,
+      "level_cm": 1.186320543,
+      "measured": 0.4500029396,
+      "error": 2.93959999997373e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.6,
+      "level_cm": 1.936414957,
+      "measured": 0.5999981027,
+      "error": 1.8972999999977702e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.75,
+      "level_cm": 2.694693804,
+      "measured": 0.7499966928,
+      "error": 3.3071999999689794e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.88,
+      "level_cm": 3.459513903,
+      "measured": 0.8799964723,
+      "error": 3.5277000000055736e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.9,
+      "level_cm": 3.604464293,
+      "measured": 0.8999991381,
+      "error": 8.619000000376076e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.99,
+      "level_cm": 4.589727402,
+      "measured": 0.9900025929,
+      "error": 2.5929000000424196e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 75.0,
+      "fill": 0.999,
+      "level_cm": 4.899093628,
+      "measured": 0.9990001172,
+      "error": 1.1720000003823117e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.001,
+      "level_cm": -3.195037365,
+      "measured": 0.0009999905084,
+      "error": 9.49160000010725e-09
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.01,
+      "level_cm": -2.980609655,
+      "measured": 0.009999821837,
+      "error": 1.7816300000063345e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.03,
+      "level_cm": -2.700788021,
+      "measured": 0.0300007828,
+      "error": 7.828000000015267e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.08,
+      "level_cm": -2.218763113,
+      "measured": 0.08000167373,
+      "error": 1.6737299999985966e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.12,
+      "level_cm": -1.914183974,
+      "measured": 0.1200007772,
+      "error": 7.772000000100254e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.18,
+      "level_cm": -1.524652243,
+      "measured": 0.1800036782,
+      "error": 3.678199999995746e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.27,
+      "level_cm": -1.029116035,
+      "measured": 0.2700017296,
+      "error": 1.7295999999999978e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.299,
+      "level_cm": -0.8797990084,
+      "measured": 0.2990028094,
+      "error": 2.809400000025608e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.45,
+      "level_cm": -0.1399047375,
+      "measured": 0.4500017842,
+      "error": 1.7841999999657077e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.6,
+      "level_cm": 0.5768790841,
+      "measured": 0.5999993241,
+      "error": 6.758999999689763e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.75,
+      "level_cm": 1.326269746,
+      "measured": 0.7500021069,
+      "error": 2.106900000020673e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.88,
+      "level_cm": 2.080035448,
+      "measured": 0.8799991469,
+      "error": 8.530999999756261e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.9,
+      "level_cm": 2.222635508,
+      "measured": 0.900001487,
+      "error": 1.4870000000222205e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.99,
+      "level_cm": 3.117045403,
+      "measured": 0.9900003727,
+      "error": 3.726999999731362e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 89.0,
+      "fill": 0.999,
+      "level_cm": 3.324859142,
+      "measured": 0.9989998213,
+      "error": 1.7870000001973807e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.001,
+      "level_cm": -3.252536058,
+      "measured": 0.0010001055,
+      "error": 1.0549999999998061e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.01,
+      "level_cm": -3.047327757,
+      "measured": 0.01000009827,
+      "error": 9.827000000024733e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.03,
+      "level_cm": -2.772117376,
+      "measured": 0.03000023444,
+      "error": 2.3443999999997467e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.08,
+      "level_cm": -2.296875715,
+      "measured": 0.08000157943,
+      "error": 1.5794299999954964e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.12,
+      "level_cm": -1.996386647,
+      "measured": 0.1200009238,
+      "error": 9.238000000105773e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.18,
+      "level_cm": -1.616450787,
+      "measured": 0.1800025403,
+      "error": 2.540300000020146e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.27,
+      "level_cm": -1.125349998,
+      "measured": 0.2700003324,
+      "error": 3.323999999693683e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.299,
+      "level_cm": -0.9767091274,
+      "measured": 0.2990015277,
+      "error": 1.5277000000035734e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.45,
+      "level_cm": -0.2384037375,
+      "measured": 0.4500026281,
+      "error": 2.6281000000127896e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.6,
+      "level_cm": 0.4785373211,
+      "measured": 0.6000033608,
+      "error": 3.3608000000739935e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.75,
+      "level_cm": 1.230024934,
+      "measured": 0.7500014064,
+      "error": 1.4064000000146848e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.88,
+      "level_cm": 1.996386647,
+      "measured": 0.8799990762,
+      "error": 9.238000000522106e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.9,
+      "level_cm": 2.141062737,
+      "measured": 0.899999218,
+      "error": 7.819999999769678e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.99,
+      "level_cm": 3.047327757,
+      "measured": 0.9899999017,
+      "error": 9.830000002875039e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 90.0,
+      "fill": 0.999,
+      "level_cm": 3.252536058,
+      "measured": 0.9989998945,
+      "error": 1.0549999995834725e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.001,
+      "level_cm": -3.418190002,
+      "measured": 0.001000325087,
+      "error": 3.2508699999989066e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.01,
+      "level_cm": -3.189981461,
+      "measured": 0.01000082229,
+      "error": 8.222899999989902e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.03,
+      "level_cm": -2.919994593,
+      "measured": 0.03000092251,
+      "error": 9.225100000009867e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.08,
+      "level_cm": -2.457182646,
+      "measured": 0.08000043332,
+      "error": 4.3331999999285387e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.12,
+      "level_cm": -2.168377161,
+      "measured": 0.1200018127,
+      "error": 1.8127000000062177e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.18,
+      "level_cm": -1.804139972,
+      "measured": 0.1800010263,
+      "error": 1.026300000012137e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.27,
+      "level_cm": -1.319206834,
+      "measured": 0.2700008063,
+      "error": 8.062999999891574e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.299,
+      "level_cm": -1.171567202,
+      "measured": 0.2990040122,
+      "error": 4.012200000014232e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.45,
+      "level_cm": -0.4355445206,
+      "measured": 0.4500036002,
+      "error": 3.600200000009046e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.6,
+      "level_cm": 0.2822886407,
+      "measured": 0.6000002469,
+      "error": 2.4690000000049395e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.75,
+      "level_cm": 1.039541245,
+      "measured": 0.7500034749,
+      "error": 3.474899999966752e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.88,
+      "level_cm": 1.833225489,
+      "measured": 0.8800005228,
+      "error": 5.22799999957968e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.9,
+      "level_cm": 1.981808662,
+      "measured": 0.9000000784,
+      "error": 7.839999993652924e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.99,
+      "level_cm": 2.916894674,
+      "measured": 0.989999944,
+      "error": 5.599999997052407e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 92.0,
+      "fill": 0.999,
+      "level_cm": 3.156923532,
+      "measured": 0.9989998542,
+      "error": 1.4579999996211512e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.001,
+      "level_cm": -4.542793274,
+      "measured": 0.001000078689,
+      "error": 7.86889999999929e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.01,
+      "level_cm": -4.2002244,
+      "measured": 0.01000054698,
+      "error": 5.469800000001274e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.03,
+      "level_cm": -3.890280962,
+      "measured": 0.03000331651,
+      "error": 3.3165100000003e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.08,
+      "level_cm": -3.419222116,
+      "measured": 0.08000536836,
+      "error": 5.368359999993744e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.12,
+      "level_cm": -3.139586926,
+      "measured": 0.1200079362,
+      "error": 7.936200000002724e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.18,
+      "level_cm": -2.780004025,
+      "measured": 0.180005047,
+      "error": 5.047000000008017e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.27,
+      "level_cm": -2.297602177,
+      "measured": 0.2700049309,
+      "error": 4.930899999977534e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.299,
+      "level_cm": -2.150116205,
+      "measured": 0.2990038724,
+      "error": 3.872399999993448e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.45,
+      "level_cm": -1.408813477,
+      "measured": 0.4500019837,
+      "error": 1.9836999999855998e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.6,
+      "level_cm": -0.66531533,
+      "measured": 0.5999998274,
+      "error": 1.7259999995911102e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.75,
+      "level_cm": 0.1806637794,
+      "measured": 0.7499991896,
+      "error": 8.10399999995326e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.88,
+      "level_cm": 1.082441807,
+      "measured": 0.8799951333,
+      "error": 4.8666999999946725e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.9,
+      "level_cm": 1.250631452,
+      "measured": 0.8999962288,
+      "error": 3.771200000057817e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.99,
+      "level_cm": 2.466255665,
+      "measured": 0.9899987747,
+      "error": 1.2253000000184144e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 102.0,
+      "fill": 0.999,
+      "level_cm": 2.932527542,
+      "measured": 0.9989998235,
+      "error": 1.7649999994873156e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.001,
+      "level_cm": -7.407373428,
+      "measured": 0.001000106679,
+      "error": 1.0667900000004005e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.01,
+      "level_cm": -6.744792461,
+      "measured": 0.0100003168,
+      "error": 3.168000000004778e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.03,
+      "level_cm": -6.295145512,
+      "measured": 0.03000011155,
+      "error": 1.1155000000095949e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.08,
+      "level_cm": -5.637393475,
+      "measured": 0.07999896974,
+      "error": 1.030260000006722e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.12,
+      "level_cm": -5.239517212,
+      "measured": 0.1199995419,
+      "error": 4.5809999998924766e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.18,
+      "level_cm": -4.732534409,
+      "measured": 0.1800018764,
+      "error": 1.8764000000170977e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.27,
+      "level_cm": -4.063036442,
+      "measured": 0.2700069494,
+      "error": 6.949399999955919e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.299,
+      "level_cm": -3.860783577,
+      "measured": 0.2990062983,
+      "error": 6.298299999984991e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.45,
+      "level_cm": -2.900224924,
+      "measured": 0.4500225813,
+      "error": 2.258129999999081e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.6,
+      "level_cm": -2.017915487,
+      "measured": 0.6000056414,
+      "error": 5.641400000033769e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.75,
+      "level_cm": -1.060508251,
+      "measured": 0.7499868355,
+      "error": 1.3164499999995805e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.88,
+      "level_cm": 0.005719643086,
+      "measured": 0.8799866331,
+      "error": 1.3366899999978088e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.9,
+      "level_cm": 0.218081221,
+      "measured": 0.8999885836,
+      "error": 1.1416400000019422e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.99,
+      "level_cm": 1.842326045,
+      "measured": 0.9899987329,
+      "error": 1.2671000000352706e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 120.0,
+      "fill": 0.999,
+      "level_cm": 2.462795258,
+      "measured": 0.9989997941,
+      "error": 2.059000000498301e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.001,
+      "level_cm": -9.676222801,
+      "measured": 0.001000085967,
+      "error": 8.596699999996807e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.01,
+      "level_cm": -8.942185402,
+      "measured": 0.01000100303,
+      "error": 1.0030300000001685e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.03,
+      "level_cm": -8.281752586,
+      "measured": 0.030000957,
+      "error": 9.570000000028167e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.08,
+      "level_cm": -7.432978153,
+      "measured": 0.07999869538,
+      "error": 1.3046200000033092e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.12,
+      "level_cm": -6.929702282,
+      "measured": 0.1199986123,
+      "error": 1.3876999999939965e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.18,
+      "level_cm": -6.265365124,
+      "measured": 0.1799971899,
+      "error": 2.8101000000002596e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.27,
+      "level_cm": -5.406354427,
+      "measured": 0.2700015734,
+      "error": 1.573399999954539e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.299,
+      "level_cm": -5.153264999,
+      "measured": 0.2990047603,
+      "error": 4.76030000001737e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.45,
+      "level_cm": -3.947088718,
+      "measured": 0.4500147632,
+      "error": 1.4763199999989762e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.6,
+      "level_cm": -2.853746176,
+      "measured": 0.600003705,
+      "error": 3.7050000000204975e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.75,
+      "level_cm": -1.76749742,
+      "measured": 0.7499842249,
+      "error": 1.5775099999948416e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.88,
+      "level_cm": -0.6163575053,
+      "measured": 0.8799877447,
+      "error": 1.225530000004138e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.9,
+      "level_cm": -0.3919759095,
+      "measured": 0.8999906442,
+      "error": 9.35580000005487e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.99,
+      "level_cm": 1.294290066,
+      "measured": 0.9899986198,
+      "error": 1.3801999999563108e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 135.0,
+      "fill": 0.999,
+      "level_cm": 1.929252386,
+      "measured": 0.9990000088,
+      "error": 8.799999950959148e-09
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.001,
+      "level_cm": -11.31686878,
+      "measured": 0.001000141552,
+      "error": 1.4155199999990598e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.01,
+      "level_cm": -10.65747738,
+      "measured": 0.01000075007,
+      "error": 7.50069999999603e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.03,
+      "level_cm": -9.98491478,
+      "measured": 0.02999944943,
+      "error": 5.505700000005276e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.08,
+      "level_cm": -8.869253159,
+      "measured": 0.08000125514,
+      "error": 1.255140000003263e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.12,
+      "level_cm": -8.206033707,
+      "measured": 0.1199915222,
+      "error": 8.477799999989655e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.18,
+      "level_cm": -7.431119919,
+      "measured": 0.1799961252,
+      "error": 3.874799999997736e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.27,
+      "level_cm": -6.464672565,
+      "measured": 0.2700043217,
+      "error": 4.321699999976225e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.299,
+      "level_cm": -6.18007803,
+      "measured": 0.2990046674,
+      "error": 4.6673999999913285e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.45,
+      "level_cm": -4.805907726,
+      "measured": 0.4500045911,
+      "error": 4.591100000006509e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.6,
+      "level_cm": -3.495139599,
+      "measured": 0.599999988,
+      "error": 1.199999999368373e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.75,
+      "level_cm": -2.184473276,
+      "measured": 0.7499987305,
+      "error": 1.2695000000118029e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.88,
+      "level_cm": -1.012964964,
+      "measured": 0.8799914009,
+      "error": 8.599099999950788e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.9,
+      "level_cm": -0.8025436997,
+      "measured": 0.8999911853,
+      "error": 8.814700000026043e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.99,
+      "level_cm": 0.7282939553,
+      "measured": 0.9899986476,
+      "error": 1.3523999999875969e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 150.0,
+      "fill": 0.999,
+      "level_cm": 1.291969776,
+      "measured": 0.998999714,
+      "error": 2.860000000159957e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.001,
+      "level_cm": -12.00670052,
+      "measured": 0.001000029945,
+      "error": 2.9945000000041605e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.01,
+      "level_cm": -11.45153999,
+      "measured": 0.0100004706,
+      "error": 4.7060000000001545e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.03,
+      "level_cm": -10.82676601,
+      "measured": 0.03000040465,
+      "error": 4.0465000000072804e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.08,
+      "level_cm": -9.540818214,
+      "measured": 0.07999993847,
+      "error": 6.15299999978669e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.12,
+      "level_cm": -8.801958084,
+      "measured": 0.1199968529,
+      "error": 3.147099999989411e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.18,
+      "level_cm": -7.963767529,
+      "measured": 0.1799943496,
+      "error": 5.650400000001277e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.27,
+      "level_cm": -6.959974766,
+      "measured": 0.2699994546,
+      "error": 5.453999999960324e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.299,
+      "level_cm": -6.665222645,
+      "measured": 0.2990024475,
+      "error": 2.4475000000023783e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.45,
+      "level_cm": -5.214597702,
+      "measured": 0.4500020104,
+      "error": 2.0103999999743216e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.6,
+      "level_cm": -3.792455435,
+      "measured": 0.5999992744,
+      "error": 7.255999999733476e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.75,
+      "level_cm": -2.370261669,
+      "measured": 0.75000197,
+      "error": 1.970000000017791e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.88,
+      "level_cm": -1.137731671,
+      "measured": 0.8800003054,
+      "error": 3.0539999995582434e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.9,
+      "level_cm": -0.9451889992,
+      "measured": 0.8999965331,
+      "error": 3.4668999999709627e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.99,
+      "level_cm": 0.3651293516,
+      "measured": 0.989998162,
+      "error": 1.8379999999762475e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 160.0,
+      "fill": 0.999,
+      "level_cm": 0.8328357935,
+      "measured": 0.9989998832,
+      "error": 1.1680000000513502e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.001,
+      "level_cm": -12.35697842,
+      "measured": 0.00100015494,
+      "error": 1.5493999999996975e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.01,
+      "level_cm": -11.95620441,
+      "measured": 0.01000000097,
+      "error": 9.7000000046088e-10
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.03,
+      "level_cm": -11.34658146,
+      "measured": 0.0299998544,
+      "error": 1.4559999999760875e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.08,
+      "level_cm": -9.952635765,
+      "measured": 0.07999860122,
+      "error": 1.3987799999948258e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.12,
+      "level_cm": -9.171123505,
+      "measured": 0.1199999901,
+      "error": 9.900000000340192e-09
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.18,
+      "level_cm": -8.286970139,
+      "measured": 0.1799989648,
+      "error": 1.0351999999991257e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.27,
+      "level_cm": -7.264321327,
+      "measured": 0.2700015848,
+      "error": 1.5848000000096008e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.299,
+      "level_cm": -6.967644691,
+      "measured": 0.299002499,
+      "error": 2.498999999989149e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.45,
+      "level_cm": -5.464981079,
+      "measured": 0.449999211,
+      "error": 7.890000000010389e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.6,
+      "level_cm": -3.974519253,
+      "measured": 0.6000006772,
+      "error": 6.772000000765388e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.75,
+      "level_cm": -2.484057665,
+      "measured": 0.7500021205,
+      "error": 2.120500000035719e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.88,
+      "level_cm": -1.192351222,
+      "measured": 0.8800006612,
+      "error": 6.611999999739382e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.9,
+      "level_cm": -0.9936464429,
+      "measured": 0.8999984964,
+      "error": 1.503600000063443e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.99,
+      "level_cm": 0.04773328081,
+      "measured": 0.9899997692,
+      "error": 2.308000000006416e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 170.0,
+      "fill": 0.999,
+      "level_cm": 0.370873332,
+      "measured": 0.9989996253,
+      "error": 3.747000000275946e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.001,
+      "level_cm": -12.41903591,
+      "measured": 0.0009999704647,
+      "error": 2.953529999998733e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.01,
+      "level_cm": -12.14052486,
+      "measured": 0.009999862543,
+      "error": 1.3745699999935523e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.03,
+      "level_cm": -11.5216217,
+      "measured": 0.02999924781,
+      "error": 7.521899999980708e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.08,
+      "level_cm": -10.09180355,
+      "measured": 0.07999975258,
+      "error": 2.474200000018856e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.12,
+      "level_cm": -9.296050072,
+      "measured": 0.1200011229,
+      "error": 1.122900000011251e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.18,
+      "level_cm": -8.395783424,
+      "measured": 0.1800003115,
+      "error": 3.115000000164514e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.27,
+      "level_cm": -7.365814209,
+      "measured": 0.2700018438,
+      "error": 1.8437999999565413e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.299,
+      "level_cm": -7.072806835,
+      "measured": 0.2989990437,
+      "error": 9.562999999657151e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.45,
+      "level_cm": -5.549264431,
+      "measured": 0.4500002926,
+      "error": 2.926000000069706e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.6,
+      "level_cm": -4.03584528,
+      "measured": 0.5999991039,
+      "error": 8.960999999807484e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.75,
+      "level_cm": -2.522378683,
+      "measured": 0.7500017592,
+      "error": 1.7592000000066221e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.88,
+      "level_cm": -1.210761428,
+      "measured": 0.8799991346,
+      "error": 8.65399999994132e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.9,
+      "level_cm": -1.008959532,
+      "measured": 0.8999998058,
+      "error": 1.941999999699462e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.99,
+      "level_cm": -0.1008985043,
+      "measured": 0.9900000335,
+      "error": 3.349999999624487e-08
+    },
+    {
+      "glass": "clear",
+      "tilt": 179.9,
+      "fill": 0.999,
+      "level_cm": -0.01007339451,
+      "measured": 0.9990015234,
+      "error": 1.5234000000363679e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.001,
+      "level_cm": -12.41905785,
+      "measured": 0.0009997213031,
+      "error": 2.786968999999879e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.01,
+      "level_cm": -12.1405592,
+      "measured": 0.009997213031,
+      "error": 2.786968999999445e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.03,
+      "level_cm": -11.52163124,
+      "measured": 0.03000496871,
+      "error": 4.968710000000792e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.08,
+      "level_cm": -10.09180737,
+      "measured": 0.08000586719,
+      "error": 5.867189999994582e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.12,
+      "level_cm": -9.296062469,
+      "measured": 0.1199845665,
+      "error": 1.5433499999994993e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.18,
+      "level_cm": -8.395785332,
+      "measured": 0.1799922176,
+      "error": 7.782399999989309e-06
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.27,
+      "level_cm": -7.365852833,
+      "measured": 0.2699992785,
+      "error": 7.215000000226901e-07
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.299,
+      "level_cm": -7.07282114,
+      "measured": 0.2989116561,
+      "error": 8.834390000000969e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.45,
+      "level_cm": -5.549293518,
+      "measured": 0.4499459098,
+      "error": 5.409020000002318e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.6,
+      "level_cm": -4.035834789,
+      "measured": 0.6000757667,
+      "error": 7.576669999997954e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.75,
+      "level_cm": -2.52237606,
+      "measured": 0.7500247443,
+      "error": 2.4744299999990282e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.88,
+      "level_cm": -1.210762262,
+      "measured": 0.8800769938,
+      "error": 7.699380000003586e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.9,
+      "level_cm": -1.008964658,
+      "measured": 0.8999737218,
+      "error": 2.6278200000007246e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.99,
+      "level_cm": -0.1008988395,
+      "measured": 0.990051636,
+      "error": 5.1636000000021554e-05
+    },
+    {
+      "glass": "clear",
+      "tilt": 180.0,
+      "fill": 0.999,
+      "level_cm": -0.01009225845,
+      "measured": 0.9989147239,
+      "error": 8.527609999997576e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.001,
+      "level_cm": 0.01031255722,
+      "measured": 0.0009680851978,
+      "error": 3.191480219999997e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.01,
+      "level_cm": 0.1033038124,
+      "measured": 0.01006808606,
+      "error": 6.808605999999995e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.03,
+      "level_cm": 0.3099114299,
+      "measured": 0.03001064113,
+      "error": 1.0641130000002552e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.08,
+      "level_cm": 0.826354146,
+      "measured": 0.07996383734,
+      "error": 3.616266000000534e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.12,
+      "level_cm": 1.239569426,
+      "measured": 0.1200425645,
+      "error": 4.2564500000008554e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.18,
+      "level_cm": 1.859341383,
+      "measured": 0.1800638468,
+      "error": 6.384680000001697e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.27,
+      "level_cm": 2.788999319,
+      "measured": 0.2699021532,
+      "error": 9.784680000002322e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.299,
+      "level_cm": 3.08854723,
+      "measured": 0.2989447091,
+      "error": 5.5290900000004584e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.45,
+      "level_cm": 4.648365974,
+      "measured": 0.449966,
+      "error": 3.4000000000034e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.6,
+      "level_cm": 6.197795868,
+      "measured": 0.6000192056,
+      "error": 1.9205600000016254e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.75,
+      "level_cm": 7.747276783,
+      "measured": 0.7500724113,
+      "error": 7.241130000001927e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.88,
+      "level_cm": 9.283364296,
+      "measured": 0.880013235,
+      "error": 1.3234999999944819e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.9,
+      "level_cm": 9.611481667,
+      "measured": 0.8999931801,
+      "error": 6.819900000065715e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.99,
+      "level_cm": 12.74960518,
+      "measured": 0.9899963716,
+      "error": 3.6284000000108563e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.0,
+      "fill": 0.999,
+      "level_cm": 13.28998375,
+      "measured": 0.9990037595,
+      "error": 3.7594999999779333e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.001,
+      "level_cm": 0.010342733,
+      "measured": 0.001002184946,
+      "error": 2.184946000000033e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.01,
+      "level_cm": 0.1032854319,
+      "measured": 0.009998558574,
+      "error": 1.4414260000004953e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.03,
+      "level_cm": 0.3099096715,
+      "measured": 0.03000164436,
+      "error": 1.6443600000005942e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.08,
+      "level_cm": 0.8263939023,
+      "measured": 0.08000303946,
+      "error": 3.0394599999927774e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.12,
+      "level_cm": 1.239540458,
+      "measured": 0.1199974131,
+      "error": 2.5868999999900666e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.18,
+      "level_cm": 1.859362245,
+      "measured": 0.1800018879,
+      "error": 1.8878999999971668e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.27,
+      "level_cm": 2.78899312,
+      "measured": 0.26999871,
+      "error": 1.290000000042646e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.299,
+      "level_cm": 3.088560104,
+      "measured": 0.2990000067,
+      "error": 6.699999999248973e-09
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.45,
+      "level_cm": 4.648356438,
+      "measured": 0.4500021291,
+      "error": 2.12909999997013e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.6,
+      "level_cm": 6.197809219,
+      "measured": 0.6000010727,
+      "error": 1.0727000000487763e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.75,
+      "level_cm": 7.747261524,
+      "measured": 0.7500017146,
+      "error": 1.7145999999801376e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.88,
+      "level_cm": 9.283312798,
+      "measured": 0.8799984785,
+      "error": 1.5214999999901835e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.9,
+      "level_cm": 9.611466408,
+      "measured": 0.8999989934,
+      "error": 1.0066000000197306e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.99,
+      "level_cm": 12.74960709,
+      "measured": 0.9900001477,
+      "error": 1.4770000000829953e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 0.1,
+      "fill": 0.999,
+      "level_cm": 13.28993797,
+      "measured": 0.9989999367,
+      "error": 6.330000001941727e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.001,
+      "level_cm": -0.002425456652,
+      "measured": 0.001000941951,
+      "error": 9.419510000000658e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.01,
+      "level_cm": 0.1032748446,
+      "measured": 0.009999420023,
+      "error": 5.799770000005505e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.03,
+      "level_cm": 0.3098615706,
+      "measured": 0.03000180873,
+      "error": 1.808730000000397e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.08,
+      "level_cm": 0.8262259364,
+      "measured": 0.07999789462,
+      "error": 2.1053800000059297e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.12,
+      "level_cm": 1.239348173,
+      "measured": 0.1199977396,
+      "error": 2.2603999999953883e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.18,
+      "level_cm": 1.859057188,
+      "measured": 0.1799999985,
+      "error": 1.4999999853326784e-09
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.27,
+      "level_cm": 2.788594961,
+      "measured": 0.2700008744,
+      "error": 8.743999999616392e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.299,
+      "level_cm": 3.088079214,
+      "measured": 0.2989979127,
+      "error": 2.087300000008785e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.45,
+      "level_cm": 4.647619724,
+      "measured": 0.4499977237,
+      "error": 2.2762999999925704e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.6,
+      "level_cm": 6.196866512,
+      "measured": 0.6000008562,
+      "error": 8.562000000100767e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.75,
+      "level_cm": 7.746061802,
+      "measured": 0.7499990189,
+      "error": 9.811000000192749e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.88,
+      "level_cm": 9.282147408,
+      "measured": 0.8800007168,
+      "error": 7.168000000223884e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.9,
+      "level_cm": 9.610207558,
+      "measured": 0.8999992451,
+      "error": 7.549000000661721e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.99,
+      "level_cm": 12.74767303,
+      "measured": 0.9899999504,
+      "error": 4.959999999609721e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 1.0,
+      "fill": 0.999,
+      "level_cm": 13.28795338,
+      "measured": 0.9990002618,
+      "error": 2.6180000001208015e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.001,
+      "level_cm": -0.03103284724,
+      "measured": 0.0009996615947,
+      "error": 3.3840530000005947e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.01,
+      "level_cm": 0.1032295004,
+      "measured": 0.0100008886,
+      "error": 8.886000000003086e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.03,
+      "level_cm": 0.3097196519,
+      "measured": 0.0300017804,
+      "error": 1.7804000000017084e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.08,
+      "level_cm": 0.8258677721,
+      "measured": 0.07999975711,
+      "error": 2.4289000000177197e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.12,
+      "level_cm": 1.238796592,
+      "measured": 0.1199991797,
+      "error": 8.202999999956662e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.18,
+      "level_cm": 1.858215451,
+      "measured": 0.1800007514,
+      "error": 7.513999999986254e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.27,
+      "level_cm": 2.78729248,
+      "measured": 0.2699981345,
+      "error": 1.8655000000311617e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.299,
+      "level_cm": 3.086705685,
+      "measured": 0.299001538,
+      "error": 1.538000000023132e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.45,
+      "level_cm": 4.645497799,
+      "measured": 0.4499978806,
+      "error": 2.1194000000002156e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.6,
+      "level_cm": 6.194045067,
+      "measured": 0.6000018454,
+      "error": 1.8454000000334148e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.75,
+      "level_cm": 7.742540836,
+      "measured": 0.7500008079,
+      "error": 8.079000000105196e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.88,
+      "level_cm": 9.27852726,
+      "measured": 0.8800014555,
+      "error": 1.4554999999694118e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.9,
+      "level_cm": 9.606409073,
+      "measured": 0.9000005999,
+      "error": 5.999000000089794e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.99,
+      "level_cm": 12.74185753,
+      "measured": 0.9900001069,
+      "error": 1.0689999996316146e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 2.0,
+      "fill": 0.999,
+      "level_cm": 13.28184128,
+      "measured": 0.9989995896,
+      "error": 4.103999999838237e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.001,
+      "level_cm": -0.1385044008,
+      "measured": 0.001000052015,
+      "error": 5.2014999999891454e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.01,
+      "level_cm": 0.07695779949,
+      "measured": 0.010000227,
+      "error": 2.2700000000021314e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.03,
+      "level_cm": 0.3087049127,
+      "measured": 0.02999942193,
+      "error": 5.780699999999306e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.08,
+      "level_cm": 0.823246181,
+      "measured": 0.0800016764,
+      "error": 1.6763999999974688e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.12,
+      "level_cm": 1.234858274,
+      "measured": 0.1200014417,
+      "error": 1.4417000000072067e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.18,
+      "level_cm": 1.852276564,
+      "measured": 0.1800011091,
+      "error": 1.1091000000074125e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.27,
+      "level_cm": 2.778377771,
+      "measured": 0.2699980636,
+      "error": 1.936400000013272e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.299,
+      "level_cm": 3.076830387,
+      "measured": 0.2990011871,
+      "error": 1.1871000000218679e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.45,
+      "level_cm": 4.630684376,
+      "measured": 0.4500020955,
+      "error": 2.095499999965611e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.6,
+      "level_cm": 6.174203873,
+      "measured": 0.599998713,
+      "error": 1.2870000000164694e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.75,
+      "level_cm": 7.717775345,
+      "measured": 0.7500001571,
+      "error": 1.571000000089029e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.88,
+      "level_cm": 9.253100395,
+      "measured": 0.8799993598,
+      "error": 6.402000000127472e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.9,
+      "level_cm": 9.579686165,
+      "measured": 0.9000010553,
+      "error": 1.0552999999413615e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.99,
+      "level_cm": 12.70112133,
+      "measured": 0.9900003283,
+      "error": 3.282999999631997e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 5.0,
+      "fill": 0.999,
+      "level_cm": 13.24410915,
+      "measured": 0.9989998358,
+      "error": 1.6420000004124802e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.001,
+      "level_cm": -0.5554803014,
+      "measured": 0.001000316272,
+      "error": 3.162719999999855e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.01,
+      "level_cm": -0.1629606932,
+      "measured": 0.01000191695,
+      "error": 1.9169499999999173e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.03,
+      "level_cm": 0.2192801386,
+      "measured": 0.03000163492,
+      "error": 1.6349200000001507e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.08,
+      "level_cm": 0.7982090712,
+      "measured": 0.07999947195,
+      "error": 5.280500000037769e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.12,
+      "level_cm": 1.197313428,
+      "measured": 0.1199990076,
+      "error": 9.923999999966737e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.18,
+      "level_cm": 1.795996785,
+      "measured": 0.1800011818,
+      "error": 1.1817999999996776e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.27,
+      "level_cm": 2.693995237,
+      "measured": 0.2700017787,
+      "error": 1.7786999999547248e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.299,
+      "level_cm": 2.983352423,
+      "measured": 0.2990021845,
+      "error": 2.184500000002032e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.45,
+      "level_cm": 4.489938259,
+      "measured": 0.4499975725,
+      "error": 2.4275000000129054e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.6,
+      "level_cm": 5.986619949,
+      "measured": 0.6000003311,
+      "error": 3.3109999997282813e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.75,
+      "level_cm": 7.489993572,
+      "measured": 0.7499979108,
+      "error": 2.089199999999458e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.88,
+      "level_cm": 9.013549805,
+      "measured": 0.8800034447,
+      "error": 3.4447000000215056e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.9,
+      "level_cm": 9.327372551,
+      "measured": 0.9000008882,
+      "error": 8.881999999932333e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.99,
+      "level_cm": 12.31516838,
+      "measured": 0.9899997109,
+      "error": 2.890999999394239e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 15.0,
+      "fill": 0.999,
+      "level_cm": 12.92220306,
+      "measured": 0.9989998081,
+      "error": 1.9190000000168794e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.001,
+      "level_cm": -1.201887488,
+      "measured": 0.001000133435,
+      "error": 1.3343500000003068e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.01,
+      "level_cm": -0.6529921889,
+      "measured": 0.01000059687,
+      "error": 5.968699999994026e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.03,
+      "level_cm": -0.1300823092,
+      "measured": 0.03000326028,
+      "error": 3.2602800000003374e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.08,
+      "level_cm": 0.6174567938,
+      "measured": 0.08000554442,
+      "error": 5.544420000003214e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.12,
+      "level_cm": 1.052173853,
+      "measured": 0.1200104794,
+      "error": 1.047939999999914e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.18,
+      "level_cm": 1.610255957,
+      "measured": 0.1800022203,
+      "error": 2.2202999999942907e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.27,
+      "level_cm": 2.41533041,
+      "measured": 0.2699973474,
+      "error": 2.6526000000415273e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.299,
+      "level_cm": 2.674764156,
+      "measured": 0.29899811,
+      "error": 1.8900000000043882e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.45,
+      "level_cm": 4.025584221,
+      "measured": 0.4499993281,
+      "error": 6.719000000265929e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.6,
+      "level_cm": 5.367479801,
+      "measured": 0.6000029239,
+      "error": 2.9239000000069737e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.75,
+      "level_cm": 6.759509087,
+      "measured": 0.7499949525,
+      "error": 5.047499999966121e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.88,
+      "level_cm": 8.222145081,
+      "measured": 0.8800086148,
+      "error": 8.614800000028566e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.9,
+      "level_cm": 8.503889084,
+      "measured": 0.9000071802,
+      "error": 7.180200000012071e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.99,
+      "level_cm": 11.04410553,
+      "measured": 0.9899994531,
+      "error": 5.468999999536095e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 30.0,
+      "fill": 0.999,
+      "level_cm": 11.77631569,
+      "measured": 0.9989997458,
+      "error": 2.5420000004938714e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.001,
+      "level_cm": -1.79905057,
+      "measured": 0.001000121034,
+      "error": 1.2103399999992617e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.01,
+      "level_cm": -1.180982947,
+      "measured": 0.01000083064,
+      "error": 8.306399999994524e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.03,
+      "level_cm": -0.5978667736,
+      "measured": 0.03000308847,
+      "error": 3.088470000002508e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.08,
+      "level_cm": 0.2212919593,
+      "measured": 0.08000791137,
+      "error": 7.911370000002194e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.12,
+      "level_cm": 0.6850940585,
+      "measured": 0.1200125036,
+      "error": 1.2503600000005055e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.18,
+      "level_cm": 1.25394237,
+      "measured": 0.1800122166,
+      "error": 1.2216600000003464e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.27,
+      "level_cm": 1.970401049,
+      "measured": 0.2700127938,
+      "error": 1.2793799999966105e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.299,
+      "level_cm": 2.183940649,
+      "measured": 0.2989990599,
+      "error": 9.401000000130999e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.45,
+      "level_cm": 3.286876917,
+      "measured": 0.4499994874,
+      "error": 5.126000000021946e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.6,
+      "level_cm": 4.398814678,
+      "measured": 0.5999880534,
+      "error": 1.1946599999923535e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.75,
+      "level_cm": 5.627289295,
+      "measured": 0.7499934415,
+      "error": 6.558499999975709e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.88,
+      "level_cm": 6.945489407,
+      "measured": 0.8800077698,
+      "error": 7.769799999945981e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.9,
+      "level_cm": 7.194507122,
+      "measured": 0.9000108685,
+      "error": 1.0868499999983072e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.99,
+      "level_cm": 9.073127747,
+      "measured": 0.9899999416,
+      "error": 5.839999994705636e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 45.0,
+      "fill": 0.999,
+      "level_cm": 9.867102623,
+      "measured": 0.9989999366,
+      "error": 6.34000000276913e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.001,
+      "level_cm": -2.300648212,
+      "measured": 0.001000202451,
+      "error": 2.024510000000774e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.01,
+      "level_cm": -1.696782589,
+      "measured": 0.01000155441,
+      "error": 1.5544100000000616e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.03,
+      "level_cm": -1.130955935,
+      "measured": 0.03000458804,
+      "error": 4.588039999999655e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.08,
+      "level_cm": -0.3446546197,
+      "measured": 0.0800096265,
+      "error": 9.626499999998428e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.12,
+      "level_cm": 0.09449499846,
+      "measured": 0.1200129356,
+      "error": 1.2935599999999714e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.18,
+      "level_cm": 0.6246424317,
+      "measured": 0.1800194188,
+      "error": 1.9418800000003955e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.27,
+      "level_cm": 1.2713871,
+      "measured": 0.2700264571,
+      "error": 2.645709999998802e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.299,
+      "level_cm": 1.456902742,
+      "measured": 0.2990151517,
+      "error": 1.515169999999344e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.45,
+      "level_cm": 2.343201876,
+      "measured": 0.4499902035,
+      "error": 9.796499999992214e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.6,
+      "level_cm": 3.210701227,
+      "measured": 0.599981443,
+      "error": 1.855699999997462e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.75,
+      "level_cm": 4.202237606,
+      "measured": 0.7499952867,
+      "error": 4.713299999958842e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.88,
+      "level_cm": 5.277052402,
+      "measured": 0.8800039488,
+      "error": 3.948799999986541e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.9,
+      "level_cm": 5.472367764,
+      "measured": 0.900007443,
+      "error": 7.44299999999587e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.99,
+      "level_cm": 6.702618599,
+      "measured": 0.9900062854,
+      "error": 6.285400000027863e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 60.0,
+      "fill": 0.999,
+      "level_cm": 7.317883968,
+      "measured": 0.9989999574,
+      "error": 4.2599999972026126e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.001,
+      "level_cm": -2.682402849,
+      "measured": 0.001000127618,
+      "error": 1.2761800000007234e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.01,
+      "level_cm": -2.190155745,
+      "measured": 0.01000157716,
+      "error": 1.57716000000023e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.03,
+      "level_cm": -1.731961846,
+      "measured": 0.03000425284,
+      "error": 4.252839999999841e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.08,
+      "level_cm": -1.10119009,
+      "measured": 0.08001123457,
+      "error": 1.1234570000004385e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.12,
+      "level_cm": -0.7516277432,
+      "measured": 0.1200102308,
+      "error": 1.0230800000010642e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.18,
+      "level_cm": -0.3185808659,
+      "measured": 0.1800043811,
+      "error": 4.381100000006022e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.27,
+      "level_cm": 0.236965403,
+      "measured": 0.2700009542,
+      "error": 9.541999999584938e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.299,
+      "level_cm": 0.4017771482,
+      "measured": 0.2990056508,
+      "error": 5.650800000034373e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.45,
+      "level_cm": 1.197113991,
+      "measured": 0.4500056347,
+      "error": 5.634699999979009e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.6,
+      "level_cm": 1.936609745,
+      "measured": 0.6000011514,
+      "error": 1.1514000000101277e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.75,
+      "level_cm": 2.668154478,
+      "measured": 0.7499993002,
+      "error": 6.997999999480697e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.88,
+      "level_cm": 3.402072191,
+      "measured": 0.8799969799,
+      "error": 3.0200999999729916e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.9,
+      "level_cm": 3.541490316,
+      "measured": 0.8999996051,
+      "error": 3.949000000336156e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.99,
+      "level_cm": 4.511377335,
+      "measured": 0.9900007468,
+      "error": 7.468000000621089e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 75.0,
+      "fill": 0.999,
+      "level_cm": 4.873790741,
+      "measured": 0.9989999711,
+      "error": 2.8899999948706068e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.001,
+      "level_cm": -2.998225689,
+      "measured": 0.000999889544,
+      "error": 1.1045600000012673e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.01,
+      "level_cm": -2.801191092,
+      "measured": 0.01000062864,
+      "error": 6.286399999999581e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.03,
+      "level_cm": -2.546474457,
+      "measured": 0.03000057239,
+      "error": 5.723900000018101e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.08,
+      "level_cm": -2.101708889,
+      "measured": 0.08000175408,
+      "error": 1.754079999999325e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.12,
+      "level_cm": -1.816938758,
+      "measured": 0.1200006738,
+      "error": 6.738000000033884e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.18,
+      "level_cm": -1.445015192,
+      "measured": 0.1800016865,
+      "error": 1.686500000014357e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.27,
+      "level_cm": -0.9580920339,
+      "measured": 0.2700026311,
+      "error": 2.631099999983455e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.299,
+      "level_cm": -0.8157554865,
+      "measured": 0.2990021217,
+      "error": 2.121700000023985e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.45,
+      "level_cm": -0.1209063828,
+      "measured": 0.4500012954,
+      "error": 1.2953999999898436e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.6,
+      "level_cm": 0.5479883552,
+      "measured": 0.6000056884,
+      "error": 5.688400000036786e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.75,
+      "level_cm": 1.251181602,
+      "measured": 0.7500028724,
+      "error": 2.872399999964692e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.88,
+      "level_cm": 1.986708641,
+      "measured": 0.8800000897,
+      "error": 8.969999998331701e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.9,
+      "level_cm": 2.121234655,
+      "measured": 0.9000014293,
+      "error": 1.4293000000220601e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.99,
+      "level_cm": 2.948911905,
+      "measured": 0.9899996863,
+      "error": 3.136999999764356e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 89.0,
+      "fill": 0.999,
+      "level_cm": 3.140197992,
+      "measured": 0.9989999424,
+      "error": 5.7599999991886364e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.001,
+      "level_cm": -3.058357239,
+      "measured": 0.0009998664682,
+      "error": 1.3353180000012094e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.01,
+      "level_cm": -2.873093605,
+      "measured": 0.01000009894,
+      "error": 9.894000000017222e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.03,
+      "level_cm": -2.622437239,
+      "measured": 0.02999919096,
+      "error": 8.090399999972908e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.08,
+      "level_cm": -2.182910442,
+      "measured": 0.08000165205,
+      "error": 1.65204999999502e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.12,
+      "level_cm": -1.901242375,
+      "measured": 0.1200002223,
+      "error": 2.2230000000511563e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.18,
+      "level_cm": -1.533182621,
+      "measured": 0.1800008059,
+      "error": 8.059000000115724e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.27,
+      "level_cm": -1.054600596,
+      "measured": 0.2700042167,
+      "error": 4.216700000003737e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.299,
+      "level_cm": -0.9139682651,
+      "measured": 0.2990051665,
+      "error": 5.166499999986751e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.45,
+      "level_cm": -0.2224089503,
+      "measured": 0.4500044547,
+      "error": 4.4546999999894865e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.6,
+      "level_cm": 0.4466567636,
+      "measured": 0.6000011915,
+      "error": 1.1914999999973475e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.75,
+      "level_cm": 1.154350758,
+      "measured": 0.7500023698,
+      "error": 2.369800000012745e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.88,
+      "level_cm": 1.901242375,
+      "measured": 0.8799997777,
+      "error": 2.2229999996348226e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.9,
+      "level_cm": 2.037200451,
+      "measured": 0.9000012047,
+      "error": 1.2046999999792973e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.99,
+      "level_cm": 2.873093605,
+      "measured": 0.9899999011,
+      "error": 9.889999996737231e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 90.0,
+      "fill": 0.999,
+      "level_cm": 3.058357239,
+      "measured": 0.9990001335,
+      "error": 1.3350000005463158e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.001,
+      "level_cm": -3.246723413,
+      "measured": 0.00100027694,
+      "error": 2.769399999999391e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.01,
+      "level_cm": -3.028949499,
+      "measured": 0.01000060303,
+      "error": 6.030299999990746e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.03,
+      "level_cm": -2.780351639,
+      "measured": 0.03000150522,
+      "error": 1.505219999999724e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.08,
+      "level_cm": -2.349239111,
+      "measured": 0.08000151672,
+      "error": 1.5167199999971404e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.12,
+      "level_cm": -2.073360682,
+      "measured": 0.1200030092,
+      "error": 3.0092000000009334e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.18,
+      "level_cm": -1.712964535,
+      "measured": 0.18000268,
+      "error": 2.6800000000049007e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.27,
+      "level_cm": -1.251746655,
+      "measured": 0.2700028063,
+      "error": 2.8062999999911575e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.299,
+      "level_cm": -1.1132375,
+      "measured": 0.2990026453,
+      "error": 2.645299999992634e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.45,
+      "level_cm": -0.4258211851,
+      "measured": 0.4500009706,
+      "error": 9.705999999831683e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.6,
+      "level_cm": 0.2451921403,
+      "measured": 0.6000048939,
+      "error": 4.8939000000247646e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.75,
+      "level_cm": 0.9688587189,
+      "measured": 0.7500018826,
+      "error": 1.882600000002732e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.88,
+      "level_cm": 1.733780742,
+      "measured": 0.8800015364,
+      "error": 1.5364000000017697e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.9,
+      "level_cm": 1.872711062,
+      "measured": 0.8999984792,
+      "error": 1.5208000000432875e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.99,
+      "level_cm": 2.733400106,
+      "measured": 0.9899995819,
+      "error": 4.1809999995479075e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 92.0,
+      "fill": 0.999,
+      "level_cm": 2.961209059,
+      "measured": 0.9989999297,
+      "error": 7.030000004348835e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.001,
+      "level_cm": -4.494598866,
+      "measured": 0.001000027296,
+      "error": 2.7296000000001305e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.01,
+      "level_cm": -4.130967617,
+      "measured": 0.01000074135,
+      "error": 7.413499999997519e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.03,
+      "level_cm": -3.789590836,
+      "measured": 0.03000360852,
+      "error": 3.6085200000000872e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.08,
+      "level_cm": -3.327131748,
+      "measured": 0.08000805912,
+      "error": 8.059120000000752e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.12,
+      "level_cm": -3.05813241,
+      "measured": 0.1200093341,
+      "error": 9.334100000008005e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.18,
+      "level_cm": -2.718351603,
+      "measured": 0.1800056001,
+      "error": 5.600100000002772e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.27,
+      "level_cm": -2.264788151,
+      "measured": 0.2700053797,
+      "error": 5.379699999974452e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.299,
+      "level_cm": -2.125914574,
+      "measured": 0.299003645,
+      "error": 3.6449999999965677e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.45,
+      "level_cm": -1.420079231,
+      "measured": 0.4500015021,
+      "error": 1.5020999999948437e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.6,
+      "level_cm": -0.6880887747,
+      "measured": 0.5999982305,
+      "error": 1.7694999999706695e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.75,
+      "level_cm": 0.1159539819,
+      "measured": 0.7499988126,
+      "error": 1.1873999999911788e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.88,
+      "level_cm": 0.9611061811,
+      "measured": 0.8799968864,
+      "error": 3.1136000000486774e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.9,
+      "level_cm": 1.118391991,
+      "measured": 0.8999941474,
+      "error": 5.852599999967012e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.99,
+      "level_cm": 2.291621685,
+      "measured": 0.9899984994,
+      "error": 1.5006000000372666e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 102.0,
+      "fill": 0.999,
+      "level_cm": 2.745273829,
+      "measured": 0.9989997954,
+      "error": 2.0460000005328993e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.001,
+      "level_cm": -7.317883968,
+      "measured": 0.001000042639,
+      "error": 4.2639000000059546e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.01,
+      "level_cm": -6.702458382,
+      "measured": 0.009999662185,
+      "error": 3.378150000010738e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.03,
+      "level_cm": -6.311787605,
+      "measured": 0.03000070618,
+      "error": 7.061800000006391e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.08,
+      "level_cm": -5.679442883,
+      "measured": 0.08000037362,
+      "error": 3.736199999937462e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.12,
+      "level_cm": -5.277012348,
+      "measured": 0.1200002631,
+      "error": 2.6310000000862033e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.18,
+      "level_cm": -4.744504929,
+      "measured": 0.1800046062,
+      "error": 4.606200000006888e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.27,
+      "level_cm": -4.058881283,
+      "measured": 0.270011527,
+      "error": 1.1526999999955656e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.299,
+      "level_cm": -3.85824585,
+      "measured": 0.299009274,
+      "error": 9.274000000003557e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.45,
+      "level_cm": -2.912508249,
+      "measured": 0.4500217758,
+      "error": 2.1775800000012335e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.6,
+      "level_cm": -2.05892849,
+      "measured": 0.599998035,
+      "error": 1.964999999937156e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.75,
+      "level_cm": -1.138070345,
+      "measured": 0.7499761846,
+      "error": 2.3815399999960185e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.88,
+      "level_cm": -0.09449499846,
+      "measured": 0.8799870644,
+      "error": 1.2935600000041347e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.9,
+      "level_cm": 0.1130200922,
+      "measured": 0.8999883495,
+      "error": 1.1650500000071062e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.99,
+      "level_cm": 1.696782589,
+      "measured": 0.9899984456,
+      "error": 1.5543999999367841e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 120.0,
+      "fill": 0.999,
+      "level_cm": 2.300648212,
+      "measured": 0.9989997975,
+      "error": 2.0249999999055746e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.001,
+      "level_cm": -9.867102623,
+      "measured": 0.001000063402,
+      "error": 6.340199999992774e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.01,
+      "level_cm": -9.073127747,
+      "measured": 0.01000005843,
+      "error": 5.842999999984555e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.03,
+      "level_cm": -8.373762131,
+      "measured": 0.03000054215,
+      "error": 5.421500000012125e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.08,
+      "level_cm": -7.467703342,
+      "measured": 0.07999646134,
+      "error": 3.538659999996474e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.12,
+      "level_cm": -6.945441246,
+      "measured": 0.1199962551,
+      "error": 3.744899999991169e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.18,
+      "level_cm": -6.289405823,
+      "measured": 0.1800008547,
+      "error": 8.546999999969884e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.27,
+      "level_cm": -5.451430798,
+      "measured": 0.2700091944,
+      "error": 9.19439999996774e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.299,
+      "level_cm": -5.204423904,
+      "measured": 0.2990096517,
+      "error": 9.651700000001817e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.45,
+      "level_cm": -4.021577358,
+      "measured": 0.4500158751,
+      "error": 1.5875100000006803e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.6,
+      "level_cm": -2.921657324,
+      "measured": 0.6000019681,
+      "error": 1.9680999999716065e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.75,
+      "level_cm": -1.819726348,
+      "measured": 0.7499882608,
+      "error": 1.1739199999971639e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.88,
+      "level_cm": -0.6850940585,
+      "measured": 0.8799874964,
+      "error": 1.2503600000046688e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.9,
+      "level_cm": -0.4652345479,
+      "measured": 0.8999897239,
+      "error": 1.0276100000039534e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.99,
+      "level_cm": 1.180982947,
+      "measured": 0.9899991694,
+      "error": 8.306000000013469e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 135.0,
+      "fill": 0.999,
+      "level_cm": 1.79905057,
+      "measured": 0.998999879,
+      "error": 1.2100000001957767e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.001,
+      "level_cm": -11.77631569,
+      "measured": 0.001000254249,
+      "error": 2.5424899999996857e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.01,
+      "level_cm": -11.04410553,
+      "measured": 0.01000054687,
+      "error": 5.468699999996995e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.03,
+      "level_cm": -10.08873558,
+      "measured": 0.02999972902,
+      "error": 2.709799999979501e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.08,
+      "level_cm": -8.824585915,
+      "measured": 0.0799942083,
+      "error": 5.791700000007394e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.12,
+      "level_cm": -8.222092628,
+      "measured": 0.1199952934,
+      "error": 4.7066000000012265e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.18,
+      "level_cm": -7.493136883,
+      "measured": 0.1799983218,
+      "error": 1.6781999999937458e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.27,
+      "level_cm": -6.563700199,
+      "measured": 0.2700073441,
+      "error": 7.344099999972986e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.299,
+      "level_cm": -6.287415028,
+      "measured": 0.2990081269,
+      "error": 8.126900000016146e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.45,
+      "level_cm": -4.920163631,
+      "measured": 0.450000247,
+      "error": 2.47000000008768e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.6,
+      "level_cm": -3.578320742,
+      "measured": 0.599997953,
+      "error": 2.046999999949506e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.75,
+      "level_cm": -2.236424923,
+      "measured": 0.7500015754,
+      "error": 1.5754000000089974e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.88,
+      "level_cm": -1.052173853,
+      "measured": 0.8799895206,
+      "error": 1.0479399999985262e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.9,
+      "level_cm": -0.8446583152,
+      "measured": 0.8999919745,
+      "error": 8.025500000008456e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.99,
+      "level_cm": 0.6529921889,
+      "measured": 0.9899994031,
+      "error": 5.968999999828029e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 150.0,
+      "fill": 0.999,
+      "level_cm": 1.201887488,
+      "measured": 0.9989998666,
+      "error": 1.3340000004635755e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.001,
+      "level_cm": -12.62961102,
+      "measured": 0.001000242184,
+      "error": 2.4218400000003935e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.01,
+      "level_cm": -11.98072815,
+      "measured": 0.009999887521,
+      "error": 1.124789999994158e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.03,
+      "level_cm": -10.8970232,
+      "measured": 0.03000012344,
+      "error": 1.2343999999941957e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.08,
+      "level_cm": -9.464089394,
+      "measured": 0.07999808694,
+      "error": 1.9130599999972464e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.12,
+      "level_cm": -8.806202888,
+      "measured": 0.1199950088,
+      "error": 4.99119999999853e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.18,
+      "level_cm": -8.049163818,
+      "measured": 0.1799970303,
+      "error": 2.969699999993969e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.27,
+      "level_cm": -7.093713284,
+      "measured": 0.2700053874,
+      "error": 5.38740000000093e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.299,
+      "level_cm": -6.806118965,
+      "measured": 0.2990045421,
+      "error": 4.542100000004545e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.45,
+      "level_cm": -5.3386693,
+      "measured": 0.4500024149,
+      "error": 2.4148999999695775e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.6,
+      "level_cm": -3.882689238,
+      "measured": 0.5999996281,
+      "error": 3.719000000179662e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.75,
+      "level_cm": -2.426655531,
+      "measured": 0.7500023677,
+      "error": 2.3676999999500126e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.88,
+      "level_cm": -1.164798856,
+      "measured": 0.8800007042,
+      "error": 7.041999999790605e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.9,
+      "level_cm": -0.9701393247,
+      "measured": 0.8999950514,
+      "error": 4.9485999999987484e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.99,
+      "level_cm": 0.3169608712,
+      "measured": 0.989998712,
+      "error": 1.2879999999881875e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 160.0,
+      "fill": 0.999,
+      "level_cm": 0.772577703,
+      "measured": 0.9989999798,
+      "error": 2.0200000006020957e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.001,
+      "level_cm": -13.12535572,
+      "measured": 0.0009999974467,
+      "error": 2.5533000000323852e-09
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.01,
+      "level_cm": -12.5559454,
+      "measured": 0.009999612721,
+      "error": 3.8727899999944915e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.03,
+      "level_cm": -11.3921299,
+      "measured": 0.03000059867,
+      "error": 5.986700000008838e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.08,
+      "level_cm": -9.860877037,
+      "measured": 0.08000035205,
+      "error": 3.52049999999271e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.12,
+      "level_cm": -9.162778854,
+      "measured": 0.1200000738,
+      "error": 7.380000000001274e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.18,
+      "level_cm": -8.384389877,
+      "measured": 0.1800010325,
+      "error": 1.0324999999977713e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.27,
+      "level_cm": -7.426156044,
+      "measured": 0.2700019527,
+      "error": 1.9526999999741612e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.299,
+      "level_cm": -7.131103039,
+      "measured": 0.298998685,
+      "error": 1.3150000000017315e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.45,
+      "level_cm": -5.595021248,
+      "measured": 0.4499985157,
+      "error": 1.4843000000208662e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.6,
+      "level_cm": -4.069075108,
+      "measured": 0.6000019933,
+      "error": 1.9933000000582624e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.75,
+      "level_cm": -2.543182135,
+      "measured": 0.7500002443,
+      "error": 2.443000000074136e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.88,
+      "level_cm": -1.220748782,
+      "measured": 0.8799980173,
+      "error": 1.9826999999583705e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.9,
+      "level_cm": -1.0172894,
+      "measured": 0.8999984711,
+      "error": 1.5289000000473507e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.99,
+      "level_cm": 0.02654153667,
+      "measured": 0.989998224,
+      "error": 1.7759999999533704e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 170.0,
+      "fill": 0.999,
+      "level_cm": 0.3416542709,
+      "measured": 0.9989996336,
+      "error": 3.6640000000698336e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.001,
+      "level_cm": -13.28993797,
+      "measured": 0.001000063312,
+      "error": 6.331200000007052e-08
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.01,
+      "level_cm": -12.74960709,
+      "measured": 0.009999852303,
+      "error": 1.4769700000007158e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.03,
+      "level_cm": -11.55725002,
+      "measured": 0.03000000981,
+      "error": 9.809999999832453e-09
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.08,
+      "level_cm": -9.995211601,
+      "measured": 0.08000105687,
+      "error": 1.056870000001875e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.12,
+      "level_cm": -9.283312798,
+      "measured": 0.1200015215,
+      "error": 1.5215000000040613e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.18,
+      "level_cm": -8.496255875,
+      "measured": 0.1799990555,
+      "error": 9.444999999885795e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.27,
+      "level_cm": -7.540637493,
+      "measured": 0.2700004649,
+      "error": 4.648999999967707e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.299,
+      "level_cm": -7.241070271,
+      "measured": 0.2990017343,
+      "error": 1.7343000000002995e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.45,
+      "level_cm": -5.681324959,
+      "measured": 0.4499989435,
+      "error": 1.0564999999851388e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.6,
+      "level_cm": -4.131872177,
+      "measured": 0.5999993601,
+      "error": 6.398999999879251e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.75,
+      "level_cm": -2.582419872,
+      "measured": 0.7499984481,
+      "error": 1.5518999999519778e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.88,
+      "level_cm": -1.239540458,
+      "measured": 0.8800025869,
+      "error": 2.5868999999900666e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.9,
+      "level_cm": -1.03296721,
+      "measured": 0.8999997843,
+      "error": 2.1569999997250733e-07
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.99,
+      "level_cm": -0.1032854319,
+      "measured": 0.9900014414,
+      "error": 1.441400000024018e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 179.9,
+      "fill": 0.999,
+      "level_cm": -0.010342733,
+      "measured": 0.9989978151,
+      "error": 2.184900000035128e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.001,
+      "level_cm": -13.28998375,
+      "measured": 0.0009962404641,
+      "error": 3.7595359000000377e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.01,
+      "level_cm": -12.74960518,
+      "measured": 0.01000362838,
+      "error": 3.628380000000528e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.03,
+      "level_cm": -11.55727005,
+      "measured": 0.02999749799,
+      "error": 2.5020099999988055e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.08,
+      "level_cm": -9.995261192,
+      "measured": 0.08001187939,
+      "error": 1.1879389999996937e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.12,
+      "level_cm": -9.283364296,
+      "measured": 0.119986765,
+      "error": 1.323500000000033e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.18,
+      "level_cm": -8.496248245,
+      "measured": 0.1800048972,
+      "error": 4.897200000020252e-06
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.27,
+      "level_cm": -7.540668964,
+      "measured": 0.2700637608,
+      "error": 6.376079999997897e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.299,
+      "level_cm": -7.241121292,
+      "measured": 0.2989126997,
+      "error": 8.730029999998168e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.45,
+      "level_cm": -5.681302547,
+      "measured": 0.4499339906,
+      "error": 6.60094000000111e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.6,
+      "level_cm": -4.131872654,
+      "measured": 0.5999871963,
+      "error": 1.2803700000008078e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.75,
+      "level_cm": -2.582442522,
+      "measured": 0.7500404019,
+      "error": 4.040189999998667e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.88,
+      "level_cm": -1.239569426,
+      "measured": 0.8799574355,
+      "error": 4.256449999995304e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.9,
+      "level_cm": -1.032961726,
+      "measured": 0.9000936076,
+      "error": 9.360759999998969e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.99,
+      "level_cm": -0.1033038124,
+      "measured": 0.9899319139,
+      "error": 6.80860999999755e-05
+    },
+    {
+      "glass": "amber",
+      "tilt": 180.0,
+      "fill": 0.999,
+      "level_cm": -0.01031255722,
+      "measured": 0.9990319148,
+      "error": 3.191479999997693e-05
+    }
+  ]
+}

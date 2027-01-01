@@ -194,7 +194,15 @@ namespace ChemistryLab.Desktop.Editor
                 + "Keep this folder intact. The _Data directory, UnityPlayer.dll, "
                 + "and MonoBleedingEdge are required runtime files." + Environment.NewLine
                 + Environment.NewLine
-                + "Controls: WASD move · Mouse look · E interact · ESC menu"
+                + "WASD di chuyển · Chuột nhìn · E tương tác · Esc mở menu" + Environment.NewLine
+                + "Shift chạy · Ctrl đi chậm · Z nhìn gần · F10 giảm chuyển động" + Environment.NewLine
+                + "Tab nhiệm vụ · G bật/tắt gợi ý · Backspace cất mẫu" + Environment.NewLine
+                + "Đặt từng mẫu lên khay trước khi nạp vào bình." + Environment.NewLine
+                + Environment.NewLine
+                + "WASD move · Mouse look · E interact · Esc menu" + Environment.NewLine
+                + "Shift run · Ctrl walk slowly · Z zoom · F10 reduced motion" + Environment.NewLine
+                + "Tab missions · G toggle tips · Backspace put away sample" + Environment.NewLine
+                + "Place each sample on the tray before loading it into the vessel."
                 + Environment.NewLine;
             File.WriteAllText(
                 Path.Combine(distribution, ReadmeFileName),

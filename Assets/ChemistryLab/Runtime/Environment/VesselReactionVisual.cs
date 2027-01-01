@@ -30,6 +30,7 @@ namespace ChemistryLab.Desktop
         private static readonly int Meniscus = Shader.PropertyToID("_MeniscusBoost");
         private static readonly int Foam = Shader.PropertyToID("_EffervescenceFoam");
         private static readonly int Motion = Shader.PropertyToID("_Motion");
+        private static readonly int PourImpact = Shader.PropertyToID("_PourImpact");
         private static readonly int VisualTime = Shader.PropertyToID("_VisualTime");
         private static readonly int Convection = Shader.PropertyToID("_Convection");
         private static readonly int Morphology = Shader.PropertyToID("_Morphology");
@@ -41,6 +42,10 @@ namespace ChemistryLab.Desktop
         private static readonly int CoatingGloss = Shader.PropertyToID("_CoatingGloss");
         private static readonly int OxidationColor = Shader.PropertyToID("_OxidationColor");
         private static readonly int Oxidation = Shader.PropertyToID("_Oxidation");
+        private static readonly int SilverMirror = Shader.PropertyToID("_SilverMirror");
+        private static readonly int LayerFraction = Shader.PropertyToID("_OrganicLayerFraction");
+        private static readonly int LayerColor = Shader.PropertyToID("_OrganicLayerColor");
+        private static readonly int LayerAbsorbance = Shader.PropertyToID("_OrganicLayerAbsorbance");
         private static readonly int Condensation = Shader.PropertyToID("_Condensation");
         private static readonly int SolutionSurfaceWorldY = Shader.PropertyToID("_SolutionSurfaceWorldY");
         private static readonly int NeckWorldY = Shader.PropertyToID("_NeckWorldY");
@@ -70,7 +75,8 @@ namespace ChemistryLab.Desktop
         private Renderer[] flaskRenderers = Array.Empty<Renderer>();
         private ReactionOutcome outcome;
         private ReactionVisualProfile profile;
-        private float elapsed, duration, mixDuration, showUntil;
+        private float initialLayer, finalLayer;
+        private float elapsed, duration, mixDuration, showUntil, impact;
         private int sampleCount, fragmentCount;
         private bool previousReduced;
 
@@ -138,7 +144,7 @@ namespace ChemistryLab.Desktop
             flaskRenderers = condensable.ToArray();
         }
 
-        public void SetOutcome(ReactionOutcome next, int additions)
+        public void SetOutcome(ReactionOutcome next, int additions, float pourImpact = 0f)
         {
             if (ReferenceEquals(next, outcome) && sampleCount == additions) return;
             var poured = additions > sampleCount && additions > 1;
@@ -148,6 +154,7 @@ namespace ChemistryLab.Desktop
             particles.Clear();
             liquid.enabled = profile != null;
             elapsed = 0f;
+            impact = pourImpact;
             if (profile == null)
             {
                 for (var i = 0; i < fragments.Length; i++) fragments[i].Renderer.enabled = false;
@@ -158,6 +165,9 @@ namespace ChemistryLab.Desktop
                 return;
             }
             geometry.SetVolume((float)next.VolumeLitres);
+            // Convert volume fractions to heights once, respecting flask taper.
+            initialLayer = geometry.LayerHeightFraction(profile.StartLayerFraction);
+            finalLayer = geometry.LayerHeightFraction(profile.EndLayerFraction);
             duration = next.Status == ReactionStatus.Reaction ? Mathf.Max(.75f, next.EstimatedCompletionSeconds) : 0f;
             mixDuration = poured ? ReactionVisualProfile.MixingSeconds : 0f;
             showUntil = Mathf.Max(duration + 8f, mixDuration, 4f);
@@ -200,9 +210,10 @@ namespace ChemistryLab.Desktop
             var warmth = (duration > 0f ? Mathf.Lerp(.72f, 1f, Mathf.Clamp01(elapsed * .8f)) : 1f)
                 * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(duration + .7f, showUntil, elapsed)));
             var cloud = UpdateSediment(presented, reduced, out var bottomGradient, out var cloudTint);
-            var solidSources = UpdateSolids(progress);
+            var solidSources = UpdateSolids(presented);
             UpdateSolution(presented, activity, warmth, cloud, bottomGradient, cloudTint, reduced);
-            UpdateGlass(profile.Thermal.Condensation * warmth * (reduced ? .48f : 1f));
+            UpdateGlass(profile.Thermal.Condensation * warmth * (reduced ? .48f : 1f),
+                profile.SilverMirror ? Mathf.SmoothStep(0f, 1f, presented) : 0f);
             glow.intensity = profile.Thermal.Glow * warmth * (reduced ? .20f : .75f);
             glow.color = new Color(1f, .87f, .69f);
             particles.Tick(profile, sources, solidSources, suspension, activity, warmth, elapsed, dt, reduced, extraction);
@@ -217,6 +228,10 @@ namespace ChemistryLab.Desktop
             liquidMaterial.SetVector(AbsorbanceId, Vector3.Lerp(solution.StartAbsorbance, solution.Absorbance, blend));
             var mixing = reduced || mixDuration <= 0f ? 1f : Mathf.Clamp01(elapsed / mixDuration);
             liquidMaterial.SetFloat(MixProgress, mixing);
+            liquidMaterial.SetFloat(LayerFraction, Mathf.Lerp(initialLayer, finalLayer, blend)
+                * Mathf.SmoothStep(0f, 1f, mixing));
+            liquidMaterial.SetColor(LayerColor, Color.Lerp(profile.StartLayer.Color, profile.EndLayer.Color, blend));
+            liquidMaterial.SetVector(LayerAbsorbance, Vector3.Lerp(profile.StartLayer.Absorbance, profile.EndLayer.Absorbance, blend));
             var residual = Mathf.Lerp(solution.Turbidity * .24f, solution.ResidualTurbidity, blend);
             liquidMaterial.SetFloat(Turbidity, Mathf.Clamp01(cloud + residual));
             liquidMaterial.SetFloat(SedimentGradient, gradient);
@@ -226,6 +241,9 @@ namespace ChemistryLab.Desktop
             liquidMaterial.SetFloat(Convection, profile.Thermal.Convection * warmth);
             liquidMaterial.SetFloat(Motion, reduced ? 0f : Mathf.Clamp01(activity + warmth * profile.Thermal.Convection));
             liquidMaterial.SetFloat(VisualTime, reduced ? 0f : elapsed);
+            if (reduced) impact = 0f;
+            liquidMaterial.SetFloat(PourImpact, impact * (1f - Mathf.SmoothStep(0f, 1f,
+                Mathf.InverseLerp(.42f, 1.32f, elapsed))));
         }
 
         private float UpdateSediment(float progress, bool reduced, out float gradient, out Color tint)
@@ -247,7 +265,8 @@ namespace ChemistryLab.Desktop
                 var visible = formation * (1f - dissolution);
                 var suspended = visible * (1f - settled);
                 suspension[i] = reduced ? 0f : suspended * (.22f + deposit.Turbidity);
-                var cloudiness = suspended * deposit.Turbidity;
+                var crystalline = deposit.Morphology == PrecipitateMorphology.CrystallineSparkle;
+                var cloudiness = suspended * deposit.Turbidity * (crystalline ? .19f : .72f);
                 var oxidationAge = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.2f, 12f, elapsed));
                 var oxide = deposit.Compound.SurfaceOxidation * oxidationAge;
                 if (cloudiness > dominant)
@@ -312,7 +331,7 @@ namespace ChemistryLab.Desktop
                 var form = state.Compound.SolidForm;
                 var iron = state.Compound.Formula == "Fe";
                 var count = form == ChemicalModelKind.Metal ? 1 + Mathf.Min(3, Mathf.FloorToInt(state.Grams / 8f))
-                    : 3 + Mathf.Min(8, Mathf.FloorToInt(state.Grams));
+                    : 6 + Mathf.Min(8, Mathf.FloorToInt(state.Grams));
                 for (var i = 0; i < count && fragmentCount < fragments.Length; i++)
                 {
                     var fragmentIndex = fragmentCount++;
@@ -320,10 +339,15 @@ namespace ChemistryLab.Desktop
                     fragment.State = state;
                     fragment.Filter.sharedMesh = iron ? geometry.Nail : geometry.Fragment;
                     var size = Mathf.Lerp(.53f, 1.25f, Mathf.Sqrt(Mathf.Clamp01(state.Grams / 7f)));
-                    var variation = i == 0 ? 1f : .58f + (fragmentIndex % 4) * .095f;
+                    var variation = i == 0 ? 1f : .48f + (fragmentIndex % 5) * .122f;
                     var shape = iron ? new Vector3(.040f, .0065f, .0075f)
                         : form == ChemicalModelKind.Metal ? new Vector3(.027f, .0055f, .017f)
-                        : new Vector3(.015f, .010f, .012f);
+                        : new Vector3(.009f, .0065f, .007f);
+                    if (form != ChemicalModelKind.Metal)
+                    {
+                        shape.z *= .74f + .12f * (i % 5);
+                        shape.y *= .8f + .1f * (i % 4);
+                    }
                     fragment.Size = shape * (size * variation);
                     var angle = fragmentIndex * 2.3999632f + .90f;
                     var maxDistance = VesselContentsGeometry.RadiusAt(VesselContentsGeometry.Bottom)
@@ -365,7 +389,7 @@ namespace ChemistryLab.Desktop
                 if (!visible) continue;
                 var size = fragment.Size * scale;
                 var position = fragment.Position;
-                position.y = VesselContentsGeometry.Bottom + .00055f + size.y * .5f;
+                position.y = VesselContentsGeometry.Bottom + .00012f + size.y * .45f;
                 fragment.Renderer.transform.localPosition = position;
                 fragment.Renderer.transform.localScale = size;
                 fragment.Properties.SetFloat(CoatingCoverage, coverage);
@@ -379,8 +403,9 @@ namespace ChemistryLab.Desktop
             return n;
         }
 
-        private void UpdateGlass(float condensation)
+        private void UpdateGlass(float condensation, float silver = 0f)
         {
+            glassProperties.SetFloat(SilverMirror, silver);
             glassProperties.SetFloat(Condensation, condensation);
             glassProperties.SetFloat(SolutionSurfaceWorldY, Root.position.y + geometry.Surface);
             glassProperties.SetFloat(NeckWorldY, Root.position.y + VesselContentsGeometry.Mouth - .015f);

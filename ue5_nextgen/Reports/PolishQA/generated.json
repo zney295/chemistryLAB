@@ -1,0 +1,3026 @@
+[
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Cake.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Cake.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Casework.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Casework.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Colorimeter.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Colorimeter.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Column.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Column.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Cylinder100.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Cylinder100.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Distiller.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Distiller.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_FilterDeposit.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_FilterDeposit.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_FilterFunnel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_FilterFunnel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_FilterStand.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_FilterStand.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_FirStand.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_FirStand.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Florence.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Florence.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_FlorenceFill.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_FlorenceFill.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_GardenSeat.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_GardenSeat.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_GlassRod.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_GlassRod.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_InsetKey.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_InsetKey.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Lookout.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Lookout.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Meadow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Meadow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Mortar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Mortar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Pestle.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Pestle.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Pullout.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Pullout.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_ReagentRiser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_ReagentRiser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_SaltTray.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_SaltTray.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_ScoopLoad.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_ScoopLoad.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Scoopula.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Scoopula.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_TerraceDoor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_TerraceDoor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_Thermometer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_Thermometer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_TransferPipette.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_TransferPipette.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_TubeBrush.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_TubeBrush.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Alpine/AlpineLab_SM_WaterDrop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Alpine/AlpineLab_SM_WaterDrop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Arms/Anim_Grip_ReagentBottle.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Arms/Anim_Grip_ReagentBottle.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Arms/Anim_Idle_Ready.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Arms/Anim_Idle_Ready.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Arms/Anim_Pinch_PipetteDropper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Arms/Anim_Pinch_PipetteDropper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Arms/Anim_Turn_BuretteStopcock.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Arms/Anim_Turn_BuretteStopcock.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Arms/SK_ChemistArms_UE5.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Arms/SK_ChemistArms_UE5.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_AnalyticalScale.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_AnalyticalScale.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_Beaker250_LiquidVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_Beaker250_LiquidVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_Beaker250_Sediment.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_Beaker250_Sediment.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_BenchPilot.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_BenchPilot.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_MagneticHotplate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_MagneticHotplate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_MagneticStirBar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_MagneticStirBar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_Meniscus.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_Meniscus.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTube20.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTube20.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTube20_LiquidVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTube20_LiquidVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTube20_Sediment.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTube20_Sediment.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTubeRack.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_TestTubeRack.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_WeighingBoat.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_WeighingBoat.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_WeighingBoatPowder.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Bench/SM_LabBenchInstruments_UE5_SM_WeighingBoatPowder.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_archive.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_archive.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_arrow_left.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_arrow_left.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_arrow_right.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_arrow_right.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_arrow_up_right.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_arrow_up_right.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_atom.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_atom.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_award.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_award.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_beaker.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_beaker.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_book_marked.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_book_marked.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_book_open.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_book_open.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_briefcase_business.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_briefcase_business.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_chart_line.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_chart_line.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_chart_spline.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_chart_spline.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_check.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_check.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_chevron_left.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_chevron_left.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_chevron_right.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_chevron_right.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_circle_help.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_circle_help.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_coins.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_coins.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_droplets.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_droplets.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_flask_conical.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_flask_conical.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_flask_round.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_flask_round.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_gem.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_gem.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_gift.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_gift.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_graduation_cap.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_graduation_cap.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_heart.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_heart.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_hexagon.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_hexagon.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_house.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_house.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_keyboard.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_keyboard.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_layout_grid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_layout_grid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_list_checks.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_list_checks.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_lock_keyhole.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_lock_keyhole.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_log_out.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_log_out.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_microscope.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_microscope.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_monitor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_monitor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_mouse.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_mouse.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_move.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_move.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_notebook_pen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_notebook_pen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_orbit.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_orbit.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_package.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_package.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_package_open.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_package_open.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_palette.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_palette.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_pause.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_pause.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_play.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_play.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_power.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_power.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_rotate_ccw.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_rotate_ccw.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_scan.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_scan.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_search.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_search.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_settings.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_settings.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_settings_2.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_settings_2.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_shield_check.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_shield_check.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_shopping_bag.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_shopping_bag.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_sliders_horizontal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_sliders_horizontal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_target.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_target.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_test_tubes.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_test_tubes.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_volume_2.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_volume_2.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_x.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_x.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_zap.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_zap.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Icon_zoom_in.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Icon_zoom_in.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_activated_carbon.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_activated_carbon.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_ammonia.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_ammonia.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_AnalyticalScale.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_AnalyticalScale.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_baking_soda.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_baking_soda.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Boots.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Boots.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Burette.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Burette.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Burner.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Burner.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_calcite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_calcite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_calcium_chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_calcium_chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Coat.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Coat.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Colorimeter.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Colorimeter.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_complex_kit.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_complex_kit.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Distiller.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Distiller.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Drawer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Drawer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_eggshell.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_eggshell.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_FilterFunnel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_FilterFunnel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Flask.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Flask.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Gloves.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Gloves.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_glucose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_glucose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Goggles.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Goggles.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_halite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_halite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_hematite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_hematite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Hotplate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Hotplate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_lithium_chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_lithium_chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_malachite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_malachite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Microscope.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Microscope.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Mortar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Mortar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_native_sulfur.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_native_sulfur.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_organic_kit.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_organic_kit.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_permanent.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_permanent.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_PhProbe.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_PhProbe.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_potassium_iodide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_potassium_iodide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_pyrite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_pyrite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_quartz.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_quartz.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Rack.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Rack.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_redox_kit.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_redox_kit.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Respirator.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Respirator.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_sodium_hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_sodium_hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Terminal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Terminal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_Thermometer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_Thermometer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_ticket.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_ticket.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_TransferPipette.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_TransferPipette.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_vinegar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_vinegar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Product_water.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Product_water.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Scene_Career.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Scene_Career.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Scene_DemoEnd.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Scene_DemoEnd.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Scene_Endless.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Scene_Endless.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Scene_Loading.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Scene_Loading.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Scene_Special.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Scene_Special.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Catalog/Scene_Training.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Catalog/Scene_Training.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_AnalysisScreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_AnalysisScreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Diffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Diffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_SafetyBlue.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_SafetyBlue.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_SafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_SafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_SafetyYellow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_SafetyYellow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_StatusGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_StatusGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Worktop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_AnalysisStation_Worktop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Glove.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Glove.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Label.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Label.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_BenchTools_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_CeilingFixture_Diffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_CeilingFixture_Diffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_CeilingFixture_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_CeilingFixture_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_CeilingFixture_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_CeilingFixture_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmLeft_Coat.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmLeft_Coat.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmLeft_Glove.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmLeft_Glove.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmLeft_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmLeft_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmRight_Coat.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmRight_Coat.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmRight_Glove.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmRight_Glove.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmRight_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ChemistArmRight_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_SafetyGreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_SafetyGreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_SafetyYellow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_EmergencyShower_SafetyYellow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Ceramic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Ceramic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Label.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Label.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_SafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_SafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_ScrubberLiquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_ScrubberLiquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_StatusGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_StatusGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_GasWashTrain_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Ceramic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Ceramic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Copper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Copper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Diffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Diffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_HoodPanel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_HoodPanel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_SafetyBlue.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_SafetyBlue.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_SafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_SafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_SafetyYellow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_SafetyYellow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_StatusGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_StatusGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Worktop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hood_Worktop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Ceramic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Ceramic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_HeatGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_HeatGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_HotplateScreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_HotplateScreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_SafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_SafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_StatusGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_StatusGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Hotplate_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Glove.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Glove.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_SafetyYellow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_SafetyYellow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_StatusGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_StatusGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PpeLocker_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_PreparationTray_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReactionFlask_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReactionFlask_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReactionFlask_Label.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReactionFlask_Label.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_SafetyBlue.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentBottle_SafetyBlue.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Amber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Amber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Label.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Label.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_ReagentRack_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Ceramic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Ceramic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Copper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Copper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_ExitSign.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_ExitSign.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Glass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Glass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Window.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_RoomDetail_Window.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Ceramic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Ceramic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_SafetyBlue.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_SafetyBlue.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_SafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_SafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Worktop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Sink_Worktop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StarterTray_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Diffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Diffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageLeft_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Diffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Diffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_StorageRight_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_TestTubeRack_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Chrome.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Chrome.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_DarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_DarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Diffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Diffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Ivory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Ivory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Rubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Rubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_SafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_SafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Steel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Steel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Teal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Teal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Worktop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/ModernLabKit_Workbench_Worktop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/AnalysisScreen_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/AnalysisScreen_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/ExitSign_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/ExitSign_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Floor_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Floor_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Floor_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Floor_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Floor_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Floor_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/HoodPanel_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/HoodPanel_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/HotplateScreen_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/HotplateScreen_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Paint_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Paint_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Paint_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Paint_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/SkyWindow_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/SkyWindow_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Steel_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Steel_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Steel_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Steel_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Steel_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Steel_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Worktop_Albedo.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Worktop_Albedo.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Worktop_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Worktop_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Environment/Textures/Worktop_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Environment/Textures/Worktop_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_AnalyticalScale.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_AnalyticalScale.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Beaker250.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Beaker250.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Beaker250_Liquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Beaker250_Liquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Beaker250_Sediment.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Beaker250_Sediment.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_BottleCarrier.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_BottleCarrier.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Cylinder100.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Cylinder100.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Cylinder100_Cake.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Cylinder100_Cake.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Cylinder100_Liquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Cylinder100_Liquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Desiccator.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Desiccator.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_DigitalPhProbe.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_DigitalPhProbe.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Flask250.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Flask250.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Flask250_Liquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Flask250_Liquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Flask250_Precipitate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Flask250_Precipitate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Florence.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Florence.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_Florence_Liquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_Florence_Liquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_IceBucket.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_IceBucket.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_LabChair.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_LabChair.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_LabNotebook.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_LabNotebook.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_LabTimer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_LabTimer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_MagneticHotplate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_MagneticHotplate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_MicrotubeRack.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_MicrotubeRack.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_PhMeterStation.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_PhMeterStation.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_PipetteTipBoxes.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_PipetteTipBoxes.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_RingStandFlask.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_RingStandFlask.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_TestTube20.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_TestTube20.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_TestTube20_Liquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_TestTube20_Liquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_TestTube20_Sediment.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_TestTube20_Sediment.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_TestTubeRack.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_TestTubeRack.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_VacuumPump.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_VacuumPump.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_WallEyewash.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_WallEyewash.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_WashBottles.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_WashBottles.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/SM_Fab_WaterBath.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/SM_Fab_WaterBath.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_BottleCarrier_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_Desiccator_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_IceBucket_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabChair_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_LabNotebook_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_MicrotubeRack_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_PipetteTipBoxes_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WallEyewash_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_BaseColor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_BaseColor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_Metallic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_Metallic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_Normal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_Normal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/FabProps/Textures/T_SM_Fab_WashBottles_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Burette_StopcockValve.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Burette_StopcockValve.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Burner_AirMixCollar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Burner_AirMixCollar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_AmberGroundStopper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_AmberGroundStopper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_GL45_BlueScrew.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_GL45_BlueScrew.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_OilSeal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_OilSeal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_WideRibbed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_WideRibbed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Flask250_PrecipitateLayer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Flask250_PrecipitateLayer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Tool_ElectrodeWand.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Tool_ElectrodeWand.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Appliance_BunsenBurner.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Appliance_BunsenBurner.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Appliance_DigitalPhProbe.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Appliance_DigitalPhProbe.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Beaker_Griffin_250ml.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Beaker_Griffin_250ml.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_Base.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_Base.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_StopcockValve.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_StopcockValve.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_Titration_50ml_Stand.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_Titration_50ml_Stand.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burner_AirMixCollar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burner_AirMixCollar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_AmberGroundStopper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_AmberGroundStopper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_GL45_BlueScrew.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_GL45_BlueScrew.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_OilSeal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_OilSeal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_WideRibbed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Cap_WideRibbed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Flask250_LiquidVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Flask250_LiquidVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Flask_Erlenmeyer_250ml.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Flask_Erlenmeyer_250ml.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_GlassShards.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_GlassShards.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_SafetyShield.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_SafetyShield.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Tool_ElectrodeWand.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Tool_ElectrodeWand.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Tool_GraduatedPipette_10ml.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Tool_GraduatedPipette_10ml.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Tool_SpatulaAndTongs.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Tool_SpatulaAndTongs.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_WideDish_LiquidVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_WideDish_LiquidVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_WideReactionDish.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_WideReactionDish.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_acetaldehyde.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_acetaldehyde.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_acetic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_acetic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_acetone.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_acetone.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_activated-carbon.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_activated-carbon.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_aluminum-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_aluminum-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_aluminum.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_aluminum.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_ammonia.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_ammonia.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_ammonium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_ammonium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_ammonium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_ammonium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_baking-soda.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_baking-soda.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_barium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_barium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_barium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_barium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_barium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_barium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_cadmium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_cadmium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_calcite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_calcite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_calcium-carbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_calcium-carbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_calcium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_calcium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_calcium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_calcium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_calcium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_calcium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_calcium-oxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_calcium-oxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_carbonic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_carbonic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_citric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_citric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_cobalt-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_cobalt-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_copper-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_copper-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_copper-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_copper-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_copper-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_copper-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_copper-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_copper-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_copper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_copper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_dimethylglyoxime.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_dimethylglyoxime.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_eggshell.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_eggshell.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_ethanol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_ethanol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_ethyl-acetate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_ethyl-acetate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_fructose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_fructose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_glucose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_glucose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_halite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_halite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_hematite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_hematite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_hexane.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_hexane.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_hydrochloric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_hydrochloric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_hydrogen-peroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_hydrogen-peroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_iodine.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_iodine.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_iron-ii-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_iron-ii-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_iron-ii-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_iron-ii-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_iron-iii-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_iron-iii-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_iron-iii-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_iron-iii-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_iron.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_iron.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_isopropanol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_isopropanol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_lead-acetate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_lead-acetate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_lead-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_lead-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_lithium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_lithium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_lithium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_lithium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_magnesium-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_magnesium-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_magnesium.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_magnesium.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_malachite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_malachite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_manganese-dioxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_manganese-dioxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_manganese-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_manganese-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_methanol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_methanol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_native-sulfur.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_native-sulfur.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_nickel-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_nickel-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_nitric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_nitric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_oxalic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_oxalic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_phenol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_phenol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_phosphoric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_phosphoric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-bromide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-bromide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-carbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-carbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-dichromate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-dichromate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-ferrocyanide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-ferrocyanide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-iodide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-iodide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-permanganate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-permanganate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium-thiocyanate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium-thiocyanate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_potassium.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_potassium.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_pyrite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_pyrite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_quartz.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_quartz.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_salicylic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_salicylic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_silver-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_silver-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_silver.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_silver.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-acetate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-acetate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-bicarbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-bicarbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-carbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-carbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-hypochlorite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-hypochlorite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-nitrite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-nitrite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-phosphate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-phosphate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-sulfide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-sulfide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-sulfite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-sulfite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium-thiosulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium-thiosulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sodium.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sodium.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_starch.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_starch.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_strontium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_strontium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_strontium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_strontium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sucrose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sucrose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_sulfuric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_sulfuric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_toluene.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_toluene.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_vinegar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_vinegar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_water.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_water.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_zinc-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_zinc-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_zinc-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_zinc-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Labels/T_Label_zinc.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Labels/T_Label_zinc.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Prints/Plate0.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Prints/Plate0.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Prints/Plate1.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Prints/Plate1.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Cap_AlcoholSnuffer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Cap_AlcoholSnuffer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Cap_GlassPlate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Cap_GlassPlate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_GasJar_GasVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_GasJar_GasVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Station_PneumaticTrough.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Station_PneumaticTrough.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Stopper_DeliveryTube.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Stopper_DeliveryTube.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_AlcoholLamp.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_AlcoholLamp.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_TestTubeClamp.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_TestTubeClamp.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Trough_WaterVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Trough_WaterVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Vessel_GasJar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/RealismKit/SM_LabRealismKit_UE5_SM_Vessel_GasJar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Textures/T_Cotton_Normal_DX.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Textures/T_Cotton_Normal_DX.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Textures/T_Cotton_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Textures/T_Cotton_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Textures/T_Nitrile_Normal_DX.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Textures/T_Nitrile_Normal_DX.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Textures/T_Nitrile_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Textures/T_Nitrile_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Textures/T_StainlessBrushed_Normal_DX.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Textures/T_StainlessBrushed_Normal_DX.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Art/Textures/T_StainlessBrushed_Roughness.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Art/Textures/T_StainlessBrushed_Roughness.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/AMB_LabHum.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/AMB_LabHum.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_Blast.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_Blast.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_Boiling.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_Boiling.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_BunsenFlame.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_BunsenFlame.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_CapUnscrew.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_CapUnscrew.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_Drawer.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_Drawer.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_DropDrip.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_DropDrip.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_FizzBubbles.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_FizzBubbles.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_GlassBreak.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_GlassBreak.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_GlassClink.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_GlassClink.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_HazardAlarm.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_HazardAlarm.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_PhBeep.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_PhBeep.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/SFX_PourLiquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/SFX_PourLiquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Achievement.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Achievement.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Back.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Back.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Click.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Click.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Discovery.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Discovery.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Error.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Error.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Purchase.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Purchase.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Audio/UI_Toggle.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Audio/UI_Toggle.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Maps/L_ChemistryLab.umap",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Maps/L_ChemistryLab.umap"
+  },
+  {
+    "file": "UnrealProject/Content/Maps/L_ChemistryLab_BuiltData.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Maps/L_ChemistryLab_BuiltData.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_acetaldehyde.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_acetaldehyde.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_acetic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_acetic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_acetone.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_acetone.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_activated-carbon.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_activated-carbon.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_aluminum-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_aluminum-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_aluminum.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_aluminum.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_ammonia.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_ammonia.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_ammonium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_ammonium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_ammonium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_ammonium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_baking-soda.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_baking-soda.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_barium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_barium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_barium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_barium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_barium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_barium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_cadmium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_cadmium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_calcite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_calcite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_calcium-carbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_calcium-carbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_calcium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_calcium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_calcium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_calcium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_calcium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_calcium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_calcium-oxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_calcium-oxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_carbonic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_carbonic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_citric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_citric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_cobalt-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_cobalt-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_copper-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_copper-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_copper-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_copper-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_copper-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_copper-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_copper-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_copper-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_copper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_copper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_dimethylglyoxime.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_dimethylglyoxime.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_eggshell.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_eggshell.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_ethanol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_ethanol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_ethyl-acetate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_ethyl-acetate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_fructose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_fructose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_glucose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_glucose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_halite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_halite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_hematite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_hematite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_hexane.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_hexane.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_hydrochloric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_hydrochloric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_hydrogen-peroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_hydrogen-peroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_iodine.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_iodine.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_iron-ii-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_iron-ii-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_iron-ii-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_iron-ii-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_iron-iii-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_iron-iii-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_iron-iii-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_iron-iii-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_iron.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_iron.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_isopropanol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_isopropanol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_lead-acetate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_lead-acetate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_lead-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_lead-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_lithium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_lithium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_lithium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_lithium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_magnesium-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_magnesium-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_magnesium.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_magnesium.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_malachite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_malachite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_manganese-dioxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_manganese-dioxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_manganese-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_manganese-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_methanol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_methanol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_native-sulfur.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_native-sulfur.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_nickel-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_nickel-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_nitric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_nitric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_oxalic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_oxalic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_phenol.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_phenol.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_phosphoric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_phosphoric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-bromide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-bromide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-carbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-carbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-dichromate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-dichromate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-ferrocyanide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-ferrocyanide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-iodide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-iodide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-permanganate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-permanganate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium-thiocyanate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium-thiocyanate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_potassium.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_potassium.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_pyrite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_pyrite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_quartz.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_quartz.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_salicylic-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_salicylic-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_silver-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_silver-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_silver.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_silver.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-acetate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-acetate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-bicarbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-bicarbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-carbonate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-carbonate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-hydroxide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-hydroxide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-hypochlorite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-hypochlorite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-nitrite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-nitrite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-phosphate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-phosphate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-sulfide.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-sulfide.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-sulfite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-sulfite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium-thiosulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium-thiosulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sodium.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sodium.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_starch.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_starch.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_strontium-chloride.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_strontium-chloride.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_strontium-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_strontium-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sucrose.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sucrose.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_sulfuric-acid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_sulfuric-acid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_toluene.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_toluene.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_vinegar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_vinegar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_water.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_water.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_zinc-nitrate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_zinc-nitrate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_zinc-sulfate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_zinc-sulfate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/Labels/M_Label_zinc.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/Labels/M_Label_zinc.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabAlcoholFuel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabAlcoholFuel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabAlpineSky.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabAlpineSky.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabAmberGlass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabAmberGlass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabAmberGlass_Fast.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabAmberGlass_Fast.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabAnalysisScreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabAnalysisScreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBark.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBark.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBenchSlate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBenchSlate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBlueCap.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBlueCap.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBorosilicateGlass.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBorosilicateGlass.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBorosilicateGlass_Fast.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBorosilicateGlass_Fast.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBrassCollar.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBrassCollar.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabBunsenFlame.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabBunsenFlame.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabCaustic_Projected.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabCaustic_Projected.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabCeramic.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabCeramic.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabCoat.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabCoat.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabContact.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabContact.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabCopper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabCopper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabCottonWick.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabCottonWick.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabDarkSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabDarkSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabDiffuser.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabDiffuser.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabExitSign.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabExitSign.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabDark.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabDark.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabGrey.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabGrey.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_BottleCarrier.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_BottleCarrier.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_Desiccator.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_Desiccator.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_IceBucket.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_IceBucket.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_LabChair.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_LabChair.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_LabNotebook.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_LabNotebook.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_MicrotubeRack.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_MicrotubeRack.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_PipetteTipBoxes.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_PipetteTipBoxes.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_WallEyewash.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_WallEyewash.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPBR_WashBottles.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPBR_WashBottles.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabPrint.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabPrint.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabScreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabScreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabUiAmber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabUiAmber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabUiCyan.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabUiCyan.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabUiGreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabUiGreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabUiRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabUiRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabUiWhite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabUiWhite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFabWhite.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFabWhite.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFern.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFern.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFloor.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFloor.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFocusOutline.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFocusOutline.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabFragment.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabFragment.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabGasJarVolume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabGasJarVolume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabGasPlume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabGasPlume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabGloveNitrile.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabGloveNitrile.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabHeatGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabHeatGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabHoodPanel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabHoodPanel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabHotplateScreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabHotplateScreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabIvory.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabIvory.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabLabel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabLabel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabLarch.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabLarch.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabLiquid_BeerLambert.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabLiquid_BeerLambert.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabLiquid_Fast.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabLiquid_Fast.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabMetalDrop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabMetalDrop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabMoss.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabMoss.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabParticleBubbles.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabParticleBubbles.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabParticleFlame.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabParticleFlame.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabParticleGas.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabParticleGas.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabParticlePourDroplets.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabParticlePourDroplets.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabParticlePrecipitateFall.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabParticlePrecipitateFall.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPine.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPine.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPipetteBulb.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPipetteBulb.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPlate0.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPlate0.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPlate1.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPlate1.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPourStream.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPourStream.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPourStream_Fast.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPourStream_Fast.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabPrecipitate.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabPrecipitate.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabRubber.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabRubber.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabRubberStopper.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabRubberStopper.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSafetyBlue.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSafetyBlue.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSafetyGreen.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSafetyGreen.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSafetyRed.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSafetyRed.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSafetyYellow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSafetyYellow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabScrubberLiquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabScrubberLiquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSilverDeposit.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSilverDeposit.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSkyWindow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSkyWindow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabStatusGlow.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabStatusGlow.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSteel.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSteel.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabStockLiquid.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabStockLiquid.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabSurfaceFire.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabSurfaceFire.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabTeal.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabTeal.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabTroughWater.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabTroughWater.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabWall.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabWall.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabWaterLine.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabWaterLine.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabWindowPane.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabWindowPane.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabWoodClamp.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabWoodClamp.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/Materials/M_LabWorktop.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/Materials/M_LabWorktop.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/VFX/NS_BunsenFlame.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/VFX/NS_BunsenFlame.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/VFX/NS_LabBubbles.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/VFX/NS_LabBubbles.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/VFX/NS_LabGasPlume.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/VFX/NS_LabGasPlume.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/VFX/NS_LabPourDroplets.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/VFX/NS_LabPourDroplets.uasset"
+  },
+  {
+    "file": "UnrealProject/Content/VFX/NS_LabPrecipitateFall.uasset",
+    "url": "file:///C:/Users/admin/MyProject/Game/chemistryLAB/ue5_nextgen/UnrealProject/Content/VFX/NS_LabPrecipitateFall.uasset"
+  }
+]

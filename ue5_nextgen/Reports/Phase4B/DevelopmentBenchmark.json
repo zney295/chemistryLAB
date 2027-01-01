@@ -1,0 +1,82 @@
+{
+  "build": "Development",
+  "mode": "benchmark",
+  "seconds": 53.89,
+  "exit": 0,
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1920,
+    1080
+  ],
+  "rhi": "D3D12",
+  "tier": 2,
+  "scale": 85.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 91,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase4B_DevelopmentBenchmark/01_Lab_Overview.png",
+    "VisualReview/Phase4B_DevelopmentBenchmark/02_Bench_Glassware_Labels.png",
+    "VisualReview/Phase4B_DevelopmentBenchmark/03_Reaction_Color_Plume_Flame.png",
+    "VisualReview/Phase4B_DevelopmentBenchmark/04_FPS_Hands_View.png",
+    "VisualReview/Phase4B_DevelopmentBenchmark/05_HUD_And_Menu.png"
+  ],
+  "gpu_before_launch": {
+    "busy_percent": 26,
+    "vram_mib": 1190,
+    "temperature_c": 56
+  },
+  "gpu_after_exit": {
+    "busy_percent": 5,
+    "vram_mib": 1194,
+    "temperature_c": 64
+  },
+  "target_fps": 60,
+  "vsync": false,
+  "audio": false,
+  "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 106.01,
+      "p95_ms": 10.66,
+      "max_ms": 12.0
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 94.54,
+      "p95_ms": 11.93,
+      "max_ms": 12.92
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 95.7,
+      "p95_ms": 11.87,
+      "max_ms": 13.19
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 91.72,
+      "p95_ms": 12.08,
+      "max_ms": 14.04
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 92.47,
+      "p95_ms": 11.98,
+      "max_ms": 13.18
+    }
+  ],
+  "all_poses_at_target": true
+}

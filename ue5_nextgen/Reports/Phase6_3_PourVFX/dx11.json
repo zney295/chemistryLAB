@@ -1,0 +1,67 @@
+[
+  {
+    "frame": "01_Room_Day_Lighting focus=None parts=0 stream=0 ml=55.00",
+    "mean": 125.63,
+    "white_pct": 0.002
+  },
+  {
+    "frame": "02_Room_Evening_Sink focus=None parts=0 stream=0 ml=55.00",
+    "mean": 138.06,
+    "white_pct": 0.0
+  },
+  {
+    "frame": "03_FPS_Hands_Idle focus=LabVesselActor_10 parts=1 stream=0 ml=55.00",
+    "mean": 130.55,
+    "white_pct": 0.514
+  },
+  {
+    "frame": "04_FPS_Hold_Bottle focus=LabVesselActor_10 parts=1 stream=0 ml=55.00",
+    "mean": 126.68,
+    "white_pct": 0.504
+  },
+  {
+    "frame": "05_FPS_Hold_Bunsen focus=LabVesselActor_10 parts=1 stream=0 ml=55.00",
+    "mean": 125.07,
+    "white_pct": 0.322
+  },
+  {
+    "frame": "06_Pour_Stream_Liquid focus=LabVesselActor_10 parts=1 stream=1 ml=61.39",
+    "mean": 124.24,
+    "white_pct": 0.521
+  },
+  {
+    "frame": "07_Focus_Outline_Drawer_And_Sink focus=LabStationActor_254 parts=4 stream=0 ml=62.25",
+    "mean": 172.81,
+    "white_pct": 0.038
+  },
+  {
+    "frame": "08_Focus_Outline_Flask_CloseUp focus=LabVesselActor_10 parts=1 stream=0 ml=62.25",
+    "mean": 126.93,
+    "white_pct": 0.288
+  },
+  {
+    "frame": "09_Potato_DX11_Check focus=LabVesselActor_10 parts=1 stream=1 ml=67.43",
+    "mean": 123.35,
+    "white_pct": 0.507
+  },
+  {
+    "frame": "10_Drawer focus=LabStationActor_9 parts=1 stream=0 ml=68.36",
+    "mean": 122.81,
+    "white_pct": 0.004
+  },
+  {
+    "frame": "11_Powder focus=LabVesselActor_10 parts=1 stream=1 ml=68.36",
+    "mean": 114.1,
+    "white_pct": 1.103
+  },
+  {
+    "frame": "12_ReducedMotion focus=LabVesselActor_10 parts=1 stream=1 ml=74.98",
+    "mean": 126.55,
+    "white_pct": 0.6
+  },
+  {
+    "frame": "13_ToggleCap focus=LabVesselActor_10 parts=1 stream=0 ml=75.84",
+    "mean": 138.34,
+    "white_pct": 0.52
+  }
+]

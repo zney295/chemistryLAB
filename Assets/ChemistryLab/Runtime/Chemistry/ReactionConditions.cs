@@ -86,6 +86,8 @@ namespace ChemistryLab.Desktop
         public double MaximumConcentrationMolar = double.PositiveInfinity;
         public string RequiredCatalystId;
         public bool CatalystIsReactionParticipant;
+        public string AdditionalReagentId;
+        public double MinimumMolesPerMoleB;
         public float BaseCompletionSeconds = 12f;
     }
 
@@ -183,44 +185,54 @@ namespace ChemistryLab.Desktop
                 if (environment.TemperatureC < profile.MinimumTemperatureC)
                 {
                     blockers.Add(
-                        "cần ≥ " + profile.MinimumTemperatureC.ToString("0.#") + " °C");
+                        LabLocalization.Text("cần ≥ ", "requires ≥ ") + profile.MinimumTemperatureC.ToString("0.#") + " °C");
                 }
 
                 if (environment.TemperatureC > profile.MaximumTemperatureC)
                 {
                     blockers.Add(
-                        "cần ≤ " + profile.MaximumTemperatureC.ToString("0.#") + " °C");
+                        LabLocalization.Text("cần ≤ ", "requires ≤ ") + profile.MaximumTemperatureC.ToString("0.#") + " °C");
                 }
 
                 if (pH < profile.MinimumPH)
                 {
-                    blockers.Add("cần pH ≥ " + profile.MinimumPH.ToString("0.#"));
+                    blockers.Add(LabLocalization.Text("cần pH ≥ ", "requires pH ≥ ") + profile.MinimumPH.ToString("0.#"));
                 }
 
                 if (pH > profile.MaximumPH)
                 {
-                    blockers.Add("cần pH ≤ " + profile.MaximumPH.ToString("0.#"));
+                    blockers.Add(LabLocalization.Text("cần pH ≤ ", "requires pH ≤ ") + profile.MaximumPH.ToString("0.#"));
                 }
 
                 if (!string.IsNullOrWhiteSpace(profile.ConcentrationChemicalId)
                     && focusConcentration < profile.MinimumConcentrationMolar)
                 {
                     blockers.Add(
-                        "nồng độ " + FormulaFor(profile.ConcentrationChemicalId)
-                        + " cần ≥ " + profile.MinimumConcentrationMolar.ToString("0.##") + " M");
+                        LabLocalization.Text("nồng độ ", "concentration of ") + FormulaFor(profile.ConcentrationChemicalId)
+                        + LabLocalization.Text(" cần ≥ ", " must be ≥ ") + profile.MinimumConcentrationMolar.ToString("0.##") + " M");
                 }
 
                 if (!string.IsNullOrWhiteSpace(profile.ConcentrationChemicalId)
                     && focusConcentration > profile.MaximumConcentrationMolar)
                 {
                     blockers.Add(
-                        "nồng độ " + FormulaFor(profile.ConcentrationChemicalId)
-                        + " cần ≤ " + profile.MaximumConcentrationMolar.ToString("0.##") + " M");
+                        LabLocalization.Text("nồng độ ", "concentration of ") + FormulaFor(profile.ConcentrationChemicalId)
+                        + LabLocalization.Text(" cần ≤ ", " must be ≤ ") + profile.MaximumConcentrationMolar.ToString("0.##") + " M");
+                }
+
+                if (profile.AdditionalReagentId != null)
+                {
+                    var reagent = RuntimeChemicalRegistry.GetChemical(profile.AdditionalReagentId);
+                    var partner = RuntimeChemicalRegistry.GetChemical(reaction.ReactantB);
+                    if (!gramsById.TryGetValue(reagent.Id, out var grams)
+                        || grams / reagent.MolarMass < profile.MinimumMolesPerMoleB * gramsById[partner.Id] / partner.MolarMass)
+                        blockers.Add(LabLocalization.Text("cần ít nhất ", "requires at least ")
+                            + profile.MinimumMolesPerMoleB + " mol " + reagent.Formula + " / mol " + partner.Formula);
                 }
 
                 if (!catalystPresent)
                 {
-                    blockers.Add("thiếu xúc tác " + FormulaFor(profile.RequiredCatalystId));
+                    blockers.Add(LabLocalization.Text("thiếu xúc tác ", "missing catalyst ") + FormulaFor(profile.RequiredCatalystId));
                 }
             }
 
@@ -248,8 +260,10 @@ namespace ChemistryLab.Desktop
                 ? 0f
                 : Mathf.Clamp(.72f + .18f * Mathf.Log10(1f + rateMultiplier * 4f), .55f, 1f);
             var catalystSummary = profile != null && !string.IsNullOrWhiteSpace(profile.RequiredCatalystId)
-                ? FormulaFor(profile.RequiredCatalystId) + (catalystPresent ? " · có mặt, không tiêu hao" : " · chưa có")
-                : "Không yêu cầu xúc tác";
+                ? FormulaFor(profile.RequiredCatalystId) + (catalystPresent
+                    ? LabLocalization.Text(" · có mặt, không tiêu hao", " · present, not consumed")
+                    : LabLocalization.Text(" · chưa có", " · missing"))
+                : LabLocalization.Text("Không yêu cầu xúc tác", "No catalyst required");
 
             var summary = new StringBuilder();
             summary.Append(environment.TemperatureC.ToString("0.#")).Append(" °C · ")
@@ -272,7 +286,7 @@ namespace ChemistryLab.Desktop
                 Summary = summary.ToString(),
                 BlockingReason = blockers.Count == 0
                     ? string.Empty
-                    : "Điều kiện chưa đạt: " + string.Join("; ", blockers.ToArray()) + "."
+                    : LabLocalization.Text("Điều kiện chưa đạt: ", "Conditions unmet: ") + string.Join("; ", blockers.ToArray()) + "."
             };
         }
 
@@ -407,6 +421,37 @@ namespace ChemistryLab.Desktop
             }
         }
 
+        internal static void Annotate(ReactionOutcome outcome)
+        {
+            var reaction = outcome.Reaction;
+            if (reaction == null) return;
+            var profile = GetProfile(reaction);
+            var rule = reaction.OrganicRule;
+            outcome.IsReversible = reaction.Equation.Contains("⇌");
+            if (profile != null)
+            {
+                if (!float.IsNegativeInfinity(profile.MinimumTemperatureC))
+                    outcome.ArrowConditionTop = "t° ≥ " + profile.MinimumTemperatureC.ToString("0.#") + " °C";
+                if (profile.RequiredCatalystId != null)
+                    outcome.ArrowConditionBottom = FormulaFor(profile.RequiredCatalystId);
+                else if (profile.AdditionalReagentId != null)
+                    outcome.ArrowConditionBottom = FormulaFor(profile.AdditionalReagentId);
+                else if (!double.IsPositiveInfinity(profile.MaximumPH))
+                    outcome.ArrowConditionBottom = "pH ≤ " + profile.MaximumPH.ToString("0.#");
+            }
+            if (ExtendedSynthesisEngine.RequiresExcessBase(reaction))
+                outcome.ArrowConditionBottom = LabLocalization.Text("NaOH dư", "excess NaOH");
+            if (rule == null) return;
+            outcome.ReactionFamilyLabelVi = reaction.Name;
+            outcome.ReactionFamilyLabelEn = rule.LabelEn;
+            if (outcome.Status != ReactionStatus.Reaction) return;
+            outcome.Message = LabLocalization.Text(reaction.Observation, rule.ObservationEn);
+            outcome.FormsOrganicLayer = rule.Family == "esterification";
+            outcome.FormsSilverMirror = rule.Family == "tollens";
+            if (outcome.FormsOrganicLayer)
+                outcome.OrganicAroma = LabLocalization.Text("Hương trái cây", "Fruity");
+        }
+
         private static ReactionConditionProfile GetProfile(ReactionDefinition reaction)
         {
             if (reaction == null)
@@ -416,7 +461,7 @@ namespace ChemistryLab.Desktop
 
             ReactionConditionProfile profile;
             return Profiles.TryGetValue(reaction.Id, out profile) ? profile
-                : ExtendedSynthesisEngine.ConditionsFor(reaction) ?? OrganicLabChemistry.ConditionsFor(reaction.Id);
+                : reaction.OrganicRule?.Conditions ?? ExtendedSynthesisEngine.ConditionsFor(reaction) ?? OrganicLabChemistry.ConditionsFor(reaction.Id);
         }
 
         private static Dictionary<string, ReactionConditionProfile> BuildProfiles()

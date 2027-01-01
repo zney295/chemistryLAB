@@ -1,6 +1,6 @@
 {
     "schemaVersion": "1.0",
-    "generatedAtUtc": "2026-12-06T11:32:47.4668470Z",
+    "generatedAtUtc": "2026-12-21T11:15:18.3183663Z",
     "unityVersion": "6000.5.3f1",
     "phase": "validation",
     "result": "succeeded",
@@ -37,7 +37,7 @@
         "compoundMatrixIons": 46,
         "fumeHoodRules": 11,
         "effectClasses": 4,
-        "proceduralAudioSignalClasses": 7,
+        "proceduralAudioSignalClasses": 16,
         "reactantOrdersPerReaction": 2,
         "opticalProfiles": "catalogue, all matrix coordinates, curated both orders, all redox and dynamic catalogue pairs",
         "campaignChapters": 5,

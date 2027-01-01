@@ -7,6 +7,7 @@ Shader "ChemistryLab/ReadableGlass"
         _EdgeOpacity ("Edge opacity", Range(0, 1)) = 0.56
         _SpecPower ("Specular power", Range(16, 512)) = 220
         _ReflectionBoost ("Reflection boost", Range(0, 2)) = 0.72
+        [HideInInspector] _SilverMirror ("Silver film", Range(0,1)) = 0
         [HideInInspector] _Condensation ("Condensation", Range(0, 1)) = 0
         [HideInInspector] _SolutionSurfaceWorldY ("Solution Surface", Float) = 0
         [HideInInspector] _NeckWorldY ("Neck", Float) = 0
@@ -32,7 +33,7 @@ Shader "ChemistryLab/ReadableGlass"
             float _EdgeOpacity;
             float _SpecPower;
             float _ReflectionBoost;
-            float _Condensation, _SolutionSurfaceWorldY, _NeckWorldY;
+            float _SilverMirror, _Condensation, _SolutionSurfaceWorldY, _NeckWorldY;
 
             struct v2f
             {
@@ -62,6 +63,15 @@ Shader "ChemistryLab/ReadableGlass"
 
                 // Crisp cubemap reflection from HDR room probe
                 float3 reflected = reflect(-view, n);
+                // Compensate probe parallax at bench height. The room and the hood
+                // each have a finite box, with an infinite fallback for the sky.
+                if (unity_SpecCube0_ProbePosition.w > 0.0)
+                {
+                    float3 side = lerp(unity_SpecCube0_BoxMin.xyz, unity_SpecCube0_BoxMax.xyz, step(0, reflected));
+                    float3 travel = abs(side - i.world) / max(abs(reflected), 1e-4);
+                    float distanceToWall = min(travel.x, min(travel.y, travel.z));
+                    reflected = i.world + reflected * distanceToWall - unity_SpecCube0_ProbePosition.xyz;
+                }
                 float3 envRefl = DecodeHDR(
                     UNITY_SAMPLE_TEXCUBE_LOD(unity_SpecCube0, reflected, 0.4),
                     unity_SpecCube0_HDR
@@ -83,23 +93,41 @@ Shader "ChemistryLab/ReadableGlass"
                 float3 specColor = _LightColor0.rgb * (specKey * 1.45 + specBroad)
                                  + float3(0.95, 0.98, 1.0) * specTop * 0.75;
 
-                float3 colour = diffuse
-                              + envRefl * (0.16 + fresnel * _ReflectionBoost)
+                // Thin, bright reflections from the windows stay distinct from the
+                // transmitted solution. Avoid tinting the whole glass cylinder white.
+                float highlights = smoothstep(.48, 1.65, max(envRefl.r, max(envRefl.g, envRefl.b)));
+                float3 colour = diffuse * (.60 + .40 * rimWall)
+                              + envRefl * (.24 + fresnel * _ReflectionBoost)
                               + specColor;
 
-                float alpha = saturate(_Color.a + rimWall * _EdgeOpacity + fresnel * 0.32 + (specKey + specTop) * 0.28);
+                float alpha = saturate(_Color.a + rimWall * _EdgeOpacity + fresnel * .34 + (specKey + specTop) * .36 + highlights * .14);
+                if (_SilverMirror > .001)
+                {
+                    // The silver grows from the wetted wall just below the contact line.
+                    float band = _SolutionSurfaceWorldY + .002 + .008*_SilverMirror;
+                    float wet = 1.0-smoothstep(band-.004,band+.002,i.world.y);
+                    float silver = wet*smoothstep(0.0,.92,_SilverMirror);
+                    float3 metal = (.095 + envRefl*.94)*float3(1,.986,.955) + specColor*.85;
+                    colour = lerp(colour,metal,silver);
+                    alpha = lerp(alpha,.985,silver);
+                }
                 if (_Condensation > .001)
                 {
                     float neck = smoothstep(_NeckWorldY-.046, _NeckWorldY, i.world.y);
                     float above = smoothstep(_SolutionSurfaceWorldY+.002, _SolutionSurfaceWorldY+.019, i.world.y);
-                    float2 fine = float2(i.world.x+i.world.z*.79,i.world.y) * float2(1170,829);
+                    float2 fine = float2(i.world.x+i.world.z*.79,i.world.y) * float2(694,513);
                     float2 cell = floor(fine);
                     float seed = frac(sin(dot(cell,float2(127.1,311.7)))*43758.5453);
                     float2 center = .28+.44*frac(float2(seed,seed*9.79)*float2(17.13,7.21));
                     float size = .19+.18*frac(seed*13.71);
-                    float droplets = (1.0-smoothstep(size*.32,size,length(frac(fine)-center))) * smoothstep(.4,.9,seed);
+                    float2 q = (frac(fine)-center)/size;
+                    float aa = min(.75,.5*fwidth(length(q)));
+                    float droplets = (1.0-smoothstep(.82-aa,1.0+aa,length(q))) * smoothstep(.32,.79,seed);
+                    float2 glint = q-float2(-.27,.4);
+                    float sparkle = exp(-dot(glint,glint)*9.0) + .29*saturate(-q.y);
+                    colour += sparkle*droplets*neck*above*_Condensation;
                     float patches = .7+.3*sin(fine.x*.033+sin(fine.y*.061))*cos(fine.y*.049);
-                    float fog = _Condensation * neck * above * (patches*.52+droplets*.58);
+                    float fog = _Condensation * neck * above * (patches*.33+droplets*.66);
                     colour = lerp(colour,float3(.67,.78,.81)+specColor*.13,fog*.72);
                     alpha = saturate(alpha+fog*.40);
                 }

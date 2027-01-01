@@ -1,0 +1,603 @@
+[
+  {
+    "id": "unknown-acid",
+    "type": "forensic",
+    "title": "Classify the unknown as acid or base",
+    "setup_ml": {
+      "HCl-1M": 10
+    },
+    "answers": [
+      "acid",
+      "HCl",
+      "hydrochloric acid",
+      "axit",
+      "a-xít",
+      "酸",
+      "산",
+      "Säure",
+      "säure",
+      "acide",
+      "ácido",
+      "Ácido",
+      "кислота",
+      "Кислота",
+      "kwas",
+      "asit"
+    ],
+    "chapter": 1
+  },
+  {
+    "id": "neutral-salt",
+    "type": "synthesis",
+    "title": "Neutralize HCl to NaCl",
+    "setup_ml": {
+      "HCl-1M": 10
+    },
+    "target": "NaCl",
+    "target_moles": 0.01,
+    "min_purity": 0.95,
+    "spectators": [],
+    "ph_range": [
+      6.5,
+      7.5
+    ],
+    "chapter": 1,
+    "reagents": "HCl   ·   NaOH 1 M",
+    "indicator": 3
+  },
+  {
+    "id": "glucose-standard",
+    "type": "synthesis",
+    "title": "Glucose standard",
+    "setup_ml": {
+      "water": 100
+    },
+    "target": "glucose",
+    "target_moles": 0.005,
+    "min_purity": 0.995,
+    "spectators": [],
+    "target_molar": 0.05,
+    "chapter": 1
+  },
+  {
+    "id": "glucose-dilution",
+    "type": "synthesis",
+    "title": "Glucose dilution",
+    "setup_ml": {
+      "glucose-1M": 5
+    },
+    "target": "glucose",
+    "target_moles": 0.005,
+    "min_purity": 0.995,
+    "spectators": [],
+    "target_molar": 0.1,
+    "chapter": 1
+  },
+  {
+    "id": "salt-standard",
+    "type": "synthesis",
+    "title": "NaCl standard",
+    "setup_ml": {
+      "sodium-chloride-1M": 15.4
+    },
+    "target": "NaCl",
+    "target_moles": 0.0154,
+    "min_purity": 0.995,
+    "spectators": [],
+    "target_molar": 0.154,
+    "chapter": 1
+  },
+  {
+    "id": "fine-glucose",
+    "type": "synthesis",
+    "title": "Finely ground glucose standard",
+    "setup_ml": {
+      "water": 100
+    },
+    "target": "glucose",
+    "target_moles": 0.01,
+    "min_purity": 0.995,
+    "spectators": [],
+    "target_molar": 0.1,
+    "requires_milling": true,
+    "chapter": 1
+  },
+  {
+    "id": "unknown-silver",
+    "type": "forensic",
+    "title": "Identify the ion forming a white chloride",
+    "setup_ml": {
+      "AgNO3": 10
+    },
+    "answers": [
+      "Ag+",
+      "silver",
+      "Ag",
+      "Ag⁺",
+      "Ag^+",
+      "bạc",
+      "Bạc",
+      "銀",
+      "银",
+      "은",
+      "Silber",
+      "argent",
+      "plata",
+      "prata",
+      "серебро",
+      "Серебро",
+      "srebro",
+      "gümüş"
+    ],
+    "chapter": 2
+  },
+  {
+    "id": "unknown-iron",
+    "type": "forensic",
+    "title": "Identify the ion forming a rust-colored hydroxide",
+    "setup_ml": {
+      "FeCl3": 10
+    },
+    "answers": [
+      "Fe3+",
+      "iron(III)",
+      "Fe(III)",
+      "Fe³⁺",
+      "Fe^3+",
+      "sắt(III)",
+      "Sắt(III)",
+      "Fe(3+)"
+    ],
+    "chapter": 2
+  },
+  {
+    "id": "golden-rain",
+    "type": "synthesis",
+    "title": "Form golden PbI2 crystals",
+    "setup_ml": {
+      "Pb(NO3)2": 10
+    },
+    "target": "PbI2",
+    "yield_tolerance": 0.005,
+    "target_moles": 0.01,
+    "min_purity": 0.95,
+    "spectators": [
+      "K",
+      "NO3"
+    ],
+    "chapter": 2
+  },
+  {
+    "id": "chalk-filter",
+    "type": "synthesis",
+    "title": "Recover chalk on a watch glass",
+    "setup_ml": {
+      "calcium-chloride-1M": 5,
+      "sodium-carbonate-1M": 5,
+      "water": 40
+    },
+    "target": "calcite",
+    "target_moles": 0.005,
+    "min_purity": 0.995,
+    "spectators": [],
+    "yield_tolerance": 0.005,
+    "requires_collection": true,
+    "chapter": 2
+  },
+  {
+    "id": "brine-recovery",
+    "type": "synthesis",
+    "title": "Recover water from brine",
+    "setup_ml": {
+      "sodium-chloride-1M": 5,
+      "water": 95
+    },
+    "target": "NaCl",
+    "target_moles": 0.005,
+    "min_purity": 0.995,
+    "spectators": [],
+    "target_molar": 0.1,
+    "target_distillate_ml": 50,
+    "chapter": 2
+  },
+  {
+    "chapter": 2,
+    "id": "barite",
+    "type": "synthesis",
+    "title": "BaSO₄",
+    "setup_ml": {
+      "BaCl2": 5,
+      "water": 20
+    },
+    "target": "BaSO4",
+    "target_moles": 0.005,
+    "mass": 233.39,
+    "spectators": [
+      "Na",
+      "Cl"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 3,
+    "reagents": "BaCl₂   ·   Na₂SO₄"
+  },
+  {
+    "id": "schweizer",
+    "type": "synthesis",
+    "title": "Convert Cu(OH)2 to [Cu(NH3)4]2+",
+    "setup_ml": {
+      "CuSO4": 10,
+      "NaOH": 20
+    },
+    "target": "ammine",
+    "target_moles": 0.01,
+    "min_purity": 0.95,
+    "spectators": [
+      "Na",
+      "SO4",
+      "OH"
+    ],
+    "chapter": 3
+  },
+  {
+    "chapter": 3,
+    "id": "permanganate",
+    "type": "synthesis",
+    "title": "MnO₄⁻ → Mn²⁺",
+    "setup_ml": {
+      "FeSO4-supply": 5,
+      "H2SO4-1M": 2,
+      "water": 20
+    },
+    "target": "Mn",
+    "target_moles": 0.0001,
+    "mass": 54.94,
+    "spectators": [
+      "Fe3",
+      "H",
+      "K",
+      "SO4"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 6,
+    "reagents": "FeSO₄ / H₂SO₄   ·   KMnO₄"
+  },
+  {
+    "chapter": 3,
+    "id": "chromium",
+    "type": "synthesis",
+    "title": "Cr₂O₇²⁻ → Cr³⁺",
+    "setup_ml": {
+      "H2SO4-1M": 10,
+      "K2Cr2O7-supply": 5,
+      "water": 20
+    },
+    "target": "Cr",
+    "target_moles": 0.001,
+    "mass": 52,
+    "spectators": [
+      "H",
+      "SO4",
+      "Na",
+      "K"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 6,
+    "reagents": "K₂Cr₂O₇ / H₂SO₄   ·   Na₂SO₃"
+  },
+  {
+    "chapter": 3,
+    "id": "blood-red",
+    "type": "synthesis",
+    "title": "[Fe(SCN)]²⁺",
+    "setup_ml": {
+      "FeCl3-supply": 1,
+      "water": 10
+    },
+    "target": "FeSCN",
+    "target_moles": 5e-05,
+    "mass": 113.93,
+    "spectators": [
+      "Fe3",
+      "Cl",
+      "K",
+      "SCN"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 6,
+    "reagents": "FeCl₃   ·   KSCN"
+  },
+  {
+    "chapter": 3,
+    "id": "prussian",
+    "type": "synthesis",
+    "title": "Fe₄[Fe(CN)₆]₃",
+    "setup_ml": {
+      "FeCl3-supply": 4,
+      "water": 20
+    },
+    "target": "Prussian",
+    "target_moles": 0.0001,
+    "mass": 859.24,
+    "spectators": [
+      "Cl",
+      "K"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 6,
+    "reagents": "FeCl₃   ·   K₄[Fe(CN)₆]"
+  },
+  {
+    "chapter": 3,
+    "id": "tollens",
+    "type": "synthesis",
+    "title": "Ag⁺ → Ag",
+    "setup_ml": {
+      "AgNO3": 2,
+      "NH3-1M": 10,
+      "water": 25
+    },
+    "target": "mirror",
+    "target_moles": 0.002,
+    "mass": 107.87,
+    "spectators": [
+      "N",
+      "boundN",
+      "NO3",
+      "gluconate",
+      "glucose"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 6,
+    "reagents": "AgNO₃ / NH₃   ·   C₆H₁₂O₆"
+  },
+  {
+    "chapter": 4,
+    "id": "starch-iodine",
+    "type": "synthesis",
+    "title": "(C₆H₁₀O₅)n · I₂",
+    "setup_ml": {
+      "iodine": 20
+    },
+    "target": "starchI",
+    "target_moles": 2e-05,
+    "mass": 415.95,
+    "spectators": [
+      "starch"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 9,
+    "reagents": "I₂   ·   (C₆H₁₀O₅)n"
+  },
+  {
+    "chapter": 4,
+    "id": "phenol-test",
+    "type": "synthesis",
+    "title": "C₆H₅OH + Fe³⁺",
+    "setup_ml": {
+      "phenol": 2,
+      "water": 20
+    },
+    "target": "violet",
+    "target_moles": 0.001,
+    "mass": 148.95,
+    "spectators": [
+      "Cl",
+      "H",
+      "phenol",
+      "Fe3"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 9,
+    "reagents": "C₆H₅OH   ·   FeCl₃"
+  },
+  {
+    "chapter": 4,
+    "id": "citrate",
+    "type": "synthesis",
+    "title": "C₆H₈O₇ + NaHCO₃",
+    "setup_ml": {
+      "citric-acid": 1,
+      "water": 30
+    },
+    "target": "CO2",
+    "target_moles": 0.003,
+    "mass": 44.01,
+    "spectators": [
+      "Na",
+      "citric",
+      "citEq",
+      "bicarb",
+      "C"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 9,
+    "reagents": "C₆H₈O₇   ·   NaHCO₃"
+  },
+  {
+    "chapter": 4,
+    "id": "extraction",
+    "type": "synthesis",
+    "title": "I₂(aq) ⇌ I₂(org)",
+    "setup_ml": {
+      "iodine": 20
+    },
+    "target": "Iorg",
+    "target_moles": 1.9e-05,
+    "mass": 253.81,
+    "spectators": [
+      "I2",
+      "hexane"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 9,
+    "reagents": "I₂ / H₂O   ·   C₆H₁₄"
+  },
+  {
+    "chapter": 4,
+    "id": "iodometry",
+    "type": "synthesis",
+    "title": "I₂ → I⁻",
+    "setup_ml": {
+      "iodine": 25
+    },
+    "target": "tetrathionate",
+    "target_moles": 2.5e-05,
+    "mass": 224.26,
+    "spectators": [
+      "I",
+      "Na"
+    ],
+    "min_purity": 0.95,
+    "yield_tolerance": 0.005,
+    "unlock": 9,
+    "reagents": "I₂   ·   Na₂S₂O₃"
+  },
+  {
+    "chapter": 4,
+    "id": "organic-unknown",
+    "title": "A · FeCl₃ / NaHCO₃",
+    "type": "forensic",
+    "setup_ml": {
+      "salicylic-acid": 0.25,
+      "water": 50
+    },
+    "answers": [
+      "C7H6O3",
+      "C₇H₆O₃"
+    ],
+    "test_product": "FeSal",
+    "required": 8,
+    "unlock": 9,
+    "reagents": "FeCl₃ / NaHCO₃"
+  },
+  {
+    "id": "case-01",
+    "chapter": 5,
+    "title": "F–01",
+    "type": "forensic",
+    "setup_ml": {
+      "water": 40,
+      "AgNO3": 2,
+      "Cu(NO3)2": 2
+    },
+    "multi": true,
+    "answers": [
+      "Ag+",
+      "Cu2+"
+    ],
+    "test_product": "AgCl",
+    "required": 13,
+    "unlock": 12
+  },
+  {
+    "id": "case-02",
+    "chapter": 5,
+    "title": "F–02",
+    "type": "forensic",
+    "setup_ml": {
+      "water": 40,
+      "Fe(NO3)3": 2,
+      "Ba(NO3)2": 2
+    },
+    "multi": true,
+    "answers": [
+      "Fe3+",
+      "Ba2+"
+    ],
+    "test_product": "BaSO4",
+    "required": 13,
+    "unlock": 12
+  },
+  {
+    "id": "case-03",
+    "chapter": 5,
+    "title": "F–03",
+    "type": "forensic",
+    "setup_ml": {
+      "water": 40,
+      "Pb(NO3)2": 2,
+      "NaNO3": 2
+    },
+    "multi": true,
+    "answers": [
+      "Pb2+",
+      "Na+"
+    ],
+    "test_product": "PbI2",
+    "required": 14,
+    "unlock": 12
+  },
+  {
+    "id": "case-04",
+    "chapter": 5,
+    "title": "F–04",
+    "type": "forensic",
+    "setup_ml": {
+      "water": 40,
+      "AgNO3": 2,
+      "Fe(NO3)3": 2,
+      "LiNO3": 2
+    },
+    "multi": true,
+    "answers": [
+      "Ag+",
+      "Fe3+",
+      "Li+"
+    ],
+    "test_product": "AgCl",
+    "required": 15,
+    "unlock": 12
+  },
+  {
+    "id": "case-05",
+    "chapter": 5,
+    "title": "F–05",
+    "type": "forensic",
+    "setup_ml": {
+      "water": 40,
+      "Cu(NO3)2": 2,
+      "Ca(NO3)2": 2,
+      "KNO3": 2
+    },
+    "multi": true,
+    "answers": [
+      "Cu2+",
+      "Ca2+",
+      "K+"
+    ],
+    "test_product": "calcite",
+    "required": 15,
+    "unlock": 12
+  },
+  {
+    "id": "case-06",
+    "chapter": 5,
+    "title": "F–06",
+    "type": "forensic",
+    "setup_ml": {
+      "water": 40,
+      "Ba(NO3)2": 2,
+      "Cu(NO3)2": 2,
+      "Sr(NO3)2": 3
+    },
+    "multi": true,
+    "answers": [
+      "Ba2+",
+      "Cu2+",
+      "Sr2+"
+    ],
+    "test_product": "BaSO4",
+    "required": 15,
+    "unlock": 12
+  }
+]

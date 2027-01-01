@@ -1,0 +1,2213 @@
+{
+  "status": "passed",
+  "warnings": [],
+  "map": "/Game/Maps/L_ChemistryLab",
+  "fbx": [
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\AlpineLab.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\SK_ChemistArms_UE5.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\SM_LabGlasswareAndTools_UE5.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\SM_LabBenchInstruments_UE5.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\Assets\\ChemistryLab\\Art\\ModernLab\\ModernLabKit.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\SM_LabCapsAndParts_UE5.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\Anims\\Anim_Grip_ReagentBottle.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\Anims\\Anim_Idle_Ready.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\Anims\\Anim_Pinch_PipetteDropper.fbx",
+    "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\ArtPipeline\\Exports\\Anims\\Anim_Turn_BuretteStopcock.fbx"
+  ],
+  "textures": [
+    "AnalysisScreen_Albedo",
+    "ExitSign_Albedo",
+    "Floor_Albedo",
+    "Floor_Metallic",
+    "Floor_Normal",
+    "HoodPanel_Albedo",
+    "HotplateScreen_Albedo",
+    "Paint_Albedo",
+    "Paint_Normal",
+    "Plate0",
+    "Plate1",
+    "SkyWindow_Albedo",
+    "Steel_Albedo",
+    "Steel_Metallic",
+    "Steel_Normal",
+    "T_Cotton_Normal_DX",
+    "T_Cotton_Roughness",
+    "T_Nitrile_Normal_DX",
+    "T_Nitrile_Roughness",
+    "T_StainlessBrushed_Normal_DX",
+    "T_StainlessBrushed_Roughness",
+    "Worktop_Albedo",
+    "Worktop_Metallic",
+    "Worktop_Normal"
+  ],
+  "reagents": [
+    "acetic-acid",
+    "ammonia",
+    "ammonium-nitrate",
+    "barium-chloride",
+    "calcium-chloride",
+    "copper",
+    "copper-sulfate",
+    "glucose",
+    "hydrochloric-acid",
+    "hydrogen-peroxide",
+    "iodine",
+    "lead-nitrate",
+    "lithium-chloride",
+    "nitric-acid",
+    "potassium",
+    "potassium-iodide",
+    "potassium-permanganate",
+    "silver-nitrate",
+    "sodium",
+    "sodium-hydroxide",
+    "sodium-hypochlorite",
+    "strontium-chloride",
+    "water"
+  ],
+  "hulls": [
+    "SM_Appliance_BunsenBurner",
+    "SM_Appliance_DigitalPhProbe",
+    "SM_Beaker_Griffin_250ml",
+    "SM_Bottle_AmberNarrow_250ml",
+    "SM_Bottle_ClearReagent_250ml",
+    "SM_Burette_StopcockValve",
+    "SM_Burette_Titration_50ml_Stand",
+    "SM_Burner_AirMixCollar",
+    "SM_Cap_AmberGroundStopper",
+    "SM_Cap_GL45_BlueScrew",
+    "SM_Cap_OilSeal",
+    "SM_Cap_WideRibbed",
+    "SM_Flask_Erlenmeyer_250ml",
+    "SM_Jar_AlkaliOilImmersion_150ml",
+    "SM_Jar_WideMouthPowder_200g",
+    "SM_Tool_ElectrodeWand",
+    "SM_Tool_GraduatedPipette_10ml",
+    "SM_Tool_SpatulaAndTongs"
+  ],
+  "bench_meshes": [
+    "SM_AnalyticalScale",
+    "SM_Beaker250_LiquidVolume",
+    "SM_Beaker250_Sediment",
+    "SM_BenchPilot",
+    "SM_MagneticHotplate",
+    "SM_MagneticStirBar",
+    "SM_TestTube20",
+    "SM_TestTube20_LiquidVolume",
+    "SM_TestTube20_Sediment",
+    "SM_TestTubeRack",
+    "SM_WeighingBoat",
+    "SM_WeighingBoatPowder"
+  ],
+  "source_check": "passed",
+  "labels": [
+    "acetaldehyde",
+    "acetic-acid",
+    "acetone",
+    "aluminum",
+    "aluminum-chloride",
+    "ammonia",
+    "ammonium-chloride",
+    "ammonium-nitrate",
+    "barium-chloride",
+    "barium-hydroxide",
+    "barium-nitrate",
+    "cadmium-nitrate",
+    "calcium-carbonate",
+    "calcium-chloride",
+    "calcium-hydroxide",
+    "calcium-nitrate",
+    "calcium-oxide",
+    "carbonic-acid",
+    "citric-acid",
+    "cobalt-chloride",
+    "copper",
+    "copper-chloride",
+    "copper-hydroxide",
+    "copper-nitrate",
+    "copper-sulfate",
+    "dimethylglyoxime",
+    "ethanol",
+    "ethyl-acetate",
+    "fructose",
+    "glucose",
+    "hexane",
+    "hydrochloric-acid",
+    "hydrogen-peroxide",
+    "iodine",
+    "iron",
+    "iron-ii-chloride",
+    "iron-ii-sulfate",
+    "iron-iii-chloride",
+    "iron-iii-nitrate",
+    "isopropanol",
+    "lead-acetate",
+    "lead-nitrate",
+    "lithium-chloride",
+    "lithium-nitrate",
+    "magnesium",
+    "magnesium-sulfate",
+    "manganese-dioxide",
+    "manganese-sulfate",
+    "methanol",
+    "nickel-sulfate",
+    "nitric-acid",
+    "oxalic-acid",
+    "phenol",
+    "phosphoric-acid",
+    "potassium",
+    "potassium-bromide",
+    "potassium-carbonate",
+    "potassium-dichromate",
+    "potassium-ferrocyanide",
+    "potassium-hydroxide",
+    "potassium-iodide",
+    "potassium-nitrate",
+    "potassium-permanganate",
+    "potassium-thiocyanate",
+    "salicylic-acid",
+    "silver",
+    "silver-nitrate",
+    "sodium",
+    "sodium-acetate",
+    "sodium-bicarbonate",
+    "sodium-carbonate",
+    "sodium-chloride",
+    "sodium-hydroxide",
+    "sodium-hypochlorite",
+    "sodium-nitrate",
+    "sodium-nitrite",
+    "sodium-phosphate",
+    "sodium-sulfate",
+    "sodium-sulfide",
+    "sodium-sulfite",
+    "sodium-thiosulfate",
+    "starch",
+    "strontium-chloride",
+    "strontium-nitrate",
+    "sucrose",
+    "sulfuric-acid",
+    "toluene",
+    "water",
+    "zinc",
+    "zinc-nitrate",
+    "zinc-sulfate"
+  ],
+  "catalog": [
+    "Icon_arrow_left",
+    "Icon_arrow_right",
+    "Icon_award",
+    "Icon_beaker",
+    "Icon_book_open",
+    "Icon_briefcase_business",
+    "Icon_check",
+    "Icon_circle_help",
+    "Icon_coins",
+    "Icon_droplets",
+    "Icon_flask_conical",
+    "Icon_graduation_cap",
+    "Icon_keyboard",
+    "Icon_list_checks",
+    "Icon_microscope",
+    "Icon_monitor",
+    "Icon_mouse",
+    "Icon_move",
+    "Icon_notebook_pen",
+    "Icon_package",
+    "Icon_play",
+    "Icon_power",
+    "Icon_scan",
+    "Icon_settings_2",
+    "Icon_shield_check",
+    "Icon_shopping_bag",
+    "Icon_sliders_horizontal",
+    "Icon_volume_2",
+    "Icon_zoom_in",
+    "Product_ammonia",
+    "Product_AnalyticalScale",
+    "Product_Boots",
+    "Product_Burette",
+    "Product_Burner",
+    "Product_calcium_chloride",
+    "Product_Coat",
+    "Product_Colorimeter",
+    "Product_complex_kit",
+    "Product_Distiller",
+    "Product_Drawer",
+    "Product_FilterFunnel",
+    "Product_Flask",
+    "Product_Gloves",
+    "Product_glucose",
+    "Product_Goggles",
+    "Product_Hotplate",
+    "Product_lithium_chloride",
+    "Product_Microscope",
+    "Product_Mortar",
+    "Product_organic_kit",
+    "Product_PhProbe",
+    "Product_potassium_iodide",
+    "Product_Rack",
+    "Product_redox_kit",
+    "Product_Respirator",
+    "Product_sodium_hydroxide",
+    "Product_Terminal",
+    "Product_Thermometer",
+    "Product_TransferPipette",
+    "Product_water"
+  ],
+  "arm_tangents": "FBX",
+  "animations": [
+    "Anim_Grip_ReagentBottle",
+    "Anim_Idle_Ready",
+    "Anim_Pinch_PipetteDropper",
+    "Anim_Turn_BuretteStopcock"
+  ],
+  "cap_meshes": {
+    "SM_Cap_GL45_BlueScrew": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_GL45_BlueScrew.SM_LabCapsAndParts_UE5_SM_Cap_GL45_BlueScrew",
+    "SM_Cap_AmberGroundStopper": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_AmberGroundStopper.SM_LabCapsAndParts_UE5_SM_Cap_AmberGroundStopper",
+    "SM_Cap_WideRibbed": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_WideRibbed.SM_LabCapsAndParts_UE5_SM_Cap_WideRibbed",
+    "SM_Burner_AirMixCollar": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Burner_AirMixCollar.SM_LabCapsAndParts_UE5_SM_Burner_AirMixCollar",
+    "SM_Cap_OilSeal": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Cap_OilSeal.SM_LabCapsAndParts_UE5_SM_Cap_OilSeal",
+    "SM_Burette_StopcockValve": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Burette_StopcockValve.SM_LabCapsAndParts_UE5_SM_Burette_StopcockValve",
+    "SM_Tool_ElectrodeWand": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Tool_ElectrodeWand.SM_LabCapsAndParts_UE5_SM_Tool_ElectrodeWand",
+    "SM_Flask250_PrecipitateLayer": "/Game/Art/Glassware/SM_LabCapsAndParts_UE5_SM_Flask250_PrecipitateLayer.SM_LabCapsAndParts_UE5_SM_Flask250_PrecipitateLayer"
+  },
+  "merged_children": [],
+  "mesh_counts": {
+    "Alpine": 29,
+    "Arms": 1,
+    "Glassware": 27,
+    "Bench": 12,
+    "Environment": 147
+  },
+  "audio": 19,
+  "sounds": [
+    "AMB_LabHum",
+    "SFX_Blast",
+    "SFX_Boiling",
+    "SFX_BunsenFlame",
+    "SFX_CapUnscrew",
+    "SFX_Drawer",
+    "SFX_DropDrip",
+    "SFX_FizzBubbles",
+    "SFX_GlassClink",
+    "SFX_HazardAlarm",
+    "SFX_PhBeep",
+    "SFX_PourLiquid",
+    "UI_Achievement",
+    "UI_Back",
+    "UI_Click",
+    "UI_Discovery",
+    "UI_Error",
+    "UI_Purchase",
+    "UI_Toggle"
+  ],
+  "vfx": [
+    "NS_BunsenFlame",
+    "NS_LabBubbles",
+    "NS_LabGasPlume"
+  ],
+  "materials": [
+    "AlpineSky",
+    "AmberGlass",
+    "AnalysisScreen",
+    "Bark",
+    "BenchSlate",
+    "BlueCap",
+    "BorosilicateGlass",
+    "BunsenFlame",
+    "Ceramic",
+    "Coat",
+    "Contact",
+    "Copper",
+    "DarkSteel",
+    "Diffuser",
+    "ExitSign",
+    "Fern",
+    "Floor",
+    "GasPlume",
+    "GloveNitrile",
+    "HeatGlow",
+    "HoodPanel",
+    "HotplateScreen",
+    "Ivory",
+    "Label",
+    "Label_acetaldehyde",
+    "Label_acetic-acid",
+    "Label_acetone",
+    "Label_aluminum",
+    "Label_aluminum-chloride",
+    "Label_ammonia",
+    "Label_ammonium-chloride",
+    "Label_ammonium-nitrate",
+    "Label_barium-chloride",
+    "Label_barium-hydroxide",
+    "Label_barium-nitrate",
+    "Label_cadmium-nitrate",
+    "Label_calcium-carbonate",
+    "Label_calcium-chloride",
+    "Label_calcium-hydroxide",
+    "Label_calcium-nitrate",
+    "Label_calcium-oxide",
+    "Label_carbonic-acid",
+    "Label_citric-acid",
+    "Label_cobalt-chloride",
+    "Label_copper",
+    "Label_copper-chloride",
+    "Label_copper-hydroxide",
+    "Label_copper-nitrate",
+    "Label_copper-sulfate",
+    "Label_dimethylglyoxime",
+    "Label_ethanol",
+    "Label_ethyl-acetate",
+    "Label_fructose",
+    "Label_glucose",
+    "Label_hexane",
+    "Label_hydrochloric-acid",
+    "Label_hydrogen-peroxide",
+    "Label_iodine",
+    "Label_iron",
+    "Label_iron-ii-chloride",
+    "Label_iron-ii-sulfate",
+    "Label_iron-iii-chloride",
+    "Label_iron-iii-nitrate",
+    "Label_isopropanol",
+    "Label_lead-acetate",
+    "Label_lead-nitrate",
+    "Label_lithium-chloride",
+    "Label_lithium-nitrate",
+    "Label_magnesium",
+    "Label_magnesium-sulfate",
+    "Label_manganese-dioxide",
+    "Label_manganese-sulfate",
+    "Label_methanol",
+    "Label_nickel-sulfate",
+    "Label_nitric-acid",
+    "Label_oxalic-acid",
+    "Label_phenol",
+    "Label_phosphoric-acid",
+    "Label_potassium",
+    "Label_potassium-bromide",
+    "Label_potassium-carbonate",
+    "Label_potassium-dichromate",
+    "Label_potassium-ferrocyanide",
+    "Label_potassium-hydroxide",
+    "Label_potassium-iodide",
+    "Label_potassium-nitrate",
+    "Label_potassium-permanganate",
+    "Label_potassium-thiocyanate",
+    "Label_salicylic-acid",
+    "Label_silver",
+    "Label_silver-nitrate",
+    "Label_sodium",
+    "Label_sodium-acetate",
+    "Label_sodium-bicarbonate",
+    "Label_sodium-carbonate",
+    "Label_sodium-chloride",
+    "Label_sodium-hydroxide",
+    "Label_sodium-hypochlorite",
+    "Label_sodium-nitrate",
+    "Label_sodium-nitrite",
+    "Label_sodium-phosphate",
+    "Label_sodium-sulfate",
+    "Label_sodium-sulfide",
+    "Label_sodium-sulfite",
+    "Label_sodium-thiosulfate",
+    "Label_starch",
+    "Label_strontium-chloride",
+    "Label_strontium-nitrate",
+    "Label_sucrose",
+    "Label_sulfuric-acid",
+    "Label_toluene",
+    "Label_water",
+    "Label_zinc",
+    "Label_zinc-nitrate",
+    "Label_zinc-sulfate",
+    "Larch",
+    "Liquid_BeerLambert",
+    "Liquid_Fast",
+    "Moss",
+    "Pine",
+    "Plate0",
+    "Plate1",
+    "Precipitate",
+    "Rubber",
+    "SafetyBlue",
+    "SafetyGreen",
+    "SafetyRed",
+    "SafetyYellow",
+    "ScrubberLiquid",
+    "SkyWindow",
+    "StatusGlow",
+    "Steel",
+    "Teal",
+    "Wall",
+    "WindowPane",
+    "Worktop"
+  ],
+  "bounds": {
+    "AlpineLab_SM_Cake": [
+      -1.28,
+      -1.28,
+      -0.0,
+      1.28,
+      1.28,
+      1.4
+    ],
+    "AlpineLab_SM_Casework": [
+      -55.0,
+      -30.25002,
+      -0.0,
+      5.0,
+      30.24999,
+      95.0
+    ],
+    "AlpineLab_SM_Colorimeter": [
+      -6.25,
+      -3.15,
+      -0.0,
+      7.8,
+      3.15,
+      3.35
+    ],
+    "AlpineLab_SM_Column": [
+      -1.28,
+      -1.28,
+      -0.0,
+      1.28,
+      1.28,
+      18.83
+    ],
+    "AlpineLab_SM_Cylinder100": [
+      -3.2,
+      -3.2,
+      -0.0,
+      3.2,
+      3.2,
+      21.4
+    ],
+    "AlpineLab_SM_Distiller": [
+      -35.2,
+      -16.3,
+      -0.0,
+      35.2,
+      16.3,
+      36.5
+    ],
+    "AlpineLab_SM_FilterDeposit": [
+      -2.9,
+      -2.9,
+      -0.0,
+      2.9,
+      2.9,
+      0.6
+    ],
+    "AlpineLab_SM_FilterFunnel": [
+      -4.7,
+      -4.7,
+      -0.0,
+      4.7,
+      4.7,
+      11.4
+    ],
+    "AlpineLab_SM_FilterStand": [
+      -11.0,
+      -17.0,
+      -0.0,
+      11.0,
+      17.0,
+      36.8
+    ],
+    "AlpineLab_SM_FirStand": [
+      -430.87292,
+      -727.12354,
+      -8.00011,
+      477.21768,
+      615.70062,
+      755.12738
+    ],
+    "AlpineLab_SM_Florence": [
+      -4.15975,
+      -4.15975,
+      -0.0,
+      4.15975,
+      4.15974,
+      15.4
+    ],
+    "AlpineLab_SM_FlorenceFill": [
+      -3.9226,
+      -3.9226,
+      0.4,
+      3.9226,
+      3.9226,
+      7.95
+    ],
+    "AlpineLab_SM_GardenSeat": [
+      -26.0,
+      -91.00002,
+      -1e-05,
+      25.85,
+      90.99999,
+      93.30002
+    ],
+    "AlpineLab_SM_GlassRod": [
+      -0.54,
+      -0.54,
+      -0.0,
+      0.54,
+      0.54,
+      18.6
+    ],
+    "AlpineLab_SM_InsetKey": [
+      -1.75,
+      -16.0,
+      -8.0,
+      2.05,
+      16.0,
+      8.0
+    ],
+    "AlpineLab_SM_Lookout": [
+      -0.0,
+      -261.60001,
+      -24.00004,
+      480.00003,
+      261.59998,
+      111.85004
+    ],
+    "AlpineLab_SM_Meadow": [
+      -407.98672,
+      -706.15118,
+      -1.00011,
+      411.42801,
+      705.70996,
+      38.48363
+    ],
+    "AlpineLab_SM_Mortar": [
+      -6.56,
+      -6.56,
+      -0.0,
+      6.56,
+      6.56,
+      6.3
+    ],
+    "AlpineLab_SM_Pestle": [
+      -1.7,
+      -1.7,
+      -0.0,
+      1.7,
+      1.7,
+      15.5
+    ],
+    "AlpineLab_SM_Pullout": [
+      -47.0,
+      -28.75,
+      -0.0,
+      6.5,
+      28.75,
+      26.0
+    ],
+    "AlpineLab_SM_ReagentRiser": [
+      -8.65,
+      -69.25,
+      -1e-05,
+      8.6,
+      69.25,
+      15.70001
+    ],
+    "AlpineLab_SM_SaltTray": [
+      -8.65,
+      -20.4,
+      -0.0,
+      8.6,
+      20.4,
+      6.7
+    ],
+    "AlpineLab_SM_ScoopLoad": [
+      -0.15,
+      -0.8,
+      -0.0,
+      0.15,
+      0.8,
+      3.2
+    ],
+    "AlpineLab_SM_Scoopula": [
+      -0.58,
+      -1.125,
+      -0.0,
+      0.58,
+      1.125,
+      19.8
+    ],
+    "AlpineLab_SM_TerraceDoor": [
+      -9.85,
+      -95.10004,
+      -2e-05,
+      9.85,
+      95.10001,
+      240.00003
+    ],
+    "AlpineLab_SM_Thermometer": [
+      -1.1,
+      -1.75,
+      -0.0,
+      0.95,
+      1.75,
+      22.0
+    ],
+    "AlpineLab_SM_TransferPipette": [
+      -1.2,
+      -1.2,
+      -0.0,
+      1.2,
+      1.2,
+      23.5
+    ],
+    "AlpineLab_SM_TubeBrush": [
+      -1.01726,
+      -1.01652,
+      0.1,
+      1.01726,
+      1.01651,
+      23.5
+    ],
+    "AlpineLab_SM_WaterDrop": [
+      -0.27575,
+      -0.28,
+      -0.3864,
+      0.27575,
+      0.28,
+      0.3864
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Appliance_BunsenBurner": [
+      -0.039,
+      -0.039,
+      0.0,
+      0.051,
+      0.039,
+      0.153
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Burner_AirMixCollar": [
+      -0.01,
+      -0.0102,
+      0.0,
+      0.01,
+      0.0102,
+      0.024
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Appliance_DigitalPhProbe": [
+      -0.071,
+      -0.0525,
+      0.0,
+      0.071,
+      0.0525,
+      0.0445
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Tool_ElectrodeWand": [
+      -0.009,
+      -0.009,
+      0.0,
+      0.009,
+      0.009,
+      0.153
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Beaker_Griffin_250ml": [
+      -0.037,
+      -0.037,
+      0.0,
+      0.0461,
+      0.037,
+      0.095
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml": [
+      -0.033,
+      -0.033,
+      0.0,
+      0.033,
+      0.03316,
+      0.141
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Cap_AmberGroundStopper": [
+      -0.017,
+      -0.017,
+      -0.022,
+      0.017,
+      0.017,
+      0.023
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml": [
+      -0.035,
+      -0.035,
+      0.0,
+      0.035,
+      0.03516,
+      0.132
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Cap_GL45_BlueScrew": [
+      -0.02481,
+      -0.02481,
+      -0.014,
+      0.02481,
+      0.02481,
+      0.004
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Burette_Titration_50ml_Stand": [
+      -0.135,
+      -0.0625,
+      0.0,
+      0.045,
+      0.0625,
+      0.78
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Burette_StopcockValve": [
+      -0.018,
+      -0.012,
+      -0.004,
+      0.018,
+      0.02,
+      0.004
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Flask_Erlenmeyer_250ml": [
+      -0.043,
+      -0.043,
+      0.0,
+      0.043,
+      0.04333,
+      0.141
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Flask250_LiquidVolume": [
+      -0.041,
+      -0.041,
+      0.002,
+      0.041,
+      0.041,
+      0.0658
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml": [
+      -0.033,
+      -0.033,
+      0.0,
+      0.033,
+      0.03316,
+      0.093
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Cap_OilSeal": [
+      -0.0318,
+      -0.0318,
+      -0.014,
+      0.0318,
+      0.0318,
+      0.004
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g": [
+      -0.039,
+      -0.039,
+      0.0,
+      0.039,
+      0.03916,
+      0.108
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Cap_WideRibbed": [
+      -0.03779,
+      -0.03779,
+      -0.014,
+      0.03779,
+      0.03779,
+      0.004
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Tool_GraduatedPipette_10ml": [
+      -0.014,
+      -0.014,
+      0.0,
+      0.014,
+      0.014,
+      0.366
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Tool_SpatulaAndTongs": [
+      -0.005,
+      -0.006,
+      -0.00136,
+      0.072,
+      0.006,
+      0.18
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Burette_StopcockValve": [
+      -1.8,
+      -1.2,
+      -0.4,
+      1.8,
+      2.0,
+      0.4
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Burner_AirMixCollar": [
+      -1.0,
+      -1.02,
+      -0.0,
+      1.0,
+      1.02,
+      2.4
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Cap_AmberGroundStopper": [
+      -1.7,
+      -1.7,
+      -2.2,
+      1.7,
+      1.7,
+      2.3
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Cap_GL45_BlueScrew": [
+      -2.48109,
+      -2.48109,
+      -1.4,
+      2.48109,
+      2.48109,
+      0.4
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Cap_OilSeal": [
+      -3.17999,
+      -3.17999,
+      -1.4,
+      3.17999,
+      3.17999,
+      0.4
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Cap_WideRibbed": [
+      -3.77905,
+      -3.77905,
+      -1.4,
+      3.77905,
+      3.77905,
+      0.4
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Flask250_PrecipitateLayer": [
+      -3.7,
+      -3.7,
+      0.3,
+      3.7,
+      3.7,
+      2.8
+    ],
+    "SM_LabCapsAndParts_UE5_SM_Tool_ElectrodeWand": [
+      -0.9,
+      -0.9,
+      0.0,
+      0.9,
+      0.9,
+      15.3
+    ],
+    "SM_LabBenchInstruments_UE5_SM_AnalyticalScale": [
+      -9.15,
+      -8.0,
+      -0.0,
+      8.95,
+      8.0,
+      4.2
+    ],
+    "SM_LabBenchInstruments_UE5_SM_Beaker250_LiquidVolume": [
+      -3.27,
+      -3.27,
+      -0.0,
+      3.27,
+      3.27,
+      7.4
+    ],
+    "SM_LabBenchInstruments_UE5_SM_Beaker250_Sediment": [
+      -3.25,
+      -3.25,
+      -0.0,
+      3.25,
+      3.25,
+      1.6
+    ],
+    "SM_LabBenchInstruments_UE5_SM_BenchPilot": [
+      0.0,
+      -0.25,
+      -0.25,
+      0.24,
+      0.25,
+      0.25
+    ],
+    "SM_LabBenchInstruments_UE5_SM_MagneticHotplate": [
+      -11.5,
+      -10.17,
+      -0.0,
+      10.9,
+      10.1,
+      5.0
+    ],
+    "SM_LabBenchInstruments_UE5_SM_MagneticStirBar": [
+      -1.2,
+      -0.17,
+      -0.0,
+      1.2,
+      0.17,
+      0.34
+    ],
+    "SM_LabBenchInstruments_UE5_SM_TestTube20": [
+      -0.98,
+      -0.98,
+      0.0,
+      0.98,
+      0.98,
+      13.0
+    ],
+    "SM_LabBenchInstruments_UE5_SM_TestTube20_LiquidVolume": [
+      -0.8,
+      -0.8,
+      0.0,
+      0.8,
+      0.8,
+      10.2
+    ],
+    "SM_LabBenchInstruments_UE5_SM_TestTube20_Sediment": [
+      -0.74,
+      -0.74,
+      -0.0,
+      0.74,
+      0.74,
+      0.9
+    ],
+    "SM_LabBenchInstruments_UE5_SM_TestTubeRack": [
+      -2.7,
+      -7.75,
+      -0.0,
+      2.7,
+      7.75,
+      4.8
+    ],
+    "SM_LabBenchInstruments_UE5_SM_WeighingBoat": [
+      -2.8,
+      -2.8,
+      -0.0,
+      2.8,
+      2.8,
+      0.6
+    ],
+    "SM_LabBenchInstruments_UE5_SM_WeighingBoatPowder": [
+      -1.3,
+      -1.3,
+      -0.0,
+      1.3,
+      1.3,
+      0.34
+    ],
+    "ModernLabKit_AnalysisStation_AnalysisScreen": [
+      43.8,
+      -65.50003,
+      127.5,
+      43.8,
+      49.49998,
+      190.5
+    ],
+    "ModernLabKit_AnalysisStation_Chrome": [
+      -105.19999,
+      -79.60002,
+      23.79999,
+      -22.9,
+      68.0,
+      135.99998
+    ],
+    "ModernLabKit_AnalysisStation_DarkSteel": [
+      -124.0,
+      -119.00002,
+      2.99998,
+      124.0,
+      118.99999,
+      195.00002
+    ],
+    "ModernLabKit_AnalysisStation_Diffuser": [
+      -41.9,
+      19.59998,
+      109.9,
+      -37.1,
+      24.39998,
+      110.50001
+    ],
+    "ModernLabKit_AnalysisStation_Glass": [
+      -48.4,
+      -79.40002,
+      110.49999,
+      -27.25,
+      26.39998,
+      135.5
+    ],
+    "ModernLabKit_AnalysisStation_Ivory": [
+      -102.10001,
+      -104.00001,
+      7.49998,
+      109.99999,
+      103.99999,
+      146.0717
+    ],
+    "ModernLabKit_AnalysisStation_Rubber": [
+      -116.8,
+      -112.8,
+      0.29998,
+      116.8,
+      112.8,
+      193.50002
+    ],
+    "ModernLabKit_AnalysisStation_SafetyBlue": [
+      -41.90758,
+      18.70152,
+      130.90001,
+      -39.49242,
+      21.14152,
+      131.50002
+    ],
+    "ModernLabKit_AnalysisStation_SafetyRed": [
+      -38.30758,
+      20.77998,
+      130.90001,
+      -35.89242,
+      23.21998,
+      131.50002
+    ],
+    "ModernLabKit_AnalysisStation_SafetyYellow": [
+      -41.90758,
+      22.85844,
+      130.90001,
+      -39.49242,
+      25.29844,
+      131.50002
+    ],
+    "ModernLabKit_AnalysisStation_StatusGlow": [
+      -53.8,
+      -75.00002,
+      105.79999,
+      44.2,
+      45.09998,
+      125.10001
+    ],
+    "ModernLabKit_AnalysisStation_Steel": [
+      31.0,
+      -29.00002,
+      103.2,
+      59.0,
+      12.99998,
+      149.53864
+    ],
+    "ModernLabKit_AnalysisStation_Teal": [
+      -122.89999,
+      -121.00002,
+      85.99998,
+      -121.10001,
+      120.99999,
+      89.00002
+    ],
+    "ModernLabKit_AnalysisStation_Worktop": [
+      -130.0,
+      -125.00002,
+      94.99998,
+      130.0,
+      124.99998,
+      103.00002
+    ],
+    "ModernLabKit_BenchTools_Chrome": [
+      166.0,
+      55.79998,
+      103.40002,
+      198.2,
+      60.19998,
+      170.00002
+    ],
+    "ModernLabKit_BenchTools_DarkSteel": [
+      -230.36938,
+      -66.20002,
+      101.10001,
+      210.00002,
+      74.99998,
+      150.30002
+    ],
+    "ModernLabKit_BenchTools_Glass": [
+      -226.07503,
+      -78.80002,
+      100.99998,
+      241.81052,
+      -40.60001,
+      124.39999
+    ],
+    "ModernLabKit_BenchTools_Glove": [
+      -187.18983,
+      -65.59733,
+      109.17178,
+      -179.28784,
+      -58.96537,
+      117.12862
+    ],
+    "ModernLabKit_BenchTools_Ivory": [
+      -196.0,
+      -70.75002,
+      100.99998,
+      -172.0,
+      -57.25002,
+      109.99998
+    ],
+    "ModernLabKit_BenchTools_Label": [
+      204.79999,
+      -43.14002,
+      104.71999,
+      238.90002,
+      -42.76002,
+      121.17499
+    ],
+    "ModernLabKit_BenchTools_Rubber": [
+      152.78093,
+      54.19951,
+      145.91586,
+      200.90001,
+      62.01286,
+      150.08415
+    ],
+    "ModernLabKit_BenchTools_Teal": [
+      -227.45178,
+      -75.80002,
+      101.66251,
+      223.79999,
+      -53.33614,
+      125.89999
+    ],
+    "ModernLabKit_CeilingFixture_Diffuser": [
+      -99.0,
+      -25.0,
+      -2.3,
+      99.0,
+      25.0,
+      -1.3
+    ],
+    "ModernLabKit_CeilingFixture_Ivory": [
+      -103.0,
+      -29.0,
+      -1.7,
+      103.0,
+      29.0,
+      0.9
+    ],
+    "ModernLabKit_CeilingFixture_Steel": [
+      -107.00001,
+      -33.0,
+      -2.6,
+      107.00001,
+      33.0,
+      4.00001
+    ],
+    "ModernLabKit_ChemistArmLeft_Coat": [
+      -7.60909,
+      -21.33706,
+      -34.00001,
+      7.9722,
+      6.28936,
+      9.5
+    ],
+    "ModernLabKit_ChemistArmLeft_Glove": [
+      -4.85,
+      -3.05,
+      9.2,
+      8.45575,
+      7.8752,
+      31.512
+    ],
+    "ModernLabKit_ChemistArmLeft_Ivory": [
+      -5.5,
+      0.55,
+      6.55,
+      -5.1,
+      1.85,
+      7.85
+    ],
+    "ModernLabKit_ChemistArmRight_Coat": [
+      -7.60909,
+      -21.33706,
+      -34.00001,
+      7.9722,
+      6.28936,
+      9.5
+    ],
+    "ModernLabKit_ChemistArmRight_Glove": [
+      -8.45575,
+      -3.05,
+      9.2,
+      4.85,
+      7.8752,
+      31.512
+    ],
+    "ModernLabKit_ChemistArmRight_Ivory": [
+      5.1,
+      0.55,
+      6.55,
+      5.5,
+      1.85,
+      7.85
+    ],
+    "ModernLabKit_EmergencyShower_Chrome": [
+      -6.86636,
+      -46.50005,
+      2.3,
+      46.5,
+      6.91041,
+      319.80002
+    ],
+    "ModernLabKit_EmergencyShower_DarkSteel": [
+      -11.5,
+      -11.5,
+      0.1,
+      11.5,
+      11.5,
+      2.7
+    ],
+    "ModernLabKit_EmergencyShower_Ivory": [
+      -152.89999,
+      22.99995,
+      231.0,
+      -152.10001,
+      70.99996,
+      279.0
+    ],
+    "ModernLabKit_EmergencyShower_SafetyGreen": [
+      -155.2,
+      -36.18722,
+      2.0,
+      38.8,
+      73.99996,
+      324.19971
+    ],
+    "ModernLabKit_EmergencyShower_SafetyYellow": [
+      14.9,
+      -48.20005,
+      105.8,
+      48.2,
+      -3.41507,
+      305.0
+    ],
+    "ModernLabKit_GasWashTrain_Ceramic": [
+      -22.3,
+      0.4,
+      7.1,
+      19.9,
+      2.6,
+      9.3
+    ],
+    "ModernLabKit_GasWashTrain_Chrome": [
+      -34.0,
+      -11.40001,
+      3.5,
+      34.0,
+      -1.60001,
+      48.8
+    ],
+    "ModernLabKit_GasWashTrain_DarkSteel": [
+      -38.0,
+      -14.0,
+      0.3,
+      38.0,
+      14.0,
+      34.2
+    ],
+    "ModernLabKit_GasWashTrain_Glass": [
+      -25.5,
+      -6.15001,
+      4.6,
+      25.5,
+      7.0,
+      50.575
+    ],
+    "ModernLabKit_GasWashTrain_Label": [
+      -4.1,
+      -6.70001,
+      39.9,
+      4.1,
+      -6.30001,
+      48.1
+    ],
+    "ModernLabKit_GasWashTrain_Rubber": [
+      -23.2,
+      -1.70001,
+      34.5,
+      23.2,
+      4.69999,
+      40.1
+    ],
+    "ModernLabKit_GasWashTrain_SafetyRed": [
+      -0.17678,
+      -6.33777,
+      43.82322,
+      2.37678,
+      -5.86224,
+      46.37677
+    ],
+    "ModernLabKit_GasWashTrain_ScrubberLiquid": [
+      -24.9,
+      -3.4,
+      5.6,
+      24.9,
+      6.4,
+      19.9
+    ],
+    "ModernLabKit_GasWashTrain_StatusGlow": [
+      -0.8,
+      -9.40001,
+      36.7,
+      0.8,
+      -8.60001,
+      38.3
+    ],
+    "ModernLabKit_GasWashTrain_Steel": [
+      -36.0,
+      -12.0,
+      3.5,
+      36.0,
+      12.0,
+      4.3
+    ],
+    "ModernLabKit_GasWashTrain_Teal": [
+      -46.19973,
+      -11.87175,
+      4.2,
+      31.73929,
+      7.7,
+      58.32958
+    ],
+    "ModernLabKit_Hood_Ceramic": [
+      -202.0,
+      -84.00005,
+      100.99998,
+      202.0,
+      73.99998,
+      287.00003
+    ],
+    "ModernLabKit_Hood_Chrome": [
+      -198.60001,
+      -61.80006,
+      23.85001,
+      205.89999,
+      85.10761,
+      341.99997
+    ],
+    "ModernLabKit_Hood_Copper": [
+      -191.87668,
+      -25.64014,
+      126.27026,
+      191.87668,
+      12.6401,
+      130.52971
+    ],
+    "ModernLabKit_Hood_DarkSteel": [
+      -225.09999,
+      -73.00001,
+      1.24999,
+      225.09999,
+      88.89997,
+      341.10001
+    ],
+    "ModernLabKit_Hood_Diffuser": [
+      -181.0,
+      -33.00004,
+      274.0,
+      181.0,
+      -11.00004,
+      275.59998
+    ],
+    "ModernLabKit_Hood_Glass": [
+      -197.0,
+      49.69996,
+      152.0,
+      197.0,
+      50.29998,
+      264.0
+    ],
+    "ModernLabKit_Hood_HoodPanel": [
+      203.74998,
+      89.19997,
+      171.40001,
+      216.24998,
+      89.19997,
+      178.60002
+    ],
+    "ModernLabKit_Hood_Ivory": [
+      -226.50002,
+      -88.00005,
+      7.49999,
+      226.50002,
+      87.49998,
+      331.0
+    ],
+    "ModernLabKit_Hood_SafetyBlue": [
+      -194.3,
+      -27.80002,
+      134.04999,
+      -188.7,
+      -22.20002,
+      135.5
+    ],
+    "ModernLabKit_Hood_SafetyRed": [
+      213.0152,
+      88.59997,
+      164.00002,
+      214.98482,
+      89.39997,
+      166.00002
+    ],
+    "ModernLabKit_Hood_SafetyYellow": [
+      -194.3,
+      9.19998,
+      134.05,
+      -188.7,
+      14.79998,
+      135.5
+    ],
+    "ModernLabKit_Hood_StatusGlow": [
+      175.0,
+      63.09995,
+      164.00002,
+      206.9848,
+      89.39997,
+      292.70001
+    ],
+    "ModernLabKit_Hood_Steel": [
+      -203.0,
+      -69.00005,
+      23.42751,
+      210.9848,
+      89.39997,
+      357.0
+    ],
+    "ModernLabKit_Hood_Teal": [
+      -213.00002,
+      61.69995,
+      289.00003,
+      213.00002,
+      63.29995,
+      295.0
+    ],
+    "ModernLabKit_Hood_Worktop": [
+      -225.0,
+      -87.50002,
+      92.99998,
+      225.0,
+      87.49998,
+      101.00002
+    ],
+    "ModernLabKit_Hotplate_Ceramic": [
+      -9.8,
+      -12.6,
+      11.9,
+      9.8,
+      7.0,
+      13.7
+    ],
+    "ModernLabKit_Hotplate_Chrome": [
+      -14.6,
+      -17.4,
+      3.7,
+      14.6,
+      21.6,
+      44.0
+    ],
+    "ModernLabKit_Hotplate_DarkSteel": [
+      -20.9,
+      -17.30001,
+      -0.61563,
+      20.9,
+      21.9,
+      37.3
+    ],
+    "ModernLabKit_Hotplate_HeatGlow": [
+      -15.1,
+      -11.0,
+      2.8,
+      8.2,
+      19.3,
+      13.95
+    ],
+    "ModernLabKit_Hotplate_HotplateScreen": [
+      -6.75,
+      18.3459,
+      4.24388,
+      6.75,
+      20.4541,
+      8.55613
+    ],
+    "ModernLabKit_Hotplate_Ivory": [
+      -20.5,
+      -17.0,
+      0.3,
+      20.5,
+      22.05,
+      8.1
+    ],
+    "ModernLabKit_Hotplate_Rubber": [
+      -18.7,
+      -14.7,
+      -0.5,
+      18.7,
+      15.7,
+      0.9
+    ],
+    "ModernLabKit_Hotplate_SafetyRed": [
+      16.3,
+      17.8,
+      1.8,
+      18.1,
+      19.0,
+      4.2
+    ],
+    "ModernLabKit_Hotplate_StatusGlow": [
+      9.9,
+      18.7,
+      2.8,
+      15.1,
+      19.3,
+      8.0
+    ],
+    "ModernLabKit_Hotplate_Steel": [
+      -10.6,
+      -13.4,
+      10.2,
+      10.6,
+      7.8,
+      38.0
+    ],
+    "ModernLabKit_PpeLocker_Chrome": [
+      -51.99999,
+      -23.65466,
+      111.39999,
+      52.13237,
+      1.19997,
+      193.2
+    ],
+    "ModernLabKit_PpeLocker_DarkSteel": [
+      -60.0,
+      -19.60003,
+      -0.0,
+      60.0,
+      19.5,
+      217.75
+    ],
+    "ModernLabKit_PpeLocker_Glass": [
+      -52.0,
+      -18.75003,
+      12.5,
+      52.0,
+      -4.54003,
+      204.5
+    ],
+    "ModernLabKit_PpeLocker_Glove": [
+      9.0,
+      -13.00001,
+      49.6,
+      41.0,
+      8.99999,
+      54.4
+    ],
+    "ModernLabKit_PpeLocker_Ivory": [
+      -59.75,
+      -19.00003,
+      -0.0,
+      59.75,
+      19.0,
+      216.00002
+    ],
+    "ModernLabKit_PpeLocker_Rubber": [
+      -33.8,
+      -16.5,
+      8.25,
+      42.4,
+      4.8,
+      146.09999
+    ],
+    "ModernLabKit_PpeLocker_SafetyYellow": [
+      -48.26591,
+      -17.25,
+      8.1,
+      43.2,
+      9.08569,
+      180.0
+    ],
+    "ModernLabKit_PpeLocker_StatusGlow": [
+      -43.0,
+      -20.20003,
+      209.09998,
+      43.0,
+      -19.00003,
+      210.89999
+    ],
+    "ModernLabKit_PpeLocker_Steel": [
+      -53.0,
+      -20.20002,
+      46.6,
+      53.0,
+      16.99999,
+      150.10001
+    ],
+    "ModernLabKit_PreparationTray_Chrome": [
+      -42.27497,
+      -8.43909,
+      2.95,
+      42.27497,
+      8.43908,
+      3.85
+    ],
+    "ModernLabKit_PreparationTray_Rubber": [
+      -28.3,
+      -18.0,
+      3.0,
+      28.3,
+      18.0,
+      3.4
+    ],
+    "ModernLabKit_PreparationTray_Steel": [
+      -40.0,
+      -26.0,
+      -0.0,
+      40.0,
+      26.0,
+      5.6
+    ],
+    "ModernLabKit_PreparationTray_Teal": [
+      -37.0,
+      -23.0,
+      1.7,
+      37.0,
+      23.0,
+      3.1
+    ],
+    "ModernLabKit_ReactionFlask_Glass": [
+      -4.95,
+      -4.95,
+      -0.9,
+      4.95,
+      4.95,
+      17.2
+    ],
+    "ModernLabKit_ReactionFlask_Label": [
+      -0.94765,
+      2.35496,
+      2.23,
+      0.94765,
+      4.77,
+      9.77
+    ],
+    "ModernLabKit_ReagentBottle_DarkSteel": [
+      -2.65,
+      -2.65001,
+      27.9,
+      2.65,
+      2.65,
+      31.6
+    ],
+    "ModernLabKit_ReagentBottle_Glass": [
+      -4.45,
+      -4.45,
+      0.2,
+      4.45,
+      4.45,
+      28.3
+    ],
+    "ModernLabKit_ReagentBottle_Rubber": [
+      -2.77,
+      -2.77,
+      28.4,
+      2.77,
+      2.77,
+      30.8
+    ],
+    "ModernLabKit_ReagentBottle_SafetyBlue": [
+      -2.56,
+      -2.56,
+      27.0,
+      2.56,
+      2.56,
+      28.2
+    ],
+    "ModernLabKit_ReagentRack_Amber": [
+      -34.8,
+      -3.8,
+      4.1,
+      34.8,
+      3.8,
+      24.4
+    ],
+    "ModernLabKit_ReagentRack_Chrome": [
+      -39.8,
+      -11.2,
+      3.0,
+      39.8,
+      11.3,
+      23.0
+    ],
+    "ModernLabKit_ReagentRack_DarkSteel": [
+      -41.0,
+      -13.0,
+      0.2,
+      41.0,
+      13.0,
+      26.9
+    ],
+    "ModernLabKit_ReagentRack_Glass": [
+      -19.3,
+      -3.8,
+      4.1,
+      19.3,
+      3.8,
+      24.4
+    ],
+    "ModernLabKit_ReagentRack_Label": [
+      -33.37233,
+      -3.92,
+      8.5,
+      33.37233,
+      -3.12065,
+      15.2
+    ],
+    "ModernLabKit_ReagentRack_Teal": [
+      -39.0,
+      -11.0,
+      3.3,
+      39.0,
+      11.0,
+      3.9
+    ],
+    "ModernLabKit_RoomDetail_Ceramic": [
+      -621.0,
+      -585.0,
+      91.10009,
+      621.0,
+      589.0,
+      125.99991
+    ],
+    "ModernLabKit_RoomDetail_Chrome": [
+      -509.50003,
+      -574.95203,
+      30.74991,
+      -412.1705,
+      -568.11353,
+      189.24991
+    ],
+    "ModernLabKit_RoomDetail_Copper": [
+      -559.97961,
+      -570.00006,
+      333.99988,
+      -556.02039,
+      564.99988,
+      338.00009
+    ],
+    "ModernLabKit_RoomDetail_DarkSteel": [
+      -618.0,
+      -583.40009,
+      -1.00009,
+      618.0,
+      586.75,
+      346.49994
+    ],
+    "ModernLabKit_RoomDetail_ExitSign": [
+      -468.5,
+      -569.40002,
+      231.74992,
+      -431.5,
+      -569.40002,
+      244.24992
+    ],
+    "ModernLabKit_RoomDetail_Glass": [
+      -467.0,
+      -574.5,
+      133.99991,
+      -433.0,
+      -573.5,
+      191.99991
+    ],
+    "ModernLabKit_RoomDetail_Ivory": [
+      -686.75,
+      -589.00006,
+      0.0001,
+      686.75,
+      590.75,
+      350.00009
+    ],
+    "ModernLabKit_RoomDetail_Rubber": [
+      -469.99997,
+      -575.20001,
+      130.99989,
+      -430.00003,
+      -573.60004,
+      194.99991
+    ],
+    "ModernLabKit_RoomDetail_Steel": [
+      -685.0,
+      -589.0,
+      -0.0001,
+      685.0,
+      589.0,
+      349.40009
+    ],
+    "ModernLabKit_RoomDetail_Teal": [
+      -677.70001,
+      -586.00006,
+      -9e-05,
+      677.70001,
+      585.99994,
+      327.2001
+    ],
+    "ModernLabKit_RoomDetail_Window": [
+      -613.0,
+      -583.50006,
+      97.0001,
+      613.0,
+      586.49994,
+      315.99991
+    ],
+    "ModernLabKit_Sink_Ceramic": [
+      93.4,
+      59.39998,
+      103.00001,
+      102.60001,
+      68.59998,
+      122.40001
+    ],
+    "ModernLabKit_Sink_Chrome": [
+      -131.0,
+      -60.60001,
+      23.85002,
+      126.7,
+      105.10764,
+      155.72975
+    ],
+    "ModernLabKit_Sink_DarkSteel": [
+      -141.10001,
+      -93.0,
+      1.24999,
+      141.10001,
+      99.3,
+      127.86961
+    ],
+    "ModernLabKit_Sink_Ivory": [
+      -142.5,
+      -97.50002,
+      7.49999,
+      142.5,
+      100.8,
+      115.59272
+    ],
+    "ModernLabKit_Sink_SafetyBlue": [
+      12.6,
+      72.59998,
+      107.50002,
+      15.4,
+      75.39999,
+      108.50002
+    ],
+    "ModernLabKit_Sink_SafetyRed": [
+      -15.4,
+      72.59998,
+      107.50002,
+      -12.6,
+      75.39999,
+      108.50002
+    ],
+    "ModernLabKit_Sink_Steel": [
+      -103.05621,
+      -58.30002,
+      23.42752,
+      103.05621,
+      101.4,
+      98.50001
+    ],
+    "ModernLabKit_Sink_Teal": [
+      -132.0,
+      43.99998,
+      103.60001,
+      -92.0,
+      91.99998,
+      104.80003
+    ],
+    "ModernLabKit_Sink_Worktop": [
+      -145.0,
+      -110.00002,
+      93.99998,
+      145.0,
+      109.99998,
+      116.00002
+    ],
+    "ModernLabKit_StarterTray_Chrome": [
+      -115.3,
+      -8.0,
+      2.0,
+      115.3,
+      8.0,
+      7.1
+    ],
+    "ModernLabKit_StarterTray_DarkSteel": [
+      -114.0,
+      -22.0,
+      -0.0,
+      114.0,
+      22.0,
+      5.2
+    ],
+    "ModernLabKit_StarterTray_Steel": [
+      -112.0,
+      -20.0,
+      4.8,
+      112.0,
+      20.0,
+      6.4
+    ],
+    "ModernLabKit_StarterTray_Teal": [
+      -107.00001,
+      -16.0,
+      2.3,
+      107.00001,
+      22.6,
+      6.5
+    ],
+    "ModernLabKit_StorageLeft_Chrome": [
+      -570.10004,
+      -502.0,
+      45.19992,
+      -568.90002,
+      321.99991,
+      267.40005
+    ],
+    "ModernLabKit_StorageLeft_DarkSteel": [
+      -643.0,
+      -552.00006,
+      -9e-05,
+      -565.0,
+      371.99994,
+      316.00003
+    ],
+    "ModernLabKit_StorageLeft_Diffuser": [
+      -581.10004,
+      -510.00003,
+      109.99992,
+      -578.90002,
+      329.99994,
+      254.80003
+    ],
+    "ModernLabKit_StorageLeft_Ivory": [
+      -661.0,
+      -550.00006,
+      -9e-05,
+      -567.0,
+      369.99997,
+      310.00006
+    ],
+    "ModernLabKit_StorageLeft_Steel": [
+      -640.0,
+      -540.00006,
+      38.59991,
+      -568.0,
+      359.99997,
+      261.40005
+    ],
+    "ModernLabKit_StorageLeft_Teal": [
+      -568.29999,
+      -539.0,
+      38.99991,
+      -566.70001,
+      358.99997,
+      261.00006
+    ],
+    "ModernLabKit_StorageRight_Chrome": [
+      568.90002,
+      -502.0,
+      45.19992,
+      570.10004,
+      321.99991,
+      267.40005
+    ],
+    "ModernLabKit_StorageRight_DarkSteel": [
+      565.0,
+      -552.00006,
+      -9e-05,
+      643.0,
+      371.99994,
+      316.00003
+    ],
+    "ModernLabKit_StorageRight_Diffuser": [
+      578.90002,
+      -510.00003,
+      109.99992,
+      581.10004,
+      329.99994,
+      254.80003
+    ],
+    "ModernLabKit_StorageRight_Ivory": [
+      567.0,
+      -550.00006,
+      -9e-05,
+      661.0,
+      369.99997,
+      310.00006
+    ],
+    "ModernLabKit_StorageRight_Steel": [
+      568.0,
+      -540.00006,
+      38.59991,
+      640.0,
+      359.99997,
+      261.40005
+    ],
+    "ModernLabKit_StorageRight_Teal": [
+      566.70001,
+      -539.0,
+      38.99991,
+      568.29999,
+      358.99997,
+      261.00006
+    ],
+    "ModernLabKit_TestTubeRack_Chrome": [
+      -26.15,
+      -5.85,
+      1.4,
+      26.15,
+      5.85,
+      11.85
+    ],
+    "ModernLabKit_TestTubeRack_DarkSteel": [
+      -28.0,
+      -7.25,
+      -0.0,
+      28.0,
+      7.25,
+      1.6
+    ],
+    "ModernLabKit_TestTubeRack_Rubber": [
+      -26.5,
+      -6.2,
+      -0.5,
+      26.5,
+      6.2,
+      0.1
+    ],
+    "ModernLabKit_TestTubeRack_Steel": [
+      -20.25,
+      -5.2,
+      5.5,
+      20.25,
+      5.2,
+      11.7
+    ],
+    "ModernLabKit_TestTubeRack_Teal": [
+      -20.0,
+      -2.0,
+      1.5,
+      20.0,
+      2.0,
+      2.1
+    ],
+    "ModernLabKit_Workbench_Chrome": [
+      -236.57567,
+      -106.60765,
+      1.29999,
+      236.57567,
+      106.60764,
+      77.50002
+    ],
+    "ModernLabKit_Workbench_DarkSteel": [
+      -267.0,
+      -107.00002,
+      1.24998,
+      267.0,
+      106.99999,
+      93.20001
+    ],
+    "ModernLabKit_Workbench_Diffuser": [
+      -240.00002,
+      -104.40001,
+      90.19998,
+      240.00002,
+      104.39998,
+      91.00002
+    ],
+    "ModernLabKit_Workbench_Ivory": [
+      -212.99998,
+      -104.40002,
+      7.49999,
+      212.99998,
+      104.39999,
+      84.50002
+    ],
+    "ModernLabKit_Workbench_Rubber": [
+      -240.5,
+      -104.95001,
+      0.19999,
+      240.5,
+      104.94999,
+      77.90002
+    ],
+    "ModernLabKit_Workbench_SafetyRed": [
+      -50.1,
+      -105.00001,
+      75.79998,
+      55.3,
+      104.99998,
+      78.20002
+    ],
+    "ModernLabKit_Workbench_Steel": [
+      -238.99998,
+      -103.2,
+      3.59999,
+      238.99998,
+      103.19998,
+      81.00002
+    ],
+    "ModernLabKit_Workbench_Teal": [
+      -260.0,
+      -104.10001,
+      85.29998,
+      260.0,
+      104.09998,
+      88.30001
+    ],
+    "ModernLabKit_Workbench_Worktop": [
+      -270.0,
+      -110.00002,
+      92.99998,
+      270.0,
+      109.99998,
+      101.00002
+    ]
+  },
+  "kit_slots": {
+    "AnalysisScreen": "AnalysisScreen",
+    "Chrome": "Steel",
+    "DarkSteel": "DarkSteel",
+    "Diffuser": "Diffuser",
+    "Glass": "BorosilicateGlass",
+    "Ivory": "Ivory",
+    "Rubber": "Rubber",
+    "SafetyBlue": "SafetyBlue",
+    "SafetyRed": "SafetyRed",
+    "SafetyYellow": "SafetyYellow",
+    "StatusGlow": "StatusGlow",
+    "Steel": "Steel",
+    "Teal": "Teal",
+    "Worktop": "Worktop",
+    "Glove": "GloveNitrile",
+    "Label": "Label",
+    "Coat": "Coat",
+    "SafetyGreen": "SafetyGreen",
+    "Ceramic": "Ceramic",
+    "ScrubberLiquid": "ScrubberLiquid",
+    "Copper": "Copper",
+    "HoodPanel": "HoodPanel",
+    "HeatGlow": "HeatGlow",
+    "HotplateScreen": "HotplateScreen",
+    "Amber": "AmberGlass",
+    "ExitSign": "ExitSign",
+    "Window": "SkyWindow"
+  },
+  "stations": 139,
+  "vessels": 16,
+  "kit_parts": 69,
+  "cabinet": {
+    "clear": 23,
+    "amber": 3,
+    "powder": 46
+  },
+  "tools": 35,
+  "bench": {
+    "scale": "LabStationActor_257",
+    "hotplate": "LabStationActor_276",
+    "rack_tubes": 4
+  }
+}

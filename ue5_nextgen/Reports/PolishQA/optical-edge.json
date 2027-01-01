@@ -1,0 +1,13 @@
+{
+  "metric": "Per row peak horizontal absolute RGB difference, mean over channels, within [894,906) by [874,966), in 8-bit values",
+  "frames": {
+    "OpticsBefore": {
+      "median": 5.833333333333334,
+      "p90": 10.966666666666669
+    },
+    "Phase6_3_PourVFX_dx12_1920x1080_vi": {
+      "median": 2.3333333333333335,
+      "p90": 4.6333333333333355
+    }
+  }
+}

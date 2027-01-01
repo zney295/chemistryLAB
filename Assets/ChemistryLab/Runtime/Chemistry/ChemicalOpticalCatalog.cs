@@ -42,6 +42,8 @@ namespace ChemistryLab.Desktop
         public float RefractiveHighlight { get; internal set; } = .62f;
         public double MolarMass { get; internal set; }
         public float DensityKgM3 { get; internal set; } = 2400f;
+        internal bool Pigment { get; set; }
+        internal bool UpperPhase { get; set; }
         public float Metallic { get; internal set; }
         public float Smoothness { get; internal set; } = .35f;
         public PrecipitateMorphology Morphology { get; internal set; }
@@ -159,7 +161,8 @@ namespace ChemistryLab.Desktop
                 { "PbS", ("#242325", PrecipitateMorphology.FinePowder, 7600f) },
                 { "Ag2S", ("#272729", PrecipitateMorphology.FinePowder, 7100f) },
                 { "FeS", ("#272927", PrecipitateMorphology.FinePowder, 4700f) },
-                { "PbI2", ("#F0C435", PrecipitateMorphology.CrystallineSparkle, 6150f) },
+                { "PbI2", ("#FFBD0A", PrecipitateMorphology.CrystallineSparkle, 6150f) },
+                { "Cu2O", ("#C54820", PrecipitateMorphology.FinePowder, 6000f) },
                 { "CuO", ("#272625", PrecipitateMorphology.FinePowder, 6300f) },
                 { "MnO2", ("#332F2E", PrecipitateMorphology.FinePowder, 5020f) },
                 { "S", ("#E9D43F", PrecipitateMorphology.FinePowder, 2070f) },
@@ -170,7 +173,7 @@ namespace ChemistryLab.Desktop
             Metals = new Dictionary<string, (string, float, float, float)>(StringComparer.Ordinal)
             {
                 { "Fe", ("#777D82", 55.845f, 7870f, .50f) },
-                { "Cu", ("#BB643D", 63.546f, 8960f, .53f) },
+                { "Cu", ("#D97540", 63.546f, 8960f, .79f) },
                 { "Ag", ("#D2DCE0", 107.868f, 10490f, .88f) },
                 { "Zn", ("#A6ADB1", 65.380f, 7140f, .48f) },
                 { "Mg", ("#C6CBCC", 24.305f, 1740f, .62f) },
@@ -201,12 +204,38 @@ namespace ChemistryLab.Desktop
             new Dictionary<string, (string, float)>(StringComparer.Ordinal)
             {
                 { "Mn²⁺", ("#FBEDF0", 1.1f) }, { "Fe³⁺", ("#DDA850", 7f) },
+                { "KMnO4", ("#9510BF", 38f) },
+                { "[Cu(NH3)4]2+", ("#303BA7", 24f) },
+                { "[Cu(C6H12O6)2]", ("#123AE0", 23f) },
+                { "[Cu(C3H8O3)2]", ("#103FDC", 23f) },
+                { "[Cu(C6H14O6)2]", ("#153ADC", 23f) },
+                { "[Fe(OR)3]", ("#7621A4", 28f) },
+                { "Fe(C10H11O2)3", ("#7621A4", 28f) },
+                { "Fe(C8H7O3)3", ("#6720A6", 28f) },
                 { "FeSO4", ("#CAE7C6", 2.7f) }, { "Cu(NO3)2", ("#419FDB", 5.5f) },
                 { "Fe2(SO4)3", ("#DDA850", 7f) }, { "CuSO4", ("#41A7DF", 5f) },
                 { "I2", ("#804A2F", 16f) }, { "I3⁻", ("#784022", 16f) },
                 { "[Cu(NH3)4]²⁺", ("#303BA7", 24f) },
                 { "[Cu(NH3)4(H2O)2]²⁺", ("#303BA7", 24f) }
             };
+
+        // Display coefficients at the reference path. Viscosity is compressed for playback.
+        private static readonly Dictionary<string, (string tint, float absorption, float viscosity,
+            float sheen, float density, bool floats)> OrganicLiquids = new Dictionary<string,
+            (string, float, float, float, float, bool)>(StringComparer.Ordinal)
+        {
+            { "C2H6O", ("#FFFFFF", 0f, 1.2f, .71f, 789f, false) },
+            { "C2H4O2", ("#FFFFFF", 0f, 1.1f, .76f, 1049f, false) },
+            { "C3H8O", ("#FFFFFF", 0f, 2f, .81f, 785f, false) },
+            { "C3H8O3", ("#FFFFFF", 0f, 18f, .98f, 1260f, false) },
+            { "C10H16O", ("#FFE596", 9f, 2f, .92f, 888f, true) },
+            { "C10H16", ("#FFF5C6", 8f, 1f, .90f, 841f, true) },
+            { "C18H34O2", ("#FFE6A5", 9f, 14f, .94f, 895f, true) },
+            { "C18H32O2", ("#FFE797", 9f, 12f, .93f, 902f, true) },
+            { "C4H8O2", ("#FFFFFF", 0f, 1f, .74f, 902f, true) },
+            { "C7H14O2", ("#FFFFFF", 0f, 1f, .83f, 876f, true) },
+            { "C6H12O2", ("#FFFFFF", 0f, 1f, .82f, 879f, true) }
+        };
 
         private static readonly Lazy<Dictionary<string, ChemicalOpticalProfile>> ReviewedReagents =
             new Lazy<Dictionary<string, ChemicalOpticalProfile>>(BuildReagents);
@@ -366,6 +395,29 @@ namespace ChemistryLab.Desktop
                 profile.Confidence = CompoundConfidence.Reviewed;
                 profile.Airborne = airborne.optics;
                 if (profile.MolarMass <= 0d) profile.MolarMass = airborne.mass;
+            }
+            var organicKey = key switch
+            {
+                "CH3COOH" => "C2H4O2", "C2H5OH" => "C2H6O", "(CH3)2CHOH" => "C3H8O",
+                "CH3COOC2H5" => "C4H8O2", "CH3COOC5H11" => "C7H14O2", "C3H7COOC2H5" => "C6H12O2",
+                _ => key
+            };
+            if (OrganicLiquids.TryGetValue(organicKey, out var liquid))
+            {
+                profile.SolidColor = profile.SolutionColor = Swatch(liquid.tint);
+                profile.MolarAbsorption = liquid.absorption;
+                profile.RefractiveHighlight = liquid.sheen;
+                profile.RelativeViscosity = liquid.viscosity;
+                profile.DensityKgM3 = liquid.density;
+                profile.UpperPhase = liquid.floats;
+            }
+            if (key == "C21H20O6" || key == "C40H56" || key == "C17H20N4O6")
+            {
+                profile.SolidColor = profile.SolutionColor = Swatch(key == "C21H20O6" ? "#FFCD04"
+                    : key == "C40H56" ? "#FF5108" : "#DCFA24");
+                profile.Pigment = true;
+                profile.MolarAbsorption = 155f;
+                profile.Morphology = PrecipitateMorphology.FinePowder;
             }
             if (key == "Fe(OH)2")
             {

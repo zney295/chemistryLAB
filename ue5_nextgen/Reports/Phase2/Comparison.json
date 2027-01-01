@@ -1,0 +1,77 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "size": [
+    1920,
+    1080
+  ],
+  "scale": 85,
+  "method": "Two full runs before and after, arithmetic mean by pose. 120 warm-up + 300 samples per run per pose. Values in FPS except p95 in milliseconds.",
+  "passes": 5,
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "historical": 57.25,
+      "before": 33.72,
+      "after": 76.58,
+      "change_pct": 127.14,
+      "p95_ms": 16.69,
+      "runs": [
+        73.42,
+        79.74
+      ],
+      "target": true
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "historical": 42.73,
+      "before": 23.03,
+      "after": 62.82,
+      "change_pct": 172.81,
+      "p95_ms": 19.2,
+      "runs": [
+        62.98,
+        62.65
+      ],
+      "target": true
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "historical": 48.49,
+      "before": 26.16,
+      "after": 62.36,
+      "change_pct": 138.42,
+      "p95_ms": 18.72,
+      "runs": [
+        62.4,
+        62.32
+      ],
+      "target": true
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "historical": 51.92,
+      "before": 29.05,
+      "after": 75.6,
+      "change_pct": 160.27,
+      "p95_ms": 17.49,
+      "runs": [
+        73.08,
+        78.11
+      ],
+      "target": true
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "historical": 52.53,
+      "before": 29.78,
+      "after": 68.49,
+      "change_pct": 129.97,
+      "p95_ms": 18.98,
+      "runs": [
+        71.16,
+        65.81
+      ],
+      "target": true
+    }
+  ]
+}

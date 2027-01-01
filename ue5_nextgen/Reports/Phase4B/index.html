@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thí nghiệm • Win64 RC • 4B</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf0f4;--sea:#77e2ce;--line:#304050;--dim:#a6b5c4}
+*{box-sizing:border-box}body{margin:0;background:#0b1016;color:var(--ink);font:16px/1.55 "Segoe UI",sans-serif}
+main,nav div{max-width:1440px;margin:auto;padding:0 4vw}
+nav{position:sticky;z-index:4;top:0;background:#101821f5;border-bottom:1px solid var(--line)}
+nav div,.controls,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav a{padding:14px 8px}nav strong{margin-right:auto;letter-spacing:.1em}
+a{color:var(--sea);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.select-label{display:flex;gap:9px;align-items:center;color:var(--dim)}
+#stats{padding:0 0 10px;font-size:14px;font-variant-numeric:tabular-nums}
+#stats b{color:var(--ink)}
+details{margin:18px 0}summary{cursor:pointer;color:var(--sea)}
+.wipe{display:grid;grid-template-columns:1fr;max-width:980px;margin:18px auto}
+.wipe img{grid-area:1/1}.wipe img+img{clip-path:inset(0 0 0 var(--split,50%))}
+.wipe input{align-self:center;width:100%;min-height:32px;accent-color:var(--sea)}
+.wipe label{display:grid;grid-template-columns:auto 1fr auto;gap:16px;padding:12px;align-items:center}
+@media(max-width:440px){.metrics b{font-size:23px!important}figcaption{font-size:14px}}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(34px,5vw,68px);line-height:1.12;letter-spacing:-.045em}
+h2{font-size:30px;letter-spacing:-.025em}p{color:var(--dim);max-width:86ch}
+header,section{padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:75px}
+small{font:600 13px/1.8 Consolas,monospace;letter-spacing:.08em;color:var(--sea)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px}
+.metrics>div{border-left:2px solid var(--sea);padding:0 16px;font-size:14px;color:var(--dim)}
+.metrics b{display:block;color:var(--ink);font-size:28px;font-variant-numeric:tabular-nums}
+.controls{margin:18px 0}button,select{border:1px solid var(--line);border-radius:7px;background:#16212c;color:inherit;padding:9px 13px;cursor:pointer;font:inherit}
+button[aria-pressed=true],button:hover,select:hover{background:#163934;border-color:var(--sea)}
+figure{margin:0;border:1px solid var(--line);background:#131c26;border-radius:9px;overflow:hidden}
+figcaption{padding:9px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+img{display:block;width:100%;height:auto}figure a{cursor:zoom-in}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px}th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-size:14px}.pass{color:var(--sea)}.low{color:#ffc081}.scroll{overflow:auto;margin:20px 0}
+footer{padding:35px 0 60px}footer a{margin-right:14px;white-space:nowrap}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}nav strong{display:none}nav a{font-size:13px;padding:10px 3px}section,header{padding:26px 0}}
+</style>
+<nav><div><strong>CHEMISTRY LAB &nbsp;/&nbsp; 4B</strong><a href="#vfx">Hiệu ứng</a><a href="#matrix">Ngôn ngữ</a><a href="#fps">Hiệu năng</a><a href="#build">Bản phát hành</a></div></nav>
+<main>
+<header><small>UNREAL ENGINE 5.9 &nbsp; / &nbsp; WINDOWS x64 &nbsp; / &nbsp; SHIPPING</small>
+<h1>Phòng thí nghiệm 3D</h1>
+<p>91 thuốc thử, 30 hợp đồng trong 5 chương và Giám định vô tận. Mở ảnh gốc để xem chi tiết hạt, vị trí bàn tay và các ký hiệu hóa học.</p>
+<div class="grid metrics" id="metrics"></div></header>
+<section id="vfx"><small>01 &nbsp;/&nbsp; GPU</small><h2>Hiệu ứng và chuyển động</h2>
+<div class="controls" id="tier"></div><div class="controls" id="groups"></div>
+<p id="caption"></p><div id="photos" class="grid"></div>
+<details id="hood"><summary>Kéo để so sánh quỹ đạo khói trên cùng khung hình</summary>
+<div class="wipe" id="wipe"><img id="off" alt="Tắt hút"><img id="on" alt="Bật hút">
+<label>Tắt hút<input id="split" type="range" min="0" max="100" value="50" aria-label="Vị trí vạch so sánh">Bật hút</label></div></details>
+<p id="stats"></p></section>
+<section id="matrix"><small>02 &nbsp;/&nbsp; SLATE</small><h2>12 ngôn ngữ × 3 tỉ lệ và Potato 720p</h2>
+<p id="matrixinfo"></p>
+<div class="controls"><label class="select-label">Ngôn ngữ<select id="language"></select></label><label class="select-label">Màn hình<select id="page"></select></label></div>
+<div class="grid" id="views"></div>
+<details id="coverage"><summary>Ma trận ảnh theo ngôn ngữ và độ phân giải</summary>
+<p>Mỗi ô cho biết số ảnh và số nhãn đã đo. Chọn một ô để mở ảnh gốc của màn hình đang chọn. Dấu * chỉ trường hợp đã kiểm tra thêm cách xuống dòng.</p>
+<div class="scroll"><table><thead><tr><th>Ngôn ngữ</th><th>1920 × 1080</th><th>1920 × 1200</th><th>2560 × 1080</th><th>1280 × 720</th></tr></thead><tbody id="cases"></tbody></table></div>
+</details></section>
+<section id="fps"><small>03 &nbsp;/&nbsp; HIGH • DX12 • 1920 × 1080</small><h2>Hiệu năng theo góc máy</h2>
+<p>RTX 3050 Laptop 6 GB, TAAU 85%, tắt VSync và âm thanh. Mỗi góc bỏ 120 khung đầu rồi đo 300 khoảng thời gian giữa các Tick. Mốc 60 FPS áp dụng riêng cho từng góc.</p>
+<div class="scroll"><table><thead><tr><th>Góc máy</th><th>Dev 4A</th><th>Dev 4B</th><th>Shipping 4B</th><th>Shipping p95 (ms)</th><th>Shipping cao nhất (ms)</th></tr></thead><tbody id="body"></tbody></table></div>
+<p>Chọn tên góc máy để xem ảnh Shipping hoặc chọn số FPS Dev 4B để xem ảnh Development. Góc 03 dùng mẫu quang học dựng sẵn để lặp phép đo. Phase 4B bật thêm các emitter Niagara. Tải nền có thể làm thay đổi kết quả.</p></section>
+<section id="build"><small>04 &nbsp;/&nbsp; WIN64</small><h2>Kiểm tra gói phát hành</h2><p id="details"></p>
+<p id="audio"></p><p id="notes"></p><p>Bản mô phỏng phục vụ giáo dục và giải trí. Không dùng làm hướng dẫn thực hành hoặc an toàn hóa chất ngoài đời.</p></section>
+<footer><div class="row" id="links"></div></footer></main>
+<script>
+const data={"stats": ["Bình rỗng phát 0 hạt/giây. Lực hút chuyển từ 0 sang 1. Khói phát 26 hạt/giây ở High và 8 ở Potato. Đỉnh luồng khói lệch thêm 75.26 px về trái ở DX12 và 70.82 px ở DX11, so với chân luồng khói.", "Bọt trong mẫu H₂O₂ có tốc độ phát 21.7 hạt/giây ở High và 8.7 ở Potato. Tia Na/K được chụp tại cùng mốc trong xung 480 ms.", "Bảy bộ giá trị RGB khác nhau. Tốc độ phát hạt là 64 ở High và 22 ở Potato, tính theo giây.", "Tay trái tiến tới nắp trong 200 ms. SFX_CapUnscrew bắt đầu khi chạm. Các ảnh lấy mẫu từng pha của thao tác Q.", "Nhãn AU và pH dịch lên 5 px. Đã giảm tương phản họa tiết hạt ở khay cấp phát.", "Ảnh từ các màn hình thật qua kịch bản chạy tự động trong tệp Shipping."], "audio": "Đã đo 19 WAV gốc và kiểm tra 4 thanh âm lượng cùng 4 nút tắt tiếng sau khởi động lại. Khi có nguy hiểm, mức RMS tính theo gain mặc định của cảnh báo cao hơn nguồn thường lớn nhất 9.8 dB. Giá trị này so sánh từng nguồn riêng lẻ trước khi trộn đầu ra.", "perf": {"Development": {"build": "Development", "mode": "benchmark", "seconds": 53.89, "exit": 0, "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe", "size": [1920, 1080], "rhi": "D3D12", "tier": 2, "scale": 85.0, "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU", "reagents": 91, "contracts": 30, "locales": 12, "images": ["VisualReview/Phase4B_DevelopmentBenchmark/01_Lab_Overview.png", "VisualReview/Phase4B_DevelopmentBenchmark/02_Bench_Glassware_Labels.png", "VisualReview/Phase4B_DevelopmentBenchmark/03_Reaction_Color_Plume_Flame.png", "VisualReview/Phase4B_DevelopmentBenchmark/04_FPS_Hands_View.png", "VisualReview/Phase4B_DevelopmentBenchmark/05_HUD_And_Menu.png"], "gpu_before_launch": {"busy_percent": 26, "vram_mib": 1190, "temperature_c": 56}, "gpu_after_exit": {"busy_percent": 5, "vram_mib": 1194, "temperature_c": 64}, "target_fps": 60, "vsync": false, "audio": false, "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.", "poses": [{"name": "01_Lab_Overview", "frames": 300, "warmup": 120, "fps": 106.01, "p95_ms": 10.66, "max_ms": 12.0}, {"name": "02_Bench_Glassware_Labels", "frames": 300, "warmup": 120, "fps": 94.54, "p95_ms": 11.93, "max_ms": 12.92}, {"name": "03_Reaction_Color_Plume_Flame", "frames": 300, "warmup": 120, "fps": 95.7, "p95_ms": 11.87, "max_ms": 13.19}, {"name": "04_FPS_Hands_View", "frames": 300, "warmup": 120, "fps": 91.72, "p95_ms": 12.08, "max_ms": 14.04}, {"name": "05_HUD_And_Menu", "frames": 300, "warmup": 120, "fps": 92.47, "p95_ms": 11.98, "max_ms": 13.18}], "all_poses_at_target": true, "pass_count": 5, "mean": 96.09, "minimum": 91.72}, "Shipping": {"build": "Shipping", "mode": "benchmark", "seconds": 26.33, "exit": 0, "binary": "C:\\Users\\admin\\MyProject\\Game\\chemistryLAB\\ue5_nextgen\\Builds\\Windows-x64\\Windows\\ChemistryLabUE5\\Binaries\\Win64\\ChemistryLabUE5-Win64-Shipping.exe", "size": [1920, 1080], "rhi": "D3D12", "tier": 2, "scale": 85.0, "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU", "reagents": 91, "contracts": 30, "locales": 12, "images": ["VisualReview/Phase4B_ShippingBenchmark/01_Lab_Overview.png", "VisualReview/Phase4B_ShippingBenchmark/02_Bench_Glassware_Labels.png", "VisualReview/Phase4B_ShippingBenchmark/03_Reaction_Color_Plume_Flame.png", "VisualReview/Phase4B_ShippingBenchmark/04_FPS_Hands_View.png", "VisualReview/Phase4B_ShippingBenchmark/05_HUD_And_Menu.png"], "binary_sha256": "8325cf9e88f1bd4e3a8e8a9f7dc10b014bcd0f494daceb84c38b6b0487910227", "gpu_before_launch": {"busy_percent": 42, "vram_mib": 1201, "temperature_c": 50}, "gpu_after_exit": {"busy_percent": 6, "vram_mib": 1208, "temperature_c": 62}, "target_fps": 60, "vsync": false, "audio": false, "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.", "poses": [{"name": "01_Lab_Overview", "frames": 300, "warmup": 120, "fps": 118.69, "p95_ms": 9.51, "max_ms": 11.82}, {"name": "02_Bench_Glassware_Labels", "frames": 300, "warmup": 120, "fps": 108.0, "p95_ms": 10.49, "max_ms": 12.63}, {"name": "03_Reaction_Color_Plume_Flame", "frames": 300, "warmup": 120, "fps": 108.91, "p95_ms": 10.34, "max_ms": 12.08}, {"name": "04_FPS_Hands_View", "frames": 300, "warmup": 120, "fps": 105.76, "p95_ms": 10.84, "max_ms": 12.55}, {"name": "05_HUD_And_Menu", "frames": 300, "warmup": 120, "fps": 100.61, "p95_ms": 11.04, "max_ms": 12.5}], "all_poses_at_target": true, "pass_count": 5, "mean": 108.39, "minimum": 100.61}}, "compare": [{"view": "01_Lab_Overview", "old_development": 107.21, "Development": 106.01, "Shipping": 118.69, "delta_dev_fps": -1.2}, {"view": "02_Bench_Glassware_Labels", "old_development": 95.92, "Development": 94.54, "Shipping": 108.0, "delta_dev_fps": -1.38}, {"view": "03_Reaction_Color_Plume_Flame", "old_development": 98.88, "Development": 95.7, "Shipping": 108.91, "delta_dev_fps": -3.18}, {"view": "04_FPS_Hands_View", "old_development": 93.73, "Development": 91.72, "Shipping": 105.76, "delta_dev_fps": -2.01}, {"view": "05_HUD_And_Menu", "old_development": 93.48, "Development": 92.47, "Shipping": 100.61, "delta_dev_fps": -1.01}], "mib": 862.8, "count": 36, "locales": ["en", "vi", "zh-Hans", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "pl", "tr"], "pages": ["Title", "Sandbox_HUD", "Shop", "Settings", "Career1", "Career2", "Career3", "Career4", "Career5", "Endless", "UV_Vis", "Titration"], "sizes": ["1920x1080", "1920x1200", "2560x1080", "1280x720"], "notes": "Ảnh tĩnh lấy mẫu các pha chuyển động. Bọt và hơi nước nhạt hơn ở Potato. Kết quả trên RTX 3050 Laptop không thay thế kiểm thử trên iGPU. Gói RC kèm tệp PDB phục vụ gỡ lỗi.", "matrixinfo": "432 ảnh Shipping DX12, 12 màn hình mỗi tổ hợp. Bổ sung 144 ảnh Potato DX11, đủ cả 12 ngôn ngữ ở 720p. Đã kiểm tra 21,396 lượt hiển thị nhãn Slate trong menu và 4.884 bản dịch. Không thấy ký tự thay thế hay cắt chữ nghiêm trọng trong các ảnh đã xem. Cả 6 cảnh báo của Slate ở chương 1 đều là xuống dòng hợp lệ. Ở 720p, cuộn danh sách để xem hết nhiệm vụ và phần thưởng.", "details": "32 tệp đã được xác minh SHA-256. UnrealPak trích xuất đúng từng byte ba tệp JSON trong Content/Data. Không có bản JSON danh mục rời trong thư mục phát hành. UFS đóng gói dữ liệu và không cung cấp tính bí mật bằng mã hóa. Hai lượt chạy trực tiếp ghi nhận 91 thuốc thử và 30 hợp đồng. ", "coverage": {"1920x1080/en": {"images": 12, "labels": 457, "flags": []}, "1920x1080/vi": {"images": 12, "labels": 457, "flags": ["Career1"]}, "1920x1080/zh-Hans": {"images": 12, "labels": 457, "flags": []}, "1920x1080/ja": {"images": 12, "labels": 457, "flags": []}, "1920x1080/ko": {"images": 12, "labels": 457, "flags": []}, "1920x1080/de": {"images": 12, "labels": 457, "flags": []}, "1920x1080/fr": {"images": 12, "labels": 457, "flags": ["Career1"]}, "1920x1080/es": {"images": 12, "labels": 457, "flags": []}, "1920x1080/pt-BR": {"images": 12, "labels": 457, "flags": []}, "1920x1080/ru": {"images": 12, "labels": 457, "flags": []}, "1920x1080/pl": {"images": 12, "labels": 457, "flags": []}, "1920x1080/tr": {"images": 12, "labels": 457, "flags": []}, "1920x1200/en": {"images": 12, "labels": 457, "flags": []}, "1920x1200/vi": {"images": 12, "labels": 457, "flags": []}, "1920x1200/zh-Hans": {"images": 12, "labels": 457, "flags": []}, "1920x1200/ja": {"images": 12, "labels": 457, "flags": []}, "1920x1200/ko": {"images": 12, "labels": 457, "flags": []}, "1920x1200/de": {"images": 12, "labels": 457, "flags": []}, "1920x1200/fr": {"images": 12, "labels": 457, "flags": []}, "1920x1200/es": {"images": 12, "labels": 457, "flags": ["Career1"]}, "1920x1200/pt-BR": {"images": 12, "labels": 457, "flags": []}, "1920x1200/ru": {"images": 12, "labels": 457, "flags": []}, "1920x1200/pl": {"images": 12, "labels": 457, "flags": []}, "1920x1200/tr": {"images": 12, "labels": 457, "flags": []}, "2560x1080/en": {"images": 12, "labels": 457, "flags": []}, "2560x1080/vi": {"images": 12, "labels": 457, "flags": ["Career1"]}, "2560x1080/zh-Hans": {"images": 12, "labels": 457, "flags": []}, "2560x1080/ja": {"images": 12, "labels": 457, "flags": []}, "2560x1080/ko": {"images": 12, "labels": 457, "flags": []}, "2560x1080/de": {"images": 12, "labels": 457, "flags": []}, "2560x1080/fr": {"images": 12, "labels": 457, "flags": ["Career1"]}, "2560x1080/es": {"images": 12, "labels": 457, "flags": []}, "2560x1080/pt-BR": {"images": 12, "labels": 457, "flags": []}, "2560x1080/ru": {"images": 12, "labels": 457, "flags": []}, "2560x1080/pl": {"images": 12, "labels": 457, "flags": []}, "2560x1080/tr": {"images": 12, "labels": 457, "flags": []}, "1280x720/en": {"images": 12, "labels": 412, "flags": []}, "1280x720/vi": {"images": 12, "labels": 412, "flags": []}, "1280x720/zh-Hans": {"images": 12, "labels": 412, "flags": []}, "1280x720/ja": {"images": 12, "labels": 412, "flags": []}, "1280x720/ko": {"images": 12, "labels": 412, "flags": []}, "1280x720/de": {"images": 12, "labels": 412, "flags": []}, "1280x720/fr": {"images": 12, "labels": 412, "flags": []}, "1280x720/es": {"images": 12, "labels": 412, "flags": []}, "1280x720/pt-BR": {"images": 12, "labels": 412, "flags": []}, "1280x720/ru": {"images": 12, "labels": 412, "flags": []}, "1280x720/pl": {"images": 12, "labels": 412, "flags": ["Career1"]}, "1280x720/tr": {"images": 12, "labels": 412, "flags": []}}};
+const $=id=>document.getElementById(id);
+const perf=data.perf.Shipping;
+const names=['Toàn cảnh','Bàn dụng cụ','Phản ứng và lửa','Tay cầm chai','HUD'];
+const groups=[
+ ['Tủ hút','Đối chiếu cùng một mẫu NO₂ và cùng góc máy khi đổi trạng thái quạt.',['Hood_OFF','Hood_ON','Hood_Empty','Steam','Gas_Cl2','Gas_NH3'],['NO₂ · Tắt hút','NO₂ · Bật hút','Bình rỗng','Sương trên nước nóng','Cl₂','NH₃']],
+ ['Bọt và tia lửa','Bọt nổi trong dung dịch và hai phản ứng kim loại kiềm.',['Bubbles','Spark_Na','Spark_K','Reduced_Na'],['Bọt O₂','Na + H₂O','K + H₂O','Na · Giảm chuyển động']],
+ ['Thử lửa','Màu ion lấy từ ChemSimCore.',['Flame_Na','Flame_K','Flame_Cu','Flame_Sr','Flame_Ba','Flame_Li','Flame_Ca','Reduced_Flame'],['Na⁺','K⁺','Cu²⁺','Sr²⁺','Ba²⁺','Li⁺','Ca²⁺','Cu²⁺ · Giảm chuyển động']],
+ ['Tay và nắp','Chuyển tư thế trong 180 ms. Chế độ giảm chuyển động bỏ qua bước đưa tay.',['Grip','Contact','Lift','Open','Close','Reduced','Idle','Pinch','Stopcock','Jar','Jar_Lift'],['Cầm chai','Chạm nắp','Vặn và nhấc','Thu tay','Đóng lại','Giảm chuyển động','Nghỉ','Pipette','Khóa burette','Cầm hũ','Nhấc nắp hũ']],
+ ['Đồ thị và khay','Nhãn trục tung và bề mặt khay cấp phát.',['UV_Vis','Titration','108_Tray'],['UV–Vis • AU','Chuẩn độ • pH','108 • Khay']],
+ ['Chạy thử','Mở game và kiểm tra các màn hình chính.',['Title','Sandbox_HUD','Shop','Settings','Career5','Endless'],['Mở đầu','Sandbox','Cửa hàng','Cài đặt','Chương 5','Giám định vô tận']]
+];
+const devices=['High DX12 · 1080p','Potato DX11 · 720p','Đặt hai bản cạnh nhau'];
+const languages=['English','Tiếng Việt','简体中文','日本語','한국어','Deutsch','Français','Español','Português (Brasil)','Русский','Polski','Türkçe'];
+const pageNames=['Mở đầu','HUD thử nghiệm','Cửa hàng','Cài đặt','Chương 1','Chương 2','Chương 3','Chương 4','Chương 5','Giám định vô tận','UV–Vis','Chuẩn độ pH'];
+const folders=['dx12_1920x1080_vi','dx11_1280x720_vi'];
+let gpu=0, group=0;
+function pic(path,label,tag){const url='../VisualReview/Phase4B_'+path+'.png';return '<figure><a target="_blank" href="'+url+'"><img alt="'+label+'" src="'+url+'"></a><figcaption>'+label+'<small>'+tag+'</small></figcaption></figure>'}
+function buttons(id,labels,current,action){$(id).replaceChildren(...labels.map((label,i)=>{let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',i===current);b.onclick=()=>{action(i);show()};return b}))}
+function show(){buttons('tier',devices,gpu,i=>gpu=i);buttons('groups',groups.map(g=>g[0]),group,i=>group=i);
+let [,desc,imgs,labels]=groups[group];$('caption').textContent=desc;
+const modes=gpu===2?[0,1]:[gpu];
+$('photos').innerHTML=imgs.map((key,i)=>modes.map(m=>pic(folders[m]+'/'+key,labels[i],m?'DX11':'DX12')).join('')).join('');
+$('hood').hidden=group!==0||gpu===2;
+if(!$('hood').hidden){const prefix='../VisualReview/Phase4B_'+folders[gpu]+'/Hood_';$('off').src=prefix+'OFF.png';$('on').src=prefix+'ON.png'}
+$('stats').textContent=data.stats[group]||''}
+$('split').oninput=()=>{$('wipe').style.setProperty('--split',$('split').value+'%')};
+function select(id,items,value){items.forEach((item,i)=>$(id).add(new Option((id==='language'?languages:pageNames)[i],item)));$(id).value=value;$(id).onchange=views}
+function views(){let lang=$('language').value,view=$('page').value;
+$('cases').innerHTML=data.locales.map((code,i)=>'<tr><th scope="row">'+languages[i]+'</th>'+data.sizes.map(size=>{
+  const key=size+'/'+code, c=data.coverage[key];
+  return '<td><a target="_blank" href="../VisualReview/Phase4B_Matrix_'+key+'/'+view+'.png">'+c.images+' ảnh · '+c.labels+' nhãn'+(c.flags.length?' *':'')+'</a></td>';
+}).join('')+'</tr>').join('');
+$('views').innerHTML=data.sizes.map((size,i)=>pic('Matrix_'+size+'/'+lang+'/'+view,lang+' · '+pageNames[data.pages.indexOf(view)],['16:9','16:10','21:9','Potato DX11'][i]+' • '+size)).join('')}
+$('metrics').innerHTML=[[perf.pass_count+'/5','góc Shipping ≥ 60 FPS'],[perf.mean+' FPS','trung bình 5 góc'],[data.count+'/36','tổ hợp đã chụp'],[data.mib+' MiB','gói Windows']].map(([a,b])=>'<div><b>'+a+'</b>'+b+'</div>').join('');
+$('body').innerHTML=data.compare.map((p,i)=>'<tr><td><a target="_blank" href="../'+perf.images[i]+'">'+names[i]+'</a></td>'+[p.old_development,p.Development,p.Shipping].map((n,j)=>'<td class="'+(n>=60?'pass':'low')+'">'+(j===1?'<a target="_blank" href="../'+data.perf.Development.images[i]+'">'+n.toFixed(2)+'</a>':n.toFixed(2))+'</td>').join('')+'<td>'+perf.poses[i].p95_ms+'</td><td>'+perf.poses[i].max_ms+'</td></tr>').join('');
+$('details').textContent=data.details;$('notes').textContent=data.notes;$('audio').textContent=data.audio;$('matrixinfo').textContent=data.matrixinfo;
+$('links').innerHTML=['Summary.md','VfxAnimCheck.json','LocaleMatrix36.json','ShippingVerify.json','BenchmarkAfter.json','Comparison.json','Audio.json','Abi.json','Glyphs.json','GlyphScreen.json','ReviewNotes.json','SettingsRestart.json','Bootstrap.json','../SHA256.txt'].map(f=>'<a href="'+f+'">'+f.split('/').pop()+'</a>').join('');
+select('language',data.locales,'vi');select('page',data.pages,'Career5');views();show();
+</script></html>

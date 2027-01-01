@@ -1,0 +1,57 @@
+{
+  "build": "Development -game",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "rhi": "DX12",
+  "tier": "High",
+  "scale": 85,
+  "size": [
+    1920,
+    1080
+  ],
+  "warmup_frames_per_pose": 120,
+  "target_fps": 60,
+  "metric": "Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
+  "all_poses_at_target": false,
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "fps": 55.11,
+      "p95_ms": 26.62,
+      "max_ms": 43.0,
+      "screenshot": "VisualReview/HighBenchmark/01_Lab_Overview.png"
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "fps": 43.18,
+      "p95_ms": 31.68,
+      "max_ms": 35.3,
+      "screenshot": "VisualReview/HighBenchmark/02_Bench_Glassware_Labels.png"
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "fps": 42.04,
+      "p95_ms": 30.64,
+      "max_ms": 39.09,
+      "screenshot": "VisualReview/HighBenchmark/03_Reaction_Color_Plume_Flame.png"
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "fps": 39.49,
+      "p95_ms": 30.09,
+      "max_ms": 33.1,
+      "screenshot": "VisualReview/HighBenchmark/04_FPS_Hands_View.png"
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "fps": 45.27,
+      "p95_ms": 29.69,
+      "max_ms": 49.19,
+      "screenshot": "VisualReview/HighBenchmark/05_HUD_And_Menu.png"
+    }
+  ]
+}

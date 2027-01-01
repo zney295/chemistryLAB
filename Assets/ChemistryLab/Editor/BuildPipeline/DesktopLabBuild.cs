@@ -158,11 +158,14 @@ namespace ChemistryLab.Desktop.Editor
             AirborneHazardCatalog.ValidateOrThrow();
             ReactionConditionEngine.ValidateOrThrow();
             RedoxReactionEngine.ValidateOrThrow();
+            ChemicalFormulaFormatter.ValidateOrThrow();
+            OrganicReactionEngine.ValidateOrThrow();
             SynthesizedInventory.ValidateOrThrow();
             LabSafetySystem.ValidateOrThrow();
             ReactionOpticalValidation.ValidateCatalog();
             ReactionOpticalValidation.ValidateRedox();
             ReactionOpticalValidation.ValidatePhaseSeparation();
+            ReactionOpticalValidation.ValidateOrganicOptics();
             LabOperationsValidation.ValidateOrThrow();
             DesktopLabAudio.ValidateSignalGenerationOrThrow();
 
@@ -326,7 +329,7 @@ namespace ChemistryLab.Desktop.Editor
                 + " generatedCompounds=" + CompoundGenerationMatrix.AcceptedCompoundCount
                 + " uniqueFormulas=" + CompoundGenerationMatrix.UniqueFormulaCount
                 + " effects=" + effects.Count
-                + " audioSignals=7");
+                + " audioSignals=" + DesktopLabAudio.ValidatedSignals);
 
             return new ValidationSummary
             {
@@ -345,7 +348,7 @@ namespace ChemistryLab.Desktop.Editor
                 compoundMatrixIons = CompoundGenerationMatrix.Ions.Count,
                 fumeHoodRules = hoodReactionCount,
                 effectClasses = effects.Count,
-                proceduralAudioSignalClasses = 7,
+                proceduralAudioSignalClasses = DesktopLabAudio.ValidatedSignals,
                 reactantOrdersPerReaction = 2,
                 opticalProfiles = "catalogue, all matrix coordinates, curated both orders, all redox and dynamic catalogue pairs",
                 campaignChapters = 5,

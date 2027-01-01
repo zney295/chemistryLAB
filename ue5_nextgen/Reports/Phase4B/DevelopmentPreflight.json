@@ -1,0 +1,32 @@
+[
+  {
+    "busy_percent": 6.0,
+    "graphics_mhz": 1995.0,
+    "watts": 20.14,
+    "temperature_c": 62.0
+  },
+  {
+    "busy_percent": 14.0,
+    "graphics_mhz": 435.0,
+    "watts": 8.07,
+    "temperature_c": 59.0
+  },
+  {
+    "busy_percent": 16.0,
+    "graphics_mhz": 270.0,
+    "watts": 7.87,
+    "temperature_c": 58.0
+  },
+  {
+    "busy_percent": 20.0,
+    "graphics_mhz": 210.0,
+    "watts": 5.83,
+    "temperature_c": 57.0
+  },
+  {
+    "busy_percent": 20.0,
+    "graphics_mhz": 210.0,
+    "watts": 4.98,
+    "temperature_c": 56.0
+  }
+]

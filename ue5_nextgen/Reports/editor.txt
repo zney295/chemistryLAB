@@ -1,0 +1,32 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" ChemistryLabUE5Editor Win64 Development -Project=C:\Users\admin\MyProject\Game\chemistryLAB\ue5_nextgen/UnrealProject/ChemistryLabUE5.uproject -WaitMutex -FromMsBuild
+Log file: C:\Users\admin\AppData\Local\UnrealBuildTool\Log.txt
+Deprecated setting found in "C:\Users\admin\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Deprecated setting found in "C:\Users\admin\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+Building ChemistryLabUE5Editor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Users\admin\Epic Games\UE_5.9\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 8 physical cores, 12 logical cores
+  Memory 23.78 GB physical, 20.14 GB/25.65 GB committed
+  UBA Storage capacity 40 GB
+[1/6] Compile [x64] LabHudOverlay.cpp [NoUba]
+[2/6] Compile [x64] LabLocalizationSubsystem.cpp [NoUba]
+[3/6] Compile [x64] LabMenuOverlay.cpp [NoUba]
+[4/6] Link [x64] UnrealEditor-ChemistryLabUE5.lib [NoUba]
+[5/6] Link [x64] UnrealEditor-ChemistryLabUE5.dll [NoUba]
+[6/6] WriteMetadata ChemistryLabUE5Editor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 71.26 seconds
+Output binary: C:\Users\admin\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file C:\Users\admin\AppData\Local\UnrealBuildTool\Trace.uba with size 14.2kb

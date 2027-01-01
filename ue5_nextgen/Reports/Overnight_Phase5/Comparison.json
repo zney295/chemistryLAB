@@ -1,0 +1,86 @@
+{
+  "before": "VisualReview/Phase4B_dx12_1920x1080_vi/Spark_Na.png",
+  "after": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Spark_Na.png",
+  "observations": [
+    {
+      "label": "Màu dung dịch",
+      "notes": "Màu lấy từ catalog. Đã đối chiếu CuSO₄, FeCl₃, KMnO₄, CoCl₂, I₂, NiSO₄ và K₂Cr₂O₇.",
+      "scene": "Colored_Reagent_Bottles",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Colored_Reagent_Bottles.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/108_Tray.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Colored_Reagent_Bottles.png"
+    },
+    {
+      "label": "Nước và NaOH",
+      "notes": "Giảm độ đục khi hấp thụ gần 0. Nền và ánh sáng ấm vẫn nhìn thấy qua kính.",
+      "scene": "NaOH",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/NaOH.png",
+      "previous": null,
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/NaOH.png"
+    },
+    {
+      "label": "Na và K",
+      "notes": "Viên nổi, lửa, bọt H₂ và đèn cùng vị trí. Đã bỏ bóng viên lặp do khúc xạ. Reduced Motion giữ viên đứng yên.",
+      "scene": "Spark_Na_WideDish",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Spark_Na_WideDish.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Spark_Na.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Spark_Na_WideDish.png"
+    },
+    {
+      "label": "Chậu và chắn",
+      "notes": "Có chậu miệng rộng, chắn trong suốt, cảnh báo bình cổ hẹp và hai biểu tượng GHS trên nhãn Na/K.",
+      "scene": "SafetyZone_Shield",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/SafetyZone_Shield.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Spark_Na.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/SafetyZone_Shield.png"
+    },
+    {
+      "label": "Khói và phơi nhiễm",
+      "notes": "Cột khí mờ đi khi bật hút. Khi tắt hút, mức mờ đo được 0,3772, về 0 ở Lớp học.",
+      "scene": "Hood_OFF",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Hood_OFF.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Hood_OFF.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Hood_OFF.png"
+    },
+    {
+      "label": "Vỡ bình",
+      "notes": "Thử sốc nhiệt, H₂ và ba chế độ. Chuẩn trừ tín dụng, yêu cầu vòi sen. Lớp học không vỡ. Khắc nghiệt đặt lại sự nghiệp.",
+      "scene": "Glass_Broken",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Glass_Broken.png",
+      "previous": null,
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Glass_Broken.png"
+    },
+    {
+      "label": "Lớp kính",
+      "notes": "Tách thứ tự lớp nước, kết tủa, thành kính, chai và khói. Dời chai sau cổ bình, thêm bóng chân.",
+      "scene": "Spark_Na",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Spark_Na.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Spark_Na.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Spark_Na.png"
+    },
+    {
+      "label": "Cửa sổ",
+      "notes": "Dải mờ và sương làm dịu nền. Độ sâu trường ảnh rõ hơn ở góc cận DX12. Cây xa vẫn thấy cạnh trên Potato.",
+      "scene": "Window_Focus_Highlight",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Window_Focus_Highlight.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Sandbox_HUD.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Window_Focus_Highlight.png"
+    },
+    {
+      "label": "Ngắm và HUD",
+      "notes": "Viền cyan theo vật đang ngắm. Cảnh báo và thông số nằm ngoài phần chính của dung dịch.",
+      "scene": "Spark_Na_NarrowWarning",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Spark_Na_NarrowWarning.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Sandbox_HUD.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Spark_Na_NarrowWarning.png"
+    },
+    {
+      "label": "Tay và âm thanh",
+      "notes": "Blend 180 ms, đổi ngay khi giảm chuyển động. Kiểm tra tiếp xúc nắp, rung nhẹ và 16 tổ hợp tắt tiếng. Chưa đo tín hiệu loa.",
+      "scene": "Uncap_LeftHand",
+      "image": "VisualReview/Phase5C_Full_effects_dx12_1920x1080_vi/Uncap_LeftHand.png",
+      "previous": "VisualReview/Phase4B_dx12_1920x1080_vi/Lift.png",
+      "potato": "VisualReview/Phase5C_Full_effects_dx11_1280x720_vi/Uncap_LeftHand.png"
+    }
+  ]
+}

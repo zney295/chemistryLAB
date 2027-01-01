@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "tier": "Ultra",
+  "api": "DX12",
+  "game": "Win64 Shipping",
+  "size": [
+    1280,
+    720
+  ],
+  "language": "vi",
+  "initial_credits": 200,
+  "saved_credits": 165,
+  "saved_mortar": true,
+  "keyboard_job_rows": [
+    "first",
+    "collapsed",
+    "second",
+    "last"
+  ],
+  "frames": [
+    "VisualReview/Shipping/DX12/43_Title.png",
+    "VisualReview/Shipping/DX12/07_Lobby.png",
+    "VisualReview/Shipping/DX12/10_Shop.png",
+    "VisualReview/Shipping/DX12/20_Equipment_Shop.png",
+    "VisualReview/Shipping/DX12/80_Mortar.png",
+    "VisualReview/Shipping/DX12/81_Transaction.png",
+    "VisualReview/Shipping/DX12/79_Equipment_Last.png",
+    "VisualReview/Shipping/DX12/48_Protection.png",
+    "VisualReview/Shipping/DX12/82_Jobs.png",
+    "VisualReview/Shipping/DX12/83_Jobs_Collapsed.png",
+    "VisualReview/Shipping/DX12/84_Jobs_Second.png",
+    "VisualReview/Shipping/DX12/85_Jobs_Last.png"
+  ],
+  "shop_cards": 18,
+  "min_shop_contrast": 27.44,
+  "shop_art_samples_matched": {
+    "potassium_iodide": 0.943,
+    "sodium_hydroxide": 0.945,
+    "ammonia": 0.952,
+    "lithium_chloride": 0.963,
+    "calcium_chloride": 0.966,
+    "glucose": 0.951,
+    "AnalyticalScale": 0.948,
+    "Hotplate": 0.947,
+    "Colorimeter": 0.924,
+    "TransferPipette": 0.872,
+    "Microscope": 0.913,
+    "Distiller": 0.836,
+    "Coat": 0.928,
+    "Gloves": 0.948,
+    "Goggles": 0.924,
+    "Boots": 0.94,
+    "Respirator": 0.914,
+    "Mortar": 0.966
+  },
+  "menu_surface_percent": {
+    "07_Lobby": 92.49,
+    "10_Shop": 81.24,
+    "20_Equipment_Shop": 82.67,
+    "43_Title": 91.96,
+    "48_Protection": 65.55,
+    "79_Equipment_Last": 72.5
+  }
+}

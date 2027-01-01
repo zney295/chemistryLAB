@@ -1,0 +1,554 @@
+{
+  "assets": {
+    "SM_Fab_AnalyticalScale": {
+      "fbx": "SM_Fab_AnalyticalScale.fbx",
+      "dimensions_m": [
+        0.2574,
+        0.1794,
+        0.042
+      ],
+      "tris": 5502,
+      "materials": [
+        "M_Balance_Precision_0p01g_housing_white",
+        "M_Balance_Precision_0p01g_housing_grey",
+        "M_Balance_Precision_0p01g_screen",
+        "M_Balance_Precision_0p01g_stainless_steel",
+        "M_Balance_Precision_0p01g_print_grey",
+        "M_Balance_Precision_0p01g_ui_white",
+        "M_Balance_Precision_0p01g_ui_grey"
+      ]
+    },
+    "SM_Fab_MagneticHotplate": {
+      "fbx": "SM_Fab_MagneticHotplate.fbx",
+      "dimensions_m": [
+        0.2646,
+        0.153,
+        0.05019
+      ],
+      "tris": 4668,
+      "materials": [
+        "M_MagneticStirrer_Hotplate_withBeaker_housing_white",
+        "M_MagneticStirrer_Hotplate_withBeaker_housing_dark",
+        "M_MagneticStirrer_Hotplate_withBeaker_rubber_black",
+        "M_MagneticStirrer_Hotplate_withBeaker_screen",
+        "M_MagneticStirrer_Hotplate_withBeaker_print_grey",
+        "M_MagneticStirrer_Hotplate_withBeaker_ui_green",
+        "M_MagneticStirrer_Hotplate_withBeaker_ui_amber",
+        "M_MagneticStirrer_Hotplate_withBeaker_ui_red",
+        "M_MagneticStirrer_Hotplate_withBeaker_ceramic_top"
+      ]
+    },
+    "SM_Fab_PhMeterStation": {
+      "fbx": "SM_Fab_PhMeterStation.fbx",
+      "dimensions_m": [
+        0.1462,
+        0.19921,
+        0.22609
+      ],
+      "tris": 11698,
+      "materials": [
+        "M_pHMeter_Benchtop_withElectrode_housing_white",
+        "M_pHMeter_Benchtop_withElectrode_print_grey",
+        "M_pHMeter_Benchtop_withElectrode_cap_red",
+        "M_pHMeter_Benchtop_withElectrode_cap_yellow",
+        "M_pHMeter_Benchtop_withElectrode_cap_blue",
+        "M_pHMeter_Benchtop_withElectrode_housing_dark",
+        "M_pHMeter_Benchtop_withElectrode_rubber_black",
+        "M_pHMeter_Benchtop_withElectrode_housing_grey",
+        "M_pHMeter_Benchtop_withElectrode_screen",
+        "M_pHMeter_Benchtop_withElectrode_stainless_steel",
+        "M_pHMeter_Benchtop_withElectrode_ui_white",
+        "M_pHMeter_Benchtop_withElectrode_ui_cyan",
+        "M_pHMeter_Benchtop_withElectrode_ui_green",
+        "M_pHMeter_Benchtop_withElectrode_ui_grey"
+      ]
+    },
+    "SM_Fab_DigitalPhProbe": {
+      "fbx": "SM_Fab_DigitalPhProbe.fbx",
+      "dimensions_m": [
+        0.0232,
+        0.0232,
+        0.168
+      ],
+      "tris": 664,
+      "materials": [
+        "M_pHMeter_Benchtop_withElectrode_glass_electrode",
+        "M_pHMeter_Benchtop_withElectrode_housing_dark",
+        "M_pHMeter_Benchtop_withElectrode_stainless_steel",
+        "M_pHMeter_Benchtop_withElectrode_ui_cyan"
+      ]
+    },
+    "SM_Fab_LabTimer": {
+      "fbx": "SM_Fab_LabTimer.fbx",
+      "dimensions_m": [
+        0.056,
+        0.09,
+        0.075
+      ],
+      "tris": 3296,
+      "materials": [
+        "M_LaboratoryTimer_Digital_ui_white",
+        "M_LaboratoryTimer_Digital_ui_grey",
+        "M_LaboratoryTimer_Digital_housing_white",
+        "M_LaboratoryTimer_Digital_housing_dark",
+        "M_LaboratoryTimer_Digital_screen",
+        "M_LaboratoryTimer_Digital_print_grey",
+        "M_LaboratoryTimer_Digital_polymer_grey",
+        "M_LaboratoryTimer_Digital_housing_grey",
+        "M_LaboratoryTimer_Digital_accent_blue"
+      ]
+    },
+    "SM_Fab_WaterBath": {
+      "fbx": "SM_Fab_WaterBath.fbx",
+      "dimensions_m": [
+        0.3094,
+        0.306,
+        0.374
+      ],
+      "tris": 5990,
+      "materials": [
+        "M_WaterBath_Open_stainless_steel",
+        "M_WaterBath_Open_water",
+        "M_WaterBath_Open_housing_white",
+        "M_WaterBath_Open_housing_grey",
+        "M_WaterBath_Open_housing_dark",
+        "M_WaterBath_Open_rubber_black",
+        "M_WaterBath_Open_screen",
+        "M_WaterBath_Open_print_grey",
+        "M_WaterBath_Open_ui_white",
+        "M_WaterBath_Open_ui_amber"
+      ]
+    },
+    "SM_Fab_VacuumPump": {
+      "fbx": "SM_Fab_VacuumPump.fbx",
+      "dimensions_m": [
+        0.1955,
+        0.221,
+        0.2265
+      ],
+      "tris": 7668,
+      "materials": [
+        "M_VacuumPressurePump_housing_grey",
+        "M_VacuumPressurePump_housing_dark",
+        "M_VacuumPressurePump_rubber_black",
+        "M_VacuumPressurePump_stainless_steel",
+        "M_VacuumPressurePump_print_grey",
+        "M_VacuumPressurePump_ui_white",
+        "M_VacuumPressurePump_ui_red",
+        "M_VacuumPressurePump_gauge_face"
+      ]
+    },
+    "SM_Fab_LabChair": {
+      "fbx": "SM_Fab_LabChair.fbx",
+      "dimensions_m": [
+        0.61463,
+        0.607,
+        1.09
+      ],
+      "tris": 2940,
+      "materials": [
+        "M_RL_Benches_LabChairHigh_clean"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_LabChair_BaseColor.jpg",
+        "Metallic": "T_SM_Fab_LabChair_Metallic.jpg",
+        "Normal": "T_SM_Fab_LabChair_Normal.png",
+        "Roughness": "T_SM_Fab_LabChair_Roughness.jpg"
+      }
+    },
+    "SM_Fab_Desiccator": {
+      "fbx": "SM_Fab_Desiccator.fbx",
+      "dimensions_m": [
+        0.252,
+        0.252,
+        0.28035
+      ],
+      "tris": 6980,
+      "materials": [
+        "M_RL_Glassware_Desiccator_clean",
+        "M_RL_Glassware_Desiccator_clean_Blend"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_Desiccator_BaseColor.png",
+        "Metallic": "T_SM_Fab_Desiccator_Metallic.jpg",
+        "Normal": "T_SM_Fab_Desiccator_Normal.png",
+        "Roughness": "T_SM_Fab_Desiccator_Roughness.jpg"
+      }
+    },
+    "SM_Fab_WashBottles": {
+      "fbx": "SM_Fab_WashBottles.fbx",
+      "dimensions_m": [
+        0.24446,
+        0.16202,
+        0.24252
+      ],
+      "tris": 2412,
+      "materials": [
+        "M_RL_Glassware_WashBottles_clean"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_WashBottles_BaseColor.jpg",
+        "Metallic": "T_SM_Fab_WashBottles_Metallic.jpg",
+        "Normal": "T_SM_Fab_WashBottles_Normal.png",
+        "Roughness": "T_SM_Fab_WashBottles_Roughness.jpg"
+      }
+    },
+    "SM_Fab_BottleCarrier": {
+      "fbx": "SM_Fab_BottleCarrier.fbx",
+      "dimensions_m": [
+        0.29808,
+        0.15088,
+        0.39836
+      ],
+      "tris": 2976,
+      "materials": [
+        "M_RL_ChemStorage_BottleCarrier_clean",
+        "M_RL_ChemStorage_BottleCarrier_clean_Blend"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_BottleCarrier_BaseColor.png",
+        "Metallic": "T_SM_Fab_BottleCarrier_Metallic.jpg",
+        "Normal": "T_SM_Fab_BottleCarrier_Normal.png",
+        "Roughness": "T_SM_Fab_BottleCarrier_Roughness.jpg"
+      }
+    },
+    "SM_Fab_LabNotebook": {
+      "fbx": "SM_Fab_LabNotebook.fbx",
+      "dimensions_m": [
+        0.6233,
+        0.304,
+        0.0195
+      ],
+      "tris": 1472,
+      "materials": [
+        "M_RL_Supplies_LabNotebook_clean"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_LabNotebook_BaseColor.jpg",
+        "Metallic": "T_SM_Fab_LabNotebook_Metallic.jpg",
+        "Normal": "T_SM_Fab_LabNotebook_Normal.png",
+        "Roughness": "T_SM_Fab_LabNotebook_Roughness.jpg"
+      }
+    },
+    "SM_Fab_PipetteTipBoxes": {
+      "fbx": "SM_Fab_PipetteTipBoxes.fbx",
+      "dimensions_m": [
+        0.124,
+        0.13783,
+        0.32375
+      ],
+      "tris": 5244,
+      "materials": [
+        "M_RL_Supplies_PipetteTipBoxes_clean",
+        "M_RL_Supplies_PipetteTipBoxes_clean_Blend"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_PipetteTipBoxes_BaseColor.png",
+        "Metallic": "T_SM_Fab_PipetteTipBoxes_Metallic.jpg",
+        "Normal": "T_SM_Fab_PipetteTipBoxes_Normal.png",
+        "Roughness": "T_SM_Fab_PipetteTipBoxes_Roughness.jpg"
+      }
+    },
+    "SM_Fab_MicrotubeRack": {
+      "fbx": "SM_Fab_MicrotubeRack.fbx",
+      "dimensions_m": [
+        0.227,
+        0.079,
+        0.0532
+      ],
+      "tris": 7412,
+      "materials": [
+        "M_RL_Supplies_MicrotubeRack_clean",
+        "M_RL_Supplies_MicrotubeRack_clean_Blend"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_MicrotubeRack_BaseColor.png",
+        "Metallic": "T_SM_Fab_MicrotubeRack_Metallic.jpg",
+        "Normal": "T_SM_Fab_MicrotubeRack_Normal.png",
+        "Roughness": "T_SM_Fab_MicrotubeRack_Roughness.jpg"
+      }
+    },
+    "SM_Fab_IceBucket": {
+      "fbx": "SM_Fab_IceBucket.fbx",
+      "dimensions_m": [
+        0.50598,
+        0.2079,
+        0.135
+      ],
+      "tris": 7140,
+      "materials": [
+        "M_RL_Supplies_IceBucket_clean",
+        "M_RL_Supplies_IceBucket_clean_Blend"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_IceBucket_BaseColor.png",
+        "Metallic": "T_SM_Fab_IceBucket_Metallic.jpg",
+        "Normal": "T_SM_Fab_IceBucket_Normal.png",
+        "Roughness": "T_SM_Fab_IceBucket_Roughness.jpg"
+      }
+    },
+    "SM_Fab_WallEyewash": {
+      "fbx": "SM_Fab_WallEyewash.fbx",
+      "dimensions_m": [
+        0.326,
+        0.346,
+        0.596
+      ],
+      "tris": 2164,
+      "materials": [
+        "M_RL_Cleanroom_WallEyewash_clean"
+      ],
+      "pbr_maps": {
+        "BaseColor": "T_SM_Fab_WallEyewash_BaseColor.jpg",
+        "Metallic": "T_SM_Fab_WallEyewash_Metallic.jpg",
+        "Normal": "T_SM_Fab_WallEyewash_Normal.png",
+        "Roughness": "T_SM_Fab_WallEyewash_Roughness.jpg"
+      }
+    },
+    "SM_Fab_Flask250": {
+      "fbx": "SM_Fab_Flask250.fbx",
+      "dimensions_m": [
+        0.09147,
+        0.09147,
+        0.141
+      ],
+      "tris": 2628,
+      "materials": [
+        "BorosilicateClear",
+        "PaperLabel_UV"
+      ]
+    },
+    "SM_Fab_Flask250_Liquid": {
+      "fbx": "SM_Fab_Flask250_Liquid.fbx",
+      "dimensions_m": [
+        0.0828,
+        0.0828,
+        0.064
+      ],
+      "tris": 896,
+      "materials": [
+        "Liquid"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_Flask250_Precipitate": {
+      "fbx": "SM_Fab_Flask250_Precipitate.fbx",
+      "dimensions_m": [
+        0.0756,
+        0.0756,
+        0.0215
+      ],
+      "tris": 640,
+      "materials": [
+        "Precipitate"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_Beaker250": {
+      "fbx": "SM_Fab_Beaker250.fbx",
+      "dimensions_m": [
+        0.06648,
+        0.07688,
+        0.095
+      ],
+      "tris": 2192,
+      "materials": [
+        "BorosilicateClear",
+        "PaperLabel_UV"
+      ]
+    },
+    "SM_Fab_Beaker250_Liquid": {
+      "fbx": "SM_Fab_Beaker250_Liquid.fbx",
+      "dimensions_m": [
+        0.056,
+        0.056,
+        0.0725
+      ],
+      "tris": 512,
+      "materials": [
+        "Liquid"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_Beaker250_Sediment": {
+      "fbx": "SM_Fab_Beaker250_Sediment.fbx",
+      "dimensions_m": [
+        0.054,
+        0.054,
+        0.015
+      ],
+      "tris": 512,
+      "materials": [
+        "Precipitate"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_Cylinder100": {
+      "fbx": "SM_Fab_Cylinder100.fbx",
+      "dimensions_m": [
+        0.05862,
+        0.05862,
+        0.214
+      ],
+      "tris": 2022,
+      "materials": [
+        "BorosilicateClear",
+        "PaperLabel_UV"
+      ]
+    },
+    "SM_Fab_Cylinder100_Liquid": {
+      "fbx": "SM_Fab_Cylinder100_Liquid.fbx",
+      "dimensions_m": [
+        0.0184,
+        0.0184,
+        0.17
+      ],
+      "tris": 160,
+      "materials": [
+        "Liquid"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_Cylinder100_Cake": {
+      "fbx": "SM_Fab_Cylinder100_Cake.fbx",
+      "dimensions_m": [
+        0.018,
+        0.018,
+        0.012
+      ],
+      "tris": 160,
+      "materials": [
+        "Precipitate"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_Florence": {
+      "fbx": "SM_Fab_Florence.fbx",
+      "dimensions_m": [
+        0.096,
+        0.09605,
+        0.154
+      ],
+      "tris": 2406,
+      "materials": [
+        "BorosilicateClear"
+      ]
+    },
+    "SM_Fab_Florence_Liquid": {
+      "fbx": "SM_Fab_Florence_Liquid.fbx",
+      "dimensions_m": [
+        0.0844,
+        0.0844,
+        0.077
+      ],
+      "tris": 2432,
+      "materials": [
+        "Liquid"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_TestTube20": {
+      "fbx": "SM_Fab_TestTube20.fbx",
+      "dimensions_m": [
+        0.02379,
+        0.02382,
+        0.15
+      ],
+      "tris": 1294,
+      "materials": [
+        "BorosilicateClear"
+      ]
+    },
+    "SM_Fab_TestTube20_Liquid": {
+      "fbx": "SM_Fab_TestTube20_Liquid.fbx",
+      "dimensions_m": [
+        0.0156,
+        0.0156,
+        0.118
+      ],
+      "tris": 576,
+      "materials": [
+        "Liquid"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_TestTube20_Sediment": {
+      "fbx": "SM_Fab_TestTube20_Sediment.fbx",
+      "dimensions_m": [
+        0.015,
+        0.015,
+        0.0155
+      ],
+      "tris": 504,
+      "materials": [
+        "Precipitate"
+      ],
+      "visual_only": true
+    },
+    "SM_Fab_TestTubeRack": {
+      "fbx": "SM_Fab_TestTubeRack.fbx",
+      "dimensions_m": [
+        0.07739,
+        0.14078,
+        0.11422
+      ],
+      "tris": 3706,
+      "materials": [
+        "Soporte"
+      ]
+    },
+    "SM_Fab_RingStandFlask": {
+      "fbx": "SM_Fab_RingStandFlask.fbx",
+      "dimensions_m": [
+        0.25065,
+        0.13293,
+        0.34
+      ],
+      "tris": 4683,
+      "materials": [
+        "Soporte",
+        "Metal",
+        "Plastic",
+        "BorosilicateClear"
+      ]
+    }
+  },
+  "textures": [
+    "T_SM_Fab_LabChair_BaseColor.jpg",
+    "T_SM_Fab_LabChair_Metallic.jpg",
+    "T_SM_Fab_LabChair_Normal.png",
+    "T_SM_Fab_LabChair_Roughness.jpg",
+    "T_SM_Fab_Desiccator_BaseColor.png",
+    "T_SM_Fab_Desiccator_Metallic.jpg",
+    "T_SM_Fab_Desiccator_Normal.png",
+    "T_SM_Fab_Desiccator_Roughness.jpg",
+    "T_SM_Fab_WashBottles_BaseColor.jpg",
+    "T_SM_Fab_WashBottles_Metallic.jpg",
+    "T_SM_Fab_WashBottles_Normal.png",
+    "T_SM_Fab_WashBottles_Roughness.jpg",
+    "T_SM_Fab_BottleCarrier_BaseColor.png",
+    "T_SM_Fab_BottleCarrier_Metallic.jpg",
+    "T_SM_Fab_BottleCarrier_Normal.png",
+    "T_SM_Fab_BottleCarrier_Roughness.jpg",
+    "T_SM_Fab_LabNotebook_BaseColor.jpg",
+    "T_SM_Fab_LabNotebook_Metallic.jpg",
+    "T_SM_Fab_LabNotebook_Normal.png",
+    "T_SM_Fab_LabNotebook_Roughness.jpg",
+    "T_SM_Fab_PipetteTipBoxes_BaseColor.png",
+    "T_SM_Fab_PipetteTipBoxes_Metallic.jpg",
+    "T_SM_Fab_PipetteTipBoxes_Normal.png",
+    "T_SM_Fab_PipetteTipBoxes_Roughness.jpg",
+    "T_SM_Fab_MicrotubeRack_BaseColor.png",
+    "T_SM_Fab_MicrotubeRack_Metallic.jpg",
+    "T_SM_Fab_MicrotubeRack_Normal.png",
+    "T_SM_Fab_MicrotubeRack_Roughness.jpg",
+    "T_SM_Fab_IceBucket_BaseColor.png",
+    "T_SM_Fab_IceBucket_Metallic.jpg",
+    "T_SM_Fab_IceBucket_Normal.png",
+    "T_SM_Fab_IceBucket_Roughness.jpg",
+    "T_SM_Fab_WallEyewash_BaseColor.jpg",
+    "T_SM_Fab_WallEyewash_Metallic.jpg",
+    "T_SM_Fab_WallEyewash_Normal.png",
+    "T_SM_Fab_WallEyewash_Roughness.jpg"
+  ]
+}

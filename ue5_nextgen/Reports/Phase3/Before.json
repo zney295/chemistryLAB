@@ -1,0 +1,270 @@
+{
+  "UnrealProject/Source/ChemistryLabUE5/ChemistryLabUE5.Build.cs": [
+    1454,
+    "2b5ed97d839d64373372dc9de3bb8acd3fd5ea047d91aa7864876a76abe9cce0"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/ChemistryLabUE5.cpp": [
+    384,
+    "33781736e85e3195eb8209f5a7ad82c13065a9d0f391b43b418206e252cd9a72"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabAudio.h": [
+    1164,
+    "f7c2af28e885261a7ac576d934bcf72204c1ee830b121b5dd3492f0b3920b1ef"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabCareerView.cpp": [
+    23487,
+    "67edd287ce59f1130ae2fcc9093f0959a0fbc8ddc4b6c19f9a3596d52888d55d"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabChemistCharacter.cpp": [
+    100640,
+    "7591c6f8aabefeee4afb741d158e0e0818ba6a834833c10981cbbc4bea07ffef"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabDirectToolActor.cpp": [
+    15795,
+    "c406d63c3a63d371d33cb77637b1ff2cbcb09be127a21cc61112b62c2eea5497"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabEquationFormatter.cpp": [
+    700,
+    "559b21c2d58584985e4b7b07ee5aca2c9fc6566ac50951fd677b94cc15e5c7e8"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabFont.h": [
+    1239,
+    "910b55e77d1517f669917b1fa00cd97d819974d1c35d5f6cff8c502358cf0d71"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabHandIKSolverComponent.cpp": [
+    3225,
+    "93dd34f530843779c51dd7a901abb3044d6baae5305fea4f704a706fd679456a"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabHUD.cpp": [
+    718,
+    "316595af69153f195a1677a126645ef1691a46638a9ca22377fb8229f932f99f"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabHudOverlay.cpp": [
+    32958,
+    "c21d03574dee874186d96bc47705adb46cf765fa05447fc1b45c4b9ade0fa798"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabJournalView.cpp": [
+    3794,
+    "fd85c3d097b6497342f8df1c1250ce5a2e021e552287b186fc9928f508cd69bf"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabLiquidOpticalComponent.cpp": [
+    4126,
+    "831e723d6d0d29dac35fa2f031b32d1cd8ae630a6feff59cdddfed5e98171a30"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabLocalizationSubsystem.cpp": [
+    5871,
+    "fb9ecb6f5a8fe4d853dd6e410d0f9472167e29d964169ebd042a647f078e0e49"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabMenuOverlay.cpp": [
+    12440,
+    "e17c16326539850d7dfa60427430a60aedb898564560ecd38d5094c967373349"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabPalette.h": [
+    1563,
+    "8d2f0fdea9601a3fdb5fd46e407a30e1363c8b75e38bbf63ea43b54c857f56e0"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabProfile.cpp": [
+    4843,
+    "9d88c536ec0768ab071cffe5bcda8b9738b07ad1e5b85daa8c3d21e6d3a7b8fa"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabProgress.cpp": [
+    22276,
+    "e07086d89060c202192409c145015d90205a6b3dad9b69cb0c4ac58355125ca6"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabScalabilitySubsystem.cpp": [
+    3914,
+    "90a5658103ed87e94ab8db94fe7e9588662a33db96e1fd8e966cf36bb4b9278d"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabSettingsView.cpp": [
+    14818,
+    "37fdf47ff6152b5c5a1c44d3141b9793db9df5b21643860058223330f7989adc"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabShopView.cpp": [
+    17883,
+    "e3aeab2c84baf7f67dddb7e7f278fcdf2fcaaa54bc1d4fba59756c06c3312a6c"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabSimSubsystem.cpp": [
+    15161,
+    "300176d70110f5bfd2ceb3079a5d9a95a31ee8ad88eaeb3a026bf6b31b4c11a1"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabStationActor.cpp": [
+    20883,
+    "af2a347a3bae90c51a48a91332dc04a99d1994b0c9a0805f8a9b8eba46108b28"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabTitleScreen.cpp": [
+    8552,
+    "1dafce15bf1b74f4bd9cf4e02f2bf9a4d0362a50a8bda490d26eb4e3fefd53d0"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabTutorialView.cpp": [
+    11782,
+    "88325ad5f9a0245c128f9e98dc6c86f126a5333eef84e1171244354e13721c82"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabTypography.h": [
+    2513,
+    "3251bf1189e1dfdceb0867f769f4f8761b80ef039ade3391733efec2730b0f73"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabUiStyles.cpp": [
+    11659,
+    "2e9123b06f6131eb8fe7def82a285daba7b8c47d68482d745035d77e8191ef1b"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabUiStyles.h": [
+    1490,
+    "9303d61247e280d7f85094c7bc3c080bc4bcc716813760f7546ab3a3e7af8833"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Private/LabVesselActor.cpp": [
+    9492,
+    "1cb82b955c2aae71237868fc7a54f127393a88df0e3353d28a262fbb5ddde888"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabChemistCharacter.h": [
+    5347,
+    "38c4bc952350dc158ce6904217d8b57775a3466a94fa2b2d601838c2582b8d92"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabDirectToolActor.h": [
+    3410,
+    "6c590e370bec52eeeee8f4e04f95c2f82910ba8e497c746cfabd8487bd0cce33"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabEquationFormatter.h": [
+    675,
+    "dbaccdc41a3142b9cf8b02a1a540925117b2e32b86e0ebbbbc8dc239dba90afa"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabHandIKSolverComponent.h": [
+    899,
+    "06fbc033b59c71a3a0ee97fc46dd920aec8d5abd8f73f262b3c18e74ae7e356e"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabHUD.h": [
+    424,
+    "110e099c3fc7ade2a9843939b6e499089244d9ab7a3b8c78ff259eee532be572"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabHudOverlay.h": [
+    1444,
+    "e5f197ff40a9308e922ba6e2766d6cd03c76a5b0bdb8b43ed0482049466ba73e"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabLiquidOpticalComponent.h": [
+    812,
+    "665da1ae2086c8de3910b5fd3eeaca866b4c10d3b83914e1b75916d46ee7a1f2"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabLocalizationSubsystem.h": [
+    788,
+    "cb69831684b4a9e1df5f80a8aaee7e95a0c20ec9ff8dfab14cff81267019db2a"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabMenuOverlay.h": [
+    4353,
+    "b2b4ee98b4038c8822646122cf1572cd57302a1ca85c8971d5bdd7d009593b61"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabScalabilitySubsystem.h": [
+    1163,
+    "8a672f67328327a3aeed67b6b5aa19852efa2d73cec110a934608534079ed804"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabSimSubsystem.h": [
+    9184,
+    "bd8073bc0f98796fa3103d3153b27d1bbc91c707335bbe9e1d8be1ec4fdc4f98"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabStationActor.h": [
+    3741,
+    "887d8466a2d139a574877801d53211fc96ab0dac3d2370d316d944e263d087fd"
+  ],
+  "UnrealProject/Source/ChemistryLabUE5/Public/LabVesselActor.h": [
+    3055,
+    "92eb494a72c6e4fd76d12675879c93cc7da48fa7647c33eadc0c822789c00f87"
+  ],
+  "UnrealProject/Scripts/audit_roadmap.py": [
+    3638,
+    "c8abf3ff49b4e55b38867490c245d692d28ebd5294ef062906f37b25ca336023"
+  ],
+  "UnrealProject/Scripts/connect_ue5.py": [
+    4889,
+    "85feab4b60191463b4223e1fadc04e38303f4afd096c604cfe2a38b91c21dd25"
+  ],
+  "UnrealProject/Scripts/repair_win64_bootstrap.py": [
+    1227,
+    "e6b192e850f49576e7575eff011887cb6bc36e5b5ecb26aee8cd2a56d14edb37"
+  ],
+  "UnrealProject/Scripts/ue5_attach.py": [
+    1067,
+    "1104f7d7de34a77eb26d51a5f57f9b1880aa24a5b8df9029814726514648049a"
+  ],
+  "UnrealProject/Scripts/ue5_benchmark_high.py": [
+    2709,
+    "c67c99c040bc0b32e98dc0c03da7c30705e1e0e53919335fe32dfb345f3a64dc"
+  ],
+  "UnrealProject/Scripts/ue5_build_playable_lab.py": [
+    71258,
+    "e8689649aa9c1b9ae50e09a5ee3481a6837f7f58c7eb95cf9d699c4204458a11"
+  ],
+  "UnrealProject/Scripts/ue5_capture_visual_review.py": [
+    6934,
+    "cf7f0e8971cddbb8fa659d62e03cd408f7d2e3e94854f5e73bcc3b294dba4c70"
+  ],
+  "UnrealProject/Scripts/ue5_check_gameplay.py": [
+    4205,
+    "2c2aea95297610f2b12c0f6ff47b910e777f2a279700434a9abf986795797f1c"
+  ],
+  "UnrealProject/Scripts/ue5_check_settings.py": [
+    2058,
+    "568b0ce31618bdca4508b0bad8796f80fc27833884983fb6c51267d4b7c89904"
+  ],
+  "UnrealProject/Scripts/ue5_smoke_test.py": [
+    15515,
+    "ecd0352043cdc562ae1abe283e51d4ea63fe806716b2b600a4f06c5d7ec8aa26"
+  ],
+  "UnrealProject/Scripts/verify_shipping.py": [
+    2819,
+    "06f5a69532e5fc9fd5b709e9fefb120a6035323e53cf1ba28ece8caefd5c7dbd"
+  ],
+  "UnrealProject/Scripts/verify_ui_review.py": [
+    26460,
+    "d0d421916dfe023b12d5c9f3db8d43729b738e339cbb57f83916c08f8d494d96"
+  ],
+  "ArtPipeline/alpine_prints.py": [
+    1876,
+    "f850bec6fbc26571825fa267dbdaf4493e6cf81283de67269be518facfe92689"
+  ],
+  "ArtPipeline/build_alpine_lab.py": [
+    16160,
+    "cb90d7aa6555e5e64e6cbaa03dee85340c4a88033d543352bb66967a869c3fd3"
+  ],
+  "ArtPipeline/build_ue5_bench_instruments.py": [
+    6614,
+    "d263592263c862e5d8873a9f80f6c3a8a5eb1f6dfc88bc364091fbfdd5fe4c13"
+  ],
+  "ArtPipeline/build_ue5_chemist_arms.py": [
+    7721,
+    "1de4f959874fd257064f000f298e1c3fb608d2893271d9c93b06fbccfd584660"
+  ],
+  "ArtPipeline/build_ue5_lab_glassware_tools.py": [
+    9516,
+    "8b03056fbe43ff2fc7a54a991a18a4ebd1426a8a7b67b869827ddbcb55de7a44"
+  ],
+  "ArtPipeline/export_ue5_anims_and_caps.py": [
+    8961,
+    "2fecf61188c97e7a35c063fca969131e6c000ef0ae9571596bbc98231db80e07"
+  ],
+  "ArtPipeline/generate_bottle_labels.py": [
+    5502,
+    "559ae625140d901734bd2d6af0b5e778f4858badcf211aa32603f9ee459ae1f8"
+  ],
+  "ArtPipeline/generate_lab_audio.py": [
+    6163,
+    "676f3cacd2cb319f40e2986956be3fd152ca83b35043454473bb25e8413c7ab8"
+  ],
+  "ArtPipeline/lab_common.py": [
+    4434,
+    "27199f22843e86453270f8a7a3f9d6c0a878d28c79e2f5d3456fd85bec0b2acb"
+  ],
+  "ArtPipeline/render_catalog.py": [
+    9329,
+    "371176534fe4f1ddbde8ffa8245974dfc7b5fba17a5ac551537efed268b9c326"
+  ],
+  "ArtPipeline/verify_media.py": [
+    1432,
+    "2ca8e7b92627c47e072d0fff7371b901235dc8f58654483c03fd69491b4a995f"
+  ],
+  "ArtPipeline/verify_ue5_assets.py": [
+    10160,
+    "aa4a54fdedb2ba943678f6e7d34861bdd08974b33a2ed025395f727b8fb30772"
+  ],
+  "UnrealProject/Content/Data/localization.json": [
+    151738,
+    "ec4f9ef0ab5fe9c06064a74747e50adcd140308335e1819fd85d8998fde2ffc3"
+  ]
+}

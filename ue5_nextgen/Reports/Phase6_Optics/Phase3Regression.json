@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "runtime": "UE 5.9 Win64 Development -game -nullrhi",
+  "groups": {
+    "localization": {
+      "status": "passed",
+      "languages": 12,
+      "keys_per_language": 485,
+      "translations": 5820,
+      "missing": 0,
+      "empty": 0,
+      "corrupt": 0
+    },
+    "special": {
+      "status": "passed",
+      "days": 7,
+      "tickets": 2,
+      "clock": "1800s",
+      "checks": [
+        "rollback",
+        "duplicate day",
+        "reversed day",
+        "sample isolation",
+        "permanent unlock",
+        "store entitlement"
+      ]
+    },
+    "migration": {
+      "status": "passed",
+      "schemas": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "current": 5,
+      "fields_checked": 32,
+      "legacy_observations": 0
+    },
+    "shop": {
+      "status": "passed",
+      "checks": [
+        "34 products",
+        "CuSO4 / CuSO₄ normalization and real empty state",
+        "CaCl2 / CaCl₂ purchase",
+        "single result keeps quantity",
+        "filters and order",
+        "duplicate click",
+        "insufficient funds",
+        "unique equipment",
+        "equip and remove",
+        "save failure rollback"
+      ]
+    },
+    "career": {
+      "status": "passed",
+      "checks": [
+        "filters",
+        "accept",
+        "tracker and collapse",
+        "retry",
+        "grade",
+        "idempotent reward",
+        "forensic privacy after transfer",
+        "cancel, back and confirm"
+      ]
+    },
+    "journal": {
+      "status": "passed",
+      "checks": [
+        "discovery snapshot",
+        "count",
+        "search",
+        "favorite",
+        "legacy unknowns"
+      ]
+    },
+    "achievements": {
+      "status": "passed",
+      "checks": [
+        "38 IDs",
+        "progress",
+        "unlock",
+        "no repeat",
+        "queue and safety"
+      ]
+    },
+    "tutorial": {
+      "status": "passed",
+      "checks": [
+        "20 lessons and completion events",
+        "E to F",
+        "key swap",
+        "pause and resume",
+        "unsupported completion blocked",
+        "verified hood interaction",
+        "restart and skip",
+        "held input released",
+        "sample restoration",
+        "career isolation"
+      ],
+      "completed_after_gameplay_events": 20
+    },
+    "restart": {
+      "status": "passed",
+      "unchanged_fields": 60,
+      "repeated_rewards": 0,
+      "repeated_toasts": 0
+    },
+    "isolation": {
+      "status": "passed",
+      "real_profile_unchanged": true
+    }
+  }
+}

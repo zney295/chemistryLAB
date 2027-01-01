@@ -1,0 +1,1386 @@
+{
+  "status": "passed",
+  "assets": {
+    "/Game/Art/Arms/SK_ChemistArms_UE5_Skeleton": "Skeleton",
+    "/Game/Art/Arms/SK_ChemistArms_UE5": "SkeletalMesh",
+    "/Game/Materials/M_LabFocusOutline": "Material",
+    "/Game/Materials/M_LabPourStream": "Material",
+    "/Game/Materials/M_LabPourStream_Fast": "Material",
+    "/Game/Materials/M_LabCoat": "Material",
+    "/Game/Materials/M_LabGloveNitrile": "Material",
+    "/Game/Materials/M_LabWorktop": "Material",
+    "/Game/Materials/M_LabBenchSlate": "Material",
+    "/Game/Materials/M_LabWall": "Material",
+    "/Game/Materials/M_LabFloor": "Material",
+    "/Game/Materials/M_LabBorosilicateGlass": "Material",
+    "/Game/Materials/M_LabBorosilicateGlass_Fast": "Material",
+    "/Game/Materials/M_LabAmberGlass": "Material",
+    "/Game/Materials/M_LabAmberGlass_Fast": "Material",
+    "/Game/Materials/M_LabPrecipitate": "Material",
+    "/Game/Materials/M_LabLarch": "Material",
+    "/Game/Materials/M_LabPine": "Material",
+    "/Game/Materials/M_LabBark": "Material",
+    "/Game/Materials/M_LabMoss": "Material",
+    "/Game/Materials/M_LabFern": "Material",
+    "/Game/Materials/M_LabWindowPane": "Material",
+    "/Game/Materials/M_LabLiquid_BeerLambert": "Material",
+    "/Game/Materials/M_LabLiquid_Fast": "Material",
+    "/Game/Materials/M_LabStockLiquid": "Material",
+    "/Game/Materials/M_LabSilverDeposit": "Material",
+    "/Game/Materials/M_LabCaustic_Projected": "Material",
+    "/Game/Art/Arms/Anim_Idle_Ready": "AnimSequence",
+    "/Game/Art/Arms/Anim_Grip_ReagentBottle": "AnimSequence",
+    "/Game/Art/Arms/Anim_Pinch_PipetteDropper": "AnimSequence",
+    "/Game/Art/Arms/Anim_Turn_BuretteStopcock": "AnimSequence",
+    "/Game/Audio/AMB_LabHum": "SoundWave",
+    "/Game/Audio/SFX_Blast": "SoundWave",
+    "/Game/Audio/SFX_Boiling": "SoundWave",
+    "/Game/Audio/SFX_BunsenFlame": "SoundWave",
+    "/Game/Audio/SFX_CapUnscrew": "SoundWave",
+    "/Game/Audio/SFX_Drawer": "SoundWave",
+    "/Game/Audio/SFX_DropDrip": "SoundWave",
+    "/Game/Audio/SFX_FizzBubbles": "SoundWave",
+    "/Game/Audio/SFX_GlassBreak": "SoundWave",
+    "/Game/Audio/SFX_GlassClink": "SoundWave",
+    "/Game/Audio/SFX_HazardAlarm": "SoundWave",
+    "/Game/Audio/SFX_PhBeep": "SoundWave",
+    "/Game/Audio/SFX_PourLiquid": "SoundWave",
+    "/Game/Audio/UI_Achievement": "SoundWave",
+    "/Game/Audio/UI_Back": "SoundWave",
+    "/Game/Audio/UI_Click": "SoundWave",
+    "/Game/Audio/UI_Discovery": "SoundWave",
+    "/Game/Audio/UI_Error": "SoundWave",
+    "/Game/Audio/UI_Purchase": "SoundWave",
+    "/Game/Audio/UI_Toggle": "SoundWave",
+    "/Game/VFX/NS_LabGasPlume": "NiagaraSystem",
+    "/Game/VFX/NS_LabBubbles": "NiagaraSystem",
+    "/Game/VFX/NS_LabPourDroplets": "NiagaraSystem",
+    "/Game/VFX/NS_BunsenFlame": "NiagaraSystem",
+    "/Game/VFX/NS_LabPrecipitateFall": "NiagaraSystem",
+    "/Game/Materials/Labels/M_Label_acetaldehyde": "Material",
+    "/Game/Materials/Labels/M_Label_acetic-acid": "Material",
+    "/Game/Materials/Labels/M_Label_acetone": "Material",
+    "/Game/Materials/Labels/M_Label_activated-carbon": "Material",
+    "/Game/Materials/Labels/M_Label_aluminum-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_aluminum": "Material",
+    "/Game/Materials/Labels/M_Label_ammonia": "Material",
+    "/Game/Materials/Labels/M_Label_ammonium-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_ammonium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_baking-soda": "Material",
+    "/Game/Materials/Labels/M_Label_barium-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_barium-hydroxide": "Material",
+    "/Game/Materials/Labels/M_Label_barium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_cadmium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_calcite": "Material",
+    "/Game/Materials/Labels/M_Label_calcium-carbonate": "Material",
+    "/Game/Materials/Labels/M_Label_calcium-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_calcium-hydroxide": "Material",
+    "/Game/Materials/Labels/M_Label_calcium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_calcium-oxide": "Material",
+    "/Game/Materials/Labels/M_Label_carbonic-acid": "Material",
+    "/Game/Materials/Labels/M_Label_citric-acid": "Material",
+    "/Game/Materials/Labels/M_Label_cobalt-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_copper-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_copper-hydroxide": "Material",
+    "/Game/Materials/Labels/M_Label_copper-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_copper-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_copper": "Material",
+    "/Game/Materials/Labels/M_Label_dimethylglyoxime": "Material",
+    "/Game/Materials/Labels/M_Label_eggshell": "Material",
+    "/Game/Materials/Labels/M_Label_ethanol": "Material",
+    "/Game/Materials/Labels/M_Label_ethyl-acetate": "Material",
+    "/Game/Materials/Labels/M_Label_fructose": "Material",
+    "/Game/Materials/Labels/M_Label_glucose": "Material",
+    "/Game/Materials/Labels/M_Label_halite": "Material",
+    "/Game/Materials/Labels/M_Label_hematite": "Material",
+    "/Game/Materials/Labels/M_Label_hexane": "Material",
+    "/Game/Materials/Labels/M_Label_hydrochloric-acid": "Material",
+    "/Game/Materials/Labels/M_Label_hydrogen-peroxide": "Material",
+    "/Game/Materials/Labels/M_Label_iodine": "Material",
+    "/Game/Materials/Labels/M_Label_iron-ii-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_iron-ii-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_iron-iii-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_iron-iii-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_iron": "Material",
+    "/Game/Materials/Labels/M_Label_isopropanol": "Material",
+    "/Game/Materials/Labels/M_Label_lead-acetate": "Material",
+    "/Game/Materials/Labels/M_Label_lead-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_lithium-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_lithium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_magnesium-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_magnesium": "Material",
+    "/Game/Materials/Labels/M_Label_malachite": "Material",
+    "/Game/Materials/Labels/M_Label_manganese-dioxide": "Material",
+    "/Game/Materials/Labels/M_Label_manganese-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_methanol": "Material",
+    "/Game/Materials/Labels/M_Label_native-sulfur": "Material",
+    "/Game/Materials/Labels/M_Label_nickel-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_nitric-acid": "Material",
+    "/Game/Materials/Labels/M_Label_oxalic-acid": "Material",
+    "/Game/Materials/Labels/M_Label_phenol": "Material",
+    "/Game/Materials/Labels/M_Label_phosphoric-acid": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-bromide": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-carbonate": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-dichromate": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-ferrocyanide": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-hydroxide": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-iodide": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-permanganate": "Material",
+    "/Game/Materials/Labels/M_Label_potassium-thiocyanate": "Material",
+    "/Game/Materials/Labels/M_Label_potassium": "Material",
+    "/Game/Materials/Labels/M_Label_pyrite": "Material",
+    "/Game/Materials/Labels/M_Label_quartz": "Material",
+    "/Game/Materials/Labels/M_Label_salicylic-acid": "Material",
+    "/Game/Materials/Labels/M_Label_silver-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_silver": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-acetate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-bicarbonate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-carbonate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-hydroxide": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-hypochlorite": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-nitrite": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-phosphate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-sulfide": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-sulfite": "Material",
+    "/Game/Materials/Labels/M_Label_sodium-thiosulfate": "Material",
+    "/Game/Materials/Labels/M_Label_sodium": "Material",
+    "/Game/Materials/Labels/M_Label_starch": "Material",
+    "/Game/Materials/Labels/M_Label_strontium-chloride": "Material",
+    "/Game/Materials/Labels/M_Label_strontium-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_sucrose": "Material",
+    "/Game/Materials/Labels/M_Label_sulfuric-acid": "Material",
+    "/Game/Materials/Labels/M_Label_toluene": "Material",
+    "/Game/Materials/Labels/M_Label_vinegar": "Material",
+    "/Game/Materials/Labels/M_Label_water": "Material",
+    "/Game/Materials/Labels/M_Label_zinc-nitrate": "Material",
+    "/Game/Materials/Labels/M_Label_zinc-sulfate": "Material",
+    "/Game/Materials/Labels/M_Label_zinc": "Material",
+    "/Game/Materials/M_LabAlcoholFuel": "Material",
+    "/Game/Materials/M_LabAlpineSky": "Material",
+    "/Game/Materials/M_LabAnalysisScreen": "Material",
+    "/Game/Materials/M_LabBlueCap": "Material",
+    "/Game/Materials/M_LabBrassCollar": "Material",
+    "/Game/Materials/M_LabBunsenFlame": "Material",
+    "/Game/Materials/M_LabCeramic": "Material",
+    "/Game/Materials/M_LabContact": "Material",
+    "/Game/Materials/M_LabCopper": "Material",
+    "/Game/Materials/M_LabCottonWick": "Material",
+    "/Game/Materials/M_LabDarkSteel": "Material",
+    "/Game/Materials/M_LabDiffuser": "Material",
+    "/Game/Materials/M_LabExitSign": "Material",
+    "/Game/Materials/M_LabFabDark": "Material",
+    "/Game/Materials/M_LabFabGrey": "Material",
+    "/Game/Materials/M_LabFabPBR_BottleCarrier": "Material",
+    "/Game/Materials/M_LabFabPBR_Desiccator": "Material",
+    "/Game/Materials/M_LabFabPBR_IceBucket": "Material",
+    "/Game/Materials/M_LabFabPBR_LabChair": "Material",
+    "/Game/Materials/M_LabFabPBR_LabNotebook": "Material",
+    "/Game/Materials/M_LabFabPBR_MicrotubeRack": "Material",
+    "/Game/Materials/M_LabFabPBR_PipetteTipBoxes": "Material",
+    "/Game/Materials/M_LabFabPBR_WallEyewash": "Material",
+    "/Game/Materials/M_LabFabPBR_WashBottles": "Material",
+    "/Game/Materials/M_LabFabPrint": "Material",
+    "/Game/Materials/M_LabFabScreen": "Material",
+    "/Game/Materials/M_LabFabUiAmber": "Material",
+    "/Game/Materials/M_LabFabUiCyan": "Material",
+    "/Game/Materials/M_LabFabUiGreen": "Material",
+    "/Game/Materials/M_LabFabUiRed": "Material",
+    "/Game/Materials/M_LabFabUiWhite": "Material",
+    "/Game/Materials/M_LabFabWhite": "Material",
+    "/Game/Materials/M_LabFragment": "Material",
+    "/Game/Materials/M_LabGasJarVolume": "Material",
+    "/Game/Materials/M_LabGasPlume": "Material",
+    "/Game/Materials/M_LabHeatGlow": "Material",
+    "/Game/Materials/M_LabHoodPanel": "Material",
+    "/Game/Materials/M_LabHotplateScreen": "Material",
+    "/Game/Materials/M_LabIvory": "Material",
+    "/Game/Materials/M_LabLabel": "Material",
+    "/Game/Materials/M_LabMetalDrop": "Material",
+    "/Game/Materials/M_LabParticleBubbles": "Material",
+    "/Game/Materials/M_LabParticleFlame": "Material",
+    "/Game/Materials/M_LabParticleGas": "Material",
+    "/Game/Materials/M_LabParticlePourDroplets": "Material",
+    "/Game/Materials/M_LabParticlePrecipitateFall": "Material",
+    "/Game/Materials/M_LabPipetteBulb": "Material",
+    "/Game/Materials/M_LabPlate0": "Material",
+    "/Game/Materials/M_LabPlate1": "Material",
+    "/Game/Materials/M_LabRubber": "Material",
+    "/Game/Materials/M_LabRubberStopper": "Material",
+    "/Game/Materials/M_LabSafetyBlue": "Material",
+    "/Game/Materials/M_LabSafetyGreen": "Material",
+    "/Game/Materials/M_LabSafetyRed": "Material",
+    "/Game/Materials/M_LabSafetyYellow": "Material",
+    "/Game/Materials/M_LabScrubberLiquid": "Material",
+    "/Game/Materials/M_LabSkyWindow": "Material",
+    "/Game/Materials/M_LabStatusGlow": "Material",
+    "/Game/Materials/M_LabSteel": "Material",
+    "/Game/Materials/M_LabSurfaceFire": "Material",
+    "/Game/Materials/M_LabTeal": "Material",
+    "/Game/Materials/M_LabTroughWater": "Material",
+    "/Game/Materials/M_LabWaterLine": "Material",
+    "/Game/Materials/M_LabWoodClamp": "Material",
+    "/Game/Art/Labels/T_Label_acetaldehyde": "Texture2D",
+    "/Game/Art/Labels/T_Label_acetic-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_acetone": "Texture2D",
+    "/Game/Art/Labels/T_Label_activated-carbon": "Texture2D",
+    "/Game/Art/Labels/T_Label_aluminum-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_aluminum": "Texture2D",
+    "/Game/Art/Labels/T_Label_ammonia": "Texture2D",
+    "/Game/Art/Labels/T_Label_ammonium-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_ammonium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_baking-soda": "Texture2D",
+    "/Game/Art/Labels/T_Label_barium-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_barium-hydroxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_barium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_cadmium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_calcite": "Texture2D",
+    "/Game/Art/Labels/T_Label_calcium-carbonate": "Texture2D",
+    "/Game/Art/Labels/T_Label_calcium-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_calcium-hydroxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_calcium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_calcium-oxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_carbonic-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_citric-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_cobalt-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_copper-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_copper-hydroxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_copper-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_copper-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_copper": "Texture2D",
+    "/Game/Art/Labels/T_Label_dimethylglyoxime": "Texture2D",
+    "/Game/Art/Labels/T_Label_eggshell": "Texture2D",
+    "/Game/Art/Labels/T_Label_ethanol": "Texture2D",
+    "/Game/Art/Labels/T_Label_ethyl-acetate": "Texture2D",
+    "/Game/Art/Labels/T_Label_fructose": "Texture2D",
+    "/Game/Art/Labels/T_Label_glucose": "Texture2D",
+    "/Game/Art/Labels/T_Label_halite": "Texture2D",
+    "/Game/Art/Labels/T_Label_hematite": "Texture2D",
+    "/Game/Art/Labels/T_Label_hexane": "Texture2D",
+    "/Game/Art/Labels/T_Label_hydrochloric-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_hydrogen-peroxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_iodine": "Texture2D",
+    "/Game/Art/Labels/T_Label_iron-ii-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_iron-ii-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_iron-iii-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_iron-iii-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_iron": "Texture2D",
+    "/Game/Art/Labels/T_Label_isopropanol": "Texture2D",
+    "/Game/Art/Labels/T_Label_lead-acetate": "Texture2D",
+    "/Game/Art/Labels/T_Label_lead-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_lithium-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_lithium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_magnesium-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_magnesium": "Texture2D",
+    "/Game/Art/Labels/T_Label_malachite": "Texture2D",
+    "/Game/Art/Labels/T_Label_manganese-dioxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_manganese-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_methanol": "Texture2D",
+    "/Game/Art/Labels/T_Label_native-sulfur": "Texture2D",
+    "/Game/Art/Labels/T_Label_nickel-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_nitric-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_oxalic-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_phenol": "Texture2D",
+    "/Game/Art/Labels/T_Label_phosphoric-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-bromide": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-carbonate": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-dichromate": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-ferrocyanide": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-hydroxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-iodide": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-permanganate": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium-thiocyanate": "Texture2D",
+    "/Game/Art/Labels/T_Label_potassium": "Texture2D",
+    "/Game/Art/Labels/T_Label_pyrite": "Texture2D",
+    "/Game/Art/Labels/T_Label_quartz": "Texture2D",
+    "/Game/Art/Labels/T_Label_salicylic-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_silver-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_silver": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-acetate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-bicarbonate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-carbonate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-hydroxide": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-hypochlorite": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-nitrite": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-phosphate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-sulfide": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-sulfite": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium-thiosulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sodium": "Texture2D",
+    "/Game/Art/Labels/T_Label_starch": "Texture2D",
+    "/Game/Art/Labels/T_Label_strontium-chloride": "Texture2D",
+    "/Game/Art/Labels/T_Label_strontium-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_sucrose": "Texture2D",
+    "/Game/Art/Labels/T_Label_sulfuric-acid": "Texture2D",
+    "/Game/Art/Labels/T_Label_toluene": "Texture2D",
+    "/Game/Art/Labels/T_Label_vinegar": "Texture2D",
+    "/Game/Art/Labels/T_Label_water": "Texture2D",
+    "/Game/Art/Labels/T_Label_zinc-nitrate": "Texture2D",
+    "/Game/Art/Labels/T_Label_zinc-sulfate": "Texture2D",
+    "/Game/Art/Labels/T_Label_zinc": "Texture2D",
+    "/Game/Art/Catalog/Icon_archive": "Texture2D",
+    "/Game/Art/Catalog/Icon_arrow_left": "Texture2D",
+    "/Game/Art/Catalog/Icon_arrow_right": "Texture2D",
+    "/Game/Art/Catalog/Icon_arrow_up_right": "Texture2D",
+    "/Game/Art/Catalog/Icon_atom": "Texture2D",
+    "/Game/Art/Catalog/Icon_award": "Texture2D",
+    "/Game/Art/Catalog/Icon_beaker": "Texture2D",
+    "/Game/Art/Catalog/Icon_book_marked": "Texture2D",
+    "/Game/Art/Catalog/Icon_book_open": "Texture2D",
+    "/Game/Art/Catalog/Icon_briefcase_business": "Texture2D",
+    "/Game/Art/Catalog/Icon_chart_line": "Texture2D",
+    "/Game/Art/Catalog/Icon_chart_spline": "Texture2D",
+    "/Game/Art/Catalog/Icon_check": "Texture2D",
+    "/Game/Art/Catalog/Icon_chevron_left": "Texture2D",
+    "/Game/Art/Catalog/Icon_chevron_right": "Texture2D",
+    "/Game/Art/Catalog/Icon_circle_help": "Texture2D",
+    "/Game/Art/Catalog/Icon_coins": "Texture2D",
+    "/Game/Art/Catalog/Icon_droplets": "Texture2D",
+    "/Game/Art/Catalog/Icon_flask_conical": "Texture2D",
+    "/Game/Art/Catalog/Icon_flask_round": "Texture2D",
+    "/Game/Art/Catalog/Icon_gem": "Texture2D",
+    "/Game/Art/Catalog/Icon_gift": "Texture2D",
+    "/Game/Art/Catalog/Icon_graduation_cap": "Texture2D",
+    "/Game/Art/Catalog/Icon_heart": "Texture2D",
+    "/Game/Art/Catalog/Icon_hexagon": "Texture2D",
+    "/Game/Art/Catalog/Icon_house": "Texture2D",
+    "/Game/Art/Catalog/Icon_keyboard": "Texture2D",
+    "/Game/Art/Catalog/Icon_layout_grid": "Texture2D",
+    "/Game/Art/Catalog/Icon_list_checks": "Texture2D",
+    "/Game/Art/Catalog/Icon_lock_keyhole": "Texture2D",
+    "/Game/Art/Catalog/Icon_log_out": "Texture2D",
+    "/Game/Art/Catalog/Icon_microscope": "Texture2D",
+    "/Game/Art/Catalog/Icon_monitor": "Texture2D",
+    "/Game/Art/Catalog/Icon_mouse": "Texture2D",
+    "/Game/Art/Catalog/Icon_move": "Texture2D",
+    "/Game/Art/Catalog/Icon_notebook_pen": "Texture2D",
+    "/Game/Art/Catalog/Icon_orbit": "Texture2D",
+    "/Game/Art/Catalog/Icon_package": "Texture2D",
+    "/Game/Art/Catalog/Icon_package_open": "Texture2D",
+    "/Game/Art/Catalog/Icon_palette": "Texture2D",
+    "/Game/Art/Catalog/Icon_pause": "Texture2D",
+    "/Game/Art/Catalog/Icon_play": "Texture2D",
+    "/Game/Art/Catalog/Icon_power": "Texture2D",
+    "/Game/Art/Catalog/Icon_rotate_ccw": "Texture2D",
+    "/Game/Art/Catalog/Icon_scan": "Texture2D",
+    "/Game/Art/Catalog/Icon_search": "Texture2D",
+    "/Game/Art/Catalog/Icon_settings": "Texture2D",
+    "/Game/Art/Catalog/Icon_settings_2": "Texture2D",
+    "/Game/Art/Catalog/Icon_shield_check": "Texture2D",
+    "/Game/Art/Catalog/Icon_shopping_bag": "Texture2D",
+    "/Game/Art/Catalog/Icon_sliders_horizontal": "Texture2D",
+    "/Game/Art/Catalog/Icon_target": "Texture2D",
+    "/Game/Art/Catalog/Icon_test_tubes": "Texture2D",
+    "/Game/Art/Catalog/Icon_volume_2": "Texture2D",
+    "/Game/Art/Catalog/Icon_x": "Texture2D",
+    "/Game/Art/Catalog/Icon_zap": "Texture2D",
+    "/Game/Art/Catalog/Icon_zoom_in": "Texture2D",
+    "/Game/Art/Catalog/Product_activated_carbon": "Texture2D",
+    "/Game/Art/Catalog/Product_ammonia": "Texture2D",
+    "/Game/Art/Catalog/Product_AnalyticalScale": "Texture2D",
+    "/Game/Art/Catalog/Product_baking_soda": "Texture2D",
+    "/Game/Art/Catalog/Product_Boots": "Texture2D",
+    "/Game/Art/Catalog/Product_Burette": "Texture2D",
+    "/Game/Art/Catalog/Product_Burner": "Texture2D",
+    "/Game/Art/Catalog/Product_calcite": "Texture2D",
+    "/Game/Art/Catalog/Product_calcium_chloride": "Texture2D",
+    "/Game/Art/Catalog/Product_Coat": "Texture2D",
+    "/Game/Art/Catalog/Product_Colorimeter": "Texture2D",
+    "/Game/Art/Catalog/Product_complex_kit": "Texture2D",
+    "/Game/Art/Catalog/Product_Distiller": "Texture2D",
+    "/Game/Art/Catalog/Product_Drawer": "Texture2D",
+    "/Game/Art/Catalog/Product_eggshell": "Texture2D",
+    "/Game/Art/Catalog/Product_FilterFunnel": "Texture2D",
+    "/Game/Art/Catalog/Product_Flask": "Texture2D",
+    "/Game/Art/Catalog/Product_Gloves": "Texture2D",
+    "/Game/Art/Catalog/Product_glucose": "Texture2D",
+    "/Game/Art/Catalog/Product_Goggles": "Texture2D",
+    "/Game/Art/Catalog/Product_halite": "Texture2D",
+    "/Game/Art/Catalog/Product_hematite": "Texture2D",
+    "/Game/Art/Catalog/Product_Hotplate": "Texture2D",
+    "/Game/Art/Catalog/Product_lithium_chloride": "Texture2D",
+    "/Game/Art/Catalog/Product_malachite": "Texture2D",
+    "/Game/Art/Catalog/Product_Microscope": "Texture2D",
+    "/Game/Art/Catalog/Product_Mortar": "Texture2D",
+    "/Game/Art/Catalog/Product_native_sulfur": "Texture2D",
+    "/Game/Art/Catalog/Product_organic_kit": "Texture2D",
+    "/Game/Art/Catalog/Product_permanent": "Texture2D",
+    "/Game/Art/Catalog/Product_PhProbe": "Texture2D",
+    "/Game/Art/Catalog/Product_potassium_iodide": "Texture2D",
+    "/Game/Art/Catalog/Product_pyrite": "Texture2D",
+    "/Game/Art/Catalog/Product_quartz": "Texture2D",
+    "/Game/Art/Catalog/Product_Rack": "Texture2D",
+    "/Game/Art/Catalog/Product_redox_kit": "Texture2D",
+    "/Game/Art/Catalog/Product_Respirator": "Texture2D",
+    "/Game/Art/Catalog/Product_sodium_hydroxide": "Texture2D",
+    "/Game/Art/Catalog/Product_Terminal": "Texture2D",
+    "/Game/Art/Catalog/Product_Thermometer": "Texture2D",
+    "/Game/Art/Catalog/Product_ticket": "Texture2D",
+    "/Game/Art/Catalog/Product_TransferPipette": "Texture2D",
+    "/Game/Art/Catalog/Product_vinegar": "Texture2D",
+    "/Game/Art/Catalog/Product_water": "Texture2D",
+    "/Game/Art/Catalog/Scene_Career": "Texture2D",
+    "/Game/Art/Catalog/Scene_DemoEnd": "Texture2D",
+    "/Game/Art/Catalog/Scene_Endless": "Texture2D",
+    "/Game/Art/Catalog/Scene_Loading": "Texture2D",
+    "/Game/Art/Catalog/Scene_Special": "Texture2D",
+    "/Game/Art/Catalog/Scene_Training": "Texture2D",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Cap_AlcoholSnuffer": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Cap_GlassPlate": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_GasJar_GasVolume": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Station_PneumaticTrough": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Stopper_DeliveryTube": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_AlcoholLamp": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_TestTubeClamp": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Trough_WaterVolume": "StaticMesh",
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Vessel_GasJar": "StaticMesh"
+  },
+  "map": "/Game/Maps/L_ChemistryLab",
+  "arm_tangents": "FBX",
+  "lit_materials": [
+    "Coat",
+    "GloveNitrile",
+    "Worktop",
+    "BenchSlate",
+    "Wall",
+    "Floor",
+    "BorosilicateGlass",
+    "AmberGlass",
+    "Precipitate",
+    "Larch",
+    "Pine",
+    "Bark",
+    "Moss",
+    "Fern",
+    "WindowPane"
+  ],
+  "Materials": 191,
+  "Art/Labels": 102,
+  "Art/Catalog": 107,
+  "Art/RealismKit": 9,
+  "actors": {
+    "LabVesselActor": 17,
+    "LabDirectToolActor": 38,
+    "LabStationActor": 139,
+    "LabGasCollectorActor": 1,
+    "PlayerStart": 1,
+    "Light": 9,
+    "BoxReflectionCapture": 1,
+    "DirectionalLight": 1,
+    "SkyAtmosphere": 1,
+    "SkyLight": 1,
+    "ExponentialHeightFog": 1,
+    "PostProcessVolume": 1,
+    "bottles": 22,
+    "drawers": 126
+  },
+  "lighting": {
+    "rectangles": 8,
+    "shadow_keys": [
+      "Bench key"
+    ],
+    "auto_exposure_min_brightness": 0.3499999940395355,
+    "auto_exposure_max_brightness": 1.25,
+    "bloom_threshold": 1.399999976158142,
+    "ambient_occlusion_intensity": 0.6499999761581421
+  },
+  "instruments": {
+    "tube_capacity_ml": 20,
+    "scale_pan_cm": 99.2,
+    "hotplate_deck_cm": 100
+  },
+  "stopcock_height_cm": 103.7,
+  "powder_jars": {
+    "lead-nitrate": "Pb(NO\u2083)\u2082",
+    "potassium-iodide": "KI",
+    "ammonium-nitrate": "NH\u2084NO\u2083",
+    "strontium-chloride": "SrCl\u2082",
+    "barium-chloride": "BaCl\u2082",
+    "lithium-chloride": "LiCl",
+    "calcium-chloride": "CaCl\u2082",
+    "glucose": "C\u2086H\u2081\u2082O\u2086",
+    "starch": "(C\u2086H\u2081\u2080O\u2085)n"
+  },
+  "bench_contact_cm": {
+    "LabVesselActor_2": 94.99999987733666,
+    "LabVesselActor_3": 94.9999996528503,
+    "LabVesselActor_5": 94.99999987733666,
+    "LabVesselActor_11": 94.9999996528503,
+    "LabVesselActor_12": 96.89999987733667,
+    "LabVesselActor_13": 102.49999966023313,
+    "LabVesselActor_14": 96.99999987733666,
+    "LabVesselActor_15": 94.9999996528503,
+    "LabVesselActor_16": 94.9999996528503,
+    "LabVesselActor_17": 94.99999987733666,
+    "LabVesselActor_18": 94.99999961893744,
+    "LabVesselActor_19": 95.0,
+    "LabDirectToolActor_12": 95.0,
+    "LabDirectToolActor_13": 95.0,
+    "LabDirectToolActor_14": 95.0,
+    "LabDirectToolActor_15": 95.0,
+    "LabDirectToolActor_16": 95.0,
+    "LabDirectToolActor_17": 95.0,
+    "LabDirectToolActor_18": 95.0,
+    "LabDirectToolActor_19": 95.0,
+    "LabDirectToolActor_20": 109.0,
+    "LabDirectToolActor_21": 109.0,
+    "LabDirectToolActor_22": 109.0,
+    "LabDirectToolActor_23": 109.0,
+    "LabDirectToolActor_24": 109.0,
+    "LabDirectToolActor_25": 109.0,
+    "LabDirectToolActor_26": 109.0,
+    "LabDirectToolActor_27": 109.0,
+    "LabDirectToolActor_28": 100.0,
+    "LabDirectToolActor_29": 100.0,
+    "LabDirectToolActor_30": 100.0,
+    "LabDirectToolActor_31": 100.0,
+    "LabDirectToolActor_41": 100.0,
+    "LabDirectToolActor_42": 100.0,
+    "LabDirectToolActor_43": 95.0,
+    "LabDirectToolActor_44": 95.0,
+    "LabDirectToolActor_49": 95.0,
+    "LabDirectToolActor_52": 95.0,
+    "LabDirectToolActor_53": 94.99999982078725,
+    "LabDirectToolActor_57": 95.0,
+    "LabDirectToolActor_58": 95.0,
+    "LabDirectToolActor_59": 95.0,
+    "LabDirectToolActor_60": 95.0,
+    "LabDirectToolActor_61": 95.0,
+    "LabDirectToolActor_67": 95.0,
+    "LabDirectToolActor_68": 95.0,
+    "LabDirectToolActor_69": 95.0,
+    "LabDirectToolActor_73": 95.0,
+    "LabDirectToolActor_74": 94.99999963342853,
+    "LabDirectToolActor_75": 99.19999970674314,
+    "LabVesselActor_25": 99.99999987733666,
+    "LabVesselActor_27": 96.09999999992579,
+    "LabVesselActor_30": 96.09999999992579,
+    "LabVesselActor_31": 96.09999999992579,
+    "LabVesselActor_32": 96.09999999992579
+  },
+  "support_traces_cm": {
+    "LabVesselActor_2": {
+      "label": "C\u1ed1c 250 mL",
+      "supports": [
+        "Filter counter"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_3": {
+      "label": "B\u00e0n ch\u00ednh",
+      "supports": [
+        "Filter counter"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_5": {
+      "label": "C\u1ed1c 250 mL",
+      "supports": [
+        "Precision counter"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_11": {
+      "label": "B\u00e0n ch\u00ednh",
+      "supports": [
+        "Precision counter"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_12": {
+      "label": "Receiver",
+      "supports": [
+        "FilterStand"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_13": {
+      "label": "RoundFlask",
+      "supports": [
+        "Distiller"
+      ],
+      "gaps": [
+        0.9,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_14": {
+      "label": "Receiver",
+      "supports": [
+        "Distiller"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_15": {
+      "label": "B\u00e0n ch\u00ednh",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_16": {
+      "label": "T\u1ee7 h\u00fat",
+      "supports": [
+        "Hood collision"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_17": {
+      "label": "C\u1ed1c 250 mL",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_18": {
+      "label": "Cylinder100",
+      "supports": [
+        "Filter counter"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_19": {
+      "label": "WideDish",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_12": {
+      "label": "Stock water",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_13": {
+      "label": "Stock silver-nitrate",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_14": {
+      "label": "Stock lead-nitrate",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_15": {
+      "label": "Stock sodium",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_16": {
+      "label": "Stock copper-sulfate",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_17": {
+      "label": "Stock nitric-acid",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_18": {
+      "label": "Stock potassium-iodide",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_19": {
+      "label": "Stock potassium",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_20": {
+      "label": "Stock sodium-hydroxide",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05
+      ]
+    },
+    "LabDirectToolActor_21": {
+      "label": "Stock ammonia",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05,
+        1e-05
+      ]
+    },
+    "LabDirectToolActor_22": {
+      "label": "Stock hydrochloric-acid",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_23": {
+      "label": "Stock acetic-acid",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_24": {
+      "label": "Stock hydrogen-peroxide",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_25": {
+      "label": "Stock ammonium-nitrate",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_26": {
+      "label": "Stock strontium-chloride",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ]
+    },
+    "LabDirectToolActor_27": {
+      "label": "Stock barium-chloride",
+      "supports": [
+        "Reagent riser"
+      ],
+      "gaps": [
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05,
+        -1e-05
+      ]
+    },
+    "LabDirectToolActor_28": {
+      "label": "Stock lithium-chloride",
+      "supports": [
+        "Salt tray"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_29": {
+      "label": "Stock calcium-chloride",
+      "supports": [
+        "Salt tray"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_30": {
+      "label": "Stock glucose",
+      "supports": [
+        "Salt tray"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_31": {
+      "label": "Stock iron-iii-chloride",
+      "supports": [
+        "SupplyCabinet"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_41": {
+      "label": "Stock potassium-permanganate",
+      "supports": [
+        "SupplyCabinet"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_42": {
+      "label": "Stock starch",
+      "supports": [
+        "SupplyCabinet"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_43": {
+      "label": "HCl pipette",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_44": {
+      "label": "Cu",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_49": {
+      "label": "Burette NaOH",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_52": {
+      "label": "Bunsen Burner",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_53": {
+      "label": "Digital pH Probe",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_57": {
+      "label": "AlcoholLamp",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_58": {
+      "label": "TestTubeClamp",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_59": {
+      "label": "GasStopperSealed",
+      "supports": [
+        "Work surface"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_60": {
+      "label": "Scoopula",
+      "supports": [
+        "Recovery counter"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_61": {
+      "label": "TubeBrush",
+      "supports": [
+        "Recovery counter"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_67": {
+      "label": "TransferPipette",
+      "supports": [
+        "Precision counter"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_68": {
+      "label": "Thermometer",
+      "supports": [
+        "Precision counter"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_69": {
+      "label": "GlassRod",
+      "supports": [
+        "Precision counter"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_73": {
+      "label": "FilterFunnel",
+      "supports": [
+        "Filter counter"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_74": {
+      "label": "Colorimeter",
+      "supports": [
+        "Filter counter"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_75": {
+      "label": "Weighing boat",
+      "supports": [
+        "Analytical scale"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_25": {
+      "label": "HotplateBeaker",
+      "supports": [
+        "Magnetic hotplate"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "LabVesselActor_27": {
+      "label": "TestTube 1",
+      "supports": [
+        "Test tube rack"
+      ],
+      "gaps": [
+        -0.03191,
+        -0.03188,
+        -0.03195,
+        -0.03191,
+        -0.03192
+      ]
+    },
+    "LabVesselActor_30": {
+      "label": "TestTube 2",
+      "supports": [
+        "Test tube rack"
+      ],
+      "gaps": [
+        -0.03197,
+        -0.03193,
+        -0.03201,
+        -0.03197,
+        -0.03198
+      ]
+    },
+    "LabVesselActor_31": {
+      "label": "TestTube 3",
+      "supports": [
+        "Test tube rack"
+      ],
+      "gaps": [
+        -0.03203,
+        -0.03199,
+        -0.03207,
+        -0.03202,
+        -0.03203
+      ]
+    },
+    "LabVesselActor_32": {
+      "label": "TestTube 4",
+      "supports": [
+        "Test tube rack"
+      ],
+      "gaps": [
+        -0.03195,
+        -0.03195,
+        -0.03195,
+        -0.03196,
+        -0.03194
+      ]
+    }
+  },
+  "cabinet_labels": 83,
+  "surface_checks": {
+    "stocks": 11,
+    "glass": 17,
+    "wide": 1,
+    "shield": 1,
+    "narrow": 5
+  },
+  "support_meshes": {
+    "Analytical scale": {
+      "visible": true,
+      "position": [
+        -54.11999747765709,
+        106.99999904632628,
+        97.099998640265
+      ],
+      "extent": [
+        12.869990489404604,
+        8.969994715216187,
+        2.1
+      ],
+      "profile": "BlockAll",
+      "enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "body": "SM_Fab_AnalyticalScale",
+      "hulls": 1
+    },
+    "Magnetic hotplate": {
+      "visible": true,
+      "position": [
+        242.52020600756904,
+        -41.00000047681513,
+        97.50949894933933
+      ],
+      "extent": [
+        13.22938878045717,
+        7.649647611698642,
+        2.5095
+      ],
+      "profile": "BlockAll",
+      "enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "body": "SM_Fab_MagneticHotplate",
+      "hulls": 1
+    },
+    "Test tube rack": {
+      "visible": true,
+      "position": [
+        -46.750118375505544,
+        -110.99943516860878,
+        100.7109989348769
+      ],
+      "extent": [
+        3.869842614832071,
+        7.039454050028741,
+        5.711
+      ],
+      "profile": "BlockAll",
+      "enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+      "body": "SM_Fab_TestTubeRack",
+      "hulls": 1
+    }
+  },
+  "reagent_shelf": {
+    "Reagent riser": 8,
+    "Salt tray": 3,
+    "SupplyCabinet": 3
+  },
+  "flat_tools": {
+    "HCl pipette": [
+      12.0,
+      -94.0,
+      96.46000002198532,
+      18.300000000000008,
+      1.4600000219853184,
+      1.4600000219853229
+    ],
+    "Cu": [
+      -15.000000000000002,
+      85.0,
+      95.60000134719107,
+      9.068250000000004,
+      3.8500078004632368,
+      0.6000013471910638
+    ]
+  },
+  "reagents": 102,
+  "contracts": 30,
+  "language_keys": {
+    "en": 526,
+    "vi": 526,
+    "zh-Hans": 526,
+    "ja": 526,
+    "ko": 526,
+    "de": 526,
+    "fr": 526,
+    "es": 526,
+    "pt-BR": 526,
+    "ru": 526,
+    "pl": 526,
+    "tr": 526
+  },
+  "hood_vessels": 1
+}

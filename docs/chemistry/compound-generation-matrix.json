@@ -9,6 +9,31 @@
     "column": "cationId",
     "legacyCoordinate": "cationId|anionId"
   },
+  "projection3D": {
+    "viewer": "compound-matrix-3d.html",
+    "model": "compound-matrix-model.js",
+    "grids": {
+      "ions": { "x": "cationFormula", "y": "anionIdExceptOxide", "z": "cationCharge", "accepted": 493, "excluded": 7 },
+      "oxides": { "x": "elementSymbol", "y": "oxygenAtomsPerEmpiricalFormula", "z": "positiveOxidationState", "accepted": 48, "excluded": 1 },
+      "oxidePairs": { "x": "cationFormula", "y": "oxide", "z": "cationCharge", "accepted": 24, "excluded": 1 }
+    },
+    "comparisonGrid": "oxidePairs",
+    "views": { "top": "xy", "front": "xz", "side": "yz" },
+    "hiddenAxisOrder": "ascendingRowMajorWithinCell",
+    "collisionHandling": { "perspective": "fixedWorldPositions", "flatViews": "fixedSlotsWithinCell" },
+    "onePositionPerCoordinate": true,
+    "colourAndShape": "waterGroup",
+    "groupBy": ["waterGroup", "phaseGroup", "family"],
+    "phaseGroups": { "Solid": "Solid", "Liquid": "Liquid", "Aqueous": "Liquid", "Gas": "Gas" },
+    "legendCounts": "acceptedCoordinatesMatchingOtherFilters",
+    "onGroupingChange": "clearOnlyLegendSelection",
+    "waterGroups": {
+      "Soluble": "round", "SlightlySoluble": "triangle", "Insoluble": "square",
+      "ReactsWithWater": "diamond", "Solvent": "dash", "Unknown": "ring"
+    },
+    "oxideWaterGroupPriority": ["propertyRecord", "matchingOxidePair", "Unknown"],
+    "layerCounts": "matchingCoordinatesBeforeZSelection"
+  },
   "coverage": {
     "matrixElements": 27,
     "ions": 46,

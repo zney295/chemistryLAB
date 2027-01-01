@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "languages": 12,
+  "keys_per_language": 483,
+  "translations": 5796,
+  "missing": 0,
+  "empty": 0,
+  "corrupt": 0,
+  "glyphs": {
+    "en": {
+      "unique": 94,
+      "missing": []
+    },
+    "vi": {
+      "unique": 161,
+      "missing": []
+    },
+    "zh-Hans": {
+      "unique": 752,
+      "missing": []
+    },
+    "ja": {
+      "unique": 661,
+      "missing": []
+    },
+    "ko": {
+      "unique": 508,
+      "missing": []
+    },
+    "de": {
+      "unique": 100,
+      "missing": []
+    },
+    "fr": {
+      "unique": 103,
+      "missing": []
+    },
+    "es": {
+      "unique": 97,
+      "missing": []
+    },
+    "pt-BR": {
+      "unique": 107,
+      "missing": []
+    },
+    "ru": {
+      "unique": 141,
+      "missing": []
+    },
+    "pl": {
+      "unique": 101,
+      "missing": []
+    },
+    "tr": {
+      "unique": 98,
+      "missing": []
+    }
+  }
+}

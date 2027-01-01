@@ -1,0 +1,28 @@
+{
+  "build": "Development",
+  "mode": "effects",
+  "seconds": 32.36,
+  "exit": 0,
+  "edition": "Dev",
+  "binary": "C:\\Users\\admin\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "size": [
+    1920,
+    1080
+  ],
+  "rhi": "D3D12",
+  "tier": 2,
+  "scale": 85.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 102,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Phase6_3_PourVFX_dx12_1920x1080_vi/01_Pour_H2O_CloseUp.png",
+    "VisualReview/Phase6_3_PourVFX_dx12_1920x1080_vi/02_Pour_CuSO4_MidStream.png",
+    "VisualReview/Phase6_3_PourVFX_dx12_1920x1080_vi/03_Pour_Drip_Pipette.png",
+    "VisualReview/Phase6_3_PourVFX_dx12_1920x1080_vi/04_Pour_Tail_Cutoff.png",
+    "VisualReview/Phase6_3_PourVFX_dx12_1920x1080_vi/05_Pour_ReducedMotion.png",
+    "VisualReview/Phase6_3_PourVFX_dx12_1920x1080_vi/06_Glassware_CloseUp.png"
+  ],
+  "layout": []
+}

@@ -1,119 +1,150 @@
 {
   "groups": [
     {
-      "vi": "Carbohydrate", "en": "Carbohydrate", "phase": "Solid",
+      "vi": "Carbohydrate",
+      "en": "Carbohydrate",
+      "phase": "Solid",
       "samples": [
-        {"id": "glucose", "nameVi": "Glucose", "nameEn": "Glucose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Trái cây và mật ong", "sourceEn": "Fruit and honey"},
-        {"id": "fructose", "nameVi": "Fructose", "nameEn": "Fructose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Trái cây và mật ong", "sourceEn": "Fruit and honey"},
-        {"id": "galactose", "nameVi": "Galactose", "nameEn": "Galactose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Đơn vị cấu tạo lactose", "sourceEn": "Building block of lactose"},
-        {"id": "sucrose", "nameVi": "Saccarose", "nameEn": "Sucrose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Đường mía, củ cải đường", "sourceEn": "Cane and beet sugar"},
-        {"id": "lactose", "nameVi": "Lactose", "nameEn": "Lactose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Sữa", "sourceEn": "Milk"},
-        {"id": "maltose", "nameVi": "Maltose", "nameEn": "Maltose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Mạch nha", "sourceEn": "Malt"},
-        {"id": "ribose", "nameVi": "Ribose", "nameEn": "Ribose", "formula": "C5H10O5", "molarMass": 150.13, "sourceVi": "Thành phần cấu tạo RNA", "sourceEn": "Building block of RNA"},
-        {"id": "xylose", "nameVi": "Xylose", "nameEn": "Xylose", "formula": "C5H10O5", "molarMass": 150.13, "sourceVi": "Hemicellulose trong thực vật", "sourceEn": "Plant hemicellulose"},
-        {"id": "arabinose", "nameVi": "Arabinose", "nameEn": "Arabinose", "formula": "C5H10O5", "molarMass": 150.13, "sourceVi": "Polysaccharide thực vật", "sourceEn": "Plant polysaccharides"},
-        {"id": "trehalose", "nameVi": "Trehalose", "nameEn": "Trehalose", "formula": "C12H22O11", "molarMass": 342.297, "sourceVi": "Nấm và nấm men", "sourceEn": "Mushrooms and yeast"},
-        {"id": "raffinose", "nameVi": "Raffinose", "nameEn": "Raffinose", "formula": "C18H32O16", "molarMass": 504.438, "sourceVi": "Các loại đậu", "sourceEn": "Legumes"},
-        {"id": "mannose", "nameVi": "Mannose", "nameEn": "Mannose", "formula": "C6H12O6", "molarMass": 180.156, "sourceVi": "Polysaccharide mannan", "sourceEn": "Mannan polysaccharides"}
+        {"id":"glucose","nameVi":"Glucose","nameEn":"Glucose","formula":"C₆H₁₂O₆","molarMass":180.156,"sourceVi":"Trái cây và mật ong","sourceEn":"Fruit and honey","structuralFormula":"HOCH₂(CHOH)₄CHO","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"fructose","nameVi":"Fructose","nameEn":"Fructose","formula":"C₆H₁₂O₆","molarMass":180.156,"sourceVi":"Trái cây và mật ong","sourceEn":"Fruit and honey","structuralFormula":"HOCH₂(CHOH)₃COCH₂OH","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"galactose","nameVi":"Galactose","nameEn":"Galactose","formula":"C₆H₁₂O₆","molarMass":180.156,"sourceVi":"Đơn vị cấu tạo lactose","sourceEn":"Building block of lactose","structuralFormula":"HOCH₂(CHOH)₄CHO","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"sucrose","nameVi":"Saccarose","nameEn":"Sucrose","formula":"C₁₂H₂₂O₁₁","molarMass":342.297,"sourceVi":"Đường mía, củ cải đường","sourceEn":"Cane and beet sugar","structuralFormula":"α-Glc-(1↔2)-β-Fru","functionalGroups":["Polyol","Disaccharide"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"lactose","nameVi":"Lactose","nameEn":"Lactose","formula":"C₁₂H₂₂O₁₁","molarMass":342.297,"sourceVi":"Sữa","sourceEn":"Milk","structuralFormula":"β-Gal-(1→4)-Glc","functionalGroups":["Polyol","Disaccharide","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"maltose","nameVi":"Maltose","nameEn":"Maltose","formula":"C₁₂H₂₂O₁₁","molarMass":342.297,"sourceVi":"Mạch nha","sourceEn":"Malt","structuralFormula":"α-Glc-(1→4)-Glc","functionalGroups":["Polyol","Disaccharide","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"ribose","nameVi":"Ribose","nameEn":"Ribose","formula":"C₅H₁₀O₅","molarMass":150.13,"sourceVi":"Thành phần cấu tạo RNA","sourceEn":"Building block of RNA","structuralFormula":"HOCH₂(CHOH)₃CHO","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"xylose","nameVi":"Xylose","nameEn":"Xylose","formula":"C₅H₁₀O₅","molarMass":150.13,"sourceVi":"Hemicellulose trong thực vật","sourceEn":"Plant hemicellulose","structuralFormula":"HOCH₂(CHOH)₃CHO","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"arabinose","nameVi":"Arabinose","nameEn":"Arabinose","formula":"C₅H₁₀O₅","molarMass":150.13,"sourceVi":"Polysaccharide thực vật","sourceEn":"Plant polysaccharides","structuralFormula":"HOCH₂(CHOH)₃CHO","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"trehalose","nameVi":"Trehalose","nameEn":"Trehalose","formula":"C₁₂H₂₂O₁₁","molarMass":342.297,"sourceVi":"Nấm và nấm men","sourceEn":"Mushrooms and yeast","structuralFormula":"α-Glc-(1↔1)-α-Glc","functionalGroups":["Polyol","Disaccharide"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"raffinose","nameVi":"Raffinose","nameEn":"Raffinose","formula":"C₁₈H₃₂O₁₆","molarMass":504.438,"sourceVi":"Các loại đậu","sourceEn":"Legumes","structuralFormula":"α-Gal-(1→6)-α-Glc-(1↔2)-β-Fru","functionalGroups":["Polyol","Oligosaccharide"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"},
+        {"id":"mannose","nameVi":"Mannose","nameEn":"Mannose","formula":"C₆H₁₂O₆","molarMass":180.156,"sourceVi":"Polysaccharide mannan","sourceEn":"Mannan polysaccharides","structuralFormula":"HOCH₂(CHOH)₄CHO","functionalGroups":["Polyol","ReducingSugar"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Soluble"}
       ]
     },
     {
-      "vi": "Axit cacboxylic", "en": "Carboxylic acid", "phase": "Solid",
+      "vi": "Axit cacboxylic",
+      "en": "Carboxylic acid",
+      "phase": "Solid",
       "samples": [
-        {"id": "acetic", "nameVi": "Axit axetic", "nameEn": "Acetic acid", "formula": "C2H4O2", "molarMass": 60.052, "sourceVi": "Giấm", "sourceEn": "Vinegar", "phase": "Aqueous", "salt": "C2H3NaO2", "protons": 1},
-        {"id": "lactic", "nameVi": "Axit lactic", "nameEn": "Lactic acid", "formula": "C3H6O3", "molarMass": 90.078, "sourceVi": "Sữa chua và rau lên men", "sourceEn": "Yogurt and fermented vegetables", "phase": "Aqueous", "salt": "C3H5NaO3", "protons": 1},
-        {"id": "citric", "nameVi": "Axit citric", "nameEn": "Citric acid", "formula": "C6H8O7", "molarMass": 192.124, "sourceVi": "Cam, chanh", "sourceEn": "Citrus fruit", "salt": "C6H5Na3O7", "protons": 3},
-        {"id": "malic", "nameVi": "Axit malic", "nameEn": "Malic acid", "formula": "C4H6O5", "molarMass": 134.087, "sourceVi": "Táo", "sourceEn": "Apples", "salt": "C4H4Na2O5", "protons": 2},
-        {"id": "tartaric", "nameVi": "Axit tartaric", "nameEn": "Tartaric acid", "formula": "C4H6O6", "molarMass": 150.086, "sourceVi": "Nho", "sourceEn": "Grapes", "salt": "C4H4Na2O6", "protons": 2},
-        {"id": "succinic", "nameVi": "Axit succinic", "nameEn": "Succinic acid", "formula": "C4H6O4", "molarMass": 118.088, "sourceVi": "Sản phẩm của quá trình lên men", "sourceEn": "Fermentation products", "salt": "C4H4Na2O4", "protons": 2},
-        {"id": "fumaric", "nameVi": "Axit fumaric", "nameEn": "Fumaric acid", "formula": "C4H4O4", "molarMass": 116.072, "sourceVi": "Chất điều chỉnh độ chua thực phẩm", "sourceEn": "Food acidity regulator", "salt": "C4H2Na2O4", "protons": 2},
-        {"id": "gluconic", "nameVi": "Axit gluconic", "nameEn": "Gluconic acid", "formula": "C6H12O7", "molarMass": 196.155, "sourceVi": "Mật ong", "sourceEn": "Honey", "phase": "Aqueous", "salt": "C6H11NaO7", "protons": 1}
+        {"id":"acetic","nameVi":"Axit axetic","nameEn":"Acetic acid","formula":"C₂H₄O₂","molarMass":60.052,"sourceVi":"Giấm","sourceEn":"Vinegar","phase":"Liquid","salt":"C₂H₃NaO₂","protons":1,"structuralFormula":"CH₃COOH","functionalGroups":["CarboxylicAcid"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Giấm","aromaEn":"Vinegar","waterSolubility":"Miscible"},
+        {"id":"lactic","nameVi":"Axit lactic","nameEn":"Lactic acid","formula":"C₃H₆O₃","molarMass":90.078,"sourceVi":"Sữa chua và rau lên men","sourceEn":"Yogurt and fermented vegetables","phase":"Liquid","salt":"C₃H₅NaO₃","protons":1,"structuralFormula":"CH₃CH(OH)COOH","functionalGroups":["CarboxylicAcid","HydroxyAcid"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Miscible"},
+        {"id":"citric","nameVi":"Axit citric","nameEn":"Citric acid","formula":"C₆H₈O₇","molarMass":192.124,"sourceVi":"Cam, chanh","sourceEn":"Citrus fruit","salt":"C₆H₅Na₃O₇","protons":3,"structuralFormula":"HOOCCH₂C(OH)(COOH)CH₂COOH","functionalGroups":["CarboxylicAcid","HydroxyAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"malic","nameVi":"Axit malic","nameEn":"Malic acid","formula":"C₄H₆O₅","molarMass":134.087,"sourceVi":"Táo","sourceEn":"Apples","salt":"C₄H₄Na₂O₅","protons":2,"structuralFormula":"HOOCCH₂CH(OH)COOH","functionalGroups":["CarboxylicAcid","HydroxyAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"tartaric","nameVi":"Axit tartaric","nameEn":"Tartaric acid","formula":"C₄H₆O₆","molarMass":150.086,"sourceVi":"Nho","sourceEn":"Grapes","salt":"C₄H₄Na₂O₆","protons":2,"structuralFormula":"HOOC(CHOH)₂COOH","functionalGroups":["CarboxylicAcid","Polyol"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"succinic","nameVi":"Axit succinic","nameEn":"Succinic acid","formula":"C₄H₆O₄","molarMass":118.088,"sourceVi":"Sản phẩm của quá trình lên men","sourceEn":"Fermentation products","salt":"C₄H₄Na₂O₄","protons":2,"structuralFormula":"HOOC(CH₂)₂COOH","functionalGroups":["CarboxylicAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"fumaric","nameVi":"Axit fumaric","nameEn":"Fumaric acid","formula":"C₄H₄O₄","molarMass":116.072,"sourceVi":"Chất điều chỉnh độ chua thực phẩm","sourceEn":"Food acidity regulator","salt":"C₄H₂Na₂O₄","protons":2,"structuralFormula":"trans-HOOCCH=CHCOOH","functionalGroups":["CarboxylicAcid","Alkene"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"gluconic","nameVi":"Axit gluconic","nameEn":"Gluconic acid","formula":"C₆H₁₂O₇","molarMass":196.155,"sourceVi":"Mật ong","sourceEn":"Honey","phase":"Liquid","salt":"C₆H₁₁NaO₇","protons":1,"structuralFormula":"HOCH₂(CHOH)₄COOH","functionalGroups":["CarboxylicAcid","Polyol"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Miscible"}
       ]
     },
     {
-      "vi": "Ancol và polyol", "en": "Alcohol and polyol", "phase": "Solid",
+      "vi": "Ancol và polyol",
+      "en": "Alcohol and polyol",
+      "phase": "Solid",
       "samples": [
-        {"id": "ethanol", "nameVi": "Etanol", "nameEn": "Ethanol", "formula": "C2H6O", "molarMass": 46.069, "sourceVi": "Đồ uống lên men", "sourceEn": "Fermented beverages", "phase": "Liquid", "hazard": "Flammable"},
-        {"id": "isopropanol", "nameVi": "Isopropanol", "nameEn": "Isopropanol", "formula": "C3H8O", "molarMass": 60.096, "sourceVi": "Cồn sát khuẩn", "sourceEn": "Rubbing alcohol", "phase": "Liquid", "hazard": "Flammable"},
-        {"id": "glycerol", "nameVi": "Glixerol", "nameEn": "Glycerol", "formula": "C3H8O3", "molarMass": 92.094, "sourceVi": "Xà phòng và mỹ phẩm", "sourceEn": "Soap and cosmetics", "phase": "Liquid"},
-        {"id": "propylene-glycol", "nameVi": "Propylene glycol", "nameEn": "Propylene glycol", "formula": "C3H8O2", "molarMass": 76.095, "sourceVi": "Mỹ phẩm và hương liệu", "sourceEn": "Cosmetics and flavorings", "phase": "Liquid"},
-        {"id": "sorbitol", "nameVi": "Sorbitol", "nameEn": "Sorbitol", "formula": "C6H14O6", "molarMass": 182.172, "sourceVi": "Quả lê, chất tạo ngọt", "sourceEn": "Pears and sweeteners"},
-        {"id": "xylitol", "nameVi": "Xylitol", "nameEn": "Xylitol", "formula": "C5H12O5", "molarMass": 152.146, "sourceVi": "Kẹo cao su không đường", "sourceEn": "Sugar-free gum"},
-        {"id": "erythritol", "nameVi": "Erythritol", "nameEn": "Erythritol", "formula": "C4H10O4", "molarMass": 122.12, "sourceVi": "Chất tạo ngọt", "sourceEn": "Sweetener"},
-        {"id": "mannitol", "nameVi": "Mannitol", "nameEn": "Mannitol", "formula": "C6H14O6", "molarMass": 182.172, "sourceVi": "Nấm, chất tạo ngọt", "sourceEn": "Mushrooms and sweeteners"},
-        {"id": "menthol", "nameVi": "Menthol", "nameEn": "Menthol", "formula": "C10H20O", "molarMass": 156.269, "sourceVi": "Tinh dầu bạc hà", "sourceEn": "Peppermint oil"}
+        {"id":"ethanol","nameVi":"Etanol","nameEn":"Ethanol","formula":"C₂H₆O","molarMass":46.069,"sourceVi":"Đồ uống lên men","sourceEn":"Fermented beverages","phase":"Liquid","hazard":"Flammable","structuralFormula":"C₂H₅OH","functionalGroups":["Alcohol"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Cồn","aromaEn":"Alcoholic","waterSolubility":"Miscible","alkylFragment":"C₂H₅"},
+        {"id":"isopropanol","nameVi":"Isopropanol","nameEn":"Isopropanol","formula":"C₃H₈O","molarMass":60.096,"sourceVi":"Cồn sát khuẩn","sourceEn":"Rubbing alcohol","phase":"Liquid","hazard":"Flammable","structuralFormula":"(CH₃)₂CHOH","functionalGroups":["Alcohol"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Cồn hắc","aromaEn":"Sharp alcohol","waterSolubility":"Miscible","alkylFragment":"CH(CH₃)₂"},
+        {"id":"glycerol","nameVi":"Glixerol","nameEn":"Glycerol","formula":"C₃H₈O₃","molarMass":92.094,"sourceVi":"Xà phòng và mỹ phẩm","sourceEn":"Soap and cosmetics","phase":"Liquid","structuralFormula":"HOCH₂CH(OH)CH₂OH","functionalGroups":["Alcohol","Polyol"],"colorHex":"#F0F6F7","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Miscible","alkylFragment":"CH₂CH(OH)CH₂OH"},
+        {"id":"propylene-glycol","nameVi":"Propylene glycol","nameEn":"Propylene glycol","formula":"C₃H₈O₂","molarMass":76.095,"sourceVi":"Mỹ phẩm và hương liệu","sourceEn":"Cosmetics and flavorings","phase":"Liquid","structuralFormula":"CH₃CH(OH)CH₂OH","functionalGroups":["Alcohol","Polyol"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Miscible","alkylFragment":"CH₂CH(OH)CH₃"},
+        {"id":"sorbitol","nameVi":"Sorbitol","nameEn":"Sorbitol","formula":"C₆H₁₄O₆","molarMass":182.172,"sourceVi":"Quả lê, chất tạo ngọt","sourceEn":"Pears and sweeteners","structuralFormula":"HOCH₂(CHOH)₄CH₂OH","functionalGroups":["Alcohol","Polyol"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","alkylFragment":"CH₂(CHOH)₄CH₂OH"},
+        {"id":"xylitol","nameVi":"Xylitol","nameEn":"Xylitol","formula":"C₅H₁₂O₅","molarMass":152.146,"sourceVi":"Kẹo cao su không đường","sourceEn":"Sugar-free gum","structuralFormula":"HOCH₂(CHOH)₃CH₂OH","functionalGroups":["Alcohol","Polyol"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","alkylFragment":"CH₂(CHOH)₃CH₂OH"},
+        {"id":"erythritol","nameVi":"Erythritol","nameEn":"Erythritol","formula":"C₄H₁₀O₄","molarMass":122.12,"sourceVi":"Chất tạo ngọt","sourceEn":"Sweetener","structuralFormula":"HOCH₂(CHOH)₂CH₂OH","functionalGroups":["Alcohol","Polyol"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","alkylFragment":"CH₂(CHOH)₂CH₂OH"},
+        {"id":"mannitol","nameVi":"Mannitol","nameEn":"Mannitol","formula":"C₆H₁₄O₆","molarMass":182.172,"sourceVi":"Nấm, chất tạo ngọt","sourceEn":"Mushrooms and sweeteners","structuralFormula":"HOCH₂(CHOH)₄CH₂OH","functionalGroups":["Alcohol","Polyol"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","alkylFragment":"CH₂(CHOH)₄CH₂OH"},
+        {"id":"menthol","nameVi":"Menthol","nameEn":"Menthol","formula":"C₁₀H₂₀O","molarMass":156.269,"sourceVi":"Tinh dầu bạc hà","sourceEn":"Peppermint oil","structuralFormula":"C₆H₉(CH₃)(C₃H₇)OH","functionalGroups":["Alcohol","Terpene"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Bạc hà","aromaEn":"Mint","waterSolubility":"Poor","alkylFragment":"C₁₀H₁₉"}
       ]
     },
     {
-      "vi": "Axit amin", "en": "Amino acid", "phase": "Solid",
+      "vi": "Axit amin",
+      "en": "Amino acid",
+      "phase": "Solid",
       "samples": [
-        {"id": "glycine", "nameVi": "Glycine", "nameEn": "Glycine", "formula": "C2H5NO2", "molarMass": 75.067, "sourceVi": "Protein và gelatin", "sourceEn": "Protein and gelatin"},
-        {"id": "alanine", "nameVi": "Alanine", "nameEn": "Alanine", "formula": "C3H7NO2", "molarMass": 89.094, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
-        {"id": "valine", "nameVi": "Valine", "nameEn": "Valine", "formula": "C5H11NO2", "molarMass": 117.148, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
-        {"id": "leucine", "nameVi": "Leucine", "nameEn": "Leucine", "formula": "C6H13NO2", "molarMass": 131.175, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
-        {"id": "isoleucine", "nameVi": "Isoleucine", "nameEn": "Isoleucine", "formula": "C6H13NO2", "molarMass": 131.175, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
-        {"id": "proline", "nameVi": "Proline", "nameEn": "Proline", "formula": "C5H9NO2", "molarMass": 115.132, "sourceVi": "Collagen và gelatin", "sourceEn": "Collagen and gelatin"},
-        {"id": "glutamic", "nameVi": "Axit glutamic", "nameEn": "Glutamic acid", "formula": "C5H9NO4", "molarMass": 147.13, "sourceVi": "Cà chua và phô mai", "sourceEn": "Tomatoes and cheese"},
-        {"id": "aspartic", "nameVi": "Axit aspartic", "nameEn": "Aspartic acid", "formula": "C4H7NO4", "molarMass": 133.103, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"},
-        {"id": "lysine", "nameVi": "Lysine", "nameEn": "Lysine", "formula": "C6H14N2O2", "molarMass": 146.19, "sourceVi": "Các loại đậu", "sourceEn": "Legumes"},
-        {"id": "tryptophan", "nameVi": "Tryptophan", "nameEn": "Tryptophan", "formula": "C11H12N2O2", "molarMass": 204.229, "sourceVi": "Trứng và sữa", "sourceEn": "Eggs and dairy"},
-        {"id": "serine", "nameVi": "Serine", "nameEn": "Serine", "formula": "C3H7NO3", "molarMass": 105.093, "sourceVi": "Protein trong thực phẩm", "sourceEn": "Food proteins"}
+        {"id":"glycine","nameVi":"Glycine","nameEn":"Glycine","formula":"C₂H₅NO₂","molarMass":75.067,"sourceVi":"Protein và gelatin","sourceEn":"Protein and gelatin","structuralFormula":"H₂NCH₂COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"alanine","nameVi":"Alanine","nameEn":"Alanine","formula":"C₃H₇NO₂","molarMass":89.094,"sourceVi":"Protein trong thực phẩm","sourceEn":"Food proteins","structuralFormula":"CH₃CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"valine","nameVi":"Valine","nameEn":"Valine","formula":"C₅H₁₁NO₂","molarMass":117.148,"sourceVi":"Protein trong thực phẩm","sourceEn":"Food proteins","structuralFormula":"(CH₃)₂CHCH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"leucine","nameVi":"Leucine","nameEn":"Leucine","formula":"C₆H₁₃NO₂","molarMass":131.175,"sourceVi":"Protein trong thực phẩm","sourceEn":"Food proteins","structuralFormula":"(CH₃)₂CHCH₂CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"isoleucine","nameVi":"Isoleucine","nameEn":"Isoleucine","formula":"C₆H₁₃NO₂","molarMass":131.175,"sourceVi":"Protein trong thực phẩm","sourceEn":"Food proteins","structuralFormula":"CH₃CH₂CH(CH₃)CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"proline","nameVi":"Proline","nameEn":"Proline","formula":"C₅H₉NO₂","molarMass":115.132,"sourceVi":"Collagen và gelatin","sourceEn":"Collagen and gelatin","structuralFormula":"cyclo-[NH(CH₂)₃CH(COOH)]","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"glutamic","nameVi":"Axit glutamic","nameEn":"Glutamic acid","formula":"C₅H₉NO₄","molarMass":147.13,"sourceVi":"Cà chua và phô mai","sourceEn":"Tomatoes and cheese","structuralFormula":"HOOC(CH₂)₂CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"aspartic","nameVi":"Axit aspartic","nameEn":"Aspartic acid","formula":"C₄H₇NO₄","molarMass":133.103,"sourceVi":"Protein trong thực phẩm","sourceEn":"Food proteins","structuralFormula":"HOOCCH₂CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"lysine","nameVi":"Lysine","nameEn":"Lysine","formula":"C₆H₁₄N₂O₂","molarMass":146.19,"sourceVi":"Các loại đậu","sourceEn":"Legumes","structuralFormula":"H₂N(CH₂)₄CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"tryptophan","nameVi":"Tryptophan","nameEn":"Tryptophan","formula":"C₁₁H₁₂N₂O₂","molarMass":204.229,"sourceVi":"Trứng và sữa","sourceEn":"Eggs and dairy","structuralFormula":"(indol-3-yl)CH₂CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"serine","nameVi":"Serine","nameEn":"Serine","formula":"C₃H₇NO₃","molarMass":105.093,"sourceVi":"Protein trong thực phẩm","sourceEn":"Food proteins","structuralFormula":"HOCH₂CH(NH₂)COOH","functionalGroups":["AminoAcid"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"}
       ]
     },
     {
-      "vi": "Axit béo và lipid", "en": "Fatty acid and lipid", "phase": "Solid",
+      "vi": "Axit béo và lipid",
+      "en": "Fatty acid and lipid",
+      "phase": "Solid",
       "samples": [
-        {"id": "palmitic", "nameVi": "Axit palmitic", "nameEn": "Palmitic acid", "formula": "C16H32O2", "molarMass": 256.424, "sourceVi": "Dầu cọ", "sourceEn": "Palm oil"},
-        {"id": "stearic", "nameVi": "Axit stearic", "nameEn": "Stearic acid", "formula": "C18H36O2", "molarMass": 284.478, "sourceVi": "Bơ cacao", "sourceEn": "Cocoa butter"},
-        {"id": "oleic", "nameVi": "Axit oleic", "nameEn": "Oleic acid", "formula": "C18H34O2", "molarMass": 282.462, "sourceVi": "Dầu ô liu", "sourceEn": "Olive oil", "phase": "Liquid"},
-        {"id": "linoleic", "nameVi": "Axit linoleic", "nameEn": "Linoleic acid", "formula": "C18H32O2", "molarMass": 280.446, "sourceVi": "Dầu hướng dương", "sourceEn": "Sunflower oil", "phase": "Liquid"},
-        {"id": "lauric", "nameVi": "Axit lauric", "nameEn": "Lauric acid", "formula": "C12H24O2", "molarMass": 200.32, "sourceVi": "Dầu dừa", "sourceEn": "Coconut oil"},
-        {"id": "myristic", "nameVi": "Axit myristic", "nameEn": "Myristic acid", "formula": "C14H28O2", "molarMass": 228.374, "sourceVi": "Nhục đậu khấu", "sourceEn": "Nutmeg"},
-        {"id": "cholesterol", "nameVi": "Cholesterol", "nameEn": "Cholesterol", "formula": "C27H46O", "molarMass": 386.664, "sourceVi": "Lòng đỏ trứng", "sourceEn": "Egg yolk"}
+        {"id":"palmitic","nameVi":"Axit palmitic","nameEn":"Palmitic acid","formula":"C₁₆H₃₂O₂","molarMass":256.424,"sourceVi":"Dầu cọ","sourceEn":"Palm oil","structuralFormula":"CH₃(CH₂)₁₄COOH","functionalGroups":["CarboxylicAcid","FattyAcid"],"protons":1,"salt":"CH₃(CH₂)₁₄COONa","colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"},
+        {"id":"stearic","nameVi":"Axit stearic","nameEn":"Stearic acid","formula":"C₁₈H₃₆O₂","molarMass":284.478,"sourceVi":"Bơ cacao","sourceEn":"Cocoa butter","structuralFormula":"CH₃(CH₂)₁₆COOH","functionalGroups":["CarboxylicAcid","FattyAcid"],"protons":1,"salt":"CH₃(CH₂)₁₆COONa","colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"},
+        {"id":"oleic","nameVi":"Axit oleic","nameEn":"Oleic acid","formula":"C₁₈H₃₄O₂","molarMass":282.462,"sourceVi":"Dầu ô liu","sourceEn":"Olive oil","phase":"Liquid","structuralFormula":"CH₃(CH₂)₇CH=CH(CH₂)₇COOH","functionalGroups":["CarboxylicAcid","FattyAcid","Alkene"],"protons":1,"salt":"CH₃(CH₂)₇CH=CH(CH₂)₇COONa","colorHex":"#E5CF6E","immiscible":true,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Limited"},
+        {"id":"linoleic","nameVi":"Axit linoleic","nameEn":"Linoleic acid","formula":"C₁₈H₃₂O₂","molarMass":280.446,"sourceVi":"Dầu hướng dương","sourceEn":"Sunflower oil","phase":"Liquid","structuralFormula":"CH₃(CH₂)₄(CH=CHCH₂)₂(CH₂)₆COOH","functionalGroups":["CarboxylicAcid","FattyAcid","Alkene"],"protons":1,"salt":"CH₃(CH₂)₄(CH=CHCH₂)₂(CH₂)₆COONa","colorHex":"#E5CF6E","immiscible":true,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Limited"},
+        {"id":"lauric","nameVi":"Axit lauric","nameEn":"Lauric acid","formula":"C₁₂H₂₄O₂","molarMass":200.32,"sourceVi":"Dầu dừa","sourceEn":"Coconut oil","structuralFormula":"CH₃(CH₂)₁₀COOH","functionalGroups":["CarboxylicAcid","FattyAcid"],"protons":1,"salt":"CH₃(CH₂)₁₀COONa","colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"},
+        {"id":"myristic","nameVi":"Axit myristic","nameEn":"Myristic acid","formula":"C₁₄H₂₈O₂","molarMass":228.374,"sourceVi":"Nhục đậu khấu","sourceEn":"Nutmeg","structuralFormula":"CH₃(CH₂)₁₂COOH","functionalGroups":["CarboxylicAcid","FattyAcid"],"protons":1,"salt":"CH₃(CH₂)₁₂COONa","colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"},
+        {"id":"cholesterol","nameVi":"Cholesterol","nameEn":"Cholesterol","formula":"C₂₇H₄₆O","molarMass":386.664,"sourceVi":"Lòng đỏ trứng","sourceEn":"Egg yolk","structuralFormula":"C₂₇H₄₅OH","functionalGroups":["Sterol","Alkene"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"}
       ]
     },
     {
-      "vi": "Hợp chất tạo hương", "en": "Aroma compound", "phase": "Liquid",
+      "vi": "Hợp chất tạo hương",
+      "en": "Aroma compound",
+      "phase": "Liquid",
       "samples": [
-        {"id": "limonene", "nameVi": "Limonene", "nameEn": "Limonene", "formula": "C10H16", "molarMass": 136.238, "sourceVi": "Vỏ cam, chanh", "sourceEn": "Citrus peel", "phase": "Liquid", "hazard": "Flammable"},
-        {"id": "linalool", "nameVi": "Linalool", "nameEn": "Linalool", "formula": "C10H18O", "molarMass": 154.253, "sourceVi": "Tinh dầu oải hương", "sourceEn": "Lavender oil"},
-        {"id": "eugenol", "nameVi": "Eugenol", "nameEn": "Eugenol", "formula": "C10H12O2", "molarMass": 164.204, "sourceVi": "Tinh dầu đinh hương", "sourceEn": "Clove oil"},
-        {"id": "citral", "nameVi": "Citral", "nameEn": "Citral", "formula": "C10H16O", "molarMass": 152.237, "sourceVi": "Tinh dầu sả", "sourceEn": "Lemongrass oil"},
-        {"id": "cinnamaldehyde", "nameVi": "Cinnamaldehyde", "nameEn": "Cinnamaldehyde", "formula": "C9H8O", "molarMass": 132.16, "sourceVi": "Tinh dầu quế", "sourceEn": "Cinnamon oil"},
-        {"id": "vanillin", "nameVi": "Vanillin", "nameEn": "Vanillin", "formula": "C8H8O3", "molarMass": 152.149, "sourceVi": "Quả vani", "sourceEn": "Vanilla pods", "phase": "Solid"},
-        {"id": "isoamyl-acetate", "nameVi": "Isoamyl axetat", "nameEn": "Isoamyl acetate", "formula": "C7H14O2", "molarMass": 130.187, "sourceVi": "Hương chuối", "sourceEn": "Banana aroma", "phase": "Liquid", "hazard": "Flammable"},
-        {"id": "ethyl-butyrate", "nameVi": "Etyl butyrat", "nameEn": "Ethyl butyrate", "formula": "C6H12O2", "molarMass": 116.16, "sourceVi": "Hương dứa", "sourceEn": "Pineapple aroma", "phase": "Liquid", "hazard": "Flammable"},
-        {"id": "ethyl-acetate", "nameVi": "Etyl axetat", "nameEn": "Ethyl acetate", "formula": "C4H8O2", "molarMass": 88.106, "sourceVi": "Dung môi và hương trái cây", "sourceEn": "Solvents and fruit aromas", "phase": "Liquid", "hazard": "Flammable"}
+        {"id":"limonene","nameVi":"Limonene","nameEn":"Limonene","formula":"C₁₀H₁₆","molarMass":136.238,"sourceVi":"Vỏ cam, chanh","sourceEn":"Citrus peel","phase":"Liquid","hazard":"Flammable","structuralFormula":"CH₃C₆H₈C(CH₃)=CH₂","functionalGroups":["Terpene","Alkene"],"colorHex":"#FAF0C8","immiscible":true,"aromaVi":"Cam","aromaEn":"Citrus","waterSolubility":"Limited"},
+        {"id":"linalool","nameVi":"Linalool","nameEn":"Linalool","formula":"C₁₀H₁₈O","molarMass":154.253,"sourceVi":"Tinh dầu oải hương","sourceEn":"Lavender oil","structuralFormula":"CH₂=CHC(OH)(CH₃)CH₂CH₂CH=C(CH₃)₂","functionalGroups":["Terpene","Alkene","Alcohol"],"colorHex":"#FAF6DF","immiscible":true,"aromaVi":"Hoa","aromaEn":"Floral","waterSolubility":"Limited"},
+        {"id":"eugenol","nameVi":"Eugenol","nameEn":"Eugenol","formula":"C₁₀H₁₂O₂","molarMass":164.204,"sourceVi":"Tinh dầu đinh hương","sourceEn":"Clove oil","structuralFormula":"HOC₆H₃(OCH₃)CH₂CH=CH₂","functionalGroups":["Phenol","Alkene","Ether"],"colorHex":"#EED79C","immiscible":true,"aromaVi":"Đinh hương","aromaEn":"Clove","waterSolubility":"Limited"},
+        {"id":"citral","nameVi":"Citral","nameEn":"Citral","formula":"C₁₀H₁₆O","molarMass":152.237,"sourceVi":"Tinh dầu sả","sourceEn":"Lemongrass oil","structuralFormula":"(CH₃)₂C=CHCH₂CH₂C(CH₃)=CHCHO","functionalGroups":["Terpene","Alkene","Aldehyde"],"colorHex":"#F3DA88","immiscible":true,"aromaVi":"Chanh","aromaEn":"Lemon","waterSolubility":"Limited"},
+        {"id":"cinnamaldehyde","nameVi":"Cinnamaldehyde","nameEn":"Cinnamaldehyde","formula":"C₉H₈O","molarMass":132.16,"sourceVi":"Tinh dầu quế","sourceEn":"Cinnamon oil","structuralFormula":"C₆H₅CH=CHCHO","functionalGroups":["Alkene","Aldehyde"],"colorHex":"#E8C77F","immiscible":true,"aromaVi":"Quế","aromaEn":"Cinnamon","waterSolubility":"Limited"},
+        {"id":"vanillin","nameVi":"Vanillin","nameEn":"Vanillin","formula":"C₈H₈O₃","molarMass":152.149,"sourceVi":"Quả vani","sourceEn":"Vanilla pods","phase":"Solid","structuralFormula":"HOC₆H₃(OCH₃)CHO","functionalGroups":["Phenol","Aldehyde","Ether"],"colorHex":"#FFF2D2","immiscible":false,"aromaVi":"Vani","aromaEn":"Vanilla"},
+        {"id":"isoamyl-acetate","nameVi":"Isoamyl axetat","nameEn":"Isoamyl acetate","formula":"C₇H₁₄O₂","molarMass":130.187,"sourceVi":"Hương chuối","sourceEn":"Banana aroma","phase":"Liquid","hazard":"Flammable","structuralFormula":"CH₃COOCH₂CH₂CH(CH₃)₂","functionalGroups":["Ester"],"colorHex":"#EAF6F8","immiscible":true,"aromaVi":"Chuối","aromaEn":"Banana","waterSolubility":"Limited","alcoholMass":88.148,"alcoholProduct":"(CH₃)₂CHCH₂CH₂OH"},
+        {"id":"ethyl-butyrate","nameVi":"Etyl butyrat","nameEn":"Ethyl butyrate","formula":"C₆H₁₂O₂","molarMass":116.16,"sourceVi":"Hương dứa","sourceEn":"Pineapple aroma","phase":"Liquid","hazard":"Flammable","structuralFormula":"CH₃CH₂CH₂COOC₂H₅","functionalGroups":["Ester"],"colorHex":"#EAF6F8","immiscible":true,"aromaVi":"Dứa","aromaEn":"Pineapple","waterSolubility":"Limited","alcoholMass":46.069,"alcoholProduct":"C₂H₅OH"},
+        {"id":"ethyl-acetate","nameVi":"Etyl axetat","nameEn":"Ethyl acetate","formula":"C₄H₈O₂","molarMass":88.106,"sourceVi":"Dung môi và hương trái cây","sourceEn":"Solvents and fruit aromas","phase":"Liquid","hazard":"Flammable","structuralFormula":"CH₃COOC₂H₅","functionalGroups":["Ester"],"colorHex":"#EAF6F8","immiscible":true,"aromaVi":"Trái cây","aromaEn":"Fruity","waterSolubility":"Limited","alcoholMass":46.069,"alcoholProduct":"C₂H₅OH"}
       ]
     },
     {
-      "vi": "Vitamin và hợp chất thực vật", "en": "Vitamin and plant compound", "phase": "Solid",
+      "vi": "Vitamin và hợp chất thực vật",
+      "en": "Vitamin and plant compound",
+      "phase": "Solid",
       "samples": [
-        {"id": "ascorbic", "nameVi": "Axit ascorbic", "nameEn": "Ascorbic acid", "formula": "C6H8O6", "molarMass": 176.124, "sourceVi": "Vitamin C trong trái cây", "sourceEn": "Vitamin C in fruit"},
-        {"id": "niacin", "nameVi": "Niacin", "nameEn": "Niacin", "formula": "C6H5NO2", "molarMass": 123.111, "sourceVi": "Vitamin B3 trong hạt và thịt", "sourceEn": "Vitamin B3 in grains and meat"},
-        {"id": "riboflavin", "nameVi": "Riboflavin", "nameEn": "Riboflavin", "formula": "C17H20N4O6", "molarMass": 376.369, "sourceVi": "Vitamin B2 trong sữa", "sourceEn": "Vitamin B2 in milk"},
-        {"id": "caffeine", "nameVi": "Caffeine", "nameEn": "Caffeine", "formula": "C8H10N4O2", "molarMass": 194.194, "sourceVi": "Cà phê và trà", "sourceEn": "Coffee and tea"},
-        {"id": "theobromine", "nameVi": "Theobromine", "nameEn": "Theobromine", "formula": "C7H8N4O2", "molarMass": 180.167, "sourceVi": "Cacao", "sourceEn": "Cocoa"},
-        {"id": "curcumin", "nameVi": "Curcumin", "nameEn": "Curcumin", "formula": "C21H20O6", "molarMass": 368.385, "sourceVi": "Nghệ", "sourceEn": "Turmeric"},
-        {"id": "beta-carotene", "nameVi": "Beta-carotene", "nameEn": "Beta-carotene", "formula": "C40H56", "molarMass": 536.888, "sourceVi": "Cà rốt", "sourceEn": "Carrots"},
-        {"id": "capsaicin", "nameVi": "Capsaicin", "nameEn": "Capsaicin", "formula": "C18H27NO3", "molarMass": 305.418, "sourceVi": "Ớt", "sourceEn": "Chili peppers", "phase": "Solid", "hazard": "Irritant"}
+        {"id":"ascorbic","nameVi":"Axit ascorbic","nameEn":"Ascorbic acid","formula":"C₆H₈O₆","molarMass":176.124,"sourceVi":"Vitamin C trong trái cây","sourceEn":"Vitamin C in fruit","structuralFormula":"cyclo-[OC(=O)C(OH)=C(OH)CH(CH(OH)CH₂OH)]","functionalGroups":["Enediol","Lactone","Polyol"],"colorHex":"#FFFBE5","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"niacin","nameVi":"Niacin","nameEn":"Niacin","formula":"C₆H₅NO₂","molarMass":123.111,"sourceVi":"Vitamin B3 trong hạt và thịt","sourceEn":"Vitamin B3 in grains and meat","structuralFormula":"C₅H₄NCOOH","functionalGroups":["CarboxylicAcid","Pyridine"],"protons":1,"salt":"C₅H₄NCOONa","colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"riboflavin","nameVi":"Riboflavin","nameEn":"Riboflavin","formula":"C₁₇H₂₀N₄O₆","molarMass":376.369,"sourceVi":"Vitamin B2 trong sữa","sourceEn":"Vitamin B2 in milk","structuralFormula":"isoalloxazine(7,8-Me₂)-N10-CH₂(CHOH)₃CH₂OH","functionalGroups":["Polyol","Flavin"],"colorHex":"#D8D62E","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"caffeine","nameVi":"Caffeine","nameEn":"Caffeine","formula":"C₈H₁₀N₄O₂","molarMass":194.194,"sourceVi":"Cà phê và trà","sourceEn":"Coffee and tea","structuralFormula":"1,3,7-trimethylxanthine","functionalGroups":["Xanthine"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"theobromine","nameVi":"Theobromine","nameEn":"Theobromine","formula":"C₇H₈N₄O₂","molarMass":180.167,"sourceVi":"Cacao","sourceEn":"Cocoa","structuralFormula":"3,7-dimethylxanthine","functionalGroups":["Xanthine"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"curcumin","nameVi":"Curcumin","nameEn":"Curcumin","formula":"C₂₁H₂₀O₆","molarMass":368.385,"sourceVi":"Nghệ","sourceEn":"Turmeric","structuralFormula":"[HOC₆H₃(OCH₃)CH=CHCO]₂CH₂","functionalGroups":["Phenol","Alkene","Diketone"],"colorHex":"#E8B218","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"},
+        {"id":"beta-carotene","nameVi":"Beta-carotene","nameEn":"Beta-carotene","formula":"C₄₀H₅₆","molarMass":536.888,"sourceVi":"Cà rốt","sourceEn":"Carrots","structuralFormula":"C₉H₁₅–[CH=CH–C(CH₃)=CH]₂–CH=CH–[CH=C(CH₃)–CH=CH]₂–C₉H₁₅","functionalGroups":["Terpene","Alkene"],"colorHex":"#E56717","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"},
+        {"id":"capsaicin","nameVi":"Capsaicin","nameEn":"Capsaicin","formula":"C₁₈H₂₇NO₃","molarMass":305.418,"sourceVi":"Ớt","sourceEn":"Chili peppers","phase":"Solid","hazard":"Irritant","structuralFormula":"HOC₆H₃(OCH₃)CH₂NHCO(CH₂)₄CH=CHCH(CH₃)₂","functionalGroups":["Phenol","Alkene","Amide"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Poor"}
       ]
     },
     {
-      "vi": "Thuốc thử và xúc tác", "en": "Reagents and catalysts", "phase": "Solid",
+      "vi": "Thuốc thử và xúc tác",
+      "en": "Reagents and catalysts",
+      "phase": "Solid",
       "samples": [
-        {"id": "bicarbonate", "nameVi": "Natri hiđrocacbonat", "nameEn": "Sodium bicarbonate", "formula": "NaHCO3", "molarMass": 84.007, "sourceVi": "Baking soda", "sourceEn": "Baking soda"},
-        {"id": "carbonate", "nameVi": "Natri cacbonat", "nameEn": "Sodium carbonate", "formula": "Na2CO3", "molarMass": 105.988, "sourceVi": "Soda giặt", "sourceEn": "Washing soda", "phase": "Solid", "hazard": "Irritant"},
-        {"id": "water", "nameVi": "Nước cất", "nameEn": "Distilled water", "formula": "H2O", "molarMass": 18.015, "sourceVi": "Chất tham gia thủy phân", "sourceEn": "Hydrolysis reactant", "phase": "Liquid"},
-        {"id": "sucrase", "nameVi": "Sucrase", "nameEn": "Sucrase", "sourceVi": "Xúc tác thủy phân saccarose", "sourceEn": "Catalyzes sucrose hydrolysis"},
-        {"id": "lactase", "nameVi": "Lactase", "nameEn": "Lactase", "sourceVi": "Xúc tác thủy phân lactose", "sourceEn": "Catalyzes lactose hydrolysis"},
-        {"id": "maltase", "nameVi": "Maltase", "nameEn": "Maltase", "sourceVi": "Xúc tác thủy phân maltose", "sourceEn": "Catalyzes maltose hydrolysis"}
+        {"id":"bicarbonate","nameVi":"Natri hiđrocacbonat","nameEn":"Sodium bicarbonate","formula":"NaHCO₃","molarMass":84.007,"sourceVi":"Baking soda","sourceEn":"Baking soda","structuralFormula":"NaHCO₃","functionalGroups":["Bicarbonate"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"carbonate","nameVi":"Natri cacbonat","nameEn":"Sodium carbonate","formula":"Na₂CO₃","molarMass":105.988,"sourceVi":"Soda giặt","sourceEn":"Washing soda","phase":"Solid","hazard":"Irritant","structuralFormula":"Na₂CO₃","functionalGroups":["Carbonate"],"colorHex":"#F7F6F1","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"water","nameVi":"Nước cất","nameEn":"Distilled water","formula":"H₂O","molarMass":18.015,"sourceVi":"Chất tham gia thủy phân","sourceEn":"Hydrolysis reactant","phase":"Liquid","structuralFormula":"H₂O","functionalGroups":["Solvent"],"colorHex":"#EAF6F8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma","waterSolubility":"Miscible"},
+        {"id":"sucrase","nameVi":"Sucrase","nameEn":"Sucrase","sourceVi":"Xúc tác thủy phân saccarose","sourceEn":"Catalyzes sucrose hydrolysis","structuralFormula":"Sucrase","functionalGroups":["Enzyme"],"colorHex":"#EEE3C8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"lactase","nameVi":"Lactase","nameEn":"Lactase","sourceVi":"Xúc tác thủy phân lactose","sourceEn":"Catalyzes lactose hydrolysis","structuralFormula":"Lactase","functionalGroups":["Enzyme"],"colorHex":"#EEE3C8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"},
+        {"id":"maltase","nameVi":"Maltase","nameEn":"Maltase","sourceVi":"Xúc tác thủy phân maltose","sourceEn":"Catalyzes maltose hydrolysis","structuralFormula":"Maltase","functionalGroups":["Enzyme"],"colorHex":"#EEE3C8","immiscible":false,"aromaVi":"Không có mùi đặc trưng","aromaEn":"No distinct aroma"}
       ]
     }
   ],
   "hydrolysis": [
-    {"sugar": "sucrose", "catalyst": "sucrase", "firstProduct": "glucose", "secondProduct": "fructose"},
-    {"sugar": "lactose", "catalyst": "lactase", "firstProduct": "glucose", "secondProduct": "galactose"},
-    {"sugar": "maltose", "catalyst": "maltase", "firstProduct": "glucose", "secondProduct": "glucose"}
+    {
+      "sugar": "sucrose",
+      "catalyst": "sucrase",
+      "firstProduct": "glucose",
+      "secondProduct": "fructose"
+    },
+    {
+      "sugar": "lactose",
+      "catalyst": "lactase",
+      "firstProduct": "glucose",
+      "secondProduct": "galactose"
+    },
+    {
+      "sugar": "maltose",
+      "catalyst": "maltase",
+      "firstProduct": "glucose",
+      "secondProduct": "glucose"
+    }
   ]
 }

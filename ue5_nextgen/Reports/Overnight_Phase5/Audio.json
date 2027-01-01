@@ -1,0 +1,122 @@
+{
+  "AMB_LabHum": {
+    "peak_dbfs": -13.56,
+    "rms_dbfs": -26.27,
+    "default_dbfs": -37.48,
+    "hazard_dbfs": -47.18
+  },
+  "SFX_Blast": {
+    "peak_dbfs": -2.05,
+    "rms_dbfs": -26.47,
+    "default_dbfs": -28.62,
+    "hazard_dbfs": -34.87
+  },
+  "SFX_Boiling": {
+    "peak_dbfs": -3.1,
+    "rms_dbfs": -16.55,
+    "default_dbfs": -25.43,
+    "hazard_dbfs": -33.63
+  },
+  "SFX_BunsenFlame": {
+    "peak_dbfs": -4.73,
+    "rms_dbfs": -17.01,
+    "default_dbfs": -19.16,
+    "hazard_dbfs": -25.41
+  },
+  "SFX_CapUnscrew": {
+    "peak_dbfs": -2.73,
+    "rms_dbfs": -15.57,
+    "default_dbfs": -17.73,
+    "hazard_dbfs": -23.98
+  },
+  "SFX_Drawer": {
+    "peak_dbfs": -8.87,
+    "rms_dbfs": -25.86,
+    "default_dbfs": -28.01,
+    "hazard_dbfs": -34.26
+  },
+  "SFX_DropDrip": {
+    "peak_dbfs": -2.5,
+    "rms_dbfs": -19.0,
+    "default_dbfs": -21.15,
+    "hazard_dbfs": -27.4
+  },
+  "SFX_FizzBubbles": {
+    "peak_dbfs": -3.35,
+    "rms_dbfs": -20.91,
+    "default_dbfs": -27.28,
+    "hazard_dbfs": -33.75
+  },
+  "SFX_GlassBreak": {
+    "peak_dbfs": -2.05,
+    "rms_dbfs": -24.55,
+    "default_dbfs": -26.7,
+    "hazard_dbfs": -32.95
+  },
+  "SFX_GlassClink": {
+    "peak_dbfs": -2.16,
+    "rms_dbfs": -19.15,
+    "default_dbfs": -21.31,
+    "hazard_dbfs": -27.56
+  },
+  "SFX_HazardAlarm": {
+    "peak_dbfs": -4.15,
+    "rms_dbfs": -13.17,
+    "default_dbfs": -13.17,
+    "hazard_dbfs": -13.17
+  },
+  "SFX_PhBeep": {
+    "peak_dbfs": -6.94,
+    "rms_dbfs": -10.32,
+    "default_dbfs": -16.91,
+    "hazard_dbfs": -23.16
+  },
+  "SFX_PourLiquid": {
+    "peak_dbfs": -2.85,
+    "rms_dbfs": -14.57,
+    "default_dbfs": -16.73,
+    "hazard_dbfs": -22.98
+  },
+  "UI_Achievement": {
+    "peak_dbfs": -10.17,
+    "rms_dbfs": -24.46,
+    "default_dbfs": -33.63,
+    "hazard_dbfs": -44.81
+  },
+  "UI_Back": {
+    "peak_dbfs": -11.06,
+    "rms_dbfs": -27.2,
+    "default_dbfs": -36.37,
+    "hazard_dbfs": -47.55
+  },
+  "UI_Click": {
+    "peak_dbfs": -10.75,
+    "rms_dbfs": -28.81,
+    "default_dbfs": -37.98,
+    "hazard_dbfs": -49.17
+  },
+  "UI_Discovery": {
+    "peak_dbfs": -11.06,
+    "rms_dbfs": -24.92,
+    "default_dbfs": -34.09,
+    "hazard_dbfs": -45.28
+  },
+  "UI_Error": {
+    "peak_dbfs": -10.17,
+    "rms_dbfs": -26.9,
+    "default_dbfs": -36.06,
+    "hazard_dbfs": -47.25
+  },
+  "UI_Purchase": {
+    "peak_dbfs": -9.9,
+    "rms_dbfs": -24.84,
+    "default_dbfs": -34.01,
+    "hazard_dbfs": -45.19
+  },
+  "UI_Toggle": {
+    "peak_dbfs": -10.75,
+    "rms_dbfs": -27.45,
+    "default_dbfs": -36.62,
+    "hazard_dbfs": -47.81
+  }
+}

@@ -5,6 +5,18 @@ namespace ChemistryLab.Desktop
 {
     public enum LabUpgrade { Storage, RecoveryI, RecoveryII, RecoveryIII, HoodShield, SupplyDiscount, RarePackages }
 
+    public enum LabModuleId
+    {
+        PrecisionHotplate,
+        AutoFumeScrubber,
+        QuickReagentCarousel,
+        SafetyAlarmBeacon,
+        EmergencyMedStation,
+        AnalyticalMonitor,
+        OrganicDistillationRig,
+        ExpandedGlasswareWall
+    }
+
     public readonly struct LabUpgradeOffer
     {
         public readonly LabUpgrade Upgrade;
@@ -14,6 +26,39 @@ namespace ChemistryLab.Desktop
         public LabUpgradeOffer(LabUpgrade upgrade, int rank, int price, string vi, string en)
         { Upgrade = upgrade; Rank = rank; Price = price; this.vi = vi; this.en = en; }
         public string Name => LabLocalization.Text(vi, en);
+    }
+
+    public readonly struct LabModuleOffer
+    {
+        public readonly LabModuleId Id;
+        public readonly int Rank, Price;
+        private readonly string nameVi, nameEn, benefitVi, benefitEn, stationVi, stationEn;
+
+        public LabModuleOffer(
+            LabModuleId id,
+            int rank,
+            int price,
+            string stationVi,
+            string stationEn,
+            string nameVi,
+            string nameEn,
+            string benefitVi,
+            string benefitEn)
+        {
+            Id = id;
+            Rank = rank;
+            Price = price;
+            this.stationVi = stationVi;
+            this.stationEn = stationEn;
+            this.nameVi = nameVi;
+            this.nameEn = nameEn;
+            this.benefitVi = benefitVi;
+            this.benefitEn = benefitEn;
+        }
+
+        public string Name => LabLocalization.Text(nameVi, nameEn);
+        public string Benefit => LabLocalization.Text(benefitVi, benefitEn);
+        public string StationLabel => LabLocalization.Text(stationVi, stationEn);
     }
 
     public sealed class LabEconomySystem
@@ -31,6 +76,60 @@ namespace ChemistryLab.Desktop
             new LabUpgradeOffer(LabUpgrade.SupplyDiscount, 4, 380, "Chiết khấu nguyên liệu · 15%", "Supply discount · 15%"),
             new LabUpgradeOffer(LabUpgrade.RarePackages, 4, 320, "Gói nguyên liệu hiếm · 250 g", "Rare supply packs · 250 g")
         });
+
+        public static readonly IReadOnlyList<LabModuleOffer> Modules = Array.AsReadOnly(new[]
+        {
+            new LabModuleOffer(
+                LabModuleId.PrecisionHotplate, 1, 180,
+                "Bàn trung tâm", "Workbench",
+                "Bếp gia nhiệt chính xác", "Precision hotplate",
+                "E / R để gia nhiệt tại bàn · quá tải nhiệt tích lũy chậm hơn 20%",
+                "E / R to heat at the bench · thermal overload builds up 20% slower"),
+            new LabModuleOffer(
+                LabModuleId.AutoFumeScrubber, 1, 240,
+                "Tủ hút", "Fume hood",
+                "Hệ lọc khí tự động", "Auto fume scrubber",
+                "Tự bật quạt tủ hút khi nạp mẫu nguy hại, lọc khí nhanh hơn 25%",
+                "Auto-starts hood fan on hazardous loads and clears air 25% faster"),
+            new LabModuleOffer(
+                LabModuleId.QuickReagentCarousel, 1, 160,
+                "Bàn trung tâm", "Workbench",
+                "Giá xoay thuốc thử nhanh", "Quick reagent carousel",
+                "Nhắm một trong sáu lọ rồi nhấn E để lấy mẫu tại bàn",
+                "Aim at any of six vials and press E to pick up a sample at the bench"),
+            new LabModuleOffer(
+                LabModuleId.SafetyAlarmBeacon, 1, 150,
+                "Tủ hút & Bàn", "Hood & Bench",
+                "Đèn còi cảnh báo thông minh", "Smart alarm beacon",
+                "Thêm +1.2 s thời gian cảnh báo trước sự cố & đèn báo 3D trên tường",
+                "Adds +1.2 s warning buffer before vessel failure with 3D wall beacons"),
+            new LabModuleOffer(
+                LabModuleId.EmergencyMedStation, 2, 220,
+                "Khu an toàn", "Safety zone",
+                "Trạm hồi sức & rửa mắt", "Med & eyewash station",
+                "Nhấn E tại trạm để hồi 100 HP (40 tín dụng; miễn phí khi < 50 HP hoặc ≥ 95 HP)",
+                "Press E to restore 100 HP (40 credits; free below 50 HP or ≥ 95 HP)"),
+            new LabModuleOffer(
+                LabModuleId.AnalyticalMonitor, 2, 280,
+                "Bàn phân tích", "Analysis desk",
+                "Màn hình phổ kế đa kênh", "Multi-channel spectrometer",
+                "Tăng 10% EXP từ khám phá, nhiệm vụ và hợp đồng",
+                "Grants 10% more EXP from discoveries, missions and contracts"),
+            new LabModuleOffer(
+                LabModuleId.OrganicDistillationRig, 2, 340,
+                "Bàn trung tâm", "Workbench",
+                "Bộ chưng cất hữu cơ", "Organic distillation rig",
+                "Tặng ngay +1 Lab Token khi xây & +3% hiệu suất thu hồi",
+                "Grants +1 Lab Token on build and +3% recovery yield"),
+            new LabModuleOffer(
+                LabModuleId.ExpandedGlasswareWall, 3, 300,
+                "Kho tường", "Storage wall",
+                "Tủ dụng cụ mở rộng", "Expanded glassware wall",
+                "+8 sức chứa kho lô và +2 bình dự phòng tối đa",
+                "+8 batch storage capacity and +2 maximum spare vessels")
+        });
+
+        public event Action<LabModuleId> ModuleBuilt;
 
         private readonly LabProfileStore store;
         private readonly LabSafetySystem safety;
@@ -52,20 +151,38 @@ namespace ChemistryLab.Desktop
         }
 
         public int Rank => (int)Math.Floor((1d + Math.Sqrt(1d + .08d * store.Data.Experience)) * .5d);
-        public int Capacity => Owns(LabUpgrade.Storage) ? 44 : 28;
-        public float RecoveryBonus => Owns(LabUpgrade.RecoveryIII) ? .06f
-            : Owns(LabUpgrade.RecoveryII) ? .04f : Owns(LabUpgrade.RecoveryI) ? .02f : 0f;
+        public int MaxSpares => HasModule(LabModuleId.ExpandedGlasswareWall) ? 10 : 8;
+        public int Capacity => (Owns(LabUpgrade.Storage) ? 44 : 28)
+            + (HasModule(LabModuleId.ExpandedGlasswareWall) ? 8 : 0);
+        public float RecoveryBonus => (Owns(LabUpgrade.RecoveryIII) ? .06f
+            : Owns(LabUpgrade.RecoveryII) ? .04f : Owns(LabUpgrade.RecoveryI) ? .02f : 0f)
+            + (HasModule(LabModuleId.OrganicDistillationRig) ? .03f : 0f);
         public int Spares => store.Data.SpareVessels;
         public IReadOnlyList<LabTradeReceipt> Receipts => store.Data.Receipts;
         public bool Owns(LabUpgrade upgrade) => (store.Data.Upgrades & (1 << (int)upgrade)) != 0;
+        public bool HasModule(LabModuleId id) => (store.Data.BuiltModules & (1 << (int)id)) != 0;
+
+        public int BuiltModuleCount
+        {
+            get
+            {
+                var count = 0;
+                for (var i = 0; i < Modules.Count; i++)
+                    if (HasModule(Modules[i].Id)) count++;
+                return count;
+            }
+        }
 
         public double StockFor(string id) => id == "water" ? double.PositiveInfinity
             : id != null && stock.TryGetValue(id, out var entry) ? entry.Grams : 0d;
 
         public bool TryWithdraw(string id, double grams)
         {
-            if (!(grams > 0d) || double.IsInfinity(grams) || StockFor(id) + .000001d < grams) return false;
-            if (id != "water") stock[id].Grams = Math.Max(0d, stock[id].Grams - grams);
+            if (!(grams > 0d) || double.IsInfinity(grams)) return false;
+            if (id == "water") return true;
+            if (string.IsNullOrEmpty(id) || !stock.TryGetValue(id, out var entry)
+                || entry.Grams <= 0d || entry.Grams + .000001d < grams) return false;
+            entry.Grams = Math.Max(0d, entry.Grams - grams);
             return true;
         }
 
@@ -158,9 +275,30 @@ namespace ChemistryLab.Desktop
             return false;
         }
 
+        public bool BuildModule(LabModuleId id)
+        {
+            foreach (var offer in Modules)
+            {
+                if (offer.Id != id) continue;
+                if (Rank < offer.Rank || HasModule(id) || !safety.TrySpend(offer.Price)) return false;
+                store.Data.BuiltModules |= 1 << (int)id;
+                if (id == LabModuleId.OrganicDistillationRig && store.Data.OrganicLabTokens < int.MaxValue)
+                    store.Data.OrganicLabTokens++;
+                FileReceipt(new LabTradeReceipt
+                {
+                    Kind = LabTradeKind.BuildModule,
+                    BuiltModule = id,
+                    CreditChange = -offer.Price
+                });
+                ModuleBuilt?.Invoke(id);
+                return true;
+            }
+            return false;
+        }
+
         public bool BuySpare()
         {
-            if (Spares >= 8 || !safety.TrySpend(SparePrice)) return false;
+            if (Spares >= MaxSpares || !safety.TrySpend(SparePrice)) return false;
             store.Data.SpareVessels++;
             FileReceipt(new LabTradeReceipt { Kind = LabTradeKind.SpareVessel, CreditChange = -SparePrice });
             return true;
@@ -187,15 +325,26 @@ namespace ChemistryLab.Desktop
         public bool TryRecovery(ResearchObjective objective, out int credits)
         {
             credits = 0;
-            if (objective == null) return false;
+            if (objective == null || string.IsNullOrEmpty(objective.Id)) return false;
             var qualifiesForGrant = safety.Credits < 100;
+            var isOffer = objective.Id.StartsWith("offer-", StringComparison.Ordinal);
+            // Key contract grants per campaign chapter (not disposable offer serials) to block refresh exploits.
+            var chapter = isOffer ? LabProgressionSystem.ChapterAt(store.Data.CampaignIndex) : 0;
+            var stockGrantKey = isOffer ? "recovery-stock:offer-chapter:" + chapter : null;
+            var cashGrantKey = isOffer ? "recovery-cash:offer-chapter:" + chapter : objective.Id;
+            var canGrantOfferStock = stockGrantKey == null || !store.Data.Grants.Contains(stockGrantKey);
+
             var granted = false;
-            if (qualifiesForGrant) foreach (var need in objective.Inputs)
+            if (qualifiesForGrant && canGrantOfferStock)
             {
-                var shortage = need.Grams - StockFor(need.ChemicalId);
-                if (!(shortage > .001d)) continue;
-                AddStock(need.ChemicalId, shortage);
-                granted = true;
+                foreach (var need in objective.Inputs)
+                {
+                    var shortage = need.Grams - StockFor(need.ChemicalId);
+                    if (!(shortage > .001d)) continue;
+                    AddStock(need.ChemicalId, shortage);
+                    granted = true;
+                }
+                if (granted && stockGrantKey != null) store.Data.Grants.Add(stockGrantKey);
             }
             if (objective.RequiresPpe && !safety.RespiratorOwned && safety.Credits < LabSafetySystem.RespiratorPrice)
             {
@@ -205,9 +354,9 @@ namespace ChemistryLab.Desktop
                 granted = true;
             }
             if (!granted) return false;
-            if (qualifiesForGrant && !store.Data.Grants.Contains(objective.Id))
+            if (qualifiesForGrant && !store.Data.Grants.Contains(cashGrantKey))
             {
-                store.Data.Grants.Add(objective.Id);
+                store.Data.Grants.Add(cashGrantKey);
                 safety.Credit(RecoveryCredits);
                 credits = RecoveryCredits;
             }

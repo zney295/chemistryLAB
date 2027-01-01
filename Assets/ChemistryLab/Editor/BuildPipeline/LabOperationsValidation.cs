@@ -9,8 +9,12 @@ namespace ChemistryLab.Desktop.Editor
     {
         public static void ValidateOrThrow()
         {
+            LabGraphicsSettings.ValidateOrThrow();
             LabCatastropheSystem.ValidateOrThrow();
             ValidateOrganicLab();
+            ValidateOrganicPartners();
+            ValidateLabBuilderAndHealing();
+            ValidateContractRecovery();
             var path = Path.Combine(Application.temporaryCachePath, "lab-profile-validation-" + Guid.NewGuid().ToString("N") + ".json");
             RuntimeChemicalRegistry.ClearRuntime();
             try
@@ -184,6 +188,73 @@ namespace ChemistryLab.Desktop.Editor
             Require(unsupported.Status == ReactionStatus.NoMatch, "unsupported organic pairs stay unresolved");
         }
 
+        private static void ValidateOrganicPartners()
+        {
+            const string p = "organic-lab-";
+            const LabStation bench = LabStation.Workbench;
+            ReactionOutcome Check(string family, float temperature, params string[] ids)
+            {
+                var additions = Array.ConvertAll(ids, id => new VesselAddition(id, 2d));
+                var outcome = ReactionSimulator.Evaluate(additions, bench, temperature);
+                Array.Reverse(additions);
+                var lifecycle = new VesselReactionLifecycle();
+                var reversed = lifecycle.Advance(additions, bench, new ReactionEnvironment(temperature, .1d), out var committed);
+                Require(outcome.Status == ReactionStatus.Reaction && outcome.RuleFamily == family && outcome.OrganicLab
+                    && !outcome.ReactionCommitted && committed && reversed.ReactionCommitted && !lifecycle.CanCollect
+                    && reversed.Reaction.Id == outcome.Reaction.Id && reversed.Equation == outcome.Equation
+                    && reversed.EstimatedProductGrams > 0d, family + " preview and reverse-order commitment");
+                return outcome;
+            }
+
+            var esterInputs = new List<VesselAddition>
+            {
+                new VesselAddition(p + "acetic", 2d), new VesselAddition(p + "ethanol", 2d)
+            };
+            var vessel = new VesselReactionLifecycle();
+            void Blocked(float temperature, string detail)
+            {
+                var blocked = vessel.Advance(esterInputs, bench, new ReactionEnvironment(temperature, .1d), out var committed);
+                Require(!committed && !vessel.RequiresCleanup && blocked.Status == ReactionStatus.Blocked
+                    && blocked.RuleFamily == "esterification" && !blocked.FormsOrganicLayer
+                    && blocked.VisualProfile.Solution.EndLayerFraction == 0f, detail);
+            }
+            Blocked(70f, "Fischer requires sulfuric acid");
+            esterInputs.Add(new VesselAddition("sulfuric-acid", 2d));
+            Blocked(59f, "Fischer heat gate");
+            var ester = vessel.Advance(esterInputs, bench, new ReactionEnvironment(70f, .1d), out var formed);
+            Require(formed && ester.RuleFamily == "esterification" && ester.IsReversible && ester.Equation.Contains("⇌")
+                && ester.FormsOrganicLayer && !vessel.CanCollect, "Fischer succeeds after correcting conditions");
+            Require(Check("saponification", 65f, p + "ethyl-acetate", "sodium-hydroxide").Equation.Contains("C₂H₅OH"),
+                "alkaline hydrolysis releases ethanol");
+            Require(Check("chelation", 24f, p + "glucose", "copper-hydroxide").Effect == ReactionEffect.Colour
+                && Check("fehling", 75f, p + "glucose", "copper-hydroxide").Reaction.ProductFormula == "Cu₂O",
+                "cold copper complex and hot reducing sugar");
+            Require(Check("tollens", 60f, p + "glucose", "silver-nitrate", "ammonia").FormsSilverMirror, "Tollens film");
+            Require(Check("baeyer", 24f, p + "limonene", "potassium-permanganate").Reaction.ProductFormula == "MnO₂",
+                "Baeyer reduction");
+            Require(Check("iodine", 24f, p + "ascorbic", "iodine").Equation.Contains("2HI"), "vitamin C reduces iodine");
+            Check("phenolate", 24f, p + "eugenol", "iron-chloride");
+            Require(Check("amphoteric", 24f, p + "glycine", "hydrochloric-acid").Reaction.ProductFormula == "C₂H₆NO₂Cl"
+                && Check("amphoteric", 24f, p + "glycine", "sodium-hydroxide").Reaction.ProductFormula == "C₂H₄NO₂Na",
+                "glycine gains or loses one proton");
+
+            var mixed = new[] { new VesselAddition(p + "glucose", 2d), new VesselAddition("copper-sulfate", 2d),
+                new VesselAddition("sodium-hydroxide", 2d) };
+            var copper = new VesselReactionLifecycle();
+            var hot = new ReactionEnvironment(75f, .1d);
+            var primary = copper.Advance(mixed, bench, hot, out var first);
+            var preview = primary.OrganicFollowUp;
+            Require(first && !primary.GeneratedByRule && primary.Reaction.Id == "copper-hydroxide"
+                && primary.VisualProfile.Precipitates.Count == 1
+                && primary.VisualProfile.Precipitates[0].Compound.Formula == "Cu(OH)2"
+                && preview?.RuleFamily == "fehling" && preview.Status == ReactionStatus.Reaction
+                && !preview.ReactionCommitted && !preview.CanCollectProduct
+                && preview.VisualProfile.Precipitates.Count == 1
+                && preview.VisualProfile.Precipitates[0].Compound.Formula == "Cu2O"
+                && copper.Advance(mixed, bench, hot, out var repeated) == primary && !repeated,
+                "curated copper hydroxide commits once and Cu2O remains a preview");
+        }
+
         private static List<VesselAddition> Ingredients(ResearchObjective objective, SynthesizedBatch intermediate)
         {
             if (objective.Id == "chain-oxide" || objective.Id == "chain-salt")
@@ -249,12 +320,99 @@ namespace ChemistryLab.Desktop.Editor
             }
         }
 
+        private static void ValidateLabBuilderAndHealing()
+        {
+            var path = Path.Combine(Application.temporaryCachePath, "lab-builder-validation-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var store = new LabProfileStore(path);
+                store.Data.Credits = 5000;
+                store.Data.Health = 30f;
+                var safety = new LabSafetySystem(store.Data);
+                var inventory = new SynthesizedInventory(store);
+                var economy = new LabEconomySystem(store, safety, inventory);
+                Require(!economy.BuildModule(LabModuleId.EmergencyMedStation)
+                    && safety.Credits == 5000 && economy.Receipts.Count == 0, "rank-locked module cannot spend credits");
+                store.Data.Experience = 5000;
+                store.Data.Credits = 1;
+                Require(!economy.BuildModule(LabModuleId.PrecisionHotplate) && !economy.Buy("sodium-chloride", 25)
+                    && !economy.BuySpare() && safety.Credits == 1 && economy.Receipts.Count == 0,
+                    "insufficient balance cannot grant modules, supplies or spares");
+                store.Data.Credits = 5000;
+                Require(safety.TryHealAtMedStation(out var freeCost, out var freeHp) && freeCost == 0 && freeHp > 69f && safety.Health >= 99.9f,
+                    "free emergency med-station heal below 50 HP");
+                Require(!safety.TryHealAtMedStation(out _, out _), "no heal when already at full HP");
+                store.Data.Health = 95f;
+                Require(safety.TryHealAtMedStation(out var minorCost, out _) && minorCost == 0 && safety.Credits == 5000,
+                    "minor damage is free to heal at 95 HP");
+                store.Data.Health = 70f;
+                var beforeHealCredits = safety.Credits;
+                Require(safety.TryHealAtMedStation(out var paidCost, out _) && paidCost == 40 && safety.Credits == beforeHealCredits - 40,
+                    "paid med-station heal at >= 50 HP");
+
+                var startCap = economy.Capacity;
+                var startRecovery = economy.RecoveryBonus;
+                var startTokens = store.Data.OrganicLabTokens;
+                Require(LabEconomySystem.Modules.Count == 8, "expected 8 buildable lab modules");
+                foreach (var offer in LabEconomySystem.Modules)
+                {
+                    Require(!economy.HasModule(offer.Id), "module starts unbuilt " + offer.Id);
+                    Require(economy.BuildModule(offer.Id), "build module " + offer.Id);
+                    Require(economy.HasModule(offer.Id) && !economy.BuildModule(offer.Id), "duplicate build prevented " + offer.Id);
+                }
+                Require(economy.BuiltModuleCount == 8 && economy.Capacity == startCap + 8
+                    && economy.MaxSpares == 10 && economy.RecoveryBonus >= startRecovery + 0.029f
+                    && store.Data.OrganicLabTokens == startTokens + 1, "module gameplay bonuses applied");
+                var reloaded = new LabProfileStore(path);
+                var reloadedEconomy = new LabEconomySystem(reloaded, new LabSafetySystem(reloaded.Data), new SynthesizedInventory(reloaded));
+                Require(reloadedEconomy.BuiltModuleCount == 8 && reloaded.Data.Receipts.Count == 8, "atomic reload of built modules and receipts");
+            }
+            finally
+            {
+                foreach (var file in new[] { path, path + ".bak", path + ".tmp" })
+                    if (File.Exists(file)) File.Delete(file);
+            }
+        }
+
+        private static void ValidateContractRecovery()
+        {
+            var store = new LabProfileStore();
+            var profile = store.Data;
+            var safety = new LabSafetySystem(profile);
+            var economy = new LabEconomySystem(store, safety, new SynthesizedInventory(store));
+            profile.Offers.Add(new LabContractOffer { Id = "offer-12", Tier = 0, TemplateId = "copper-hydroxide" });
+            profile.Offers.Add(new LabContractOffer { Id = "offer-12", Tier = 1, TemplateId = "silver-chloride" });
+            profile.PinnedContract = "offer-99";
+            var generator = new EndlessContractGenerator(profile);
+            Require(profile.Offers.Count == 3 && profile.Offers[0].Id == "offer-12" && profile.ContractSerial == 14
+                && profile.PinnedContract == null && profile.Offers[1].Id != profile.Offers[0].Id,
+                "contract reload heals duplicate offer IDs and stale serials");
+            var task = generator.Objective(profile.Offers[0]);
+            var input = task.Inputs[0];
+            profile.Credits = 20;
+            Require(economy.TryWithdraw(input.ChemicalId, economy.StockFor(input.ChemicalId))
+                && economy.TryRecovery(task, out var grant) && grant == LabEconomySystem.RecoveryCredits,
+                "first contract shortage in chapter receives aid");
+            profile.Credits = 20;
+            profile.CampaignIndex = 1;
+            task.Id = "offer-15";
+            Require(economy.TryWithdraw(input.ChemicalId, input.Grams) && !economy.TryRecovery(task, out _)
+                && economy.StockFor(input.ChemicalId) == 0 && safety.Credits == 20,
+                "switching missions and refreshing contracts within a chapter cannot renew aid");
+            profile.CampaignIndex = 4;
+            Require(economy.TryRecovery(task, out var next) && next == LabEconomySystem.RecoveryCredits,
+                "a new chapter restores contract aid eligibility");
+        }
+
         private static void ValidateBackup(string path, int credits)
         {
             var profile = new LabProfileStore(path);
             Require(profile.Data.Credits == credits && profile.Save(), "flush recovery grant and bank balance");
             File.WriteAllText(path, "");
-            Require(new LabProfileStore(path).Data.Credits == credits, "fallback to a valid backup");
+            var recovered = new LabProfileStore(path);
+            Require(recovered.Data.Credits == credits && recovered.Save(), "fallback to a valid backup");
+            File.WriteAllText(path, "");
+            Require(new LabProfileStore(path).Data.Credits == credits, "boot save preserves the last valid backup");
         }
 
         private static void Require(bool result, string detail)

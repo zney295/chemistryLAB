@@ -1,0 +1,4 @@
+# Keep raw downloaded Fab reference archives/meshes out of git; keep manifest only.
+*
+!.gitignore
+!MANIFEST.md

@@ -1,0 +1,5 @@
+{
+  "write": "passed",
+  "restart": "passed",
+  "renderer": "NullRHI"
+}

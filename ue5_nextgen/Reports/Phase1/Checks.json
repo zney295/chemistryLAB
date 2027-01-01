@@ -1,0 +1,69 @@
+{
+  "frames": 29,
+  "contrast": {
+    "SurfaceBase": {
+      "TextPrimary": 16.72,
+      "TextSecondary": 7.14,
+      "AccentPrimary": 10.14,
+      "TextFormula": 15.97
+    },
+    "SurfaceElevated": {
+      "TextPrimary": 15.14,
+      "TextSecondary": 6.47,
+      "AccentPrimary": 9.18,
+      "TextFormula": 14.45
+    },
+    "SurfaceInput": {
+      "TextPrimary": 17.42,
+      "TextSecondary": 7.44,
+      "AccentPrimary": 10.56,
+      "TextFormula": 16.63
+    },
+    "SurfaceHover": {
+      "TextPrimary": 13.06,
+      "TextSecondary": 5.58,
+      "AccentPrimary": 7.92,
+      "TextFormula": 12.47
+    },
+    "AccentPrimary": {
+      "OnAccent": 10.6
+    },
+    "StatusWarn": {
+      "OnAccent": 8.92
+    },
+    "StatusDanger": {
+      "OnAccent": 5.09
+    }
+  },
+  "surfaces": {
+    "6": 0.902,
+    "7": 0.934,
+    "8": 0.998,
+    "9": 0.974,
+    "10": 0.813,
+    "11": 0.965,
+    "43": 0.933,
+    "44": 0.899,
+    "45": 0.966,
+    "46": 0.949,
+    "48": 0.848,
+    "49": 0.954,
+    "50": 0.967,
+    "80": 0.927
+  },
+  "ph_stops_x": [
+    49,
+    90,
+    132,
+    185,
+    229,
+    276,
+    321
+  ],
+  "settings": {
+    "write": "passed",
+    "restart": "passed",
+    "renderer": "NullRHI"
+  },
+  "status": "passed"
+}

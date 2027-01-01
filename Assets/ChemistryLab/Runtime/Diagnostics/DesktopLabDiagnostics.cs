@@ -1,4 +1,5 @@
 using System.Text;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Profiling;
 
@@ -17,6 +18,10 @@ namespace ChemistryLab.Desktop
         private DesktopLabHud hud;
         private float smoothedFrameSeconds = 1f / 60f;
         private float nextRefreshAt;
+        private ProfilerRecorder drawCallsRecorder;
+        private ProfilerRecorder batchesRecorder;
+        private ProfilerRecorder trianglesRecorder;
+        private ProfilerRecorder setPassRecorder;
 
         public bool Visible { get; private set; }
 
@@ -30,7 +35,25 @@ namespace ChemistryLab.Desktop
             player = controller;
             audioSystem = audio;
             hud = interfaceHud;
+            DisposeRecorders();
+            drawCallsRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
+            batchesRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count");
+            trianglesRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
+            setPassRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             SetVisible(false);
+        }
+
+        private void OnDestroy()
+        {
+            DisposeRecorders();
+        }
+
+        private void DisposeRecorders()
+        {
+            if (drawCallsRecorder.Valid) drawCallsRecorder.Dispose();
+            if (batchesRecorder.Valid) batchesRecorder.Dispose();
+            if (trianglesRecorder.Valid) trianglesRecorder.Dispose();
+            if (setPassRecorder.Valid) setPassRecorder.Dispose();
         }
 
         private void Update()
@@ -82,15 +105,42 @@ namespace ChemistryLab.Desktop
             var selected = game.SelectedChemical;
             var outcome = game.CurrentOutcome;
             var memoryMb = Profiler.GetTotalAllocatedMemoryLong() / (1024f * 1024f);
-            var device = SystemInfo.graphicsDeviceName;
+            var device = SystemInfo.graphicsDeviceName ?? "Unknown GPU";
             if (device.Length > 31)
             {
                 device = device.Substring(0, 31) + "…";
             }
 
+            var renderedScale = LabPostProcessing.ActiveRenderedScale;
+            var adaptiveActive = LabGraphicsSettings.Adaptive60Enabled
+                && (LabGraphicsSettings.ShadowReduction > 0 || LabGraphicsSettings.BloomTempDisabled
+                    || renderedScale < LabGraphicsSettings.RenderScale - 0.005f);
+
             builder.Length = 0;
             builder.Append("FPS      ").Append((1f / smoothedFrameSeconds).ToString("0"))
                 .Append("  ·  ").Append((smoothedFrameSeconds * 1000f).ToString("0.0")).Append(" ms\n");
+            builder.Append("QUALITY  ")
+                .Append(LabGraphicsSettings.EffectivePresetShortLabel())
+                .Append(LabGraphicsSettings.IsIntegratedGpuDetected ? " (iGPU)" : " (dGPU)")
+                .Append(" · FX ").Append(Mathf.RoundToInt(renderedScale * 100f)).Append('%')
+                .Append(" · ").Append(LabGraphicsSettings.FrameRateLabel())
+                .Append(adaptiveActive ? " [Adaptive]" : LabGraphicsSettings.Adaptive60Enabled ? " · A60" : string.Empty)
+                .Append(LabGraphicsSettings.BloomTempDisabled ? " [B-]" : string.Empty)
+                .Append(LabGraphicsSettings.ShadowReduction == 2 ? " [S0]" :
+                    LabGraphicsSettings.ShadowReduction == 1 ? " [S-]" : string.Empty)
+                .Append('\n');
+            builder.Append("RENDER   ");
+            if (drawCallsRecorder.Valid && drawCallsRecorder.LastValue >= 0)
+            {
+                builder.Append(drawCallsRecorder.LastValue).Append(" DC · ")
+                    .Append(batchesRecorder.Valid && batchesRecorder.LastValue >= 0 ? batchesRecorder.LastValue : 0).Append(" B · ")
+                    .Append(trianglesRecorder.Valid && trianglesRecorder.LastValue >= 0 ? trianglesRecorder.LastValue : 0).Append(" T · ")
+                    .Append(setPassRecorder.Valid && setPassRecorder.LastValue >= 0 ? setPassRecorder.LastValue : 0).Append(" SP\n");
+            }
+            else
+            {
+                builder.Append("—\n");
+            }
             builder.Append("PLAYER   ")
                 .Append(position.x.ToString("0.00")).Append("  ")
                 .Append(position.y.ToString("0.00")).Append("  ")

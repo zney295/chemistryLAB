@@ -1,0 +1,33 @@
+Probe.hlsl ps MODE=0..5: DXC ps_6_0 and FXC ps_5_0 passed
+Probe.cpp
+NVIDIA GeForce RTX 3050 6GB Laptop GPU
+14 GPU readback cases passed. D3D11 1632x918 RGBA16F, no depth, blend only on instanced batch.
+Coverage mode 0: 1498176 samples
+Coverage mode 5: 327680 samples
+UV n=61 median 0.04813 ms p95 0.14976 ms per draw
+Glass n=61 median 0.06144 ms p95 0.21331 ms per draw
+Path+Liquid n=61 median 0.06874 ms p95 0.20018 ms per draw
+Caustic n=61 median 0.06426 ms p95 0.19526 ms per draw
+Meniscus n=61 median 0.04787 ms p95 0.14138 ms per draw
+20x128 additive instanced n=61 median 0.01075 ms p95 0.01082 ms per draw
+
+NVIDIA GeForce RTX 3050 6GB Laptop GPU
+14 GPU readback cases passed. D3D11 1632x918 RGBA16F, no depth, blend only on instanced batch.
+Coverage mode 0: 1498176 samples
+Coverage mode 5: 327680 samples
+UV n=61 median 0.06125 ms p95 0.19648 ms per draw
+Glass n=61 median 0.06131 ms p95 0.20499 ms per draw
+Path+Liquid n=61 median 0.05587 ms p95 0.20128 ms per draw
+Caustic n=61 median 0.05075 ms p95 0.15744 ms per draw
+Meniscus n=61 median 0.05088 ms p95 0.21190 ms per draw
+20x128 additive instanced n=61 median 0.01075 ms p95 0.01146 ms per draw
+NVIDIA GeForce RTX 3050 6GB Laptop GPU
+14 GPU readback cases passed. D3D11 1632x918 RGBA16F, no depth, blend only on instanced batch.
+Coverage mode 0: 1498176 samples
+Coverage mode 5: 327680 samples
+UV n=61 median 0.04813 ms p95 0.19558 ms per draw
+Glass n=61 median 0.06547 ms p95 0.20832 ms per draw
+Path+Liquid n=61 median 0.07085 ms p95 0.20037 ms per draw
+Caustic n=61 median 0.06848 ms p95 0.19597 ms per draw
+Meniscus n=61 median 0.04787 ms p95 0.19994 ms per draw
+20x128 additive instanced n=61 median 0.01075 ms p95 0.01082 ms per draw

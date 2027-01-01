@@ -53,7 +53,8 @@ world-label shader uses scene depth to occlude printed markings.
 ## Linear HDR Lighting, Shaders & Post-Processing
 
 - **Linear Color Space & HDR Camera**: `ProjectSettings` uses Linear color space
-  (`m_ActiveColorSpace: 1`) with an HDR `Chemist Camera` and `DepthNormals`.
+  (`m_ActiveColorSpace: 1`) with an HDR `Chemist Camera` and depth for gas
+  intersections. High Quality also requests depth normals for SSAO.
 - **Custom Shaders (Built-in RP, zero external packages)**:
   - `LabWindowGlazing.shader` projects the daylight panorama with subtle grazing
     tint and angle-dependent displacement across the authored panels.
@@ -67,16 +68,42 @@ world-label shader uses scene depth to occlude printed markings.
     plus corroding solid reactants and metallic deposits. A wet gel blends
     through the liquid while chunks and other sediments write opaque depth.
   - `LabParticle.shader` draws bubble rims, surface fizz and sediment grains
-    with cutout depth. `LabGasPlume.shader` composites up to 12 procedural
+    with soft alpha blending. `LabGasPlume.shader` composites up to 20 procedural
     puffs in one draw with soft intersections against opaque scene depth.
   - `LabPostProcess.shader` + `LabPostProcessing.cs`: half-resolution bilateral
     DepthNormals Contact SSAO, 3-mip Kawase HDR Bloom (threshold 1.15, scaled
     down under Reduced Motion), Narkowicz ACES Filmic tone mapping, and subtle
     architectural grading/vignette.
-- **Lighting & Reflections**: soft directional daylight key (2 cascades, 22 m),
+- **High Quality lighting and reflections** use a soft directional daylight key (2 cascades, 22 m),
   pixel workbench and angled fume-hood task spotlights, vertex architectural
   zone fill lights, bounded dynamic vessel reaction glow (attenuated in Reduced
   Motion), and two runtime HDR reflection probes (512 px room, 256 px hood).
+
+## Windows performance
+
+| Preset | MSAA | SSAO | Bloom levels | Room / hood probes | Particle budget |
+| --- | --- | --- | --- | --- | --- |
+| PerformanceIGpu | Off | Off | 0 | 256 / 128 px | 45% |
+| Balanced | 2× | Off | 2 | 256 / 256 px | 75% |
+| HighQuality | 4× | On | 3 | 512 / 256 px | 100% |
+
+The effects scale (75%, 85% or 100%) changes SSAO and bloom buffer dimensions.
+The camera and HUD stay at native resolution. Adaptive 60 can reduce these
+buffers and temporarily disable bloom. On PerformanceIGpu it shortens the
+shadow distance from 12 m to 6 m, then disables shadows if overload persists.
+Quality recovers in steps when frame times stabilize. Each probe updates at
+startup and when its resolution changes.
+
+Run the Windows player with `-profileLab -profilePreset Balanced -profileBackbuffer -profileOutput output/balanced.json`
+to measure a windowed, uncapped room view with two reactions. The player
+requests 1920×1080 and records the actual dimensions, hardware and API.
+Omitting `-profileBackbuffer` forces an offscreen HDR camera render for hidden
+players. The test suspends Adaptive 60 and samples 300 frames after 90 warmup
+frames. Inspect `renderedFrames`, `reactionsVerified`, `gpuTimingSamples`,
+`p95FrameMs`, `p99FrameMs` and `p95GpuMs`. A 60 FPS result requires the
+backbuffer path, both reactions, all frames rendered, valid GPU timings for
+at least 95% of samples and mean frame, p95 frame and p95 GPU times at or
+below 16.67 ms. The result applies only to the measured hardware and scene.
 
 ## Integration & Gameplay Preservation
 

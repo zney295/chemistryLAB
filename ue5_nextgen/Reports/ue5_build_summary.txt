@@ -1,0 +1,11 @@
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+********** BUILD COMMAND COMPLETED **********
+LogInit: Display: Success - 0 error(s), 0 warning(s)
+********** COOK COMMAND COMPLETED **********
+End update resource (True/0)
+********** STAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 147.74 s
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)
+Both launchers repaired. Startup, narrow title and shop passed, see global_release_checklist.md.

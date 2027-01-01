@@ -12,7 +12,7 @@ namespace ChemistryLab.Desktop.Editor
 {
     // Explicit opt-in review of the actual runtime room. No production scene decoration.
     [InitializeOnLoad]
-    public static class LabVisualReview
+    public static partial class LabVisualReview
     {
         private const string PendingKey = "ChemistryLab.VisualReview.Pending";
         private const string OutputKey = "ChemistryLab.VisualReview.Output";
@@ -46,11 +46,13 @@ namespace ChemistryLab.Desktop.Editor
         private static void OnPlayState(PlayModeStateChange state)
         {
             if (!SessionState.GetBool(PendingKey, false)) return;
+            if (state == PlayModeStateChange.ExitingPlayMode) FinishRecording();
             if (state == PlayModeStateChange.EnteredPlayMode)
             {
                 var game = UnityEngine.Object.FindAnyObjectByType<DesktopLabGame>();
                 var args = Environment.GetCommandLineArgs();
-                var review = Array.IndexOf(args, "-hudReview") >= 0 ? VerifyHud(game)
+                var review = Array.IndexOf(args, "-motionReview") >= 0 ? VerifyMotion(game)
+                    : Array.IndexOf(args, "-hudReview") >= 0 ? VerifyHud(game)
                     : Array.IndexOf(args, "-organicLabReview") >= 0 ? VerifyOrganicLab(game) : Run(game);
                 game.StartCoroutine(Guard(review));
             }
@@ -146,12 +148,12 @@ namespace ChemistryLab.Desktop.Editor
             Load(game, LabStation.Workbench, "sodium-hydroxide");
             yield return new WaitForSeconds(.31f);
             var formula = VisibleText(game, "Chalk equation");
-            Require(game.Hud.ReactionPresentationVisible && formula.resizeTextMaxSize == 57
-                && formula.text == game.CurrentOutcome.Equation, "close-up board preserves the complete balanced equation at large type");
-            var inspector = game.Hud.transform.Find("Desktop HUD/Safe HUD Content/Inspector");
+            Require(game.Hud.ReactionPresentationVisible && formula.text == game.CurrentOutcome.Equation,
+                "close-up preserves the complete balanced equation");
+            var inspector = game.Hud.transform.Find("Desktop HUD/Safe HUD Content/Gameplay/Inspector");
             Require(inspector != null && !inspector.gameObject.activeInHierarchy,
                 "close-up has no overlapping inspector");
-            Save(game, output, "07b-reaction-board");
+            Save(game, output, "07b-reaction-board", afterLayout: () => VerifyEquationFit(formula));
             yield return CloseView(game, work);
             var liquid = work.Find("Vessel Contents").GetComponent<Renderer>();
             yield return new WaitForSeconds(.84f);
@@ -183,8 +185,20 @@ namespace ChemistryLab.Desktop.Editor
         private static IEnumerator VerifyHud(DesktopLabGame game)
         {
             yield return null;
-            game.ResumeFromUi();
+            game.SetMissionGuide(true, persist: false);
             if (LabLocalization.IsEnglish) game.ToggleLanguage();
+            var output = SessionState.GetString(OutputKey, "output/visual-upgrade/after");
+            Save(game, output, "menu-vi-1440x900", 1440, 900);
+            yield return VerifyLobbyPages(game, output, "vi", 1440, 900);
+            game.Hud.ShowSettingsFromMainMenu();
+            Save(game, output, "settings-vi-1440x900", 1440, 900);
+            game.ToggleLanguage();
+            Save(game, output, "settings-en-2560x1080", 2560, 1080);
+            game.Hud.ReturnFromSettings();
+            Save(game, output, "menu-en-2560x1080", 2560, 1080);
+            yield return VerifyLobbyPages(game, output, "en", 2560, 1080);
+            game.ToggleLanguage();
+            game.ResumeFromUi();
             yield return null;
             yield return null;
 
@@ -204,11 +218,14 @@ namespace ChemistryLab.Desktop.Editor
                 Require(health.font.HasCharacter(glyph), "HUD font contains U+" + ((int)glyph).ToString("X4"));
             Require(ConsoleButton(game, "Help Button").GetComponentInChildren<UnityEngine.UI.Text>().text == "Hướng dẫn",
                 "guide button has its own label and Esc is reserved for the pause shortcut");
-            var output = SessionState.GetString(OutputKey, "output/visual-upgrade/after");
             game.Player.enabled = false;
             camera.transform.SetPositionAndRotation(viewPosition, viewRotation);
             Save(game, output, "hud-01-start-vi-1920x1080");
             Save(game, output, "hud-02-start-vi-1440x900", 1440, 900);
+            game.ToggleDiagnostics();
+            yield return null;
+            Save(game, output, "diagnostics-vi-1440x900", 1440, 900);
+            game.ToggleDiagnostics();
             game.ToggleLanguage();
             game.Player.enabled = true;
             yield return null;
@@ -220,6 +237,7 @@ namespace ChemistryLab.Desktop.Editor
                 "HUD temperature, wordmark and interaction prompt refresh in English");
             Save(game, output, "hud-03-start-en-2560x1080", 2560, 1080);
             game.Hud.SetInteractionPrompt(string.Empty);
+            yield return VerifyMissionGuide(game, output);
             View(camera, new Vector3(0f, 1.78f, -.4f), new Vector3(0f, 1.83f, 5.75f), 62f);
             var board = GameObject.Find("Interactive High School Periodic Table");
             Require(board.GetComponentsInChildren<ElementTileInteractable>().Length == HighSchoolPeriodicTable.All.Count
@@ -230,6 +248,132 @@ namespace ChemistryLab.Desktop.Editor
             Debug.Log("LAB_HUD_PLAY_MODE_PASS output=" + output);
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-organicLabReview") >= 0)
                 yield return VerifyOrganicLab(game);
+        }
+
+        private static IEnumerator VerifyLobbyPages(DesktopLabGame game, string output, string language, int width, int height)
+        {
+            for (var tab = 0; tab < 2; tab++)
+            {
+                game.OpenOnboarding(tab);
+                yield return null;
+                Require(game.Hud.OnboardingVisible && !game.Hud.PauseMenuVisible && game.Player.IsPaused,
+                    "lobby guide owns input without a pause menu");
+                Save(game, output, $"onboarding-{language}-{tab}", width, height);
+                if (tab == 0) Save(game, output, $"onboarding-{language}-1080p");
+                game.HandleEscape();
+                Require(game.Hud.MainMenuVisible && !game.Hud.OnboardingVisible && game.Player.IsPaused,
+                    "guide returns to lobby");
+            }
+            game.OpenOperationsFromLobby(LabOperationsPage.Store);
+            yield return null;
+            Save(game, output, $"shop-{language}", width, height);
+            ConsoleButton(game, "Store mode Builder").onClick.Invoke();
+            yield return null;
+            Save(game, output, $"builder-{language}", width, height);
+            ConsoleButton(game, "Store mode Supplies").onClick.Invoke();
+            game.HandleEscape();
+            Require(game.Hud.MainMenuVisible && !game.Hud.OperationsVisible && game.Player.IsPaused,
+                "builder cannot bypass Start Lab");
+        }
+
+        private static IEnumerator VerifyMissionGuide(DesktopLabGame game, string output)
+        {
+            const LabStation bench = LabStation.Workbench;
+            var marker = VisibleText(game, "Waypoint label");
+            var instruction = VisibleText(game, "Guide instruction");
+            var key = VisibleText(game, "Action key");
+            Require(marker.text.Contains("CuSO") && instruction.text.StartsWith("Pick up"),
+                "guide starts on the first objective bottle");
+            game.SelectQuickChemical(0);
+            yield return null;
+            Require(key.text == "Backspace" && !marker.isActiveAndEnabled, "wrong sample has an undo hint");
+            game.ClearSelectedChemical();
+            game.SelectQuickChemical(1);
+            game.AddSelectedToVessel(bench);
+            yield return null;
+            Require(game.GetVesselAdditionCount(bench) == 0 && marker.text.Contains("Sample tray"),
+                "a rejected direct load keeps the tray as the next step");
+            game.ToggleLanguage();
+            yield return null;
+            Require(marker.text.Contains("Khay") && instruction.text.Contains("CuSO"), "held step follows language");
+            Save(game, output, "guide-01-tray-vi", 1920, 1080);
+            game.ToggleSampleOnPreparationSurface(bench);
+            yield return null;
+            Require(marker.text.Contains("Bình") && instruction.text.StartsWith("Nạp"), "staged step targets vessel");
+            game.ToggleSampleOnPreparationSurface(bench);
+            yield return null;
+            Require(marker.text.Contains("Khay"), "retrieval reverses the guide step");
+            game.ToggleSampleOnPreparationSurface(bench);
+            game.AddSelectedToVessel(bench);
+            yield return null;
+            Require(marker.text.Contains("NaOH") && VisibleText(game, "Required sample").text.Contains("Đã nạp"),
+                "loaded input advances the guide without committing a reaction");
+            yield return new WaitForSecondsRealtime(LabTheme.DurationShort + .05f);
+            Save(game, output, "guide-02-second-sample-vi", 1440, 900);
+            game.SetMissionGuide(false, persist: false);
+            yield return null;
+            Require(!marker.isActiveAndEnabled && !instruction.isActiveAndEnabled, "hidden guide removes instructions and marker");
+            game.SetMissionGuide(true, persist: false);
+            game.ToggleLanguage();
+            LabAccessibility.ReducedMotion = true;
+            game.SelectQuickChemical(2);
+            game.ToggleSampleOnPreparationSurface(bench);
+            game.AddSelectedToVessel(bench);
+            yield return null;
+            Require(game.Hud.ReactionPresentationVisible && !marker.isActiveAndEnabled, "no waypoint over the reaction");
+            game.SkipReactionCamera();
+            yield return null;
+            yield return null;
+            Require(key.text == "C" && marker.isActiveAndEnabled && game.Progression.CampaignIndex == 1,
+                "after observation the previous result remains available for collection");
+            game.CollectProduct(bench);
+            yield return null;
+            Require(marker.text.Contains("Sink"), "collected product points to the sink");
+            game.ToggleInspector(true);
+            yield return null;
+            var classification = VisibleText(game, "Classification");
+            bool SheetContains(string field, string value)
+            {
+                foreach (var label in classification.transform.parent.GetComponentsInChildren<UnityEngine.UI.Text>())
+                    if (label.name == field && label.text.Contains(value)) return true;
+                return false;
+            }
+            Require(SheetContains("Fact label", "Remaining") && SheetContains("Measure", "Purity")
+                && classification.text.Contains("Hydroxide · Insoluble") && SheetContains("Fact value", "Environmental hazard"),
+                "batch overview includes balance, purity, matrix classification and hazards");
+            Save(game, output, "guide-03-sink-en", 2560, 1080);
+            ConsoleButton(game, "Sheet Specs").onClick.Invoke();
+            yield return null;
+            Require(SheetContains("Fact value", ChemicalFormulaFormatter.FormatEquation(game.ProductBatches[0].SourceEquation)),
+                "batch specifications show the complete source equation");
+            game.ToggleLanguage();
+            yield return null;
+            Require(classification.text.Contains("Hiđroxit · Không tan")
+                && marker.text.Contains("Bồn rửa"), "batch data and waypoint follow a language switch together");
+            game.ToggleLanguage();
+            game.WashVessels();
+            game.ClearSelectedChemical();
+            game.ToggleInspector(false);
+            yield return null;
+            Require(VisibleText(game, "Mission Progress").text.Contains("2/") && key.text != "C",
+                "cleanup resumes the next pinned objective");
+            game.OpenOperations(LabOperationsPage.Missions);
+            yield return null;
+            Require(!marker.isActiveAndEnabled, "waypoints stay out of the operations console");
+            ConsoleButton(game, "Accept").onClick.Invoke();
+            game.CloseOperations();
+            yield return null;
+            Require(VisibleText(game, "Mission Progress").text.StartsWith("Pinned")
+                && VisibleText(game, "Mission Text").text.Contains(game.Progression.PinnedObjective.Formula),
+                "pinned contract replaces campaign guidance");
+            game.OpenOperations(LabOperationsPage.Missions);
+            yield return null;
+            ConsoleButton(game, "Pin campaign").onClick.Invoke();
+            game.CloseOperations();
+            yield return null;
+            Require(VisibleText(game, "Mission Progress").text.StartsWith("Campaign 2/"),
+                "re-pinning the campaign restores the active step");
+            Debug.Log("LAB_GUIDE_PLAY_MODE_PASS");
         }
 
         private static IEnumerator VerifyOrganicLab(DesktopLabGame game)
@@ -314,7 +458,43 @@ namespace ChemistryLab.Desktop.Editor
             vessel.Interact();
             Require(game.CurrentOutcome.ReactionCommitted && game.CurrentOutcome.Reaction.Id == "organic-lab-sucrose-hydrolysis"
                 && profile.OrganicLabTokens == 0, "sucrase completes hydrolysis inside the same paid visit");
+            yield return CaptureOrganicOptics(game, vessel.transform, output, "organic-04-fischer-layer", "esterification", 70f,
+                "organic-lab-acetic", "organic-lab-ethanol", "sulfuric-acid");
+            yield return CaptureOrganicOptics(game, vessel.transform, output, "organic-05-tollens-mirror", "tollens", 60f,
+                "organic-lab-glucose", "silver-nitrate", "ammonia");
             Debug.Log("ORGANIC_LAB_PLAY_MODE_PASS output=" + output);
+        }
+
+        private static IEnumerator CaptureOrganicOptics(DesktopLabGame game, Transform vessel, string output,
+            string name, string family, float temperature, params string[] chemicals)
+        {
+            game.SkipReactionCamera();
+            for (var frame = 0; frame < 8 && game.ReactionCameraActive; frame++) yield return null;
+            game.WashVessels();
+            Load(game, LabStation.Workbench, chemicals);
+            yield return new WaitForSeconds(ReactionVisualProfile.MixingSeconds);
+            Require(game.CurrentOutcome.Status == ReactionStatus.Blocked
+                && game.GetVesselAdditionCount(LabStation.Workbench) == chemicals.Length, name + " awaits heat");
+            game.AdjustVesselTemperature(LabStation.Workbench, temperature - game.CurrentEnvironment.TemperatureC);
+            var outcome = game.CurrentOutcome;
+            Require(outcome.ReactionCommitted && outcome.RuleFamily == family && outcome.OrganicLab
+                && !outcome.CanCollectProduct, name + " committed");
+            yield return CloseView(game, vessel);
+            yield return FinishReaction(game, 2f);
+            var liquid = vessel.Find("Vessel Contents").GetComponent<Renderer>().sharedMaterial;
+            var layer = liquid.GetFloat("_OrganicLayerFraction");
+            var block = new MaterialPropertyBlock();
+            var silver = 0f;
+            foreach (var renderer in vessel.GetComponentsInChildren<Renderer>())
+            {
+                if (renderer.sharedMaterial == null || !renderer.sharedMaterial.HasProperty("_SilverMirror")) continue;
+                renderer.GetPropertyBlock(block);
+                silver = Mathf.Max(silver, block.GetFloat("_SilverMirror"));
+            }
+            Require(family == "esterification"
+                ? outcome.FormsOrganicLayer && layer > 0f && layer < 1f && silver == 0f
+                : outcome.FormsSilverMirror && silver > .95f && layer == 0f, name + " optical phase");
+            Save(game, output, name, includeHud: false);
         }
 
         private static void TakeOrganicReviewSample(DesktopLabGame game, string filter, string id)
@@ -525,10 +705,12 @@ namespace ChemistryLab.Desktop.Editor
 
         private static void VerifyEquationFit(UnityEngine.UI.Text equation)
         {
-            var generator = new TextGenerator();
-            var settings = equation.GetGenerationSettings(equation.rectTransform.rect.size);
-            Require(generator.Populate(equation.text, settings) && generator.characterCountVisible >= equation.text.Length,
-                "the complete equation fits on the resized board");
+            // The custom equation line typesets coefficients, phases and conditions separately.
+            var mesh = equation.canvasRenderer.GetMesh();
+            var rect = equation.rectTransform.rect;
+            Require(mesh != null && mesh.vertexCount > 0 && mesh.bounds.min.x >= rect.xMin - 1f
+                && mesh.bounds.max.x <= rect.xMax + 1f && mesh.bounds.min.y >= rect.yMin - 1f
+                && mesh.bounds.max.y <= rect.yMax + 1f, "typeset equation fits on the resized board");
         }
 
         private static void VerifyAccidentAllocations(DesktopLabGame game)
@@ -919,7 +1101,7 @@ namespace ChemistryLab.Desktop.Editor
         }
 
         private static void Save(DesktopLabGame game, string output, string name, int width = 1920, int height = 1080,
-            bool includeHud = true, Action afterLayout = null)
+            bool includeHud = true, Action afterLayout = null, Action<Texture2D> record = null)
         {
             var camera = game.Player.ViewCamera;
             var canvases = includeHud ? game.Hud.GetComponentsInChildren<Canvas>(true) : Array.Empty<Canvas>();
@@ -938,7 +1120,7 @@ namespace ChemistryLab.Desktop.Editor
             var previousClear = camera.clearFlags;
             var post = camera.GetComponent<LabPostProcessing>();
             var postWasEnabled = post != null && post.enabled;
-            var pixels = new Texture2D(width, height, TextureFormat.RGB24, false);
+            var pixels = new Texture2D(width, height, record == null ? TextureFormat.RGB24 : TextureFormat.RGBA32, false);
             try
             {
                 for (var i = 0; i < canvases.Length; i++)
@@ -967,6 +1149,11 @@ namespace ChemistryLab.Desktop.Editor
                     camera.clearFlags = CameraClearFlags.Depth;
                     if (post != null) post.enabled = false;
                     Canvas.ForceUpdateCanvases();
+                    game.Hud.PositionGuideMarker(camera);
+                    // Refresh cached glyphs at the capture scale, which can differ from the Game view.
+                    foreach (var label in game.Hud.GetComponentsInChildren<UnityEngine.UI.Text>())
+                        label.SetVerticesDirty();
+                    Canvas.ForceUpdateCanvases();
                     afterLayout?.Invoke();
                     camera.Render();
                 }
@@ -974,6 +1161,8 @@ namespace ChemistryLab.Desktop.Editor
                 RenderTexture.active = srgbTarget;
                 pixels.ReadPixels(new Rect(0f, 0f, width, height), 0, 0);
                 pixels.Apply();
+                record?.Invoke(pixels);
+                if (name == null) return;
                 File.WriteAllBytes(Path.Combine(output, name + ".png"), pixels.EncodeToPNG());
                 Debug.Log("VISUAL_REVIEW_CAPTURE " + name + " draws=" + UnityStats.drawCalls
                     + " triangles=" + UnityStats.triangles);
