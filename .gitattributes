@@ -1,2 +1,6 @@
 # Delivery.json records a hash of the complete two-edition manifest.
 Reports/SHA256.txt text eol=lf
+
+# GitHub Linguist: exclude vendored headers and generated report assets from language stats
+ChemSimCore/third_party/** linguist-vendored
+Reports/** linguist-documentation

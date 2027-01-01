@@ -1,4 +1,4 @@
-# Chemistry Lab 3D — Active UE 5.9 Project (``)
+# Chemistry Lab 3D — Active UE 5.9 Project
 
 > **Lưu ý quan trọng:** Đây là nhánh phát triển **chính hiện tại** (Unreal Engine `5.9`, Windows PC trước, hỗ trợ Ultra DX12 & Potato DX11, lõi `ChemSimCore` C++20/C99 ABI sẵn sàng cho Mobile sau này).
 > **Nhánh chính (`main` / `ue5`)** chỉ chứa dự án UE 5.9 độc lập ở thư mục gốc. Bản Unity cũ được lưu riêng tại nhánh `unity-mobile`.
