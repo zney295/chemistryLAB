@@ -43,9 +43,9 @@ void SLabMenuOverlay::FillCabinet()
     static const FSlateRoundedBoxBrush Marker(FLinearColor::White,1.5f);
     TArray<TSharedPtr<FJsonValue>> CatalogRows;
     if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Sim->SupplyCatalog()),CatalogRows)) return;
-    TMap<FString,TWeakObjectPtr<ALabDirectToolActor>> Slots;
+    TArray<ALabDirectToolActor*> Slots;
     for (TActorIterator<ALabDirectToolActor> It(Chemist->GetWorld());It;++It)
-        if (!It->SlotType.IsEmpty()) Slots.Add(It->SlotType,*It);
+        if (!It->SlotType.IsEmpty()) Slots.Add(*It);
     const TCHAR* Types[]={TEXT(""),TEXT("clear"),TEXT("amber"),TEXT("powder")};
     const FString Key=SearchKey(CabinetQuery);
     int32 Count=0;
@@ -55,8 +55,19 @@ void SLabMenuOverlay::FillCabinet()
         const FString Id=Row->GetStringField(TEXT("id"));
         const FString Type=Row->GetStringField(TEXT("container"));
         if (CabinetType==4 ? !Sim->IsNatural(Id) : (CabinetType && Type!=Types[CabinetType])) continue;
-        auto Slot=Slots.FindRef(Type);
-        if (!Slot.IsValid() || !Slot->CabinetLabels.Contains(Id)) continue;
+        bool Supported=false,Loaded=false;
+        TWeakObjectPtr<ALabDirectToolActor> Slot;
+        for (auto* Candidate : Slots)
+        {
+            if (Candidate->SlotType!=Type || !Candidate->CabinetLabels.Contains(Id)) continue;
+            Supported=true;
+            Loaded |= Candidate->Chemical==Id;
+            if (Candidate->GetAttachParentActor()) continue;
+            if (!Slot.IsValid() || Candidate->Chemical==Id || Candidate->LastRestockTime<Slot->LastRestockTime)
+                Slot=Candidate;
+            if (Candidate->Chemical==Id) break;
+        }
+        if (!Supported) continue;
         FString LabelText=Row->GetStringField(TEXT("formula"));
         for (auto& Ch : LabelText) if (Ch>='0' && Ch<='9') Ch=TCHAR(0x2080+Ch-'0');
         if (Sim->IsNatural(Id)) LabelText=Loc->Text(TEXT("Supply.")+Id)+TEXT("  ·  ")+LabelText;
@@ -82,7 +93,6 @@ void SLabMenuOverlay::FillCabinet()
             }
             else { CabinetNotice=Tr(TEXT("TrayBusy")); Refresh(); }
         };
-        const bool Loaded=Slot->Chemical==Id;
         if (CabinetType==4)
         {
             auto ArtName=TEXT("Product_")+Id.Replace(TEXT("-"),TEXT("_"));

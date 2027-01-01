@@ -236,6 +236,7 @@ void ULabHandIKSolverComponent::UpdatePose(USkeletalMeshComponent* Mesh,ALabDire
     Anim->bSideGrip=Held && Mesh->GetAttachParent() &&
         Held->Kind!=ELabToolKind::WeighingBoat && Held->Kind!=ELabToolKind::TitrationBurette;
     Anim->bSteadyPinch=Next==2 && Anim->bSideGrip;
+    Anim->bCarryGrip=bBeaker;
     Anim->GripSpread=0.f;
     Anim->PinchTuck=0.f;
     Anim->BulbSqueeze=0.f;
@@ -350,8 +351,12 @@ void ULabHandIKSolverComponent::UpdatePose(USkeletalMeshComponent* Mesh,ALabDire
     if (Anim->Reach>0)
     {
         const FTransform Space=Mesh->GetComponentTransform();
-        const FBox Box=Held->Cap->Bounds.GetBox();
-        const FVector Top(Box.GetCenter().X,Box.GetCenter().Y,Box.Max.Z);
+        // Work in the cap frame. A tilted world AABB raises and offsets
+        // the wrist as the player looks up or down.
+        const FTransform Cap=Held->Cap->GetComponentTransform();
+        const FBox Box=Held->Cap->GetStaticMesh()->GetBoundingBox();
+        const FVector Top=Cap.TransformPosition(FVector(Box.GetCenter().X,Box.GetCenter().Y,Box.Max.Z));
+        Anim->CapRadiusCm=Box.GetExtent().X*Cap.GetScale3D().GetAbs().X;
         const FQuat Twist(FVector::UpVector,-.67+.61*Held->Twist());
         Anim->Contact=FTransform(Space.InverseTransformRotation(Held->Body->GetComponentQuat()*Twist),
                                  Space.InverseTransformPosition(Top));

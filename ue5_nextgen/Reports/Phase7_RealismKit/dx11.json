@@ -1,8 +1,8 @@
 [
   {
     "frame": "01_Precipitate_Fall.png",
-    "mean": 138.96,
-    "white_pct": 0.156,
+    "mean": 137.62,
+    "white_pct": 0.091,
     "metrics": {
       "ok": "1",
       "gas": "",
@@ -21,15 +21,15 @@
   },
   {
     "frame": "02_Funnel_HighFlow_Pour.png",
-    "mean": 125.1,
-    "white_pct": 0.126,
+    "mean": 118.4,
+    "white_pct": 0.364,
     "metrics": {
       "ok": "1",
       "gas": "",
       "ml": "0.00",
-      "vol": "0.0792",
-      "abs": "0.7262,0.1574,0.0194",
-      "trans": "0.3856,0.8135,0.9749",
+      "vol": "0.0794",
+      "abs": "0.7335,0.1589,0.0196",
+      "trans": "0.3807,0.8112,0.9746",
       "plume": "0.0000",
       "plume_rgb": "0.0000,0.0000,0.0000",
       "plume_vis": "0",
@@ -41,15 +41,15 @@
   },
   {
     "frame": "03_AlcoholLamp_And_ClampedTube.png",
-    "mean": 127.63,
-    "white_pct": 0.078,
+    "mean": 121.2,
+    "white_pct": 0.01,
     "metrics": {
       "ok": "1",
       "gas": "",
       "ml": "0.00",
       "vol": "0.0000",
       "abs": "0.0000,0.0000,0.0000",
-      "trans": "0.3817,0.8117,0.9746",
+      "trans": "0.3758,0.8089,0.9742",
       "plume": "0.0000",
       "plume_rgb": "0.0000,0.0000,0.0000",
       "plume_vis": "0",
@@ -61,8 +61,8 @@
   },
   {
     "frame": "04_Gas_WaterDisplacement.png",
-    "mean": 122.6,
-    "white_pct": 0.035,
+    "mean": 117.76,
+    "white_pct": 0.329,
     "metrics": {
       "ok": "1",
       "gas": "h2",
@@ -81,8 +81,8 @@
   },
   {
     "frame": "05_Gas_AirDisplacement_NO2.png",
-    "mean": 115.15,
-    "white_pct": 0.225,
+    "mean": 124.54,
+    "white_pct": 1.351,
     "metrics": {
       "ok": "1",
       "gas": "no2",
@@ -101,8 +101,8 @@
   },
   {
     "frame": "06_CuSO4_Conc_Low_005M.png",
-    "mean": 131.31,
-    "white_pct": 0.022,
+    "mean": 121.17,
+    "white_pct": 0.049,
     "metrics": {
       "ok": "1",
       "gas": "",
@@ -121,8 +121,8 @@
   },
   {
     "frame": "07_CuSO4_Conc_Med_025M.png",
-    "mean": 127.37,
-    "white_pct": 0.014,
+    "mean": 119.03,
+    "white_pct": 0.047,
     "metrics": {
       "ok": "1",
       "gas": "",
@@ -141,8 +141,8 @@
   },
   {
     "frame": "08_CuSO4_Conc_High_100M.png",
-    "mean": 125.86,
-    "white_pct": 0.014,
+    "mean": 117.87,
+    "white_pct": 0.048,
     "metrics": {
       "ok": "1",
       "gas": "",
@@ -161,8 +161,8 @@
   },
   {
     "frame": "09_NO2_OpenAir_Onset.png",
-    "mean": 127.16,
-    "white_pct": 0.048,
+    "mean": 121.34,
+    "white_pct": 0.058,
     "metrics": {
       "ok": "1",
       "gas": "",
@@ -170,7 +170,7 @@
       "vol": "0.0100",
       "abs": "1.1330,0.2455,0.0302",
       "trans": "0.8426,0.9636,0.9954",
-      "plume": "0.9535",
+      "plume": "0.9533",
       "plume_rgb": "0.4200,0.0397,0.0044",
       "plume_vis": "1",
       "niagara": "1",
@@ -181,8 +181,8 @@
   },
   {
     "frame": "10_NO2_OpenAir_Developed.png",
-    "mean": 117.12,
-    "white_pct": 0.042,
+    "mean": 119.62,
+    "white_pct": 2.732,
     "metrics": {
       "ok": "1",
       "gas": "",
@@ -190,7 +190,7 @@
       "vol": "0.0100",
       "abs": "1.1330,0.2455,0.0302",
       "trans": "0.8426,0.9636,0.9954",
-      "plume": "0.7655",
+      "plume": "0.7651",
       "plume_rgb": "0.4200,0.0397,0.0044",
       "plume_vis": "1",
       "niagara": "1",
@@ -201,8 +201,8 @@
   },
   {
     "frame": "11_NO2_OpenAir_Dispersing.png",
-    "mean": 124.64,
-    "white_pct": 0.037,
+    "mean": 117.84,
+    "white_pct": 0.051,
     "metrics": {
       "ok": "1",
       "gas": "",

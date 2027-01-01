@@ -12,7 +12,7 @@ from pathlib import Path
 CORE = Path(__file__).resolve().parents[1]
 DATA = CORE / "data"
 import sys
-REPORTS = CORE.parent / "Reports" / ("Phase6_Optics" if "--phase6" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A")
+REPORTS = CORE.parent / "Reports" / ("Waves" if "--waves" in sys.argv else "Phase6_Optics" if "--phase6" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A")
 DLL = CORE / "build/msvc_win64/ChemSimCore.dll"
 double = ct.c_double
 ref = ct.byref

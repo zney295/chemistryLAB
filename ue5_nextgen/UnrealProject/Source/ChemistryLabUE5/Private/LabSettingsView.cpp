@@ -19,6 +19,18 @@
 
 using namespace LabShell;
 
+static TArray<FIntPoint> LabDisplaySizes(FIntPoint Desktop)
+{
+    TArray<FIntPoint> Sizes={{1280,720},{1280,800},{1600,900},{1920,1080},{1920,1200},
+        {2560,1080},{2560,1440},{3840,2160}};
+    if (Desktop.X>0 && Desktop.Y>0)
+    {
+        Sizes.RemoveAll([Desktop](FIntPoint V){ return V.X>Desktop.X || V.Y>Desktop.Y; });
+        Sizes.AddUnique(Desktop);
+    }
+    return Sizes;
+}
+
 void SLabMenuOverlay::ApplyDisplay(UGameUserSettings* Settings)
 {
     auto& P=Sim->Profile;
@@ -43,7 +55,7 @@ void SLabMenuOverlay::Video()
     Body->AddSlot().AutoHeight().Padding(0,0,0,15)
     [ SNew(STextBlock).ColorAndOpacity(TextSecondary).Font(LabFont::Get("Regular",13)).Text_Lambda([this]{
         return FText::FromString(FString::Printf(TEXT("%s    ·    %s    ·    %.0f FPS"), *GRHIAdapterName,
-            GDynamicRHI ? GDynamicRHI->GetName() : TEXT("—"),1./FMath::Max(FApp::GetDeltaTime(),.001)));
+            GDynamicRHI ? GDynamicRHI->GetName() : TEXT("—"),VideoFrameSeconds>0 ? 1./VideoFrameSeconds : 0.));
     }) ];
     if (auto* Settings=UGameUserSettings::GetGameUserSettings())
     {
@@ -62,8 +74,7 @@ void SLabMenuOverlay::Video()
         const FIntPoint Native=Settings->GetDesktopResolution();
         const FIntPoint Size=Settings->GetScreenResolution();
         Choice(TEXT("Resolution"),FString::Printf(TEXT("%d × %d"),Size.X,Size.Y)+(Size==Native ? TEXT("  ·  ")+Tr(TEXT("NativeSize")) : FString()),[Settings,Native,Size,Apply]{
-            TArray<FIntPoint> Sizes={{1280,720},{1600,900},{1920,1080},{2560,1440}};
-            if (Native.X>0 && Native.Y>0) Sizes.AddUnique(Native);
+            const auto Sizes=LabDisplaySizes(Native);
             Settings->SetScreenResolution(Sizes[(Sizes.Find(Size)+1)%Sizes.Num()]);
             Apply();
         });
@@ -380,9 +391,17 @@ bool SLabMenuOverlay::TestSettings(bool ReadBack)
         LAB_SETTING(Click(0) && P.DisplayMode==int32(EWindowMode::Windowed));
         Settings->SetScreenResolution(FIntPoint(1280,720));
         ShowPage(ELabPage::Video);
-        LAB_SETTING(Click(1) && P.DisplayWidth==1600 && P.DisplayHeight==900);
-        LAB_SETTING(Click(1) && P.DisplayWidth==1920 && P.DisplayHeight==1080);
-        LAB_SETTING(Click(1) && P.DisplayWidth==2560 && P.DisplayHeight==1440);
+        const auto UHD=LabDisplaySizes({3840,2160});
+        LAB_SETTING(UHD.Num()==8 && UHD.Contains(FIntPoint(1280,800)) && UHD.Contains(FIntPoint(1920,1200)) &&
+            UHD.Contains(FIntPoint(2560,1080)) && UHD.Contains(FIntPoint(3840,2160)));
+        LAB_SETTING(UHD.Contains(FIntPoint(1600,900)) && UHD.Contains(FIntPoint(1920,1080)) && UHD.Contains(FIntPoint(2560,1440)));
+        LAB_SETTING(LabDisplaySizes({1280,720}).Num()==1 && LabDisplaySizes({2560,1080}).Num()==5);
+        const auto Available=LabDisplaySizes(Settings->GetDesktopResolution());
+        for (int32 I=1;I<=Available.Num();++I)
+        {
+            const auto Expected=Available[I%Available.Num()];
+            LAB_SETTING(Click(1) && P.DisplayWidth==Expected.X && P.DisplayHeight==Expected.Y);
+        }
         Settings->SetScreenResolution(FIntPoint(1280,720));
         ApplyDisplay(Settings);
         ShowPage(ELabPage::Video);

@@ -185,6 +185,14 @@ class CHEMISTRYLABUE5_API ULabSimSubsystem : public UGameInstanceSubsystem
 {
     GENERATED_BODY()
     int32 TitleSample = INDEX_NONE;
+    // Immutable catalog and pre-parsed public metadata for this game instance.
+    ChemLabSim* TemplateSim = nullptr;
+    bool LoadTemplate();
+    void CacheCatalog();
+    FString CatalogJson, SupplyJson;
+    TArray<FString> ContractIds;
+    TSet<FString> ForensicContracts;
+    TMap<FString,FLinearColor> StockTintCache;
     TMap<int32,ChemLabSim*> Vessels;
     TSharedPtr<struct FLabPracticeState> PracticeState;
     TMap<int32,bool> HoodVessels;
@@ -200,9 +208,9 @@ class CHEMISTRYLABUE5_API ULabSimSubsystem : public UGameInstanceSubsystem
     bool CommitGrade(const FString& Id,const ChemContractGrade& Grade);
     void Discover(const FString& Eq,const FLabVisual& Visual,bool Liquid,FLinearColor Color);
     TMap<int32,double> GasSeconds;
-    void TrackRisks(int32 Id,bool Toxic,bool Hot,double Dt=0);
+    void TrackRisks(int32 Id,bool Toxic,bool Hot,double Dt=0,int32 Flags=0,bool Heating=false);
     void RecordSpectrum(int32 Signature,bool Complete);
-    void ChangeCredits(int32 Delta,const FString& Reason);
+    void ChangeCredits(int32 Delta,const FString& Reason,bool ProfileReward=false);
     void CheckAchievements();
     void ClearTracking(int32 Id);
 public:
@@ -290,6 +298,7 @@ public:
     void RegisterHoodVessel(int32 Id) { HoodVessels.Add(Id,true); }
     void Shower();
     int32 AllocateGasTrap() { return NextId++; }
+    void ResetCollectors();
     void ResetGasTrap(int32 TrapId);
     bool SetVesselSealed(int32 Id,bool Sealed);
     bool CollectGasStep(int32 SourceId,int32 TrapId,int32 Method,double Dt,FLabGasTrapState& Out);
@@ -305,7 +314,8 @@ public:
     void SetMode(ELabMode NewMode);
     static int32 ReactionGroups(const FString& Equation);
     bool ToggleFavorite(const FString& Equation);
-    static TArray<FString> Milestones();
+    TArray<FString> Milestones() const;
+    bool IsCatalogContract(const FString& Id) const;
     TPair<int32,int32> MilestoneProgress(const FString& Id) const;
     FString MilestoneLabel(const FString& Key) const;
     TMap<FName,FKey> CustomKeybinds;
@@ -352,7 +362,7 @@ public:
     UFUNCTION(BlueprintCallable) bool Indicator(int32 Id, int32 Index);
     UFUNCTION(BlueprintCallable) FString Equation(int32 Id) const;
     bool Step(int32 Id, double Dt, FLabVisual& Out, double TargetC = 0,
-        double Watts = 0, double StirFraction = 0);
+        double Watts = 0, double StirFraction = 0, bool ExternalHeat = false);
     UFUNCTION(BlueprintCallable) void BeginContract(ELabMode Kind, FString Expected);
     UFUNCTION(BlueprintCallable) bool Submit(int32 Id, FString Identification);
     UPROPERTY(BlueprintReadOnly) ELabMode Mode = ELabMode::ChaosSandbox;

@@ -23,6 +23,7 @@ public:
     AActor* GetLookedAtActor() const { return Focus.Get(); }
     ALabDirectToolActor* GetHeldTool() const;
     bool CarryingBeaker() const { return CarriedBeaker.IsValid(); }
+    class ALabVesselActor* CarriedVessel() const { return CarriedBeaker.Get(); }
     void EndPlay(const EEndPlayReason::Type Reason) override;
     bool bInLobby = false;
     int32 PracticeStep = INDEX_NONE;
@@ -54,7 +55,6 @@ public:
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> ResetVesselAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> CycleTierAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> CycleIndicatorAction;
-    UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> ToggleLanguageAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> ToggleHoodAction;
     void SetupPlayerInputComponent(UInputComponent* Input) override;
     void Tick(float Dt) override;
@@ -70,6 +70,7 @@ public:
     bool InstrumentTest();
     void ReviewFrame();
     void NeonFrame();
+    void ContactFrame();
     void PolishFrame();
     void NeonStreamFrame();
     double GripShotStart=0;
@@ -149,7 +150,6 @@ private:
     void UpdatePractice(ALabVesselActor* Vessel);
     void CycleTier();
     void CycleIndicator();
-    void ToggleLanguage();
     FVector GripPivot = FVector::ZeroVector;
     FQuat GripRotation = FQuat::Identity;
     FQuat PourRotation = FQuat::Identity;

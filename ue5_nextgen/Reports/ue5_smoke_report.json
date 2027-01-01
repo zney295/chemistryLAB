@@ -170,6 +170,7 @@
     "/Game/Materials/M_LabCopper": "Material",
     "/Game/Materials/M_LabCottonWick": "Material",
     "/Game/Materials/M_LabDarkSteel": "Material",
+    "/Game/Materials/M_LabDeliveryGlass": "Material",
     "/Game/Materials/M_LabDiffuser": "Material",
     "/Game/Materials/M_LabExitSign": "Material",
     "/Game/Materials/M_LabFabDark": "Material",
@@ -197,6 +198,7 @@
     "/Game/Materials/M_LabHeatGlow": "Material",
     "/Game/Materials/M_LabHoodPanel": "Material",
     "/Game/Materials/M_LabHotplateScreen": "Material",
+    "/Game/Materials/M_LabInactiveLCD": "Material",
     "/Game/Materials/M_LabIvory": "Material",
     "/Game/Materials/M_LabLabel": "Material",
     "/Game/Materials/M_LabMetalDrop": "Material",
@@ -461,13 +463,13 @@
     "Fern",
     "WindowPane"
   ],
-  "Materials": 191,
+  "Materials": 193,
   "Art/Labels": 102,
   "Art/Catalog": 107,
   "Art/RealismKit": 9,
   "actors": {
     "LabVesselActor": 17,
-    "LabDirectToolActor": 38,
+    "LabDirectToolActor": 40,
     "LabStationActor": 139,
     "LabGasCollectorActor": 1,
     "PlayerStart": 1,
@@ -478,7 +480,7 @@
     "SkyLight": 1,
     "ExponentialHeightFog": 1,
     "PostProcessVolume": 1,
-    "bottles": 22,
+    "bottles": 24,
     "drawers": 126
   },
   "lighting": {
@@ -494,7 +496,13 @@
   "instruments": {
     "tube_capacity_ml": 20,
     "scale_pan_cm": 99.2,
-    "hotplate_deck_cm": 100
+    "hotplate_deck_cm": 100,
+    "masked_digit_slots": {
+      "Analytical scale": 2,
+      "Magnetic hotplate": 2,
+      "Benchtop pH meter base": 4,
+      "Digital lab timer": 2
+    }
   },
   "stopcock_height_cm": 103.7,
   "powder_jars": {
@@ -506,67 +514,70 @@
     "lithium-chloride": "LiCl",
     "calcium-chloride": "CaCl\u2082",
     "glucose": "C\u2086H\u2081\u2082O\u2086",
-    "starch": "(C\u2086H\u2081\u2080O\u2085)n"
+    "starch": "(C\u2086H\u2081\u2080O\u2085)n",
+    "sodium-carbonate": "Na\u2082CO\u2083"
   },
   "bench_contact_cm": {
-    "LabVesselActor_2": 94.99999987733666,
-    "LabVesselActor_3": 94.9999996528503,
-    "LabVesselActor_5": 94.99999987733666,
-    "LabVesselActor_11": 94.9999996528503,
-    "LabVesselActor_12": 96.89999987733667,
-    "LabVesselActor_13": 102.49999966023313,
-    "LabVesselActor_14": 96.99999987733666,
-    "LabVesselActor_15": 94.9999996528503,
-    "LabVesselActor_16": 94.9999996528503,
-    "LabVesselActor_17": 94.99999987733666,
-    "LabVesselActor_18": 94.99999961893744,
-    "LabVesselActor_19": 95.0,
-    "LabDirectToolActor_12": 95.0,
-    "LabDirectToolActor_13": 95.0,
-    "LabDirectToolActor_14": 95.0,
-    "LabDirectToolActor_15": 95.0,
-    "LabDirectToolActor_16": 95.0,
-    "LabDirectToolActor_17": 95.0,
-    "LabDirectToolActor_18": 95.0,
-    "LabDirectToolActor_19": 95.0,
-    "LabDirectToolActor_20": 109.0,
-    "LabDirectToolActor_21": 109.0,
-    "LabDirectToolActor_22": 109.0,
-    "LabDirectToolActor_23": 109.0,
-    "LabDirectToolActor_24": 109.0,
-    "LabDirectToolActor_25": 109.0,
-    "LabDirectToolActor_26": 109.0,
-    "LabDirectToolActor_27": 109.0,
-    "LabDirectToolActor_28": 100.0,
-    "LabDirectToolActor_29": 100.0,
-    "LabDirectToolActor_30": 100.0,
-    "LabDirectToolActor_31": 100.0,
-    "LabDirectToolActor_41": 100.0,
-    "LabDirectToolActor_42": 100.0,
-    "LabDirectToolActor_43": 95.0,
-    "LabDirectToolActor_44": 95.0,
-    "LabDirectToolActor_49": 95.0,
-    "LabDirectToolActor_52": 95.0,
-    "LabDirectToolActor_53": 94.99999982078725,
-    "LabDirectToolActor_57": 95.0,
-    "LabDirectToolActor_58": 95.0,
-    "LabDirectToolActor_59": 95.0,
-    "LabDirectToolActor_60": 95.0,
-    "LabDirectToolActor_61": 95.0,
-    "LabDirectToolActor_67": 95.0,
-    "LabDirectToolActor_68": 95.0,
-    "LabDirectToolActor_69": 95.0,
-    "LabDirectToolActor_73": 95.0,
-    "LabDirectToolActor_74": 94.99999963342853,
-    "LabDirectToolActor_75": 99.19999970674314,
-    "LabVesselActor_25": 99.99999987733666,
-    "LabVesselActor_27": 96.09999999992579,
-    "LabVesselActor_30": 96.09999999992579,
-    "LabVesselActor_31": 96.09999999992579,
-    "LabVesselActor_32": 96.09999999992579
+    "LabVesselActor_0": 94.99999987733666,
+    "LabVesselActor_1": 94.9999996528503,
+    "LabVesselActor_4": 94.99999987733666,
+    "LabVesselActor_6": 94.9999996528503,
+    "LabVesselActor_7": 96.89999987733667,
+    "LabVesselActor_8": 102.49999966023313,
+    "LabVesselActor_9": 96.99999987733666,
+    "LabVesselActor_10": 94.9999996528503,
+    "LabVesselActor_20": 94.9999996528503,
+    "LabVesselActor_21": 94.99999987733666,
+    "LabVesselActor_22": 94.99999961893744,
+    "LabVesselActor_23": 95.0,
+    "LabDirectToolActor_0": 95.0,
+    "LabDirectToolActor_1": 95.0,
+    "LabDirectToolActor_2": 95.0,
+    "LabDirectToolActor_3": 95.0,
+    "LabDirectToolActor_4": 95.0,
+    "LabDirectToolActor_5": 95.0,
+    "LabDirectToolActor_6": 95.0,
+    "LabDirectToolActor_7": 95.0,
+    "LabDirectToolActor_8": 109.0,
+    "LabDirectToolActor_9": 109.0,
+    "LabDirectToolActor_10": 109.0,
+    "LabDirectToolActor_11": 109.0,
+    "LabDirectToolActor_32": 109.0,
+    "LabDirectToolActor_33": 109.0,
+    "LabDirectToolActor_34": 109.0,
+    "LabDirectToolActor_35": 109.0,
+    "LabDirectToolActor_36": 100.0,
+    "LabDirectToolActor_37": 100.0,
+    "LabDirectToolActor_38": 100.0,
+    "LabDirectToolActor_39": 100.0,
+    "LabDirectToolActor_40": 100.0,
+    "LabDirectToolActor_45": 100.0,
+    "LabDirectToolActor_46": 100.0,
+    "LabDirectToolActor_47": 100.0,
+    "LabDirectToolActor_48": 95.0,
+    "LabDirectToolActor_50": 95.0,
+    "LabDirectToolActor_51": 95.0,
+    "LabDirectToolActor_54": 95.0,
+    "LabDirectToolActor_55": 94.99999982078725,
+    "LabDirectToolActor_56": 95.0,
+    "LabDirectToolActor_62": 95.0,
+    "LabDirectToolActor_63": 95.0,
+    "LabDirectToolActor_64": 95.0,
+    "LabDirectToolActor_65": 95.0,
+    "LabDirectToolActor_66": 95.0,
+    "LabDirectToolActor_70": 95.0,
+    "LabDirectToolActor_71": 95.0,
+    "LabDirectToolActor_72": 95.0,
+    "LabDirectToolActor_76": 94.99999963342853,
+    "LabDirectToolActor_77": 99.19999970674314,
+    "LabVesselActor_24": 99.99999987733666,
+    "LabVesselActor_26": 96.09999999992579,
+    "LabVesselActor_28": 96.09999999992579,
+    "LabVesselActor_29": 96.09999999992579,
+    "LabVesselActor_33": 96.09999999992579
   },
   "support_traces_cm": {
-    "LabVesselActor_2": {
+    "LabVesselActor_0": {
       "label": "C\u1ed1c 250 mL",
       "supports": [
         "Filter counter"
@@ -579,7 +590,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_3": {
+    "LabVesselActor_1": {
       "label": "B\u00e0n ch\u00ednh",
       "supports": [
         "Filter counter"
@@ -592,7 +603,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_5": {
+    "LabVesselActor_4": {
       "label": "C\u1ed1c 250 mL",
       "supports": [
         "Precision counter"
@@ -605,7 +616,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_11": {
+    "LabVesselActor_6": {
       "label": "B\u00e0n ch\u00ednh",
       "supports": [
         "Precision counter"
@@ -618,7 +629,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_12": {
+    "LabVesselActor_7": {
       "label": "Receiver",
       "supports": [
         "FilterStand"
@@ -631,7 +642,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_13": {
+    "LabVesselActor_8": {
       "label": "RoundFlask",
       "supports": [
         "Distiller"
@@ -644,7 +655,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_14": {
+    "LabVesselActor_9": {
       "label": "Receiver",
       "supports": [
         "Distiller"
@@ -657,7 +668,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_15": {
+    "LabVesselActor_10": {
       "label": "B\u00e0n ch\u00ednh",
       "supports": [
         "Work surface"
@@ -670,7 +681,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_16": {
+    "LabVesselActor_20": {
       "label": "T\u1ee7 h\u00fat",
       "supports": [
         "Hood collision"
@@ -683,7 +694,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_17": {
+    "LabVesselActor_21": {
       "label": "C\u1ed1c 250 mL",
       "supports": [
         "Work surface"
@@ -696,7 +707,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_18": {
+    "LabVesselActor_22": {
       "label": "Cylinder100",
       "supports": [
         "Filter counter"
@@ -709,7 +720,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_19": {
+    "LabVesselActor_23": {
       "label": "WideDish",
       "supports": [
         "Work surface"
@@ -722,7 +733,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_12": {
+    "LabDirectToolActor_0": {
       "label": "Stock water",
       "supports": [
         "Work surface"
@@ -735,7 +746,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_13": {
+    "LabDirectToolActor_1": {
       "label": "Stock silver-nitrate",
       "supports": [
         "Work surface"
@@ -748,7 +759,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_14": {
+    "LabDirectToolActor_2": {
       "label": "Stock lead-nitrate",
       "supports": [
         "Work surface"
@@ -761,7 +772,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_15": {
+    "LabDirectToolActor_3": {
       "label": "Stock sodium",
       "supports": [
         "Work surface"
@@ -774,7 +785,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_16": {
+    "LabDirectToolActor_4": {
       "label": "Stock copper-sulfate",
       "supports": [
         "Work surface"
@@ -787,7 +798,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_17": {
+    "LabDirectToolActor_5": {
       "label": "Stock nitric-acid",
       "supports": [
         "Work surface"
@@ -800,7 +811,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_18": {
+    "LabDirectToolActor_6": {
       "label": "Stock potassium-iodide",
       "supports": [
         "Work surface"
@@ -813,7 +824,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_19": {
+    "LabDirectToolActor_7": {
       "label": "Stock potassium",
       "supports": [
         "Work surface"
@@ -826,7 +837,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_20": {
+    "LabDirectToolActor_8": {
       "label": "Stock sodium-hydroxide",
       "supports": [
         "Reagent riser"
@@ -839,7 +850,7 @@
         1e-05
       ]
     },
-    "LabDirectToolActor_21": {
+    "LabDirectToolActor_9": {
       "label": "Stock ammonia",
       "supports": [
         "Reagent riser"
@@ -852,7 +863,7 @@
         1e-05
       ]
     },
-    "LabDirectToolActor_22": {
+    "LabDirectToolActor_10": {
       "label": "Stock hydrochloric-acid",
       "supports": [
         "Reagent riser"
@@ -865,7 +876,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_23": {
+    "LabDirectToolActor_11": {
       "label": "Stock acetic-acid",
       "supports": [
         "Reagent riser"
@@ -878,7 +889,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_24": {
+    "LabDirectToolActor_32": {
       "label": "Stock hydrogen-peroxide",
       "supports": [
         "Reagent riser"
@@ -891,7 +902,7 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_25": {
+    "LabDirectToolActor_33": {
       "label": "Stock ammonium-nitrate",
       "supports": [
         "Reagent riser"
@@ -904,7 +915,7 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_26": {
+    "LabDirectToolActor_34": {
       "label": "Stock strontium-chloride",
       "supports": [
         "Reagent riser"
@@ -917,7 +928,7 @@
         -1e-05
       ]
     },
-    "LabDirectToolActor_27": {
+    "LabDirectToolActor_35": {
       "label": "Stock barium-chloride",
       "supports": [
         "Reagent riser"
@@ -930,7 +941,7 @@
         -1e-05
       ]
     },
-    "LabDirectToolActor_28": {
+    "LabDirectToolActor_36": {
       "label": "Stock lithium-chloride",
       "supports": [
         "Salt tray"
@@ -943,7 +954,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_29": {
+    "LabDirectToolActor_37": {
       "label": "Stock calcium-chloride",
       "supports": [
         "Salt tray"
@@ -956,7 +967,7 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_30": {
+    "LabDirectToolActor_38": {
       "label": "Stock glucose",
       "supports": [
         "Salt tray"
@@ -969,7 +980,7 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_31": {
+    "LabDirectToolActor_39": {
       "label": "Stock iron-iii-chloride",
       "supports": [
         "SupplyCabinet"
@@ -982,7 +993,20 @@
         0.0
       ]
     },
-    "LabDirectToolActor_41": {
+    "LabDirectToolActor_40": {
+      "label": "Stock potassium-thiocyanate",
+      "supports": [
+        "SupplyCabinet"
+      ],
+      "gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LabDirectToolActor_45": {
       "label": "Stock potassium-permanganate",
       "supports": [
         "SupplyCabinet"
@@ -992,10 +1016,10 @@
         0.0,
         0.0,
         0.0,
-        -0.0
+        0.0
       ]
     },
-    "LabDirectToolActor_42": {
+    "LabDirectToolActor_46": {
       "label": "Stock starch",
       "supports": [
         "SupplyCabinet"
@@ -1008,7 +1032,20 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_43": {
+    "LabDirectToolActor_47": {
+      "label": "Stock sodium-carbonate",
+      "supports": [
+        "SupplyCabinet"
+      ],
+      "gaps": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    },
+    "LabDirectToolActor_48": {
       "label": "HCl pipette",
       "supports": [
         "Work surface"
@@ -1021,7 +1058,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_44": {
+    "LabDirectToolActor_50": {
       "label": "Cu",
       "supports": [
         "Work surface"
@@ -1034,7 +1071,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_49": {
+    "LabDirectToolActor_51": {
       "label": "Burette NaOH",
       "supports": [
         "Work surface"
@@ -1047,7 +1084,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_52": {
+    "LabDirectToolActor_54": {
       "label": "Bunsen Burner",
       "supports": [
         "Work surface"
@@ -1060,7 +1097,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_53": {
+    "LabDirectToolActor_55": {
       "label": "Digital pH Probe",
       "supports": [
         "Work surface"
@@ -1073,7 +1110,7 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_57": {
+    "LabDirectToolActor_56": {
       "label": "AlcoholLamp",
       "supports": [
         "Work surface"
@@ -1086,7 +1123,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_58": {
+    "LabDirectToolActor_62": {
       "label": "TestTubeClamp",
       "supports": [
         "Work surface"
@@ -1099,7 +1136,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_59": {
+    "LabDirectToolActor_63": {
       "label": "GasStopperSealed",
       "supports": [
         "Work surface"
@@ -1112,7 +1149,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_60": {
+    "LabDirectToolActor_64": {
       "label": "Scoopula",
       "supports": [
         "Recovery counter"
@@ -1125,7 +1162,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_61": {
+    "LabDirectToolActor_65": {
       "label": "TubeBrush",
       "supports": [
         "Recovery counter"
@@ -1138,7 +1175,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_67": {
+    "LabDirectToolActor_66": {
       "label": "TransferPipette",
       "supports": [
         "Precision counter"
@@ -1151,7 +1188,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_68": {
+    "LabDirectToolActor_70": {
       "label": "Thermometer",
       "supports": [
         "Precision counter"
@@ -1164,7 +1201,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_69": {
+    "LabDirectToolActor_71": {
       "label": "GlassRod",
       "supports": [
         "Precision counter"
@@ -1177,7 +1214,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_73": {
+    "LabDirectToolActor_72": {
       "label": "FilterFunnel",
       "supports": [
         "Filter counter"
@@ -1190,7 +1227,7 @@
         0.0
       ]
     },
-    "LabDirectToolActor_74": {
+    "LabDirectToolActor_76": {
       "label": "Colorimeter",
       "supports": [
         "Filter counter"
@@ -1203,7 +1240,7 @@
         -0.0
       ]
     },
-    "LabDirectToolActor_75": {
+    "LabDirectToolActor_77": {
       "label": "Weighing boat",
       "supports": [
         "Analytical scale"
@@ -1216,7 +1253,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_25": {
+    "LabVesselActor_24": {
       "label": "HotplateBeaker",
       "supports": [
         "Magnetic hotplate"
@@ -1229,7 +1266,7 @@
         -0.0
       ]
     },
-    "LabVesselActor_27": {
+    "LabVesselActor_26": {
       "label": "TestTube 1",
       "supports": [
         "Test tube rack"
@@ -1242,7 +1279,7 @@
         -0.03192
       ]
     },
-    "LabVesselActor_30": {
+    "LabVesselActor_28": {
       "label": "TestTube 2",
       "supports": [
         "Test tube rack"
@@ -1255,7 +1292,7 @@
         -0.03198
       ]
     },
-    "LabVesselActor_31": {
+    "LabVesselActor_29": {
       "label": "TestTube 3",
       "supports": [
         "Test tube rack"
@@ -1268,7 +1305,7 @@
         -0.03203
       ]
     },
-    "LabVesselActor_32": {
+    "LabVesselActor_33": {
       "label": "TestTube 4",
       "supports": [
         "Test tube rack"
@@ -1284,23 +1321,49 @@
   },
   "cabinet_labels": 83,
   "surface_checks": {
-    "stocks": 11,
+    "stocks": 12,
     "glass": 17,
     "wide": 1,
     "shield": 1,
     "narrow": 5
   },
+  "glass_lods": {
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml": [
+      11040,
+      5536
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume": [
+      1280,
+      640
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml": [
+      7456,
+      3744
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume": [
+      1280,
+      640
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g": [
+      7968,
+      4000
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml": [
+      7968,
+      4000
+    ]
+  },
   "support_meshes": {
     "Analytical scale": {
       "visible": true,
       "position": [
-        -54.11999747765709,
-        106.99999904632628,
-        97.099998640265
+        -54.11999742508098,
+        106.9999990463263,
+        97.09999856948943
       ],
       "extent": [
-        12.869990489404604,
-        8.969994715216187,
+        12.869990749365012,
+        8.969994564059853,
         2.1
       ],
       "profile": "BlockAll",
@@ -1311,13 +1374,13 @@
     "Magnetic hotplate": {
       "visible": true,
       "position": [
-        242.52020600756904,
-        -41.00000047681513,
-        97.50949894933933
+        242.52020592096287,
+        -41.00000047681514,
+        97.50949904636973
       ],
       "extent": [
-        13.22938878045717,
-        7.649647611698642,
+        13.229388559400773,
+        7.649647759586369,
         2.5095
       ],
       "profile": "BlockAll",
@@ -1346,7 +1409,7 @@
   "reagent_shelf": {
     "Reagent riser": 8,
     "Salt tray": 3,
-    "SupplyCabinet": 3
+    "SupplyCabinet": 5
   },
   "flat_tools": {
     "HCl pipette": [
@@ -1369,18 +1432,18 @@
   "reagents": 102,
   "contracts": 30,
   "language_keys": {
-    "en": 526,
-    "vi": 526,
-    "zh-Hans": 526,
-    "ja": 526,
-    "ko": 526,
-    "de": 526,
-    "fr": 526,
-    "es": 526,
-    "pt-BR": 526,
-    "ru": 526,
-    "pl": 526,
-    "tr": 526
+    "en": 537,
+    "vi": 537,
+    "zh-Hans": 537,
+    "ja": 537,
+    "ko": 537,
+    "de": 537,
+    "fr": 537,
+    "es": 537,
+    "pt-BR": 537,
+    "ru": 537,
+    "pl": 537,
+    "tr": 537
   },
   "hood_vessels": 1
 }

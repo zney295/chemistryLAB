@@ -210,6 +210,29 @@ for file,fbx,fn in [('AlpineLab','AlpineLab',audit_alpine),
         report[stage]=fn()
         report[stage]['bytes']=path.stat().st_size
         check(10000<path.stat().st_size<50000000,'size')
+lods=report['glass_lod1']={}
+base=report['SM_LabGlasswareAndTools_UE5.fbx']
+for path in sorted((E/'GlassLOD1').glob('*.fbx')):
+    stage=path.name
+    reset()
+    O.import_scene.fbx(filepath=str(path))
+    C.view_layer.update()
+    obj,=[o for o in C.scene.objects if o.type=='MESH']
+    check(obj.name==path.stem and obj.location.length<1.e-5,'LOD origin '+path.stem)
+    check(all(abs(x-y)<.00002 for x,y in zip(obj.dimensions,base['dimensions_m'][obj.name])), 'LOD dimensions '+obj.name)
+    check(len(obj.data.uv_layers)>=1+int(obj.name.endswith('LiquidVolume')), 'LOD UV '+obj.name)
+    triangles=len(obj.data.loop_triangles)
+    check(all(t.area>1.e-14 for t in obj.data.loop_triangles),'LOD triangles '+obj.name)
+    if obj.name in base['closeups']:
+        check(triangles<.56*base['closeups'][obj.name]['triangles'], 'LOD reduction '+obj.name)
+    rings={}
+    for vertex in obj.data.vertices:
+        x,y,z=vertex.co
+        rings.setdefault((round(z,6),round(hypot(x,y),6)),set()).add(round(atan2(y,x),5))
+    ring=sorted(max(rings.values(),key=len))
+    check(len(ring)==64 and max(np.diff(ring+[ring[0]+2*pi]))<=2*pi/64+.00002,'LOD silhouette '+obj.name)
+    lods[obj.name]=dict(triangles=triangles,sides=len(ring))
+check(len(lods)==9,'LOD mesh count')
 images=list((E/'Textures').glob('*.png'))
 check(len(images)==6 and all(tuple(bpy.data.images.load(str(p)).size)==(1024,1024) for p in images),'textures')
 report['status']='FAIL' if report['errors'] else 'PASS'

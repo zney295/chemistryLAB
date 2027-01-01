@@ -6,53 +6,47 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = Path(__file__).resolve().parent / "Exports" / "Labels"
 TEAL, BLUE, ORANGE, RED = "#008783", "#135caa", "#f07921", "#c52234"
 PURPLE, YELLOW, AMBER = "#64388b", "#ffcf24", "#db8c0c"
-INK, PAPER = "#142335", "#fffdf5"
-LABELS = [
-    ("water","H₂O","Distilled Water",[TEAL],[]),
-    ("copper-sulfate","CuSO₄","1.0 M Aqueous",[BLUE],[]),
-    ("sodium-hydroxide","NaOH","1.0 M Corrosive Base",[BLUE,ORANGE],["corrosion"]),
-    ("ammonia","NH₃","25% Aqueous",[BLUE],["corrosion"]),
-    ("hydrochloric-acid","HCl","37% Concentrated",[ORANGE,RED],["corrosion"]),
-    ("acetic-acid","CH₃COOH","Glacial Acid",[ORANGE],["corrosion"]),
-    ("silver-nitrate","AgNO₃","1.0 M Light Sensitive",[AMBER,YELLOW],["oxidizer","corrosion"]),
-    ("nitric-acid","HNO₃","68% Concentrated",[RED,ORANGE],["oxidizer","corrosion"]),
-    ("sodium","Na","Solid in Mineral Oil",[RED],["flame","corrosion"]),
-    ("potassium","K","Solid in Mineral Oil",[RED],["flame","corrosion"]),
-    ("lead-nitrate","Pb(NO₃)₂","Solid Crystals · Toxic",[PURPLE,RED],["toxic"]),
-    ("potassium-iodide","KI","Solid Crystals",[TEAL,AMBER],[]),
-    ("hydrogen-peroxide","H₂O₂","30% Oxidizer",[YELLOW],["oxidizer"]),
-    ("ammonium-nitrate","NH₄NO₃","Solid · Endothermic",[YELLOW,TEAL],["oxidizer"]),
-    ("strontium-chloride","SrCl₂","Solid · Flame Test",[TEAL],[]),
-    ("barium-chloride","BaCl₂","Solid · Toxic",[PURPLE,RED],["toxic"]),
-    ("lithium-chloride","LiCl","Solid · Flame Test",[RED,TEAL],[]),
-    ("calcium-chloride","CaCl₂","Solid · Flame Test",[ORANGE,TEAL],[]),
-    ("glucose","C₆H₁₂O₆","Solid · Glucose",[TEAL,BLUE],[]),
-]
+INK, PAPER = "#071929", "#fffdf5"
+ACCENTS = {
+    "water":[TEAL], "copper-sulfate":[BLUE], "sodium-hydroxide":[BLUE,ORANGE],
+    "ammonia":[BLUE], "hydrochloric-acid":[ORANGE,RED], "acetic-acid":[ORANGE],
+    "silver-nitrate":[AMBER,YELLOW], "nitric-acid":[RED,ORANGE], "sodium":[RED], "potassium":[RED],
+    "lead-nitrate":[PURPLE,RED], "potassium-iodide":[TEAL,AMBER], "hydrogen-peroxide":[YELLOW],
+    "ammonium-nitrate":[YELLOW,TEAL], "strontium-chloride":[TEAL], "barium-chloride":[PURPLE,RED],
+    "lithium-chloride":[RED,TEAL], "calcium-chloride":[ORANGE,TEAL], "glucose":[TEAL,BLUE],
+}
+DEFAULTS = {"powder":[TEAL,BLUE],"amber":[AMBER,YELLOW],"clear":[BLUE,TEAL],"alkali":[RED]}
+SUBSCRIPTS = str.maketrans("0123456789","₀₁₂₃₄₅₆₇₈₉")
+
+
+def notation(row):
+    # Stock molarity describes the supplied solution even when the pure solute is a solid.
+    if "stock_molar" in row:
+        m = row["stock_molar"]
+        return (f"{m:.1f}" if float(m).is_integer() else f"{m:g}")+" M (aq)"
+    if row["phase"]=="solution":
+        return f'{100*row["mass_fraction"]:.4g}% (aq)'
+    if row["phase"]=="liquid":
+        return "(l)"
+    # Distinguish structural isomers with the same condensed formula.
+    return {"glucose":"Glc (s)", "fructose":"Fru (s)"}.get(row["id"],"(s)")
+
+
 catalog = json.loads((OUT.parents[2]/"ChemSimCore/data/reagents.json").read_text("utf-8"))
-legacy = {row[0] for row in LABELS}
+LABELS = []
 for reagent in catalog:
     key = reagent["id"]
-    if key in legacy:
-        continue
-    formula = reagent["formula"].translate(str.maketrans("0123456789","₀₁₂₃₄₅₆₇₈₉"))
+    formula = reagent["formula"].translate(SUBSCRIPTS)
     container = reagent["container"]
-    state = {"powder":"Solid","amber":"Amber","clear":"Liquid"}[container]
-    if "stock_molar" in reagent:
-        state = f'{reagent["stock_molar"]:g} M  ·  aq'
-    elif reagent["phase"]=="solution":
-        state = f'{100*reagent["mass_fraction"]:.4g}%  ·  aq'
-    if key in ("glucose","fructose"):
-        state = key.capitalize()
-    if reagent.get("family")=="natural": state=key.replace("-"," ").title()
-    colors = {"powder":[TEAL,BLUE],"amber":[AMBER,YELLOW],"clear":[BLUE,TEAL]}[container]
-    LABELS.append((key,formula,state,colors,reagent["ghs"]))
+    colors = ACCENTS.get(key,DEFAULTS[container])
+    LABELS.append((key,formula,notation(reagent),colors,reagent["ghs"],container=="powder"))
 S = 4
 PRINT_SIZE = (1024, 1024)
 
 
 def symbol(draw, cx, kind):
     def pt(x,y):
-        return (cx+x)*S,(389+y)*S
+        return (cx+x)*S,(404+y)*S
     def poly(points,color="black"):
         draw.polygon([pt(x,y) for x,y in points],color)
     def oval(x,y,w,h,color="black"):
@@ -101,25 +95,27 @@ def symbol(draw, cx, kind):
         poly([(-30,33),(30,33),(30,38),(-30,38)])
 
 
-def render(formula, state, colors, hazards):
+def render(formula, state, colors, hazards, powder):
     im = Image.new("RGB",(512*S,512*S),PAPER)
     d = ImageDraw.Draw(im)
     for i,color in enumerate(colors):
         step = 480//len(colors)
         d.rectangle(((16+i*step)*S,16*S,(16+(i+1)*step)*S,76*S),color)
-    d.rectangle((14*S,14*S,498*S-1,498*S-1),outline=INK,width=3*S)
+    if powder:
+        d.rectangle((16*S,76*S,496*S,(247 if hazards else 315)*S),INK)
+    d.rectangle((14*S,14*S,498*S-1,498*S-1),outline=INK,width=(8 if powder else 5)*S)
 
-    def center(text,y,size,font):
+    def center(text,y,size,font,ink=INK):
         while True:
             face = ImageFont.truetype(font,size*S)
             l,t,r,b = face.getbbox(text)
             if r-l <= 434*S:
                 break
             size -= 1
-        d.text((256*S-(l+r)//2,y*S-(t+b)//2),text,INK,font=face)
+        d.text((256*S-(l+r)//2,y*S-(t+b)//2),text,ink,font=face)
 
-    center(formula,163 if hazards else 213,122,"segoeuib.ttf")
-    center(state,265 if hazards else 332,41,"seguisb.ttf")
+    center(formula,161 if hazards else 197,139 if hazards else 162,"segoeuib.ttf",PAPER if powder else INK)
+    center(state,281 if hazards else 390,56 if hazards else 70,"segoeuib.ttf")
     for i,hazard in enumerate(hazards):
         symbol(d,256+190*i-95*(len(hazards)-1),hazard)
     return im.resize(PRINT_SIZE,Image.Resampling.LANCZOS)

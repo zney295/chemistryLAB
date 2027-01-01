@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param()
+param([switch]$DX11)
 $ErrorActionPreference = 'Stop'
 $editor = 'C:\Users\admin\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 $root = Split-Path -Parent $PSScriptRoot
@@ -17,8 +17,11 @@ $arguments = @(
     ('"{0}"' -f $project)
     ('-ExecutePythonScript="{0}"' -f $scriptPath)
     '-nop4', '-unattended', '-nosplash'
+    # No live editor integration or texture graph processing in a batch import.
+    '-DisablePlugins=TextureGraphToolset,TextureGraph,ModelContextProtocol'
     ('-abslog="{0}"' -f $log)
 )
+if ($DX11) { $arguments += '-dx11' }
 $process = Start-Process -FilePath $editor -ArgumentList $arguments -WorkingDirectory $root -PassThru -WindowStyle Hidden
 if (!$process.WaitForExit(1680000)) { taskkill.exe /PID $process.Id /T /F; throw "Map timeout" }
 $process.WaitForExit()

@@ -24,6 +24,7 @@ public:
     ALabDirectToolActor();
     UPROPERTY(EditAnywhere) TMap<FString,TObjectPtr<class UMaterialInterface>> CabinetLabels;
     UPROPERTY(EditAnywhere) FString SlotType;
+    double LastRestockTime=0.;
     bool Restock(const FString& Key,const FString& Label);
     UPROPERTY(VisibleAnywhere) TObjectPtr<class UNiagaraComponent> FlameVfx;
     UPROPERTY() TObjectPtr<class UAudioComponent> Continuous;
@@ -65,6 +66,7 @@ public:
     FVector2D StockSizeCm=FVector2D(8.f,2.5f);
     bool bAmberStock=false;
     UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> BulbMat;
+    UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> DeliveryMat;
     float StirPhase=0.f;
     float UsePulse=0.f;
     void UpdateStream(ALabVesselActor* Target,float Dt,bool Quiet);
@@ -98,7 +100,9 @@ public:
     TWeakObjectPtr<ALabVesselActor> MountedVessel;
     TWeakObjectPtr<ALabVesselActor> ClampedTube;
     FTransform TubeHomeTransform=FTransform::Identity;
-    bool MountOn(ALabVesselActor* Vessel);
+    bool MountOn(ALabVesselActor* Vessel,ALabGasCollectorActor* RestoreCollector=nullptr);
+    void FitDeliveryLine(const FVector& JarMouth, bool bInverted, bool bVented);
+    bool IsVented() const;
     FVector FunnelMouth() const;
     bool ClampTube(ALabVesselActor* Tube);
     void ReturnTube();

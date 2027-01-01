@@ -26,11 +26,13 @@ def measure():
     if "UnrealEditor" in subprocess.check_output(["tasklist", "/fo", "csv"], text=True):
         raise RuntimeError("Close Unreal Editor before running the benchmark")
     log = root / "Saved/LabHighBenchmark.log"
+    from phase5_capture import pre_benchmark_gpu, gpu_idle_sample
+    from ue5_idle import wait_for_unreal_idle
+    wait_for_unreal_idle()
     if pour:
-        from phase5_capture import gpu_idle_sample
         log=target.with_suffix(".log")
-        before=gpu_idle_sample()
-        print("GPU before launch",before,flush=True)
+    before=pre_benchmark_gpu("--require-idle" in sys.argv)
+    print("GPU before launch",before,flush=True)
     started = time.time()
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
@@ -56,11 +58,13 @@ def measure():
     result = dict(build="Development -game", gpu=gpu.strip(), rhi="DX12", tier="High", scale=85,
                   size=[1920, 1080], warmup_frames_per_pose=120, target_fps=60,
                   metric="Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
-                  all_poses_at_target=all(p["fps"] >= 60 for p in poses), poses=poses)
-    if pour:
-        result.update(gpu_before_launch=before,gpu_after_exit=gpu_idle_sample())
+                  target_p95_ms=16.67,
+                  all_poses_at_target=all(p["fps"] >= 60 and p["p95_ms"] <= 16.67 for p in poses), poses=poses)
+    result.update(gpu_before_launch=before,gpu_after_exit=gpu_idle_sample())
     target.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
     print(result)
+    if not result["all_poses_at_target"]:
+        raise SystemExit("High DX12 missed the 60 FPS or 16.67 ms P95 gate")
 
 
 if __name__ == "__main__":

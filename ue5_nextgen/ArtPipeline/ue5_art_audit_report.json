@@ -530,7 +530,7 @@
       "appliances"
     ],
     "convex_hulls": 22,
-    "bytes": 1447548
+    "bytes": 1446876
   },
   "SM_LabGlasswareAndTools_UE5.fbx": {
     "vertices": 44419,
@@ -722,7 +722,7 @@
       "appliances"
     ],
     "convex_hulls": 22,
-    "bytes": 1919420
+    "bytes": 1919068
   },
   "LabBenchInstruments_UE5.blend": {
     "dimensions_m": {
@@ -865,6 +865,44 @@
     },
     "convex_hulls": 5,
     "bytes": 317052
+  },
+  "glass_lod1": {
+    "SM_Beaker_Griffin_250ml": {
+      "triangles": 1488,
+      "sides": 64
+    },
+    "SM_Bottle_AmberNarrow_250ml": {
+      "triangles": 3744,
+      "sides": 64
+    },
+    "SM_Bottle_ClearReagent_250ml": {
+      "triangles": 5536,
+      "sides": 64
+    },
+    "SM_Flask250_LiquidVolume": {
+      "triangles": 256,
+      "sides": 64
+    },
+    "SM_Flask_Erlenmeyer_250ml": {
+      "triangles": 1740,
+      "sides": 64
+    },
+    "SM_Jar_AlkaliOilImmersion_150ml": {
+      "triangles": 4000,
+      "sides": 64
+    },
+    "SM_Jar_WideMouthPowder_200g": {
+      "triangles": 4000,
+      "sides": 64
+    },
+    "SM_StockAmber_LiquidVolume": {
+      "triangles": 640,
+      "sides": 64
+    },
+    "SM_StockClear_LiquidVolume": {
+      "triangles": 640,
+      "sides": 64
+    }
   },
   "status": "PASS"
 }

@@ -14,6 +14,7 @@
 
 void ALabVesselActor::RestoreGlass()
 {
+    InvalidatePresentation();
     if (MountedFunnel.IsValid()) MountedFunnel->ResetTool();
     if (MountedStopper.IsValid()) MountedStopper->ResetTool();
     if (TubeClamp.IsValid()) TubeClamp->ReturnTube();

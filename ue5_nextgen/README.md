@@ -3,15 +3,15 @@
 > **Lưu ý quan trọng:** Đây là nhánh phát triển **chính hiện tại** (Unreal Engine `5.9`, Windows PC trước, hỗ trợ Ultra DX12 & Potato DX11, lõi `ChemSimCore` C++20/C99 ABI sẵn sàng cho Mobile sau này).
 > **Không** quay lại phát triển bản Unity cũ ở `Assets/ChemistryLab/` trừ khi được yêu cầu rõ ràng.
 
-## Phase 6 · Kính và dung dịch · Development
+## Phase 6 · Kính và dung dịch
 
 [Duyệt ảnh trước và sau](Reports/Phase6_Optics/index.html) · [Tóm tắt và giới hạn](Reports/Phase6_Optics/Summary.md) · [So sánh FPS và P95](Reports/Phase6_Optics/BenchmarkComparison.json)
 
-Bản Development dùng Slab cho kính High/Ultra và Unlit với cubemap cho Potato. Kính và dung dịch không dùng khúc xạ màn hình. Mặc định sắp xếp theo cụm bình. Cờ `-LabAVB` dành cho đối chiếu trên DX12 SM6. Hai bản Shipping bên dưới vẫn thuộc Phase 5.
+Game dùng Slab cho kính High/Ultra và Unlit với cubemap cho Potato. Kính và dung dịch không dùng khúc xạ màn hình. Mặc định sắp xếp theo cụm bình. Cờ `-LabAVB` dành cho đối chiếu trên DX12 SM6.
 
-Trình tạo map đọc trực tiếp năm đoạn HLSL trong [Optics59](Reports/Optics59/README.md). Khoảng cách được tính bằng cm trong không gian bình. Snapshot RGB dùng `exp(-tau)` với đường chuẩn 1 cm. Màu chai từ catalog được chuẩn hóa theo đường kính trong của chai. Phổ UV–Vis tiếp tục dùng hấp thụ thập phân. ABI và dữ liệu hóa học giữ nguyên.
+Trình tạo map đọc trực tiếp năm đoạn HLSL trong [Optics59](Reports/Optics59/README.md). Khoảng cách được tính bằng cm trong không gian bình. Snapshot RGB dùng `exp(-tau)` với đường chuẩn 1 cm. Màu chai từ catalog được chuẩn hóa theo đường kính trong của chai. Phổ UV–Vis tiếp tục dùng hấp thụ thập phân. Phạm vi đo từ 380 đến 750 nm. Đỉnh ngoài dải được ghi rõ ở biên phổ.
 
-## Phase 5 · Demo và Full Win64 Shipping · 29/12/2026
+## Lịch sử Phase 5 · Hai bản Win64 Shipping ngày 29/12/2026
 
 [Xem ảnh, thời gian khung hình và kiểm thử](Reports/Overnight_Phase5/index.html) · [Đọc bản tóm tắt](Reports/Overnight_Phase5/MorningReview.md) · [Kiểm tra gói](Reports/Overnight_Phase5/ShippingVerify.json)
 
@@ -73,13 +73,16 @@ Demo có chương 1–2, Giám định Tập sự và một vé thử 30 phút. 
 
 Để chuyển sang tiếng Việt, chọn **Settings → General → VI Tiếng Việt**. Hồ sơ v1–4 được nâng lên v5 khi nạp.
 
-- **Điểm danh** thưởng tín dụng và vật tư một lần mỗi ngày. Ngày 3 và 7 có thêm vé Phòng Đặc Biệt. Thời gian vé chỉ giảm khi chơi trong phòng. Có thể mở vĩnh viễn ở Cửa hàng.
+- **Điểm danh** thưởng tín dụng và vật tư một lần mỗi ngày. Ngày 3 và 7 có thêm vé Phòng Đặc Biệt. Thời gian vé chỉ giảm khi chơi trong phòng. Có thể mở vĩnh viễn ở Cửa hàng. Tiền thưởng trả nợ trước. Thông báo hiển thị dư nợ và số tín dụng thực nhận.
 - **Quản lý phòng lab** mở Sự nghiệp và đơn đối tác. **Phòng Đặc Biệt** dùng vật tư không giới hạn, tách tiền và an toàn khỏi Sự nghiệp.
 - **Nhắm dụng cụ và nhấn H** để mở nhanh bài liên quan. Nhấn lại H hoặc Esc để trở về phòng. Có thể đổi phím trong Cài đặt. Khi đang thực hành, game ưu tiên bài ứng với bước hiện tại. Trong cửa hàng, mở ảnh lớn của thiết bị rồi chọn Hướng dẫn. Esc đưa bạn về đúng món vừa xem.
 - **Hướng dẫn** có 20 bài, chia thành **Cơ bản**, **Thiết bị**, **Trong phòng** và **Đo và quan sát**. Chọn bài bên trái hoặc dùng ← và →. Vạch sáng chỉ vị trí hiện tại trong bốn nhóm. Mỗi bài hiển thị phím đang được gán. Ở chế độ tự do, chọn **Thực hành với H₂O** để tìm chai, cầm, mở nắp, rót vào một bình, xem thành phần của bình đó rồi đặt chai xuống. Trở lại Hướng dẫn để dừng sớm.
 - **Giữ chuột phải** để nhìn gần. Lệnh chính hiện dưới tâm ngắm, các thao tác phụ nằm ở cạnh dưới. Khi đang nhắm vào bình với tay trống, **V** mở thành phần và **R** xóa mẫu bằng thao tác rửa bình.
-- Trong phòng, dùng **Tab** hoặc **Esc** để mở menu. **Esc** quay về cấp trước. Trong ô trả lời, **Esc** bỏ tiêu điểm trước. **Tab** chuyển giữa các điều khiển khi đang mở menu.
-- **E** cầm hoặc đặt dụng cụ, **Q** mở hoặc đóng nắp, **chuột trái** thao tác trên bình. Con lăn thay đổi lưu lượng hoặc lượng chất rắn theo nấc 0,05 g. Nhấp burette để cấp 0,05 mL, giữ để cấp liên tục theo từng giọt. Van xoay khi đang cấp. Bật **V** khi nhìn vào bình để xem thành phần.
+- Trong phòng, dùng **Tab** hoặc **Esc** để mở menu. **Esc** quay về cấp trước. Trong ô trả lời, **Esc** bỏ tiêu điểm trước. **Tab** chuyển giữa các điều khiển khi đang mở menu. Khi cần tắm khẩn cấp, **Esc** vẫn mở được menu để chỉnh cài đặt, tiếp tục hoặc thoát game. Các thao tác trong phòng chỉ mở lại sau khi dùng vòi sen.
+- **E** cầm hoặc đặt dụng cụ, **Q** mở hoặc đóng nắp, **chuột trái** thao tác trên bình. Con lăn thay đổi lưu lượng hoặc lượng chất rắn theo nấc 0,05 g. Nhấp burette để cấp 0,05 mL, giữ để cấp liên tục theo từng giọt. Van xoay khi đang cấp. Bật **V** khi nhìn vào bình để xem thành phần. Khi không thể đặt dụng cụ, tay vẫn giữ món đó và game phát âm báo.
+- **Shift + E** nhấc cốc rỗng. Tại bồn rửa, **E** ưu tiên cốc đang cầm, sau đó đến bình gần nhất trong phạm vi 1,8 m. Bình ở bàn khác nằm ngoài phạm vi sẽ giữ nguyên mẫu.
+- **Tủ hóa chất** có hai chỗ cho chai trong, hai chỗ cho hũ bột và một chỗ cho chai màu hổ phách. Khi thay hóa chất trên khay, nắp tự trở về vị trí ban đầu.
+- **Bình thu khí** ở đầu bàn cạnh cân. Nút nối chỉ ghép được với bình nguồn cách bộ thu tối đa 1,8 m. Khi bình đầy, tấm kính đóng ở đầu thu và đường thoát ở nguồn mở. Khởi động lại phòng xóa mẫu khí. Kết thúc hướng dẫn sẽ khôi phục thí nghiệm trước đó.
 - Vào **Sự nghiệp** để chấm mẫu. Mỗi hợp đồng đạt 100 lần đầu thưởng 100 Credits, cộng 25 khi không có sự cố và 25 cho mẫu tổng hợp có độ tinh khiết từ 95%. Nếu còn dưới 50 Credits, có thể nhận lại trợ cấp 50 bằng cách nạp lại và hoàn thành hợp đồng điều tra đầu tiên. Chấm lại cùng mẫu không cộng thưởng.
 - **Cửa hàng** có bảy mục bên trái. Dải xanh lá báo đã sở hữu, dải xanh lam ghi giá. Chọn thẻ để xem công dụng, số dư sau giao dịch và chỉnh số lượng vật tư. Nhấn **Mua** để xác nhận hoặc **Esc** để quay lại lưới.
 
@@ -94,7 +97,7 @@ Sự nghiệp cấp sẵn một gói cho mỗi loại KI, NaOH và NH₃. Ba hũ
 
 ## Ca làm việc ở phòng lab trên núi
 
-**Sự nghiệp có mất tiến trình khi tử vong.** Mỗi lần vào Sự nghiệp, mở **Cửa hàng → Đồ bảo hộ** hoặc dùng **E** ở bảng trên tủ bảo hộ. Mua áo, găng, kính và ủng với giá 10 mỗi món, mặt nạ giá 150. Sau đó chọn **Đeo** từng món. Kiểm tra góc phải HUD đủ **5/5** trước khi thao tác với mẫu. Chi phí trọn bộ là 190 trong số 200 tín dụng ban đầu. Đồ đã mua được lưu, trạng thái đang mặc chỉ tồn tại trong phiên. Nếu thiếu tiền mua đồ bảo hộ, nút mua hiện khoản nợ sẽ phát sinh. Khoản này tự trừ vào thu nhập sau đó. Các thiết bị khác cần đủ tiền khi mua.
+**Đồ bảo hộ trong Sự nghiệp.** Mở **Cửa hàng → Đồ bảo hộ** hoặc dùng **E** ở bảng trên tủ bảo hộ. Mua áo, găng, kính và ủng với giá 10 mỗi món, mặt nạ giá 150. Chọn **Đeo** từng món và kiểm tra góc phải HUD đủ **5/5** trước khi thao tác với mẫu. Bộ đầy đủ giá 190 trong số 200 tín dụng ban đầu. Hồ sơ lưu cả quyền sở hữu lẫn trạng thái đang đeo. Nếu thiếu tiền mua đồ bảo hộ, nút mua hiện khoản nợ sẽ phát sinh. Thu nhập tiếp theo sẽ trả dần khoản này. Các thiết bị khác cần đủ tiền khi mua.
 
 - **Máy tính** ở bàn phân tích mở bằng **E**. Chọn giờ, xem số dư, phí duy trì, phép đo gần nhất, truy cập hợp đồng, kho và nhật ký. Một vòng ngày đêm kéo dài 12 phút khi game đang chạy. Nhìn về cửa kính có tay nắm cạnh bàn phục hồi nước, nhấn **E** mở cửa trượt ra sân, rồi dùng **E** trên cánh cửa để đóng. Sân có ghế và lan can. Phạm vi đi bộ dừng ở lan can.
 - **Ngăn kéo** mở bằng **E** hoặc con lăn khi tay trống. Mở từ 60% để lấy đồ. Cầm một món vừa khay và nhấn **E** vào ngăn trống đã mở để cất. Dùng **Q** trên mặt ngăn để đóng khi còn đồ. Mở lại và nhấn **E** để lấy. Mỗi ngăn giữ một món trong phiên.
@@ -102,11 +105,11 @@ Sự nghiệp cấp sẵn một gói cho mỗi loại KI, NaOH và NH₃. Ba hũ
 - **Phễu** dùng con lăn chọn mL. Nhấp vào mẫu nguồn rồi bình nhận, hoặc chọn lại nguồn để hủy. Chất rắn ở lại. Game từ chối chuyển khi không đủ thể tích, bình nhận quá đầy, mẫu có chỉ thị hoặc có pha ester.
 - **Bàn cạnh cửa sổ** có nhiệt kế đo °C và đũa khuấy miễn phí. Giữ chuột trái để khuấy thủ công, giúp glucose tan nhanh hơn. Pipet bầu giá 45 chuyển 5 mL mỗi lượt giữa hai bình theo cách chọn nguồn và đích giống phễu. Pipet từ chối mẫu có cặn.
 - **Mục tiêu** gồm 30 hợp đồng trong 5 chương và chế độ Giám định vô tận. Chọn tên nhiệm vụ để mở điều kiện, sau đó nhấn **Nhận nhiệm vụ**. Chọn lại tên để đóng. Việc đang làm nằm trên cùng. Khi có hợp đồng tổng hợp, so sánh số đo bên trái với mục tiêu bên phải trên máy tính hoặc trang Sự nghiệp. Với mẫu chuẩn glucose, theo dõi cả khối lượng đã tan và mol/L. Khi điểm chưa đủ và còn sai lệch, dòng chênh lệch cho biết số đo trừ mục tiêu. Dấu âm là thiếu và dấu dương là vượt. Một mẫu đủ khối lượng vẫn có thể sai nồng độ hoặc còn tạp chất. Điểm dự kiến không cộng tiền cho tới khi nộp. Tạp chất tính theo mol trong mô hình chấm điểm, loại dung môi và các ion được hợp đồng cho phép. Mẫu trắng chưa có tỷ lệ tinh khiết.
-- **Chi phí** trừ 15 sau mỗi ba hợp đồng thành công. Hoàn thành lại một hợp đồng mới nạp thường nhận 45. Mỗi đợt phơi nhiễm khí độc ngoài phạm vi hút trừ 15 sức khỏe và 10 tín dụng. Quá nhiệt trừ 20 và 15. Nổ khi dùng đèn trên mẫu mang cờ dễ cháy trừ 75 và 80. Vòi sen hồi sức với phí 20. Số dư tối thiểu bằng 0. Phí còn thiếu được ghi nợ trên máy tính và trừ dần vào thu nhập tiếp theo.
-- **Tử vong** khi thao tác mẫu thiếu bảo hộ hoặc hết sức khỏe. Game đưa về sảnh, xóa tiến độ nghề nghiệp, thành tựu, sổ tay, dụng cụ đã mua và tồn kho, cấp lại vốn ban đầu và giữ cài đặt. Đây là luật chơi mô phỏng, không dùng làm chỉ dẫn thực hành ngoài đời.
+- **Hậu quả trong game.** Phí duy trì là 15 sau mỗi ba hợp đồng thành công. Khi đeo đủ bảo hộ, phơi nhiễm khí độc ngoài phạm vi hút trừ 15 sức khỏe và 10 tín dụng, quá nhiệt trừ 20 và 15. Dùng đèn làm nổ mẫu dễ cháy trừ 75 và 80. Phơi nhiễm chất ăn mòn khi thiếu bảo hộ trừ 15 và 10. Chất oxy hóa gặp chất dễ cháy hoặc bị đun nóng trừ 10 sức khỏe khi đủ bảo hộ, 25 khi thiếu và 15 tín dụng. Thiệt hại tức thời tính một lần mỗi đợt. Lớp học và Chơi tự do được miễn các khoản phạt này.
+- **Phục hồi.** Trong Sự nghiệp thông thường, hết sức khỏe hoặc vỡ bình sẽ khóa thao tác và yêu cầu đến vòi sen khẩn cấp. Phí xử lý là 20 tín dụng, khoản thiếu được ghi nợ. Chế độ Hardcore đưa người chơi về sảnh khi tử vong, xóa tiến độ nghề nghiệp, thành tựu, sổ tay, thiết bị và tồn kho, cấp lại vốn ban đầu và giữ cài đặt.
 
-- **Sổ tay** chung lưu từng phương trình duy nhất, gồm cả các bước trung gian. Lần đầu phát hiện trong Career cộng 10 Credits. **Thành tựu** có 38 mốc nội bộ, bao gồm gương bạc và bộ bảy màu lửa. Chỉ thao tác thử lửa ở đèn Bunsen mới tính vào bộ sưu tập, mỗi màu một lần. Xem bảng thành phần bằng **V** để đọc công thức và lượng chất theo mmol. Các công thức nối bằng dấu / thể hiện tổng lượng của cả nhóm. Các thông báo xếp hàng, mỗi thông báo 3 giây khi HUD hiện.
-- Hồ sơ JSON phiên bản 4 đọc được các phiên bản 1, 2 và 3. Khi gặp tệp không đọc được hoặc phiên bản mới hơn, game báo lỗi và giữ nguyên tệp. Các chế độ kiểm thử Editor dùng riêng `Saved/Automation/LabUserProfile.json`.
+- **Sổ tay** chung lưu từng phương trình duy nhất, gồm cả các bước trung gian. Lần đầu phát hiện trong Career cộng 10 Credits. **Thành tựu** có 59 mốc trong Full và 38 mốc trong Demo, bao gồm gương bạc và bộ bảy màu lửa. Chỉ thao tác thử lửa ở đèn Bunsen mới tính vào bộ sưu tập, mỗi màu một lần. Xem bảng thành phần bằng **V** để đọc công thức và lượng chất theo mmol. Sau khi chấm mẫu giám định, **V** và phương trình được mở lại. Các công thức nối bằng dấu / thể hiện tổng lượng của cả nhóm. Các thông báo xếp hàng, mỗi thông báo 3 giây khi HUD hiện.
+- Hồ sơ JSON phiên bản 5 đọc được các phiên bản từ 1 đến 5 và giữ các mã thành tựu cũ. Khi gặp tệp không đọc được hoặc phiên bản mới hơn, game báo lỗi và giữ nguyên tệp. Các chế độ kiểm thử Editor dùng riêng `Saved/Automation/LabUserProfile.json`.
 
 Đây là mô phỏng giáo dục. Các mức thưởng, phạt và tác dụng của vật phẩm chỉ là quy tắc trong game.
 

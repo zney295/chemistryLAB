@@ -36,9 +36,10 @@ void ALabChemistCharacter::BuildInput()
     DoseAction = Action();
     InspectAction = Action();
     ResetVesselAction = Action();
+#if !UE_BUILD_SHIPPING
     CycleTierAction = Action();
+#endif
     CycleIndicatorAction = Action();
-    ToggleLanguageAction = Action();
     ToggleHoodAction = Action();
     MenuAction = Action();
     TutorialAction = Action();
@@ -93,8 +94,10 @@ void ALabChemistCharacter::MapBindings()
     Context->MapKey(LookAction,EKeys::Mouse2D);
     Context->MapKey(DoseAction,EKeys::LeftMouseButton);
     Context->MapKey(FlowAction,EKeys::MouseWheelAxis);
-    Context->MapKey(CycleTierAction,EKeys::F1);
-    Context->MapKey(ToggleLanguageAction,EKeys::L);
+#if !UE_BUILD_SHIPPING
+    if (!GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->CustomKeybinds.FindKey(EKeys::F1))
+        Context->MapKey(CycleTierAction,EKeys::F1);
+#endif
 }
 
 void ALabChemistCharacter::RestoreBindings()
@@ -112,8 +115,7 @@ void ALabChemistCharacter::RestoreBindings()
 bool ALabChemistCharacter::ApplyCustomKeybind(FName ActionId,FKey NewKey)
 {
     if (!Context || !Defaults().Contains(ActionId) || !NewKey.IsValid() ||
-        NewKey == EKeys::Escape || NewKey == EKeys::Tab || NewKey == EKeys::L ||
-        NewKey == EKeys::F1 || NewKey.IsMouseButton() || NewKey.IsGamepadKey()) return false;
+        NewKey == EKeys::Escape || NewKey == EKeys::Tab || NewKey.IsMouseButton() || NewKey.IsGamepadKey()) return false;
     auto* Sim = GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
     const FKey Old = Binding(ActionId);
     for (const auto& Pair : Defaults())
@@ -136,9 +138,10 @@ void ALabChemistCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     BuildInput();
     E->BindAction(ResetVesselAction,ETriggerEvent::Started,this,&ALabChemistCharacter::ResetVessel);
     E->BindAction(TutorialAction,ETriggerEvent::Started,this,&ALabChemistCharacter::OpenGuide);
+#if !UE_BUILD_SHIPPING
     E->BindAction(CycleTierAction,ETriggerEvent::Started,this,&ALabChemistCharacter::CycleTier);
+#endif
     E->BindAction(CycleIndicatorAction,ETriggerEvent::Started,this,&ALabChemistCharacter::CycleIndicator);
-    E->BindAction(ToggleLanguageAction,ETriggerEvent::Started,this,&ALabChemistCharacter::ToggleLanguage);
     E->BindAction(ToggleHoodAction,ETriggerEvent::Started,this,&ALabChemistCharacter::ToggleHood);
     if (auto* Sub = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
     {
@@ -198,6 +201,7 @@ void ALabChemistCharacter::OpenMicroscope()
     if (Menu) Menu->ShowPage(ELabPage::Microscope);
 }
 
+#if !UE_BUILD_SHIPPING
 void ALabChemistCharacter::CycleTier()
 {
     auto* Graphics = GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
@@ -211,11 +215,7 @@ void ALabChemistCharacter::CycleTier()
     if (Graphics->bRestartForRHI) Status(TEXT("Restart"));
 }
 
-void ALabChemistCharacter::ToggleLanguage()
-{
-    auto* Loc = GetGameInstance()->GetSubsystem<ULabLocalizationSubsystem>();
-    Loc->Select(Loc->Language()==TEXT("vi") ? TEXT("en") : TEXT("vi"));
-}
+#endif
 
 void ALabChemistCharacter::ToggleMenu()
 {
@@ -250,7 +250,6 @@ void ALabChemistCharacter::ToggleMenu()
     Dose(false);
     Inspect(false);
     auto* Room=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
-    if (Room->Profile.bNeedsShower) return;
     ReturnBeaker();
     ClearHighlights();
     if (Room->bSpecialRoom) { Room->LastPassTick=0; Room->SaveProfile(); }

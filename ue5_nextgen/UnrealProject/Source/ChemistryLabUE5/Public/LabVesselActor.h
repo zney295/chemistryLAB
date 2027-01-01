@@ -53,6 +53,7 @@ public:
     float GetFoamLife() const { return FoamLife; }
     void NotifyPourImpact(FLinearColor Tint,float Strength,bool bSolid);
     void RestoreGlass();
+    void InvalidatePresentation() { RestingTier=INDEX_NONE; }
     FLinearColor SparkColor = FLinearColor::White;
     float BlastTime = 0;
     float IncidentAlarmSeconds = 0;
@@ -109,6 +110,8 @@ private:
     float LastPrecipitateHeightM=0, FallRemaining=0;
     bool bTop=false;
     float ResidualTime=0;
+    int32 RestingTier=INDEX_NONE;
+    FTransform RestingPose=FTransform::Identity;
     FVector Slip=FVector::ZeroVector;
     FVector2D SloshPos=FVector2D::ZeroVector;
     FVector2D SloshVel=FVector2D::ZeroVector;

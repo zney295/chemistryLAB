@@ -443,7 +443,8 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     {
         Hint = Prompt(Held ? TEXT("Uncap") : TEXT("Grab"),TEXT("ChooseMode"));
         if (Held && Held->IsHeatSource()) Hint += TEXT("   ·   [LMB] ") + Tr(TEXT("Use"));
-        if (Collector->IsWaterAbsorbed()) Hint += TEXT("   ·   ") + Tr(TEXT("GasWaterAbsorbed"));
+        if (Collector->bSealedPlate) Hint += TEXT("   ·   ") + Tr(TEXT("GasVented"));
+        else if (Collector->IsWaterAbsorbed()) Hint += TEXT("   ·   ") + Tr(TEXT("GasWaterAbsorbed"));
         else if (Collector->IsWrongDensity()) Hint += TEXT("   ·   ") + Tr(TEXT("GasWrongDensity"));
         else if (Collector->TrapState.bSealed) Hint += TEXT("   ·   ") + Tr(TEXT("GasStopperSealed"));
     }
@@ -603,8 +604,12 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
             Hint += TEXT("    [LMB] ") + Tr(TEXT("Use"));
     }
     else if (Vessel)
-        Hint = InspectPrompt() + TEXT("  ·  ") + Prompt(TEXT("Indicator"),TEXT("IndicatorChange"))
-            + FString::Printf(TEXT(" %d"),Vessel->ActiveIndicatorId) + TEXT("  ·  ")+Prompt(TEXT("Reset"),TEXT("Reset"));
+    {
+        const int32 Dye=FMath::Clamp(Vessel->ActiveIndicatorId,0,4);
+        const FString Name=Loc->Text(FString::Printf(TEXT("Dye%d"),Dye));
+        Hint=InspectPrompt()+TEXT("  ·  ")+Prompt(TEXT("Indicator"),TEXT("IndicatorChange"))+
+            TEXT("  ")+Name+TEXT("  ·  ")+Prompt(TEXT("Reset"),TEXT("Reset"));
+    }
     if (Vessel && (Held || Station || Scale)) Hint += TEXT("  ·  ") + InspectPrompt();
     SpeciesScroll->SetVisibility(ShowSpecies ? EVisibility::HitTestInvisible : EVisibility::Collapsed);
     if (ShowSpecies)
@@ -691,7 +696,8 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     {
         Main=Prompt(TEXT("Grab"),TEXT("PickUp"));
         Other=InspectPrompt();
-        if (Vessel->MountedStopper.IsValid()) Other=Tr(TEXT("GasStopperSealed"))+TEXT("   ·   ")+Other;
+        if (Vessel->MountedStopper.IsValid())
+            Other=Tr(Vessel->MountedStopper->IsVented() ? TEXT("GasVented") : TEXT("GasStopperSealed"))+TEXT("   ·   ")+Other;
     }
     else if (Held && Held->Kind==ELabToolKind::FilterFunnel && !Held->FilterSource.IsValid() &&
              Vessel && Vessel->HasNarrowOpening() && !Vessel->MountedFunnel.IsValid() && !Vessel->MountedStopper.IsValid())

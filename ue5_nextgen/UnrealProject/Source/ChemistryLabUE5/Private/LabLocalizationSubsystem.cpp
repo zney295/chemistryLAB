@@ -22,6 +22,7 @@
 void ULabLocalizationSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
     Super::Initialize(Collection);
+    TipIndex=FMath::RandRange(0,7);
     Collection.InitializeDependency<ULabSimSubsystem>();
     for (const FString& Dir : {FPaths::ProjectContentDir()/TEXT("Data"), FPaths::ProjectDir()/TEXT("Data"),
                                FPaths::LaunchDir()/TEXT("ChemistryLabUE5/Content/Data")})
@@ -76,9 +77,16 @@ void ULabLocalizationSubsystem::Deinitialize()
     Super::Deinitialize();
 }
 
+FString ULabLocalizationSubsystem::LoadingTip() const
+{
+    return Text(FString::Printf(TEXT("Tip%d"),TipIndex+1));
+}
+
 void ULabLocalizationSubsystem::BeginLoading(const FString& Map)
 {
     if (!GetMoviePlayer() || !UAssetManager::IsInitialized() || !Map.Contains(TEXT("L_ChemistryLab"))) return;
+    // Keep the same localized tip through the movie player and first rendered frame.
+    TipIndex=(TipIndex+1)%8;
     FShaderPipelineCache::SetBatchMode(FShaderPipelineCache::BatchMode::Fast);
     TArray<FSoftObjectPath> Paths;
     Paths.Emplace(TEXT("/Game/Art/Arms/SK_ChemistArms_UE5.SK_ChemistArms_UE5"));
@@ -97,7 +105,7 @@ void ULabLocalizationSubsystem::BeginLoading(const FString& Map)
     FLoadingScreenAttributes Screen;
     Screen.bMoviesAreSkippable = false;
     Screen.MinimumLoadingScreenDisplayTime=1.2f;
-    Screen.WidgetLoadingScreen=LabLoadingScreen(Text(TEXT("Tip5")),
+    Screen.WidgetLoadingScreen=LabLoadingScreen(LoadingTip(),
         GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bReducedMotion,Progress);
     GetMoviePlayer()->SetupLoadingScreen(Screen);
     UE_LOG(LogTemp,Display,TEXT("Lab loading screen prepared for %s"),*Map);

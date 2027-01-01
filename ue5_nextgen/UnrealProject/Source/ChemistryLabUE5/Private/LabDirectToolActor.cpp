@@ -65,6 +65,18 @@ void ALabDirectToolActor::BeginPlay()
     Super::BeginPlay();
     StartingPose = GetActorTransform();
     InitialCollision = Body->GetCollisionEnabled();
+    if (Kind==ELabToolKind::GasStopper && Body->GetStaticMesh())
+    {
+        for (int32 I=0; I<Body->GetNumMaterials(); ++I)
+        {
+            const auto* Slot=Body->GetMaterial(I);
+            if (!Slot || !Slot->GetName().Contains(TEXT("DeliveryGlass"))) continue;
+            DeliveryMat=Body->CreateDynamicMaterialInstance(I);
+            if (DeliveryMat) DeliveryMat->SetScalarParameterValue(TEXT("LocalToCm"),
+                18.3/Body->GetStaticMesh()->GetBoundingBox().GetSize().Z);
+            break;
+        }
+    }
     if (IsPipette() && Body->GetStaticMesh())
     {
         for (int32 I=0; I<Body->GetNumMaterials(); ++I)
@@ -430,7 +442,12 @@ void ALabDirectToolActor::UpdateCap(float Dt)
     }
 }
 
-bool ALabDirectToolActor::MountOn(ALabVesselActor* Vessel)
+bool ALabDirectToolActor::IsVented() const
+{
+    return Collector.IsValid() && Collector->bSealedPlate;
+}
+
+bool ALabDirectToolActor::MountOn(ALabVesselActor* Vessel,ALabGasCollectorActor* RestoreCollector)
 {
     if (!IsValid(Vessel) || Vessel->bBroken || !Vessel->Sim || !Body->GetStaticMesh() ||
         Vessel->MountedFunnel.IsValid() || Vessel->MountedStopper.IsValid() || Vessel->TubeClamp.IsValid() ||
@@ -442,9 +459,11 @@ bool ALabDirectToolActor::MountOn(ALabVesselActor* Vessel)
     if (!Funnel)
     {
         for (TActorIterator<ALabGasCollectorActor> It(GetWorld()); It; ++It)
-            if (!It->SourceVessel.IsValid() && (!Nearest || Vessel->GetDistanceTo(*It)<Vessel->GetDistanceTo(Nearest)))
+            if ((!RestoreCollector || RestoreCollector==*It) && !It->SourceVessel.IsValid() &&
+                Vessel->GetDistanceTo(*It)<=ALabGasCollectorActor::MaxDistanceCm &&
+                (!Nearest || Vessel->GetDistanceTo(*It)<Vessel->GetDistanceTo(Nearest)))
                 Nearest=*It;
-        if (!Vessel->Sim->SetVesselSealed(Vessel->VesselId,true)) return false;
+        if (!Nearest || !Vessel->Sim->SetVesselSealed(Vessel->VesselId,true)) return false;
     }
     const FName Socket=Vessel->Glass->DoesSocketExist(TEXT("mouth")) ? FName(TEXT("mouth")) : NAME_None;
     if (!AttachToComponent(Vessel->Glass,FAttachmentTransformRules::KeepWorldTransform,Socket))
@@ -483,10 +502,23 @@ bool ALabDirectToolActor::MountOn(ALabVesselActor* Vessel)
     {
         Vessel->MountedStopper=this;
         Collector=Nearest;
-        if (Nearest) Nearest->ConnectSource(Vessel);
+        if (!Nearest->ConnectSource(Vessel)) { ResetTool(); return false; }
     }
-    Clink();
+    if (!RestoreCollector) Clink();
     return true;
+}
+
+void ALabDirectToolActor::FitDeliveryLine(const FVector& JarMouth, bool bInverted, bool bVented)
+{
+    if (!DeliveryMat || !Body->DoesSocketExist(TEXT("outlet"))) return;
+    // The upturned submerged tip sits below the porcelain shelf. For upright
+    // collection raise the elbow above the lip. Withdraw it when plating.
+    FVector Target=JarMouth+FVector(0.,0.,bInverted ? -2.4 : 2.1);
+    if (bVented) Target-=(JarMouth-GetActorLocation()).GetSafeNormal2D()*5.4;
+    const FVector Shift=Target-Body->GetSocketLocation(TEXT("outlet"));
+    DeliveryMat->SetVectorParameterValue(TEXT("TubeShift"),FLinearColor(Shift.X,Shift.Y,Shift.Z));
+    DeliveryMat->SetScalarParameterValue(TEXT("TubeLift"),FMath::Max(0.,Shift.Z));
+    Body->SetBoundsScale(1.+Shift.Size()/12.);
 }
 
 FVector ALabDirectToolActor::FunnelMouth() const
@@ -906,8 +938,9 @@ bool ALabDirectToolActor::Restock(const FString& Key,const FString& Label)
 {
     auto* Material=CabinetLabels.FindRef(Key).Get();
     const int32 Index=Body->GetMaterialIndex(TEXT("PaperLabel_UV"));
-    if (!Material || Index==INDEX_NONE || GetAttachParentActor() || bCapDetached || !HasCap()) return false;
+    if (!Material || Index==INDEX_NONE || GetAttachParentActor() || !HasCap()) return false;
     ResetTool();
+    LastRestockTime=FPlatformTime::Seconds();
     Chemical=Key;
     DisplayLabel=Label;
     Body->SetMaterial(Index,Material);
@@ -921,6 +954,12 @@ bool ALabDirectToolActor::Restock(const FString& Key,const FString& Label)
 
 void ALabDirectToolActor::ResetTool()
 {
+    if (DeliveryMat)
+    {
+        DeliveryMat->SetVectorParameterValue(TEXT("TubeShift"),FLinearColor::Black);
+        DeliveryMat->SetScalarParameterValue(TEXT("TubeLift"),0.f);
+        Body->SetBoundsScale(1.f);
+    }
     Drop={};
     StopUse();
     HideStream();
@@ -959,7 +998,18 @@ void ALabDirectToolActor::ResetTool()
     Body->SetCollisionEnabled(InitialCollision);
     Body->SetCastShadow(true);
     Footprint->SetVisibility(true);
-    if (HasCap() && bCapDetached) ToggleCap();
+    // Reset and restock may interrupt either half of an uncapping animation.
+    // Close the old container immediately before changing its label and stock.
+    if (HasCap())
+    {
+        CapTravel=ReachWeight=0.f;
+        CapClock=1.f;
+        bCapDetached=bCapSound=false;
+        Cap->SetSimulatePhysics(false);
+        Cap->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Cap->SetRelativeTransform(ClosedCap);
+        Cap->SetVisibility(true);
+    }
     if (Kind==ELabToolKind::WeighingBoat || Kind==ELabToolKind::PowderSpatula) ClearSample();
     Grams = InitialGrams;
     Flow = InitialFlow;

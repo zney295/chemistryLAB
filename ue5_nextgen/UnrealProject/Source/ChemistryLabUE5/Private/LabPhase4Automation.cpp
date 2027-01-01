@@ -157,19 +157,21 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
     }
     ALabDirectToolActor *Burette=nullptr,*Clear=nullptr,*Amber=nullptr,*Jar=nullptr,*Reader=nullptr;
     ALabStationActor* Cabinet=nullptr;
-    int32 Labels=0;
+    TSet<FString> Labels;
+    int32 ClearCount=0,JarCount=0,AmberCount=0;
     for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
     {
         if (It->Kind==ELabToolKind::TitrationBurette) Burette=*It;
         if (It->Kind==ELabToolKind::Colorimeter) Reader=*It;
-        if (It->SlotType==TEXT("clear")) Clear=*It;
-        if (It->SlotType==TEXT("amber")) Amber=*It;
-        if (It->SlotType==TEXT("powder")) Jar=*It;
-        Labels+=It->CabinetLabels.Num();
+        if (It->SlotType==TEXT("clear")) { Clear=*It; ++ClearCount; }
+        if (It->SlotType==TEXT("amber")) { Amber=*It; ++AmberCount; }
+        if (It->SlotType==TEXT("powder")) { Jar=*It; ++JarCount; }
+        for (const auto& Pair : It->CabinetLabels) Labels.Add(Pair.Key);
     }
     for (TActorIterator<ALabStationActor> It(GetWorld());It;++It)
         if (It->StationKind==ELabStationKind::SupplyCabinet) Cabinet=*It;
-    P4_VERIFY(Burette && Clear && Amber && Jar && Labels==83 && Cabinet);
+    P4_VERIFY(Burette && Clear && Amber && Jar && Labels.Num()==83 && Cabinet);
+    P4_VERIFY(ClearCount==2 && JarCount==2 && AmberCount==1);
     P4_VERIFY(Sample->ResetVessel() && Sim->Dose(Id,TEXT("HCl-1M"),10) && Sim->RecordCurve(Id,true));
     for (int32 Drop=0;Drop<400;++Drop) Burette->Use(Sample,.01f,true);
     Burette->StopUse();
@@ -213,6 +215,9 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
         }
     }
     P4_VERIFY(VerifiedLabels==83);
+    Clear->ToggleCap();
+    P4_VERIFY(Clear->CapClear() && Clear->Restock(TEXT("iron-iii-chloride"),TEXT("FeCl3")) &&
+        !Clear->bCapDetached && Clear->Cap->IsVisible() && !Clear->ReachWeight);
     P4_VERIFY(Clear->Restock(TEXT("potassium-thiocyanate"),TEXT("KSCN")) && Amber->Restock(TEXT("iodine"),TEXT("I2")));
     P4_VERIFY(Jar->Restock(TEXT("starch"),TEXT("Starch")) && !Clear->Restock(TEXT("starch"),TEXT("Starch")));
     P4_VERIFY(Sample->ResetVessel() && Sim->Dose(Id,TEXT("FeCl3"),.1));
@@ -238,6 +243,9 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
     Clear->StopUse();
     Uncap();
     Camera->SetWorldLocationAndRotation(FVector(-100,140,150),FRotator(88,0,0));
+    Grab();
+    P4_VERIFY(Held==Clear && Clear->GetAttachParentActor()==this);
+    Camera->SetWorldLocationAndRotation(FVector(-48,45,150),FRotator(-90,0,0));
     Grab();
     P4_VERIFY(!Held && !Clear->bCapDetached);
     P4_VERIFY(Sim->Available(Clear->Chemical)<Purchased && Sim->ReadCurve(Id,false,Curve) && Curve.Height>0);
@@ -278,7 +286,7 @@ void ALabChemistCharacter::Phase4Frame()
     const bool Live=ReviewShot==114;
     const bool Tray=ReviewShot==107;
     const bool Reaction=ReviewShot>=108 && ReviewShot<=110;
-    const FVector Eye=Live ? FVector(-54,-19,134) : Tray ? FVector(181,64,113) : Reaction ? FVector(-34,-6,110) : FVector(-131,-65,157);
+    const FVector Eye=Live ? FVector(-54,-19,134) : Tray ? FVector(157,64,118) : Reaction ? FVector(-34,-6,110) : FVector(-131,-65,157);
     const FVector Aim=Live && Sample ? Sample->Glass->Bounds.Origin : Tray ? FVector(223,71,107) : Reaction ? FVector(0,0,100) : FVector(0,0,104);
     Camera->SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
     Camera->SetFieldOfView(Tray ? 61.f : Reaction ? 44.f : 80.f);

@@ -11,8 +11,23 @@ uproject=project/(game+'.uproject')
 engine=Path.home()/'Epic Games/UE_5.9/Engine'
 editor=engine/'Binaries/Win64/UnrealEditor.exe'
 core=root/'ChemSimCore'
-reports=root/'Reports/Overnight_Phase5'
-reports.mkdir(exist_ok=True)
+# Candidates share the cook's isolated P5D/P5F paths and can use all of the
+# normal proof tools without touching a previously delivered Windows tree.
+wave=os.environ.get('LAB_WAVE_RELEASE','')
+if wave not in ('','candidate','published'):
+    raise ValueError('LAB_WAVE_RELEASE must be candidate or published when set')
+reports=root/('Reports/Waves/Shipping' if wave else 'Reports/Overnight_Phase5')
+reports.mkdir(exist_ok=True,parents=True)
+def archive_for(edition):
+    if edition not in ('Demo','Full','Dev'):
+        raise ValueError(edition)
+    parent=root/'Builds'
+    if wave=='candidate':
+        parent=parent/'WaveCandidates'
+    target=parent/(edition+'_Win64')
+    if target.resolve()!=target:
+        raise RuntimeError(f'Redirected release directory: {target}')
+    return target
 os.environ["PYTHONIOENCODING"]="utf-8"
 blender=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe')
 def sha(path):

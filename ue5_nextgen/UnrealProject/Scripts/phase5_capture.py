@@ -26,18 +26,32 @@ def gpu_idle_sample():
         return None
 
 
+def pre_benchmark_gpu(require_idle=False):
+    """Take a fresh sample just before launch and keep driver polling out of the run."""
+    before=gpu_idle_sample()
+    if require_idle or os.environ.get("LAB_BENCH_IDLE")=="1":
+        for _ in range(30):
+            if before and before["busy_percent"]==0:
+                break
+            time.sleep(2)
+            before=gpu_idle_sample()
+        else:
+            raise RuntimeError(f"Idle GPU baseline unavailable: {before}")
+    return before
+
+
 def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
     assert mode in ("review","shell","benchmark","matrix","effects")
     assert edition in ("Dev","Full","Demo")
     shipping=edition!="Dev"
-    archive=root.parent/"Builds"/(edition+"_Win64")/"Windows"
+    archive=gates.archive_for(edition)/"Windows"
     bench=mode=="benchmark"
     potato=height==720
     tier="dx11" if potato else "dx12"
     build="Shipping" if shipping else "Development"
     step=("5A" if mode=="shell" else "5B") if not shipping else "5C_"+edition
     label="Phase"+step+"_"+(mode+"_" if mode in ("matrix","benchmark","review") or (shipping and mode=="effects") else "")+f"{tier}_{width}x{height}"+("_vi" if mode!="matrix" else "")+revision
-    out=reports/"VisualReview"/label
+    out=reports/"VisualReview"/(("Waves_" if gates.wave else "")+label)
     pour=revision.startswith("_P63")
     phase6=revision.startswith("_P6")
     phase=reports/"Phase6_Optics" if phase6 else gates.reports
@@ -74,7 +88,7 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
         if "Ultra" in revision: cmd.append("-LabOpticsUltra")
     from ue5_idle import wait_for_unreal_idle
     wait_for_unreal_idle()
-    before=gpu_idle_sample() if bench else None
+    before=pre_benchmark_gpu() if bench else None
     start=time.time()
     gates.run(label,cmd,900,cwd=archive if bootstrap else gates.root)
     duration=round(time.time()-start,2)
@@ -143,7 +157,8 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
         data["poses"]=[dict(name=n,frames=300,warmup=120,fps=float(f),p95_ms=float(p),max_ms=float(m))
                        for tag,n,f,p,m in (r for r in rows if r[0]=="fps")]
         assert [p["name"] for p in data["poses"]]==[r[-1] for r in shots] and len(data["poses"])==5
-        data["all_poses_at_target"]=all(p["fps"]>=60 for p in data["poses"])
+        data["target_p95_ms"]=16.67
+        data["all_poses_at_target"]=all(p["fps"]>=60 and p["p95_ms"]<=16.67 for p in data["poses"])
         print(data["poses"])
     (phase/(label+".json")).write_text(json.dumps(data,indent=2),encoding="utf8")
     return data

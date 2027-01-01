@@ -329,6 +329,7 @@ void ALabChemistCharacter::PolishFrame()
 // Drive the ordinary trace, HUD and simulation in an isolated -game session.
 void ALabChemistCharacter::NeonFrame()
 {
+    if (FParse::Param(FCommandLine::Get(),TEXT("LabContactAudit"))) { ContactFrame(); return; }
     if (FParse::Param(FCommandLine::Get(),TEXT("LabPolishReview"))) { PolishFrame(); return; }
     auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
     const double Now=FPlatformTime::Seconds();
@@ -377,8 +378,10 @@ void ALabChemistCharacter::NeonFrame()
         Dose(false);
         if (Held)
         {
-            Camera->SetWorldRotation(FRotator(89,0,0));
+            auto* Previous=Held.Get();
+            Aim(FVector(-48,45,95),FVector(0,0,55));
             Grab();
+            if (!Held) Previous->ResetTool();
         }
         if (!Item) return;
         const FVector Point=Item->Kind==K::TitrationBurette ? Item->Stopcock->GetComponentLocation() : Item->Body->Bounds.Origin;

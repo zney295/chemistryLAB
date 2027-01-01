@@ -5,9 +5,10 @@
 #include <chemsim/chemsim_c_api.h>
 #endif
 
-int32 ULabSimSubsystem::CreateVessel(double CapacityMl, bool bGradualGlucose)
+bool ULabSimSubsystem::LoadTemplate()
 {
 #if LAB_NATIVE
+    if (TemplateSim) return true;
     ChemLabSim* Sim = nullptr;
 #if !UE_BUILD_SHIPPING
     for (const FString& Dir : {FPaths::ProjectDir()/TEXT("ChemSimData"),
@@ -26,7 +27,25 @@ int32 ULabSimSubsystem::CreateVessel(double CapacityMl, bool bGradualGlucose)
             FFileHelper::LoadFileToString(Contracts, *(Dir/TEXT("contracts.json"))))
             Sim = chemsim_create_from_memory(TCHAR_TO_UTF8(*Reagents), TCHAR_TO_UTF8(*Contracts));
     }
-    if (Sim)
+    if (!Sim) return false;
+    TemplateSim=Sim;
+    TArray<char> Buffer;
+    Buffer.SetNumZeroed(262144);
+    if (!chemsim_contract_list_json_utf8(TemplateSim,Buffer.GetData(),Buffer.Num()))
+        CatalogJson=UTF8_TO_TCHAR(Buffer.GetData());
+    if (!chemsim_supply_list_json_utf8(TemplateSim,Buffer.GetData(),Buffer.Num()))
+        SupplyJson=UTF8_TO_TCHAR(Buffer.GetData());
+    CacheCatalog();
+    return true;
+#else
+    return false;
+#endif
+}
+
+int32 ULabSimSubsystem::CreateVessel(double CapacityMl, bool bGradualGlucose)
+{
+#if LAB_NATIVE
+    if (auto* Sim = LoadTemplate() ? chemsim_clone(TemplateSim) : nullptr)
     {
         if (!chemsim_vessel_reset(Sim, 0, AmbientC) ||
             !chemsim_vessel_configure(Sim, 0, CapacityMl, bGradualGlucose))
@@ -94,6 +113,10 @@ void ULabSimSubsystem::Deinitialize()
     TArray<int32> Keys;
     Vessels.GetKeys(Keys);
     for (int32 Id : Keys) ReleaseVessel(Id);
+#if LAB_NATIVE
+    chemsim_destroy(TemplateSim);
+    TemplateSim=nullptr;
+#endif
     Super::Deinitialize();
 }
 
@@ -265,7 +288,7 @@ FString ULabSimSubsystem::Equation(int32 Id) const
 }
 
 bool ULabSimSubsystem::Step(int32 Id, double Dt, FLabVisual& Out, double TargetC,
-    double Watts, double StirFraction)
+    double Watts, double StirFraction, bool ExternalHeat)
 {
 #if LAB_NATIVE
     if (auto* S = Vessels.FindRef(Id))
@@ -315,7 +338,7 @@ bool ULabSimSubsystem::Step(int32 Id, double Dt, FLabVisual& Out, double TargetC
         // A presentation-only vessel cannot earn discoveries, consume career stock or affect health.
         if (Id==TitleSample) return true;
         UpdateHazards(Id,Out.HazardFlags);
-        TrackRisks(Id,Out.bGasExposure,(V.hazard_flags & CHEM_HOT)!=0,Dt);
+        TrackRisks(Id,Out.bGasExposure,(V.hazard_flags & CHEM_HOT)!=0,Dt,V.hazard_flags,Watts>0 || ExternalHeat);
         // Keep colors, measurements and safety live. Read the discovery stream only
         // after identification so the journal cannot disclose an unknown species.
         const uint32 Flashes=chemsim_vessel_take_flashes(S,0);
@@ -426,16 +449,7 @@ FString ULabSimSubsystem::GetCompositionJson(int32 Id) const
 
 FString ULabSimSubsystem::GetContractsJson() const
 {
-#if LAB_NATIVE
-    for (const auto& Pair : Vessels)
-    {
-        TArray<char> Buffer;
-        Buffer.SetNumZeroed(262144);
-        if (chemsim_contract_list_json_utf8(Pair.Value,Buffer.GetData(),Buffer.Num()-1)==0)
-            return UTF8_TO_TCHAR(Buffer.GetData());
-    }
-#endif
-    return {};
+    return CatalogJson;
 }
 
 bool ULabSimSubsystem::StartContractOnVessel(int32 Id,FString ContractId)
@@ -560,7 +574,7 @@ bool ULabSimSubsystem::Ignite(int32 Id)
     KickSeconds=Profile.bReducedMotion ? 0.f : .22f;
     if (Mode != ELabMode::ChaosSandbox)
     {
-        bIncident = true;
+        bIncident = Profile.bSafetyPenalty = true;
         Profile.SafeStreak = 0;
         Profile.Health = Profile.bHardcore ? 0 : (Profile.Health>75 ? Profile.Health-75 : 0);
         ChangeCredits(-80,TEXT("Blast"));

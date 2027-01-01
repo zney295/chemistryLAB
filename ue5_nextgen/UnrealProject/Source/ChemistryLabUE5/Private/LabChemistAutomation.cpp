@@ -54,6 +54,13 @@ bool ALabChemistCharacter::BeginAutomation()
 {
     if (FParse::Param(FCommandLine::Get(),TEXT("LabNeonReview")))
     {
+        if (FParse::Param(FCommandLine::Get(),TEXT("LabContactAudit")))
+        {
+            auto* Graphics=GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
+            Graphics->ApplyTier(FParse::Param(FCommandLine::Get(),TEXT("LabPotato")) ?
+                ELabGraphicsTier::PotatoDX11_iGPU : ELabGraphicsTier::High_Lumen);
+            UE_LOG(LogTemp,Display,TEXT("LAB_CONTACT_TIER %d scale=%.1f"),int32(Graphics->ActiveTier),Graphics->ResolutionPercent);
+        }
         GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->ProtectReviewProfile();
         GetGameInstance()->GetSubsystem<ULabLocalizationSubsystem>()->Select(TEXT("vi"));
         return false;
@@ -93,7 +100,9 @@ bool ALabChemistCharacter::BeginAutomation()
     if (bReviewActive)
     {
         auto* Graphics = GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
-        if ((FParse::Param(FCommandLine::Get(),TEXT("LabPlayability")) && !FParse::Param(FCommandLine::Get(),TEXT("LabPotato"))) ||
+        if (((FParse::Param(FCommandLine::Get(),TEXT("LabPlayability")) ||
+              (Realism && !FParse::Param(FCommandLine::Get(),TEXT("LabBalanced")))) &&
+              !FParse::Param(FCommandLine::Get(),TEXT("LabPotato"))) ||
             FParse::Param(FCommandLine::Get(),TEXT("LabHighBenchmark")) ||
             ((FParse::Param(FCommandLine::Get(),TEXT("LabPhaseTwoReview")) ||
               FParse::Param(FCommandLine::Get(),TEXT("LabPhaseThreeReview")) ||
@@ -340,7 +349,8 @@ bool ALabChemistCharacter::Phase3Test(bool Restart)
     UE_LOG(LogTemp,Display,TEXT("LAB_P3_JOURNAL_PASS"));
     Menu->ShowPage(ELabPage::Achievements);
     const auto Progress=Sim->MilestoneProgress(TEXT("Journal:3"));
-    P3_VERIFY(Progress.Key==2 && Progress.Value==3 && Sim->Milestones().Num()==38);
+    P3_VERIFY(Progress.Key==2 && Progress.Value==3 && Sim->Milestones().Num()==59 &&
+        Sim->Milestones().Contains(TEXT("Play:12")) && Sim->Milestones().Contains(TEXT("Play:30")));
     P3_VERIFY(P.Achievements.Contains(TEXT("Rain")) && P.Achievements.Contains(Job));
     P3_VERIFY(Sim->Notices.ContainsByPredicate([](const FLabNotice& N){return N.Kind==ELabNotice::Achievement;}));
     auto Toasts=Hud->Notifications;
@@ -466,6 +476,7 @@ bool ALabChemistCharacter::PracticeTest()
             P3_VERIFY(PracticeStep==4);
             ToggleInspector();
             Uncap();
+            AimDown(FVector(-48,45,95));
             Grab();
             P3_VERIFY(!Held);
             break;
@@ -488,6 +499,11 @@ bool ALabChemistCharacter::PracticeTest()
             P3_VERIFY(Held->Scoop(Jar,this) && Stations[S::Mortar]->Interact(this) && Held->bMilled);
             Jar->ToggleCap();
             Camera->SetWorldRotation(FRotator(88,0,0));
+            Grab();
+            P3_VERIFY(Held==Tools[K::PowderSpatula]);
+            // The scoopula is laid flat along the recovery bench. Its full
+            // footprint must fit on the worktop, unlike an upright bottle.
+            AimDown(FVector(391,434,95));
             Grab();
             P3_VERIFY(!Held);
             break;
@@ -661,11 +677,23 @@ bool ALabChemistCharacter::BenchTest()
     LAB_BENCH_VERIFY(Sim->Step(Id,.03,Snapshot) && Sim->Profile.Health == 85);
     Sim->bHoodOn = false;
     LAB_BENCH_VERIFY(Sim->Step(Hood->VesselId,.03,Snapshot) && Sim->Profile.Health==70);
+    Sim->Profile.bNeedsShower=true;
+    ToggleMenu();
+    LAB_BENCH_VERIFY(MenuOpen() && GetWorld()->IsPaused());
+    Menu->ShowPage(ELabPage::General);
+    LAB_BENCH_VERIFY(Menu->CurrentPage==ELabPage::General);
+    Menu->ShowPage(ELabPage::Career);
+    LAB_BENCH_VERIFY(Menu->CurrentPage==ELabPage::Home);
+    ToggleMenu();
+    ToggleHood();
+    LAB_BENCH_VERIFY(!MenuOpen() && !Sim->bHoodOn && Sim->Profile.bNeedsShower && !Sim->ProtectedAction());
+    Sim->Profile.bNeedsShower=false;
     for (TActorIterator<ALabStationActor> It(GetWorld()); It; ++It)
         if (It->StationKind == ELabStationKind::EmergencyShower)
             LAB_BENCH_VERIFY(It->Interact(this));
     LAB_BENCH_VERIFY(Sim->bHoodOn && Sim->Profile.Health == 100 && Sim->Profile.Credits == 5);
     LAB_BENCH_VERIFY(Sim->Step(Id,.05,Snapshot) && !Snapshot.HazardFlags && Snapshot.LiquidVolumeLitres == 0);
+    LAB_BENCH_VERIFY(ApplyCustomKeybind(TEXT("MoveForward"),EKeys::L) && Binding(TEXT("MoveForward"))==EKeys::L);
     LAB_BENCH_VERIFY(ApplyCustomKeybind(TEXT("MoveForward"),EKeys::Z));
     LAB_BENCH_VERIFY(!ApplyCustomKeybind(TEXT("Grab"),EKeys::Escape));
     LAB_BENCH_VERIFY(Sim->LoadProfile() && Binding(TEXT("MoveForward"))==EKeys::Z);
@@ -866,9 +894,66 @@ bool ALabChemistCharacter::BenchTest()
     LAB_BENCH_VERIFY(Held==Water);
     AimDown(FVector(-71.8,45,95));
     Grab();
+    LAB_BENCH_VERIFY(Held==Water && Water->GetAttachParentActor()==this && BannerTime>0.f);
+    AimDown(Spot);
+    Grab();
     LAB_BENCH_VERIFY(!Held && Water->GetActorTransform().Equals(OnTable,.02));
     Water->SetActorTransform(WaterHome);
     LAB_BENCH_VERIFY(Vessel->ResetVessel());
+    // Verify the sink never consumes a remote sample, even with no local glass available.
+    ALabStationActor* Sink=nullptr;
+    ALabGasCollectorActor* Collector=nullptr;
+    ALabDirectToolActor *Stopper=nullptr,*Burner=nullptr;
+    for (TActorIterator<ALabStationActor> It(GetWorld());It;++It)
+        if (It->StationKind==ELabStationKind::SinkWash) Sink=*It;
+    for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
+    {
+        if (It->Kind==ELabToolKind::GasStopper) Stopper=*It;
+        if (It->Kind==ELabToolKind::BunsenBurner) Burner=*It;
+    }
+    for (TActorIterator<ALabGasCollectorActor> It(GetWorld());It;++It) Collector=*It;
+    LAB_BENCH_VERIFY(Sink && Stopper && Collector && Burner && Sim->Dose(Id,TEXT("water"),30));
+    Sink->Interact(this);
+    LAB_BENCH_VERIFY(Sim->Step(Id,.01,Snapshot) && FMath::IsNearlyEqual(Snapshot.LiquidVolumeLitres,.03,1.e-8));
+    auto* Carry=NearestVessel(FVector(-14,34,95));
+    LAB_BENCH_VERIFY(Carry && Carry!=Vessel && Sim->Dose(Carry->VesselId,TEXT("water"),15));
+    AimDown(Carry->Glass->Bounds.Origin);
+    GrabWithModifier(true);
+    LAB_BENCH_VERIFY(CarriedVessel()==Carry && Sink->Interact(this));
+    LAB_BENCH_VERIFY(Sim->Step(Carry->VesselId,.01,Snapshot) && Snapshot.LiquidVolumeLitres==0);
+    ReturnBeaker();
+    LAB_BENCH_VERIFY(Vessel->ResetVessel() && Sim->Step(Id,.01,Vessel->Visual));
+    LAB_BENCH_VERIFY(!Stopper->MountOn(Hood) && !Hood->MountedStopper.IsValid() && !Collector->SourceVessel.IsValid());
+    LAB_BENCH_VERIFY(Stopper->MountOn(Vessel) && Collector->SourceVessel.Get()==Vessel && Collector->TrapState.bSealed);
+    const auto BeforeGas=Sim->Profile;
+    LAB_BENCH_VERIFY(Sim->Dose(Id,TEXT("HCl-1M"),60.) && Sim->AddReagent(Id,TEXT("Zn"),1.6));
+    for (int32 N=0;N<6;++N) { Vessel->Tick(.05f); Collector->Tick(.05f); }
+    const double Partial=Collector->GetCollectedMl();
+    LAB_BENCH_VERIFY(Partial>0 && !Collector->bSealedPlate && Sim->BeginGuidance(1));
+    LAB_BENCH_VERIFY(!Collector->SourceVessel.IsValid() && !Vessel->MountedStopper.IsValid() && !Collector->GetCollectedMl());
+    int32 Result=0;
+    LAB_BENCH_VERIFY(!Sim->TestGasSplint(Collector->TrapVesselId,true,Result));
+    Collector->CycleMethod(nullptr);
+    Sim->EndGuidance(false);
+    LAB_BENCH_VERIFY(Collector->CollectionMethod==1 && Collector->GetCollectedMl()==Partial &&
+        Vessel->MountedStopper.Get()==Stopper && Collector->TrapState.bSealed);
+    for (int32 N=0;N<60;++N) { Vessel->Tick(.05f); Collector->Tick(.05f); }
+    LAB_BENCH_VERIFY(Collector->bSealedPlate && !Collector->TrapState.bSealed && !Vessel->bBroken &&
+        Collector->GetCollectedMl()>=Collector->GetCapacityMl()-1.e-5);
+    LAB_BENCH_VERIFY(Sim->BeginGuidance(2));
+    Sim->EndGuidance(false);
+    LAB_BENCH_VERIFY(Collector->bSealedPlate && Stopper->IsVented() &&
+        Sim->TestGasSplint(Collector->TrapVesselId,true,Result) && Result==FLabGasTrapState::Pop);
+    Sim->Profile.bReduceFlash=true;
+    LAB_BENCH_VERIFY(Collector->TestSplint(Burner) && !Collector->CaptureState().FlashIntensity);
+    Collector->CycleMethod(nullptr);
+    LAB_BENCH_VERIFY(!Collector->bSealedPlate && Collector->TrapState.bSealed && !Collector->GetCollectedMl());
+    RestartLab();
+    LAB_BENCH_VERIFY(!Collector->SourceVessel.IsValid() && !Vessel->MountedStopper.IsValid() &&
+        !Collector->GetCollectedMl() && Collector->CollectionMethod==1 &&
+        !Sim->TestGasSplint(Collector->TrapVesselId,true,Result) && Vessel->ResetVessel());
+    Sim->Profile=BeforeGas;
+    UE_LOG(LogTemp,Display,TEXT("LAB_COLLECTOR_PASS sink isolation, range, practice, full jar vent, splint, restart"));
     Sim->SetMode(PriorMode);
     for (TActorIterator<ALabDirectToolActor> It(GetWorld()); It; ++It)
         if (It->Kind==ELabToolKind::Colorimeter)
@@ -943,6 +1028,11 @@ bool ALabChemistCharacter::InstrumentTest()
     Uncap();
     Camera->SetWorldLocationAndRotation(FVector(-100,140,150),FRotator::ZeroRotator);
     Grab();
+    LAB_INSTRUMENT_VERIFY(Held==Jar);
+    Camera->SetWorldLocationAndRotation(FVector(-48,45,150),FRotator(-90,0,0));
+    Grab();
+    LAB_INSTRUMENT_VERIFY(!Held);
+    Jar->ResetTool();
     AimAt(Boat->Body,FVector(-17,0,18));
     LAB_INSTRUMENT_VERIFY(Trace() == Boat);
     Grab();
@@ -1109,7 +1199,11 @@ bool ALabChemistCharacter::InstrumentTest()
     LAB_INSTRUMENT_VERIFY(Sim->Preview(Predicted,Purity) && Predicted==100 && Purity==1);
     Camera->SetWorldRotation(FRotator(88,0,0));
     Grab();
+    LAB_INSTRUMENT_VERIFY(Held==Funnel);
+    Camera->SetWorldLocationAndRotation(FVector(-48,45,150),FRotator(-90,0,0));
+    Grab();
     LAB_INSTRUMENT_VERIFY(!Held);
+    Funnel->ResetTool();
     Sim->Profile.Credits = 65;
     LAB_INSTRUMENT_VERIFY(Sim->BuyEquipment(ELabEquipment::Microscope) && Sim->LoadProfile() && !Scope->IsLocked());
     AimAt(Scope->Body,FVector(-63,0,37));
@@ -1186,7 +1280,11 @@ bool ALabChemistCharacter::InstrumentTest()
     LAB_INSTRUMENT_VERIFY(Sim->Preview(Predicted,Purity) && Predicted==100);
     Camera->SetWorldRotation(FRotator(88,0,0));
     Grab();
+    LAB_INSTRUMENT_VERIFY(Held==Spoon);
+    Camera->SetWorldLocationAndRotation(FVector(-48,45,150),FRotator(-90,0,0));
+    Grab();
     LAB_INSTRUMENT_VERIFY(!Held && Cup->ResetVessel());
+    Spoon->ResetTool();
     for (TActorIterator<ALabVesselActor> It(GetWorld()); It; ++It)
         if (It->RackNumber==1) Brush->Use(*It,0,true);
     for (TActorIterator<ALabVesselActor> It(GetWorld()); It; ++It)
@@ -1580,9 +1678,10 @@ void ALabChemistCharacter::ReviewFrame()
         }
         if (ReviewShot==3 || ReviewShot==4)
         {
-            Aim=(Trap->GasJar->Bounds.Origin+Flask->Glass->Bounds.Origin)*.5;
-            Offset=FVector(-48.,-20.,22.);
-            Fov=55.f;
+            Aim=ReviewShot==3 ? (Trap->GasJar->Bounds.Origin+Flask->Glass->Bounds.Origin)*.5 :
+                Trap->GasJar->Bounds.Origin;
+            Offset=ReviewShot==3 ? FVector(-112.,-18.,44.) : FVector(-44.,-26.,18.);
+            Fov=ReviewShot==3 ? 67.f : 55.f;
             if (ReviewShot==4) Focus=Trap;
         }
         if (ConcShot)
@@ -1718,6 +1817,9 @@ void ALabChemistCharacter::ReviewFrame()
          FShaderPipelineCache::NumPrecompilesRemaining() > 0)) return;
     if (FParse::Param(FCommandLine::Get(),TEXT("LabPlayability")))
     {
+        static const bool Cards=FParse::Param(FCommandLine::Get(),TEXT("LabWaveCards"));
+        static const TCHAR* CardNames[]={TEXT("Scene_Career"),TEXT("Scene_Special"),
+            TEXT("Scene_Endless"),TEXT("Scene_Training")};
         static const TCHAR* Shots[]={
             TEXT("01_Room_Day_Lighting"),TEXT("02_Room_Evening_Sink"),TEXT("03_FPS_Hands_Idle"),
             TEXT("04_FPS_Hold_Bottle"),TEXT("05_FPS_Hold_Bunsen"),TEXT("06_Pour_Stream_Liquid"),
@@ -1725,12 +1827,13 @@ void ALabChemistCharacter::ReviewFrame()
             TEXT("10_Drawer"),TEXT("11_Powder"),TEXT("12_ReducedMotion"),TEXT("13_ToggleCap")};
         const bool Potato=FParse::Param(FCommandLine::Get(),TEXT("LabPotato"));
         if (ReviewShot==8 && !Potato) ++ReviewShot;
-        if (ReviewShot>=int32(UE_ARRAY_COUNT(Shots))) { FPlatformMisc::RequestExit(false); return; }
+        if (ReviewShot>=(Cards ? int32(UE_ARRAY_COUNT(CardNames)) : int32(UE_ARRAY_COUNT(Shots))))
+        { FPlatformMisc::RequestExit(false); return; }
         auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
         auto* Flask=NearestVessel(FVector(0,0,95));
         if (!Flask) { UE_LOG(LogTemp,Error,TEXT("Missing test flask")); FPlatformMisc::RequestExit(false); return; }
         const bool Powder=ReviewShot==10, CapTest=ReviewShot==12;
-        const bool Pour=ReviewShot==5 || ReviewShot==8 || Powder || ReviewShot==11;
+        const bool Pour=Cards ? ReviewShot==3 : ReviewShot==5 || ReviewShot==8 || Powder || ReviewShot==11;
         bReducedMotion=Lab->Profile.bReducedMotion=ReviewShot==11;
         if (!ReviewFrames)
         {
@@ -1769,7 +1872,27 @@ void ALabChemistCharacter::ReviewFrame()
                 Held->ReleaseSlosh(true);
                 Held=nullptr;
             }
-            Arms->SetVisibility((ReviewShot>=2 && ReviewShot<=5) || Pour || CapTest);
+            if (Cards)
+            {
+                Flask->ResetVessel();
+                const int32 Id=Flask->VesselId;
+                if (ReviewShot==0) Lab->Dose(Id,TEXT("copper-sulfate"),94.);
+                if (ReviewShot==1)
+                {
+                    Lab->Dose(Id,TEXT("water"),84.);
+                    Lab->Dose(Id,TEXT("silver-nitrate"),12.);
+                    Lab->Dose(Id,TEXT("potassium-iodide"),13.);
+                }
+                if (ReviewShot==2) Lab->Dose(Id,TEXT("copper-sulfate"),10.);
+                if (ReviewShot==3) Lab->Dose(Id,TEXT("water"),70.);
+                for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
+                    if (It->Kind==ELabToolKind::BunsenBurner)
+                    {
+                        if (ReviewShot==2) It->Use(Flask,.016f,true);
+                        else It->StopUse();
+                    }
+            }
+            Arms->SetVisibility((!Cards && ReviewShot>=2 && ReviewShot<=5) || Pour || CapTest);
             if (ReviewShot==3 || ReviewShot==4 || Pour || CapTest)
                 for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
                 {
@@ -1792,7 +1915,7 @@ void ALabChemistCharacter::ReviewFrame()
                     break;
                 }
         }
-        Lab->SolarHour=ReviewShot==1 ? 20. : 10.;
+        Lab->SolarHour=Cards ? (ReviewShot==2 ? 17.8 : 9.5) : ReviewShot==1 ? 20. : 10.;
         const FVector Center=Flask->Glass->Bounds.Origin;
         FVector Eye(-124,0,147),Aim=Center;
         if (ReviewShot==0) { Eye=FVector(-625,155,236); Aim=FVector(42,-30,117); }
@@ -1821,20 +1944,36 @@ void ALabChemistCharacter::ReviewFrame()
                 }
         if (Pour) Eye=Center+FVector(-62,-7,32);
         if (ReviewShot==7) Eye=Center+FVector(-38,-3,14);
+        if (Cards && ReviewShot==0) { Eye=FVector(-130,-38,146); Aim=Center+FVector(9.,7.,5.); }
+        if (Cards && ReviewShot==1) { Eye=Center+FVector(-40,11,6); Aim=Center+FVector(0.,0.,-1.5); }
+        if (Cards && ReviewShot==2)
+            for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
+                if (It->Kind==ELabToolKind::BunsenBurner)
+                {
+                    Aim=It->FlameMesh->Bounds.Origin-FVector(0,0,.75);
+                    Eye=Aim+FVector(-32,-9,5);
+                    break;
+                }
         Camera->SetWorldLocationAndRotation(Eye,(Aim-Eye).Rotation());
-        Camera->SetFieldOfView(ReviewShot==7 ? 52 : 83);
+        static const float CardFOV[]={60.f,39.f,37.f,68.f};
+        Camera->SetFieldOfView(Cards ? CardFOV[ReviewShot] : ReviewShot==7 ? 52 : 83);
         if (CapTest && Held && ReviewFrames==70) Held->ToggleCap();
         if (Pour && Held && Held->CapClear() && !bDosing && (!Powder || ReviewFrames>=110)) Dose(true);
         ++ReviewFrames;
         const bool Contact=CapTest && Held && Held->ReachWeight>.98f;
         const bool Grains=Powder && Held && Held->StreamLife>0 && HeldTime>.14f;
-        if (Contact || Grains || ReviewFrames>=(ReviewShot==0 ? 240 : Pour || CapTest ? 175 : 100))
+        const bool ReadyCard=Cards && (Pour ? Held && Held->StreamLife>0 && HeldTime>.50f :
+            ReviewFrames>=(ReviewShot==0 ? 240 : 120));
+        if (ReadyCard || (!Cards && (Contact || Grains || ReviewFrames>=(ReviewShot==0 ? 240 : Pour || CapTest ? 175 : 100))))
         {
-            UE_LOG(LogTemp,Display,TEXT("LAB_PLAY %s focus=%s parts=%d stream=%d ml=%.2f"),Shots[ReviewShot],
+            const TCHAR* Shot=Cards ? CardNames[ReviewShot] : Shots[ReviewShot];
+            UE_LOG(LogTemp,Display,TEXT("LAB_PLAY %s focus=%s parts=%d stream=%d ml=%.2f"),Shot,
                 *GetNameSafe(Focus.Get()),HighlightedParts.Num(),Held && Held->StreamLife>0,Flask->Visual.LiquidVolumeLitres*1000.);
             FString Folder=Potato ? TEXT("dx11_1280x720_vi") : TEXT("dx12_1920x1080_vi");
+            const FString Prefix=FParse::Param(FCommandLine::Get(),TEXT("LabWaveReview")) ? TEXT("Waves_Playability_") :
+                FParse::Param(FCommandLine::Get(),TEXT("LabPourPlay")) ? TEXT("Phase6_3_Playability_") : TEXT("Phase6_2_Playability_");
             const FString File=FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()/TEXT("../Reports/VisualReview")/
-                ((FParse::Param(FCommandLine::Get(),TEXT("LabPourPlay")) ? TEXT("Phase6_3_Playability_") : TEXT("Phase6_2_Playability_"))+Folder)/(FString(Shots[ReviewShot])+TEXT(".png")));
+                (Cards ? FString(TEXT("Waves_ModeCards")) : Prefix+Folder)/(FString(Shot)+TEXT(".png")));
             FScreenshotRequest::RequestScreenshot(File,false,false);
             ++ReviewShot;
             ReviewFrames=0;

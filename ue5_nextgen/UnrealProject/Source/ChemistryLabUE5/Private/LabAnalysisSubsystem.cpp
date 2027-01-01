@@ -9,14 +9,12 @@ TArray<FString> ULabSimSubsystem::ReferenceBands() const
     TArray<FString> Lines;
 #if LAB_NATIVE
     char Buffer[2048]{};
-    for (const auto& Pair : Vessels)
+    if (TemplateSim && !chemsim_uvvis_reference_json_utf8(TemplateSim,Buffer,sizeof Buffer))
     {
-        if (chemsim_uvvis_reference_json_utf8(Pair.Value,Buffer,sizeof Buffer)) continue;
         const FString Json=UTF8_TO_TCHAR(Buffer);
         TArray<TSharedPtr<FJsonValue>> Values;
         if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Values))
             for (const auto& Entry:Values) Lines.Add(Entry->AsString());
-        break;
     }
 #endif
     return Lines;
@@ -24,29 +22,35 @@ TArray<FString> ULabSimSubsystem::ReferenceBands() const
 
 FString ULabSimSubsystem::SupplyCatalog() const
 {
-#if LAB_NATIVE
-    TArray<char> Buffer;
-    Buffer.SetNumZeroed(32768);
-    for (const auto& Pair : Vessels)
-        if (!chemsim_supply_list_json_utf8(Pair.Value,Buffer.GetData(),Buffer.Num()))
-            return UTF8_TO_TCHAR(Buffer.GetData());
-#endif
-    return {};
+    return SupplyJson;
 }
 
-FLinearColor ULabSimSubsystem::GetStockTint(const FString& Key) const
+void ULabSimSubsystem::CacheCatalog()
 {
     TArray<TSharedPtr<FJsonValue>> Items;
-    const FString Json=SupplyCatalog();
-    if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Items))
+    if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(CatalogJson),Items))
+        for (const auto& Item : Items)
+        {
+            const auto Row=Item->AsObject();
+            const FString Id=Row->GetStringField(TEXT("id"));
+            ContractIds.Add(Id);
+            if (Row->GetStringField(TEXT("type"))==TEXT("forensic")) ForensicContracts.Add(Id);
+        }
+    Items.Reset();
+    if (FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(SupplyJson),Items))
         for (const auto& Item : Items)
         {
             FString Id, Color;
             auto Row=Item->AsObject();
-            if (Row && Row->TryGetStringField(TEXT("id"),Id) && Id==Key &&
+            if (Row && Row->TryGetStringField(TEXT("id"),Id) &&
                 Row->TryGetStringField(TEXT("stock_rgb"),Color) && Color.Len()==6)
-                return FLinearColor::FromSRGBColor(FColor::FromHex(Color));
+                StockTintCache.Add(Id,FLinearColor::FromSRGBColor(FColor::FromHex(Color)));
         }
+}
+
+FLinearColor ULabSimSubsystem::GetStockTint(const FString& Key) const
+{
+    if (const auto* Color=StockTintCache.Find(Key)) return *Color;
     return FLinearColor::White;
 }
 

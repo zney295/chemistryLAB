@@ -1,10 +1,10 @@
 ﻿"""Independent, read-only verification of the two delivery trees after timed runs."""
-from phase5_run import root, reports, game, snapshot, sha, save, project, core
+from phase5_run import root, reports, game, snapshot, sha, save, project, core, archive_for, wave
 from phase5_matrix import read
 from pathlib import Path
 import json,sys
 def verify(name):
-    release=root/'Builds'/(name+'_Win64')
+    release=archive_for(name)
     public=release/'Windows'
     proof=read(name+'Verify')
     manifest=release/'SHA256.txt'
@@ -36,6 +36,17 @@ def verify(name):
     assert all(x in (public/'Play_Potato_DX11.cmd').read_text() for x in ['-dx11','-LabPotato'])
     assert all(x in (public/'Play_Ultra_DX12.cmd').read_text() for x in ['-dx12','-LabUltra'])
     assert 'Success - 0 error(s), 0 warning(s)' in (reports/(name+'UAT.log')).read_text('utf8',errors='replace')
+    if wave:
+        runs=read(name+'Launchers')
+        assert len(runs)==2 and {r['rhi'] for r in runs}=={'D3D11','D3D12'}
+        assert all(r['exit']==0 and r['binary_sha256']==sha(public/(game+'.exe')) and
+                   r['contracts']==proof['contracts'] and r['reagents']==proof['reagents'] for r in runs)
+        perf=read('Phase5C_'+name+'_benchmark_dx12_1920x1080_vi_Final')
+        assert perf['binary_sha256']==proof['binary_sha256'] and perf['all_poses_at_target']
+        assert perf['gpu_before_launch']['busy_percent']==0 and perf['tier']==2 and perf['scale']==85
+        assert len(perf['poses'])==5 and all(p['fps']>=60 and p['p95_ms']<=16.67 for p in perf['poses'])
+        for p in (*runs,perf):
+            assert all((root/'Reports'/image).is_file() for image in p['images'])
     print(name,'released',len(files),'files',round(proof['bytes']/1048576,2),'MiB')
     return dict(files=len(files),sha256=sha(manifest),pak_sha256=sha(pak),bytes=proof['bytes'],
                 loose_json=0,debug_symbols=0,keys_per_locale=len(localization['en']),status='passed')

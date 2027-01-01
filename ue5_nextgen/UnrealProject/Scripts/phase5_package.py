@@ -2,6 +2,7 @@
 import argparse, os, shutil, subprocess as sp, sys, time, json
 from phase5_run import root, core, project, editor, engine, scripts, game, reports, save, sha, run, check, snapshot
 from prepare_demo_data import export, PUBLIC
+from phase5_run import archive_for
 
 class Edition:
     def __init__(self,name):
@@ -11,7 +12,7 @@ class Edition:
         self.base=root/'Builds'/('P5D' if self.demo else 'P5F')
         self.lab=self.base/'Lab'
         self.up=self.lab/(game+'.uproject')
-        self.archive=root/'Builds'/(name+'_Win64')
+        self.archive=archive_for(name)
         self.ini=self.lab/'Config/DefaultCrypto.ini'
         self.data=self.lab/'Content/Data'
         self.env=dict(os.environ,LAB_DEMO_BUILD=str(int(self.demo)))
@@ -88,7 +89,7 @@ class Edition:
         run(self.name+'Bootstrap',[sys.executable,scripts/'repair_win64_bootstrap.py',package],90)
         for name,args in [('Ultra_DX12','-dx12 -LabUltra'),('Potato_DX11','-dx11 -LabPotato -ResX=1280 -ResY=720')]:
             (package/('Play_'+name+'.cmd')).write_text('@echo off\nstart "" "%~dp0'+game+'.exe" '+args+'\n',encoding='ascii')
-        self.archive.mkdir()
+        self.archive.mkdir(parents=True)
         package.rename(self.archive/'Windows')
         save(reports/(self.name+'Cook.json'),dict(free_gib=free,variant=self.env['LAB_DEMO_BUILD'],source=sha(self.up)))
         snapshot()

@@ -18,11 +18,18 @@ void ULabScalabilitySubsystem::Initialize(FSubsystemCollectionBase& Collection)
     FTextureMemoryStats Stats{};
     GDynamicRHI->RHIGetTextureMemoryStats(Stats);
     const FString GPU = GRHIAdapterName;
-    const bool Integrated = GPU.Contains(TEXT("UHD")) || GPU.Contains(TEXT("Iris")) ||
+    // Prefer the RHI's UMA flag. Names cover drivers that report shared memory
+    // as dedicated VRAM. Keep discrete Arc A/B and Pro cards on the VRAM path.
+    const bool MobileArc = GPU.Contains(TEXT("Intel")) && GPU.Contains(TEXT("Arc")) &&
+        !GPU.Contains(TEXT("Arc A")) && !GPU.Contains(TEXT("Arc B")) &&
+        !GPU.Contains(TEXT("Arc(TM) A")) && !GPU.Contains(TEXT("Arc(TM) B")) && !GPU.Contains(TEXT("Pro"));
+    const bool EntryLevel = GRHIDeviceIsIntegrated || MobileArc ||
+        GPU.Contains(TEXT("Adreno")) || GPU.Contains(TEXT("GeForce MX")) ||
+        GPU.Contains(TEXT("UHD")) || GPU.Contains(TEXT("Iris")) ||
         (GPU.Contains(TEXT("Radeon")) && !GPU.Contains(TEXT("RX")) && !GPU.Contains(TEXT("Pro")));
     const double GB = Stats.DedicatedVideoMemory / 1073741824.0;
     using T = ELabGraphicsTier;
-    T Tier = Integrated || GB < 4 ? T::PotatoDX11_iGPU :
+    T Tier = EntryLevel || GB < 4 ? T::PotatoDX11_iGPU :
         GB < 6 ? T::Balanced_BakedSSR : GB < 10 ? T::High_Lumen : T::Ultra_SubstrateNiagara;
     if (FParse::Param(FCommandLine::Get(),TEXT("LabUltra"))) Tier = T::Ultra_SubstrateNiagara;
     if (FParse::Param(FCommandLine::Get(),TEXT("LabPotato"))) Tier = T::PotatoDX11_iGPU;

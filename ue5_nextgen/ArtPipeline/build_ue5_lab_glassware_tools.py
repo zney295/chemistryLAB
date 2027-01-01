@@ -2,6 +2,8 @@ import os,sys
 sys.path.insert(0,os.path.dirname(__file__))
 from lab_common import *
 import numpy as np
+import runpy
+LOD1=globals().get("LOD1", False)
 reset()
 materials=[mat('BorosilicateClear',(.74,.93,1),0,.09),mat('BorosilicateAmber',(.38,.105,.018),0,.16),
            mat('HDPE_Translucent',(.88,.93,.94)),mat('StainlessBrushed',(.48,.55,.61),.9,.27),
@@ -20,6 +22,7 @@ y,x=np.mgrid[:1024,:1024]
 noise=rng.normal(size=x.shape)
 for name,height,rough in [('Nitrile',noise*.06,.41),('Cotton',.19*np.sin(x*pi/4)*np.cos(y*pi/4)+noise*.025,.73),
                           ('StainlessBrushed',rng.normal(size=(1024,1))*.085+noise*.012,.3)]:
+    if LOD1: break
     dx,dy=[np.roll(height,1,k)-np.roll(height,-1,k) for k in (1,0)]
     normal=np.stack((dx,-dy,np.ones_like(dx)),axis=-1)
     normal=.5+.5*normal/np.linalg.norm(normal,axis=-1,keepdims=True)
@@ -31,8 +34,9 @@ for name,height,rough in [('Nitrile',noise*.06,.41),('Cotton',.19*np.sin(x*pi/4)
         im.file_format='PNG'
         im.save()
 
-# 128 sides keep the radial error below 0.16 px at a 1000 px diameter.
-GLASS_SIDES=128
+# Authored rings keep wall thickness, graduations and wet overlaps at both
+# distances. At 250 px diameter the 64-sided LOD has 0.15 px radial error.
+GLASS_SIDES=64 if LOD1 else 128
 v,f,mi=[],[],[]
 hull_skip=set()
 def face(row,m):
@@ -160,9 +164,10 @@ for i,(key,cap,r,h,neck,shoulder,m) in enumerate([
         stock_profiles.append([(5,0),(5,r-1.9),*((z,rad+.1) for z,rad in inner),
                                (h-2.5,neck-1.9),(h-2.5,0)])
     # Wrap label around the body with a small print clearance.
+    label_mm=42 if i==2 else 34
     for j in range(17):
-        angle=(j-8)*2/r
-        for z in (32,64):
+        angle=(j/16-.5)*label_mm/r
+        for z in (48-label_mm/2,48+label_mm/2):
             v.append(V(((r+.16)*sin(angle),-(r+.16)*cos(angle),z))*.001)
         if j:
             k=len(v)-4
@@ -180,8 +185,8 @@ for i,(key,cap,r,h,neck,shoulder,m) in enumerate([
         if data.materials[poly.material_index] != materials[5]: continue
         for loop in poly.loop_indices:
             x,y,z=data.vertices[data.loops[loop].vertex_index].co
-            u=round(atan2(x,-y)*r/2+8)/16
-            data.uv_layers.active.data[loop].uv=(u,round((z-.032)/.032))
+            u=round((atan2(x,-y)*r/label_mm+.5)*16)/16
+            data.uv_layers.active.data[loop].uv=(u,round((z*1000-48)/label_mm+.5))
     if i==0:
         lathe([(-22,0),(-22,10),(0,13),(0,17),(5,17),(7,10),(20,14),(23,12),(23,0)],1)
     else:
@@ -337,4 +342,20 @@ for j in range(30):
     for row in [tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]:
         face([k+i for i in row],0)
 finish('GlassShards',(1640,250,0))
-save('LabGlasswareTools_UE5','SM_LabGlasswareAndTools_UE5',smoothing='FACE')
+if not LOD1:
+    save('LabGlasswareTools_UE5','SM_LabGlasswareAndTools_UE5',smoothing='FACE')
+    runpy.run_path(__file__,init_globals={"LOD1":True})
+else:
+    folder=E/'GlassLOD1'
+    folder.mkdir(exist_ok=True)
+    for key in ('Bottle_ClearReagent_250ml','Bottle_AmberNarrow_250ml','Jar_WideMouthPowder_200g',
+                'Jar_AlkaliOilImmersion_150ml','Beaker_Griffin_250ml','Flask_Erlenmeyer_250ml',
+                'StockClear_LiquidVolume','StockAmber_LiquidVolume','Flask250_LiquidVolume'):
+        obj_lod=bpy.data.objects['SM_'+key]
+        obj_lod.parent=None
+        obj_lod.location=(0,0,0)
+        active(obj_lod)
+        C.view_layer.update()
+        O.export_scene.fbx(filepath=str(folder/(obj_lod.name+'.fbx')),use_selection=True,
+            axis_forward='-Z',axis_up='Y',apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',
+            bake_anim=False,use_mesh_modifiers=True,mesh_smooth_type='FACE')

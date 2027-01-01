@@ -1,6 +1,7 @@
 #include "LabVesselActor.h"
 #include "LabGameFeel.h"
 #include "LabChemistCharacter.h"
+#include "LabDirectToolActor.h"
 #include "LabAudio.h"
 #include "Components/PointLightComponent.h"
 #include "LabLiquidOpticalComponent.h"
@@ -230,7 +231,7 @@ void ALabVesselActor::Tick(float Dt)
     const bool bPowered = IsValid(Hotplate) && !Hotplate->IsLocked();
     if (!Sim->Step(VesselId,Dt,Visual,bPowered ? Hotplate->SetpointC() : 0,
         bPowered && Hotplate->IsHeating() ? Hotplate->HeaterWatts : 0,
-        bPowered && Hotplate->IsStirring() ? 1 : (ManualStirTime > 0 ? .65 : 0))) return;
+        bPowered && Hotplate->IsStirring() ? 1 : (ManualStirTime > 0 ? .65 : 0),HeatTime>0)) return;
     if ((Visual.bThermalBreak || Visual.bHydrogenBreak) && !Sim->Profile.bClassroom)
     {
         BreakGlass();
@@ -243,6 +244,20 @@ void ALabVesselActor::Tick(float Dt)
     }
     LastAlkaliFlash = Visual.AlkaliFlash;
     if (IsValid(Hotplate)) Hotplate->UpdateHotplate(Visual.LiquidVolumeLitres > 1e-6,Dt);
+    // Always step the simulator. Only skip duplicate *presentation* after a
+    // full frame with no contents, motion, transient effects or alarm tail.
+    const auto Tier = GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>()->ActiveTier;
+    const bool Resting=Visual.LiquidVolumeLitres==0 && Visual.SolidVolumeLitres==0 &&
+        FMath::IsNearlyEqual(Visual.TemperatureC,Sim->AmbientC,.001) &&
+        !Visual.HazardFlags && !Old && !Visual.AlkaliFlash && !Visual.GasPlumeOpacity &&
+        !Visual.BubbleRateHz && !Visual.PrecipitateHeightM && !Visual.MetalCoatingCoverage &&
+        !Visual.SilverMirrorCoverage && !Visual.SodiumMol && !Visual.PotassiumMol &&
+        !HeatTime && !BlastTime && !ManualStirTime && !IncidentAlarmSeconds &&
+        !SparkTime && !FoamLife && !FallRemaining && !ResidualTime && !GetAttachParentActor() &&
+        !(bPowered && (Hotplate->IsHeating() || Hotplate->IsStirring()));
+    if (Resting && RestingTier==int32(Tier) && GetActorTransform().Equals(RestingPose)) return;
+    RestingTier=Resting ? int32(Tier) : INDEX_NONE;
+    if (Resting) RestingPose=GetActorTransform();
     // Fill is clipped by the shader, preserving the cone against the glass.
     if (!Fluid->GetRelativeScale3D().Equals(BaseFluidScale)) Fluid->SetRelativeScale3D(BaseFluidScale);
     Fluid->SetVisibility(Visual.LiquidVolumeLitres > 1e-6);
@@ -260,7 +275,7 @@ void ALabVesselActor::Tick(float Dt)
     // Grow its footprint from the landing point, retaining it across further doses.
     DepositAge=RenderDeposit>1e-5f ? FMath::Min(1.f,DepositAge+FMath::Min(Dt,.08f)) : 0.f;
     Precipitate->SetVisibility(DepositAge>0.f);
-    const bool OpenMouth=!MountedStopper.IsValid();
+    const bool OpenMouth=!MountedStopper.IsValid() || MountedStopper->IsVented();
     // Only cancel the transient burst. The incident alarm, hazard state
     // and gas opacity still come from the normal simulation path.
     if (Sim->Profile.bReducedMotion || Sim->Profile.bClassroom) BlastTime=0.f;
@@ -270,7 +285,6 @@ void ALabVesselActor::Tick(float Dt)
         PlumeMesh->SetRelativeScale3D(BasePlumeScale);
         if (Optics->PlumeMat) Optics->PlumeMat->SetScalarParameterValue(TEXT("BurstLife"),0);
     }
-    const auto Tier = GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>()->ActiveTier;
     const bool bFast = Tier <= ELabGraphicsTier::Balanced_BakedSSR;
     SelectLiquidMaterial(bFast);
     Optics->Push(Presented,Plume,bFast,CapacityMl,Distiller && Distiller->Boiler==this);

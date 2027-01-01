@@ -12,7 +12,7 @@ from PIL import Image
 from ue5_check_gameplay import root, reports, run
 from ue5_check_phase3 import digest, locales
 
-out = reports / ("Phase6_Optics" if "--phase6" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A")
+out = reports / ("Waves" if "--waves" in sys.argv else "Phase6_Optics" if "--phase6" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A")
 core = root.parent / "ChemSimCore"
 assets = root.parent / "ArtPipeline/Exports"
 
@@ -151,7 +151,7 @@ def exercise():
     return dict(spectra=scans, portable_uv=True, titration=dict(points=int(points),ml=float(endpoint),slope=float(slope)),
                 campaign=profile["completedContracts"], progression=True, dispatch=dict(tiers=[1,2,3],wrong=True,
                 streak=profile["dispatchStreak"],xp=profile["rankXp"],best=profile["dispatchBest"],restart=True),
-                cabinet=dict(slots=3,labels=83,capped=True,restock=True,debit=True,trace=True,pickup=True,feed=True,jar=True,pipette_ml=5),
+                cabinet=dict(slots=5,labels=83,capped=True,restock=True,debit=True,trace=True,pickup=True,feed=True,jar=True,pipette_ml=5),
                 migration=migrations["groups"]["migration"], real_profile_unchanged=True)
 
 

@@ -30,7 +30,7 @@
     "bClassroom": false,
     "bHardcore": false,
     "bNeedsShower": false,
-    "bSafetyPenalty": false,
+    "bSafetyPenalty": true,
     "rankXp": 0,
     "dispatchStreak": 0,
     "dispatchBest": 0,
@@ -303,6 +303,7 @@
     }
   },
   "task_rows_passed": true,
+  "sink_and_collector_passed": true,
   "shop_grid_passed": true,
   "shop_purchases_passed": true
 }

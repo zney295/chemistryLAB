@@ -299,15 +299,31 @@ void SLabMenuOverlay::SubmissionPanel()
                 return Value->AsObject()->GetStringField(TEXT("id"))==Sim->LastSubmission.Contract;
             });
 #if LAB_DEMO_BUILD
-            if (Index==Jobs.Num()-1 || Sim->Completed>=Jobs.Num())
+            if (Sim->Completed>=Jobs.Num())
             {
                 bShowResult=false;
                 Navigate(ELabPage::DemoEnd);
                 return;
             }
 #endif
-            Chapter=0;
-            ChosenJob=Jobs[(Index+1)%Jobs.Num()]->AsObject()->GetStringField(TEXT("id"));
+            // ChemSimCore supplies chapter, prerequisite and catalog order. Wrap only
+            // after considering every later row. Prefer unfinished, available work.
+            int32 Next=(Index+1)%Jobs.Num();
+            for (int32 Offset=1;Offset<=Jobs.Num();++Offset)
+            {
+                const int32 Candidate=(Index+Offset)%Jobs.Num();
+                const auto Row=Jobs[Candidate]->AsObject();
+                if (Row->GetIntegerField(TEXT("unlock"))<=Sim->Completed &&
+                    !Sim->Profile.CompletedContracts.Contains(Row->GetStringField(TEXT("id"))))
+                {
+                    Next=Candidate;
+                    break;
+                }
+            }
+            const auto NextRow=Jobs[Next]->AsObject();
+            Chapter=NextRow->GetIntegerField(TEXT("chapter"));
+            ChosenJob=NextRow->GetStringField(TEXT("id"));
+            bDispatch=false;
             bShowResult=false;
             CareerFilter=0;
             Refresh();

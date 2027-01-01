@@ -33,7 +33,7 @@ BOTTLES = {
 CATALOG = {r["id"]: r for r in json.loads((PROJECT / "ChemSimData/reagents.json").read_text("utf-8-sig"))}
 AMBER = {k for k,r in CATALOG.items() if r["container"]=="amber"}
 CABINET = {k:r for k,r in CATALOG.items() if k not in BOTTLES}
-TRAY = ("iron-iii-chloride","potassium-permanganate","starch")
+TRAY = ("iron-iii-chloride","potassium-thiocyanate","potassium-permanganate","starch","sodium-carbonate")
 PART_FILE = EXPORT / "SM_LabCapsAndParts_UE5.fbx"
 ANIMS = sorted((EXPORT / "Anims").glob("*.fbx"))
 POSES = {"Anim_Idle_Ready", "Anim_Grip_ReagentBottle", "Anim_Pinch_PipetteDropper",
@@ -69,7 +69,7 @@ REALISM_SOCKETS = {(LAMP,"cap"):(0,8), (LAMP,"flame"):(0,10.5),
                    (CLAMP,"tube"):(7.05,.8), (STOPPER,"outlet"):(22.2,1.8)}
 REALISM_HULLS = REALISM_CM.keys() - {WATER,GAS_VOLUME}
 REALISM_POS = {"AlcoholLamp":(-21,-91,95), "TestTubeClamp":(-30,-111,95),
-               "GasStopper":(-22,-14,95), "GasCollector":(0,21,95)}
+               "GasStopper":(-22,-14,95), "GasCollector":(0,105,95)}
 TOOLS = [
     ("HCl pipette", "GRADUATED_PIPETTE", "SM_Tool_GraduatedPipette_10ml", dict(chemical="hydrochloric-acid")),
     ("Cu", "METAL_TONGS", "SM_Tool_SpatulaAndTongs", dict(chemical="copper", grams=5.0)),
@@ -245,11 +245,29 @@ def cached(path, cls):
     return asset if isinstance(asset, cls) else None
 
 
+def current_source(target, source, cls):
+    """Reuse only an editor import whose recorded source digest matches this file."""
+    if not E.does_asset_exist(target):
+        return None
+    tags = {str(k):v for k,v in E.get_tag_values(target).items()}
+    records = json.loads(tags.get("AssetImportData") or "[]")
+    digest = hashlib.md5(source.read_bytes(),usedforsecurity=False).hexdigest()
+    if any(row.get("FileMD5","").lower()==digest for row in records):
+        return cached(target,cls)
+    return None
+
+
 def animations(skeleton):
     dest = "/Game/Art/Arms/"
     found = []
+    REPORT["cached_animations"]=[]
     for path in ANIMS:
         target = dest + path.stem
+        seq=current_source(target,path,u.AnimSequence)
+        if seq and read(seq,"skeleton")==skeleton:
+            found.append(seq.get_name())
+            REPORT["cached_animations"].append(seq.get_name())
+            continue
         t = task("Arms", path)
         ui = t.options
         ui.import_mesh = False
@@ -548,26 +566,34 @@ def verify_realism_meshes(editor):
 
 
 def imports(pngs):
-    tasks = [task(folder, path) for folder, path in pngs.values()]
-    AT.import_asset_tasks(tasks)
-    for name, t in zip(pngs, tasks):
-        tex = TEX[name] = imported(t)[0]
+    # Reimporting every catalog image for a map-only edit invalidates streaming
+    # data and repeatedly scans unrelated Interchange importers.
+    tasks = {}
+    for name,(folder,path) in pngs.items():
+        tex=current_source("/Game/Art/"+folder+"/"+path.stem,path,u.Texture2D)
+        if tex:
+            TEX[name]=tex
+        else:
+            tasks[name]=task(folder,path)
+    REPORT["cached_textures"]=len(TEX)
+    if tasks:
+        AT.import_asset_tasks(list(tasks.values()))
+    for name in pngs:
+        tex = TEX[name] = imported(tasks[name])[0] if name in tasks else TEX[name]
+        props={}
         if name.startswith(("Product_", "Icon_", "Scene_")):
-            tex.set_editor_property("compression_settings", u.TextureCompressionSettings.TC_EDITOR_ICON)
-            tex.set_editor_property("srgb", True)
-            tex.set_editor_property("never_stream", True)
-            require(E.save_loaded_asset(tex, False), name)
+            props.update(compression_settings=u.TextureCompressionSettings.TC_EDITOR_ICON,srgb=True,never_stream=True)
         if name.startswith("T_Label_"):
-            tex.set_editor_property("compression_settings", u.TextureCompressionSettings.TC_BC7)
             # Retain close-up detail without pinning the entire cabinet.
-            tex.set_editor_property("never_stream", False)
-            tex.set_editor_property("mip_gen_settings", enum("TextureMipGenSettings","TMGS_SHARPEN2","TMGS_SHARPEN_2"))
-            tex.set_editor_property("srgb", True)
-            require(E.save_loaded_asset(tex, False), name)
+            props.update(compression_settings=u.TextureCompressionSettings.TC_BC7,never_stream=False,srgb=True,
+                         mip_gen_settings=enum("TextureMipGenSettings","TMGS_SHARPEN2","TMGS_SHARPEN_2"))
         if "normal" in name.lower():
-            tex.set_editor_property("compression_settings", enum("TextureCompressionSettings", "TC_NORMALMAP"))
+            props["compression_settings"]=enum("TextureCompressionSettings","TC_NORMALMAP")
         if any(k in name.lower() for k in ("normal", "metallic", "roughness")):
-            tex.set_editor_property("srgb", False)
+            props["srgb"]=False
+        if any(read(tex,k)!=v for k,v in props.items()):
+            for k,v in props.items():
+                tex.set_editor_property(k,v)
             require(E.save_loaded_asset(tex, False), name)
     groups = {}
     for folder, path in FBX.items():
@@ -602,15 +628,11 @@ def imports(pngs):
         # UE's legacy atomic reimport of an Interchange volume can weld
         # sub-millimetre rings before conversion to cm. Reuse only a verified
         # match to the FBX recorded by the editor, never a name-only hit.
-        if E.does_asset_exist(target):
-            tags = {str(k):v for k,v in E.get_tag_values(target).items()}
-            records = json.loads(tags.get("AssetImportData") or "[]")
-            digest = hashlib.md5(source.read_bytes(),usedforsecurity=False).hexdigest()
-            if any(row.get("FileMD5","").lower()==digest for row in records):
-                mesh = require(cached(target,u.StaticMesh),target)
-                fab_meshes.append(mesh)
-                REPORT["cached_fab_meshes"].append(name)
-                continue
+        mesh=current_source(target,source,u.StaticMesh)
+        if mesh:
+            fab_meshes.append(mesh)
+            REPORT["cached_fab_meshes"].append(name)
+            continue
         ft = task("FabProps", source)
         AT.import_asset_tasks([ft])
         fab_meshes.extend(a for a in imported(ft) if isinstance(a, u.StaticMesh))
@@ -620,6 +642,18 @@ def imports(pngs):
         if "SM_" in name and "UCX_" not in name and "SOCKET_" not in name:
             MESH[name[name.rfind("SM_"):]] = a
     sm = u.get_editor_subsystem(u.StaticMeshEditorSubsystem)
+    # Keep the authored collision, sockets and 128-sided silhouette close up.
+    # The screen-size threshold uses the enclosing sphere, so tall bottles
+    # return to the full mesh before their rim reaches 250 px at 1080p.
+    lods=REPORT["glass_lods"]={}
+    for source in sorted((EXPORT/"GlassLOD1").glob("*.fbx")):
+        mesh=require(MESH.get(source.stem),"No LOD parent "+source.stem)
+        require(sm.import_lod(mesh,1,str(source))==1,"LOD import "+source.stem)
+        require(sm.set_lod_screen_sizes(mesh,[1.,.30]),"LOD screen size "+source.stem)
+        levels=[mesh.get_num_triangles(i) for i in range(2)]
+        require(0<levels[1]<.56*levels[0],"LOD triangles "+source.stem+" "+str(levels))
+        lods[source.stem]=levels
+    require(len(lods)==9,"Nine glass LODs required")
     verify_realism_meshes(sm)
     REPORT["cap_meshes"] = {name: require(MESH.get(name), name).get_path_name() for name in parts}
     merged_children = []
@@ -753,9 +787,21 @@ def transmit(t, light):
     output("FRONT_MATERIAL", bsdf)
 
 
-def glass_material(amber, fast):
+def glass_material(amber, fast, delivery=False):
     name = "AmberGlass" if amber else "BorosilicateGlass"
-    optical_surface(name + ("_Fast" if fast else ""), not fast)
+    optical_surface("DeliveryGlass" if delivery else name + ("_Fast" if fast else ""), not fast)
+    if delivery:
+        # Only extend straight sections of the authored line. Each elbow and
+        # the open bore retain their radius, even as the end changes height.
+        output("WORLD_POSITION_OFFSET", custom("""
+float along=max(abs(P.x),abs(P.y))*LocalToCm;
+float reach=saturate((along-1.8)/9.4);
+float z=P.z*LocalToCm;
+float up=saturate((z-14.4)/1.5);
+float foot=reach*(1.-saturate((z-2.3)/13.6));
+return float3(Shift.xy*reach,Shift.z*foot+Lift*up);
+""",3,P=node("LocalPosition"),Shift=vector("TubeShift",(0,0,0)),
+            LocalToCm=scalar("LocalToCm",1.),Lift=scalar("TubeLift")))
     current.set_editor_property("allow_translucent_custom_depth_writes", True)
     current.set_editor_property("opacity_mask_clip_value", .002)
     n, v = node("PixelNormalWS"), node("CameraVectorWS")
@@ -784,10 +830,12 @@ float grazing=pow(1.-saturate(abs(dot(N,V))),4.);
 float thick=smoothstep(.31,.88,abs(N.z));
 // Suppress facets on the thick bottom bevel; keep a legible hose silhouette.
 float3 rim=ClearGlass*float3(.043,.124,.147)*grazing*(1.-.78*thick);
-rim+=TubeRim*float3(.09,.22,.25)*(.22+.78*grazing);
 float3 strip=mask*(.31*stroke+.047*haze)*(R.y<0 ? float3(.68,.86,1.) : float3(1.,.96,.87));
-return Outside*Key*(rim+strip);
-""",3,V=v,N=n,Outside=outer,TubeRim=scalar("TubeRim"),Key=scalar("Incident",1.),ClearGlass=node("Constant",r=float(not amber)))
+// A bent delivery line has no common cylinder axis. Preserve its contour
+// against bright labels and dark benches, including the horizontal span.
+float3 hose=float3(.10,.27,.31)*(.36+.64*grazing)+float3(.29,.37,.40)*smoothstep(.62,.92,abs(N.z));
+return Key*lerp(Outside*(rim+strip),hose,TubeRim);
+""",3,V=v,N=n,Outside=outer,TubeRim=scalar("TubeRim",float(delivery)),Key=scalar("Incident",1.),ClearGlass=node("Constant",r=float(not amber)))
     # Slab integrates the oblique path itself, so feed normal incidence there.
     wall = custom(optics_source("Glass"), 4,
         Tint1mm=vector("Tint1mm", (.88,.51,.18) if amber else (.996,.9993,.9998)),
@@ -799,7 +847,8 @@ return Outside*Key*(rim+strip);
         cube=node("TextureSample",texture=E.load_asset("/Engine/MapTemplates/Sky/DaylightAmbientCubemap"),
                   sampler_type=u.MaterialSamplerType.SAMPLERTYPE_COLOR)
         require(MEL.connect_material_expressions(node("ReflectionVectorWS"),"",cube,"UVs"),"glass cubemap")
-        fres=custom("return lerp(.0024,.036+.964*pow(1-saturate(C),5),Side);",C=incidence,Side=outer)
+        fres=(custom("return .22+.72*pow(1.-saturate(abs(dot(N,V))),3.);",N=n,V=v) if delivery else
+              custom("return lerp(.0024,.036+.964*pow(1-saturate(C),5),Side);",C=incidence,Side=outer))
         current.set_editor_property("blend_mode",u.BlendMode.BLEND_TRANSLUCENT_COLORED_TRANSMITTANCE)
         t=custom("return W.rgb*(1.-F);",3,W=wall,F=fres)
         light=custom("""
@@ -917,8 +966,9 @@ float wet=step(.001,PathCm.x);
 float topHit=wet*smoothstep(-.04,.06,dPlane)*step(dot(Up,D),-.01);
 float fresTop=.04+.96*pow(1.-saturate(-dot(D,Up)),4.);
 float rimBand=wet*(1.-smoothstep(.02,.16,abs(dPlane)));
-float3 surface=Key*(topHit*(.025+.10*fresTop)*(.45+.55*direct)+rimBand*.05*(.35+.65*direct));
-return Key*(.47*scattered+Gain*amount*direct)+surface;
+float3 sheen=lerp(float3(.86,.94,1.),direct,.85*amount);
+float3 surface=Key*sheen*(topHit*(.003*amount+.045*fresTop)+rimBand*.026);
+return Key*(.33*scattered+Gain*amount*direct)+surface;
 """,3,B=beer,Scatter=vector("ScatterTintRGB",(1,1,1)),Key=scalar("Incident",1.),
             Gain=scalar("Backlight",.10),Up=up,P=point,D=ray,Levels=eff_levels,PathCm=path)
     else:
@@ -950,6 +1000,7 @@ def surface_materials():
     for fast in (False,True):
         for amber in (False,True):
             glass_material(amber,fast)
+    glass_material(False,True,delivery=True)
     liquid_material(stock=True)
 
     begin("SilverDeposit")
@@ -1546,6 +1597,17 @@ if(UV.y>.91 && UV.y<.95 && frac(x)>.06 && frac(x)<.94)
     col=tint*(frac(x)<.06+.88*val/(1.+val)?4.:.16);
 return col;
 """,3,C=sample(name+"_Albedo"),UV=node("TextureCoordinate"),RGB=vector("Reading",(0,0,0))))
+        elif name=="SkyWindow":
+            # The rear glazing looks onto an opaque wall in the imported kit.
+            # Give the frosted glass its own exposure, independent of terrace glass.
+            current.set_editor_property("shading_model",u.MaterialShadingModel.MSM_UNLIT)
+            current.set_editor_property("two_sided",True)
+            output("EMISSIVE_COLOR",custom("""
+float3 dusk=float3(.007,.019,.043);
+float3 tint=lerp(dusk,float3(.51,.64,.78),Daylight);
+float strip=1.-smoothstep(11.6,12.,abs(P.z-151.));
+return tint*(.37+.63*Sky)+strip*lerp(.006,.067,Daylight);
+""",3,Sky=sample(name+"_Albedo"),Daylight=scalar("Daylight",1.),P=node("WorldPosition")))
         else:
             output("EMISSIVE_COLOR",custom("return C*3;",3,C=sample(name+"_Albedo")))
         finish()
@@ -1560,6 +1622,12 @@ return col;
         if name.endswith("Glow") or name=="Diffuser":
             output("EMISSIVE_COLOR",custom("return C*1.9;" if name=="Diffuser" else "return C*3;",3,C=swatch(tint)))
         finish()
+    # The four displays have separate, baked digit submeshes. Keep their LCD
+    # panels and physical controls while live readings come from the simulation.
+    begin("InactiveLCD")
+    current.set_editor_property("blend_mode",u.BlendMode.BLEND_MASKED)
+    output("OPACITY_MASK",0.)
+    finish()
     # Semantic PBR & glowing OLED materials for Fab benchtop laboratory instruments.
     for name,tint,rough,emit in [
         ("FabWhite","D8DEE4",.34,0.), ("FabGrey","7D8792",.42,0.), ("FabDark","242A32",.44,0.),
@@ -1653,6 +1721,8 @@ def assign(groups):
                         key = "GasJarVolume"
                     elif mesh.get_name().endswith(WATER):
                         key = "TroughWater"
+                    elif mesh.get_name().endswith(STOPPER) and "borosilicate" in slot_name:
+                        key = "DeliveryGlass"
                     elif "porcelain" in slot_name:
                         key = "Ceramic"
                     elif "brass" in slot_name:
@@ -1681,6 +1751,10 @@ def assign(groups):
                             ("water", "ScrubberLiquid"),
                         ]
                         key = next((v for k, v in fab_map if k in label), "FabWhite")
+                        if (mname in ("SM_Fab_AnalyticalScale","SM_Fab_MagneticHotplate",
+                                      "SM_Fab_PhMeterStation","SM_Fab_LabTimer") and
+                                "_ui_" in label and "ui_amber" not in label):
+                            key = "InactiveLCD"
                 if folder == "Alpine":
                     key = next((k for k in ("Pine","Fern","Moss","Bark","Teal","Larch") if k.lower() in label),key)
                     if "borosilicate" in label and mesh.get_name().endswith("TerraceDoor"):
@@ -1855,12 +1929,15 @@ def room(environment, alpine, vessel):
     box("Analysis front plinth", (0,374,4.5), (178,46,9), "DarkSteel")
     box("Analysis side plinth", (-81,460,4.5), (46,118,9), "DarkSteel")
     box("Wash plinth", (-420,345,4.5), (238,46,9), "DarkSteel")
+    box("Wash top rail", (-420,329,91.5), (242,16,5.2), "DarkSteel")
+    for x in (-540,-480,-420,-360,-300):
+        box("Wash drawer stile",(x,330.5,49),(2.3,13,80),"DarkSteel")
     for x in (-60,0,60):
         drawers(x,347,-90)
     for y in (430,490):
         drawers(-108,y,180)
     for x in (-510,-450,-390,-330):
-        drawers(x,318,-90)
+        drawers(x,324,-90)
     box("Work surface", (0, 0, 92.5), (144, 310, 5), "Worktop")
     static(model("ReagentRiser"),"Reagent riser",(38,0,95),solid=True)
     static(model("SaltTray"),"Salt tray",(38,-93,95),solid=True)
@@ -1878,7 +1955,8 @@ def room(environment, alpine, vessel):
     box("Hood collision", (0,-420,91), (400,161,8), "Worktop")
     box("Reagent storage", (255, 0, 92.5), (108, 250, 5), "Worktop")
     island(208,(-90,-30,30,90),180)
-    control("SupplyCabinet",model("SaltTray"),(223,71,95))
+    cabinet=control("SupplyCabinet",model("SaltTray"),(223,71,95))
+    cabinet.set_actor_scale3d(u.Vector(1.,len(TRAY)/3.,1.))
     # Dedicated recovery / sample-preparation bench, clear of the sliding door.
     box("Recovery counter",(360,440,92.5),(301.5,60.8,5),"Worktop")
     for x in (240,300,360,420,480):
@@ -1938,7 +2016,8 @@ def room(environment, alpine, vessel):
                 if name.endswith("AnalysisStation_AnalysisScreen"):
                     piece.set_editor_property("tags",["Monitor","LabStationPart"])
                 if name.endswith("RoomDetail_Window"):
-                    piece.static_mesh_component.set_material(0,MATS["WindowPane"])
+                    piece.set_editor_property("tags",["FrostedPanes"])
+                    piece.static_mesh_component.set_material(0,MATS["SkyWindow"])
                     piece.static_mesh_component.set_cast_shadow(False)
                 placed += 1
                 break
@@ -1960,15 +2039,15 @@ def lighting():
 
     # Match the saved editor view to the 09:00 opening pose in UpdateDaylight.
     sun=light(u.DirectionalLight,"Solar key",(0,0,500),-11.53,161.25)
-    configure(sun, atmosphere_sun_light=True, intensity=4.8, use_temperature=True,
-              temperature=5300., light_source_angle=3.4, cast_shadows=True, specular_scale=.115,
+    configure(sun, atmosphere_sun_light=True, intensity=3.95, use_temperature=True,
+              temperature=5300., light_source_angle=6.2, cast_shadows=True, specular_scale=.095,
               dynamic_shadow_distance_movable_light=3900., dynamic_shadow_cascades=3,
               volumetric_scattering_intensity=.36, shadow_bias=.38)
     spawn(u.SkyAtmosphere,"Alpine atmosphere",(0,0,-25))
     sky=light(u.SkyLight,"Alpine skylight",(800,0,380))
     configure(sky, intensity=1.12, real_time_capture=True, cubemap_resolution=64,
               sky_distance_threshold=9200., lower_hemisphere_is_black=True,
-              lower_hemisphere_color=u.LinearColor(.045,.063,.087,1))
+              lower_hemisphere_color=u.LinearColor(.073,.081,.095,1))
     sky.set_light_color(u.LinearColor(.83,.91,1.,1.))
     mist=spawn(u.ExponentialHeightFog,"Valley atmosphere",(0,0,-20))
     fog=mist.get_component_by_class(u.ExponentialHeightFogComponent)
@@ -1988,6 +2067,7 @@ def lighting():
                   # separately from source lumens to preserve label and fabric detail.
                   cast_shadows=shadow,diffuse_scale=.042,specular_scale=.018,
                   indirect_lighting_intensity=.048,volumetric_scattering_intensity=.004)
+        return comp
     for side in (-1,1):
         strip=light(u.RectLight,"Glass strip "+str(side),(-15,side*94,129),-10,-side*81)
         strip.get_owner().set_editor_property("tags",["LabStrip"])
@@ -1998,9 +2078,10 @@ def lighting():
     task_light("Bench key",(-124,-26,331),5300.,2350.,438.,80.,29.,-64,13,True)
     task_light("Preparation light",(230,32,331),5500.,2050.,382.,102.,31.,-83,-42)
     task_light("Analysis light",(-490,40,331),5400.,2250.,376.,102.,31.,-74,-20)
-    task_light("Hood task light",(0,-439,261),5400.,920.,266.,184.,24.,-80,90)
+    task_light("Hood task light",(0,-429,256),5200.,310.,244.,200.,28.,-84,90)
 
-    task_light("Sink fill",(-445,350,325),5200.,2200.,740.,180.,88.,-72,85)
+    wash=task_light("Sink fill",(-547,328,321),5120.,2010.,808.,243.,110.,-74,125)
+    wash.get_owner().set_editor_property("tags",["WashLight"])
     task_light("Rear aisle",(-135,310,325),5200.,2100.,640.,185.,72.,-82,50)
     pp=spawn(u.PostProcessVolume,"Lab exposure",(0,0,0))
     pp.set_editor_property("unbound",True)
@@ -2295,7 +2376,8 @@ def tools(cls):
         shape = "SM_Jar_WideMouthPowder_200g" if jar else BODIES[key in AMBER]
         cap = "SM_Cap_WideRibbed" if jar else CAPS[key in AMBER]
         label = CATALOG[key]["formula"].translate(str.maketrans("0123456789","₀₁₂₃₄₅₆₇₈₉"))
-        rows.append((label,"PowderJar" if jar else "ReagentBottle",shape,dict(chemical=key),cap,(223,58+13*i,100)))
+        y=71+13*(i-(len(TRAY)-1)/2)
+        rows.append((label,"PowderJar" if jar else "ReagentBottle",shape,dict(chemical=key),cap,(223,y,100)))
     for entry,pos in zip(TOOLS,[(12,-94),(-15,85),(33,112),(0,-23),(-30,-56)]):
         rows.append((*entry,None,(*pos,95)))
     rows.extend([

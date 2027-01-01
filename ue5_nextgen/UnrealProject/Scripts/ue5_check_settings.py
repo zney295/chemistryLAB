@@ -8,7 +8,7 @@ from ue5_idle import wait_for_unreal_idle
 
 root = Path(__file__).resolve().parents[1]
 saved = root / "Saved"
-report = root.parent / "Reports" / ("Phase6_3_PourVFX" if "--pour" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A" if "--phase4a" in sys.argv else "Phase3" if "--phase3" in sys.argv else "Phase2" if "--phase2" in sys.argv else "Phase1")
+report = root.parent / "Reports" / ("Waves" if "--waves" in sys.argv else "Phase6_3_PourVFX" if "--pour" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A" if "--phase4a" in sys.argv else "Phase3" if "--phase3" in sys.argv else "Phase2" if "--phase2" in sys.argv else "Phase1")
 editor = Path.home() / "Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor-Cmd.exe"
 
 

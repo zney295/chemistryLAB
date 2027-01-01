@@ -68,12 +68,6 @@ void ULabOpticsWorld::Tick(float Dt)
                     Glass->SetScalarParameterValue(TEXT("WallMm"),Vessel->bWideDish ? 3.f : Vessel->RackNumber ? .95f : 2.f);
                     Glass->SetScalarParameterValue(TEXT("FastPath"),Fast);
                 }
-                else if (const auto* Tool=Cast<ALabDirectToolActor>(Mesh->GetOwner());
-                         Tool && Tool->Kind==ELabToolKind::GasStopper)
-                {
-                    if (auto* Tube=Mesh->CreateDynamicMaterialInstance(I))
-                        Tube->SetScalarParameterValue(TEXT("TubeRim"),1.f);
-                }
             }
         };
         for (auto& Entry:Clusters)
@@ -237,12 +231,21 @@ void ULabOpticsWorld::Tick(float Dt)
         if (!Body || !Body->IsVisible() || Fill<=0) continue;
         FVector Foot=Body->Bounds.Origin;
         Foot.Z-=Body->Bounds.BoxExtent.Z;
-        // Project only onto known horizontal receivers, never through the
-        // overhang of the shelf or the cabinet tray onto the floor.
-        const bool Bench=FMath::Abs(Foot.X)<72 && FMath::Abs(Foot.Y)<155 && FMath::Abs(Foot.Z-95)<.18;
-        const bool Shelf=FMath::Abs(Foot.X-38)<10 && FMath::Abs(Foot.Y)<72 && FMath::Abs(Foot.Z-109)<.18;
-        const bool Tray=FMath::Abs(Foot.X-223)<9 && FMath::Abs(Foot.Y-71)<21 && FMath::Abs(Foot.Z-100)<.18;
-        if (!Bench && !Shelf && !Tray) continue;
+        // Probe the actual supporting surface, including the hood, side and
+        // recovery benches, risers and supply tray. Never project onto the floor
+        // across an overhang. Static stock only needs one query after placement.
+        if (Foot.Z<80. || Body->GetUpVector().Z<.99) continue;
+        auto& Receiver=Receivers.FindOrAdd(Entry);
+        if (!Receiver.Foot.Equals(Foot,.01))
+        {
+            Receiver.Foot=Foot;
+            FHitResult Hit;
+            const FVector Margin(0.,0.,.45);
+            FCollisionQueryParams Params(SCENE_QUERY_STAT(LabReceiver),true,Actor);
+            Receiver.bHorizontal=World->LineTraceSingleByChannel(Hit,Foot+Margin,Foot-Margin,ECC_Visibility,Params)
+                && Hit.ImpactNormal.Z>.98 && FMath::Abs(Hit.ImpactPoint.Z-Foot.Z)<.20;
+        }
+        if (!Receiver.bHorizontal) continue;
         // A finite source produces a transmitted crescent near the footprint.
         Foot+=Ray.GetSafeNormal2D()*Radius*(.09+.08*Fill);
         Foot.Z+=.055;

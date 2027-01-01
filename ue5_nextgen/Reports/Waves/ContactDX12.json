@@ -1,0 +1,74 @@
+{
+  "06_BeakerGrip": {
+    "radius_cm": 3.329,
+    "height_cm": 9.5,
+    "closest_mm": {
+      "hand": 0.627,
+      "index": 1.899,
+      "middle": 2.108,
+      "pinky": 1.472,
+      "ring": 1.839,
+      "thumb": 0.218
+    }
+  },
+  "12_CapContact": {
+    "radius_cm": 2.485,
+    "height_cm": 1.8,
+    "closest_mm": {
+      "hand": 37.285,
+      "index": 1.123,
+      "middle": -0.163,
+      "pinky": 25.372,
+      "ring": 2.869,
+      "thumb": 3.157
+    }
+  },
+  "13_ToggleCap": {
+    "radius_cm": 2.485,
+    "height_cm": 1.8,
+    "closest_mm": {
+      "hand": 37.285,
+      "index": 1.123,
+      "middle": -0.163,
+      "pinky": 25.372,
+      "ring": 2.869,
+      "thumb": 3.157
+    }
+  },
+  "14_CapLift": {
+    "radius_cm": 2.485,
+    "height_cm": 1.8,
+    "closest_mm": {
+      "hand": 37.285,
+      "index": 1.123,
+      "middle": -0.163,
+      "pinky": 25.372,
+      "ring": 2.869,
+      "thumb": 3.157
+    }
+  },
+  "15_WideCap": {
+    "radius_cm": 3.785,
+    "height_cm": 1.8,
+    "closest_mm": {
+      "hand": 36.597,
+      "index": 3.58,
+      "middle": 3.448,
+      "pinky": 24.39,
+      "ring": 1.122,
+      "thumb": -0.267
+    }
+  },
+  "16_AmberCap": {
+    "radius_cm": 1.7,
+    "height_cm": 4.5,
+    "closest_mm": {
+      "hand": 38.653,
+      "index": 0.119,
+      "middle": -0.874,
+      "pinky": 33.911,
+      "ring": 9.411,
+      "thumb": 3.315
+    }
+  }
+}

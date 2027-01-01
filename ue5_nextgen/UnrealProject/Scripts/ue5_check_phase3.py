@@ -97,7 +97,7 @@ def check(groups):
                 "career": ["filters", "accept", "tracker and collapse", "retry", "grade",
                            "idempotent reward", "forensic privacy after transfer", "cancel, back and confirm"],
                 "journal": ["discovery snapshot", "count", "search", "favorite", "legacy unknowns"],
-                "achievements": ["38 IDs", "progress", "unlock", "no repeat", "queue and safety"],
+                "achievements": ["59 IDs including the original 38", "progress", "unlock", "no repeat", "queue and safety"],
                 "tutorial": ["20 lessons and completion events", "E to F", "key swap", "pause and resume",
                              "unsupported completion blocked", "verified hood interaction", "restart and skip",
                              "held input released", "sample restoration", "career isolation"]
@@ -122,7 +122,7 @@ def check(groups):
 if __name__ == "__main__":
     report = dict(status="failed", runtime="UE 5.9 Win64 Development -game -nullrhi", groups={})
     import sys
-    target = reports / ("Phase6_Optics" if "--phase6" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A") / "Phase3Regression.json"
+    target = reports / ("Waves" if "--waves" in sys.argv else "Phase6_Optics" if "--phase6" in sys.argv else "Overnight_Phase5" if "--phase5" in sys.argv else "Phase4B" if "--phase4b" in sys.argv else "Phase4A") / "Phase3Regression.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     try:
         check(report["groups"])

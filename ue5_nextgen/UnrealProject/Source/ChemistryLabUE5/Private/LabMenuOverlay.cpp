@@ -122,7 +122,7 @@ void SLabMenuOverlay::Refresh()
     }
     if (CurrentPage==ELabPage::Loading)
     {
-        ChildSlot[LabLoadingScreen(Tr(TEXT("Tip5")),Sim->Profile.bReducedMotion,
+        ChildSlot[LabLoadingScreen(Loc->LoadingTip(),Sim->Profile.bReducedMotion,
             MakeShared<std::atomic<float>,ESPMode::ThreadSafe>(.68f))];
         return;
     }
@@ -325,7 +325,7 @@ FReply SLabMenuOverlay::OnPreviewKeyDown(const FGeometry& Geometry,const FKeyEve
     }
     if (CurrentPage==ELabPage::Home && HomeRows.Num())
     {
-        if (Key==EKeys::F1 && !Sim->bSpecialRoom)
+        if (Key==EKeys::F1 && !Sim->bSpecialRoom && !Sim->Profile.bNeedsShower)
         {
             if (!Event.IsRepeat()) Navigate(ELabPage::Tutorial);
             return FReply::Handled();
@@ -405,6 +405,12 @@ FReply SLabMenuOverlay::OnPreviewKeyDown(const FGeometry& Geometry,const FKeyEve
 
 void SLabMenuOverlay::ShowPage(ELabPage Page)
 {
+    if (Sim->Profile.bNeedsShower && Page!=ELabPage::Home && Page!=ELabPage::General &&
+        Page!=ELabPage::Video && Page!=ELabPage::Audio && Page!=ELabPage::Access && Page!=ELabPage::Controls)
+    {
+        History.Reset();
+        Page=ELabPage::Home;
+    }
     if (Sim->bSpecialRoom && (Page==ELabPage::Career || Page==ELabPage::Shop || Page==ELabPage::Tutorial))
         Page=ELabPage::Special;
     Pending = NAME_None;

@@ -103,6 +103,7 @@ private:
     TWeakObjectPtr<class ALabVesselActor> DisplayFlask;
     TWeakObjectPtr<class AActor> BackgroundBottle;
     double LastSampleUpdate = 0.;
+    double VideoFrameSeconds=0.;
     float PageFade=0;
     void Tick(const FGeometry& Geometry,double Now,float Dt) override;
     void Access();

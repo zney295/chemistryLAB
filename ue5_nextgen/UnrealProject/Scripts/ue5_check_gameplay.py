@@ -65,7 +65,8 @@ if __name__ == "__main__":
     purchases = "LAB_SHOP_BUY_PASS" in log
     context_guide = paging and "LAB_CONTEXT_PASS" in log
     tutorial = context_guide and "LAB_TUTORIAL_PASS" in log
-    bench = tutorial and "LAB_BENCH_PASS" in log
+    collectors = "LAB_COLLECTOR_PASS" in log
+    bench = tutorial and collectors and "LAB_BENCH_PASS" in log
     instruments = "LAB_INSTRUMENTS_PASS" in log
     cabinets = "LAB_CABINETS_PASS" in log
     assay = "LAB_ASSAY_PASS" in log and data.get("bTransferPipette") and data.get("bColorimeter")
@@ -79,6 +80,7 @@ if __name__ == "__main__":
     result = dict(status="passed" if ok else "failed", bench_passed=bench, tutorial_passed=tutorial, context_guide_passed=context_guide, lesson_paging_passed=paging,
                   instruments_passed=instruments, cabinets_passed=cabinets, assay_passed=assay, recovery_passed=recovery, terrace_passed=terrace, distillation_passed=distillation, powder_passed=powder, profile=data)
     result["task_rows_passed"] = task_rows
+    result["sink_and_collector_passed"] = collectors
     result["shop_grid_passed"] = grid
     result["shop_purchases_passed"] = purchases
     (reports/"ue5_progress_report.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf8")

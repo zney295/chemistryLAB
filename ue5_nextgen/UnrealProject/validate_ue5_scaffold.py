@@ -83,11 +83,12 @@ for p in [*headers.values(), *sources.values(), root / "Shaders/LabBeerLambertRe
     if p.suffix == ".cpp" and p.stem != module.name:
         assert includes[0] == ("LabDirectToolActor.h" if p.stem=="LabPourStream" else
                                "LabVesselActor.h" if p.stem=="LabVesselSurface" else "LabChemistCharacter.h" if p.stem in ("LabChemistAutomation","LabNeonReview","LabRCReview","LabPhase4Automation","LabChemistInput",
-                                  "LabChemistCamera","LabChemistInteraction") else "LabSimSubsystem.h" if p.stem in ("LabProfile","LabEntitlements","LabProgress","LabAnalysisSubsystem") else
+                                  "LabChemistCamera","LabChemistInteraction","LabContactAudit") else "LabSimSubsystem.h" if p.stem in ("LabProfile","LabEntitlements","LabProgress","LabAnalysisSubsystem") else
                                "LabMenuOverlay.h" if p.stem in ("LabTitleScreen","LabModeSelectView","LabSettingsView","LabShopView",
                                                                  "LabCareerView","LabAnalysisView","LabDispatchView","LabCabinetView","LabJournalView","LabTutorialView") else p.stem + ".h"), p
-review = read(sources["LabNeonReview.cpp"]).strip()
-assert review.startswith('#include "LabChemistCharacter.h"\n#if WITH_EDITOR\n') and review.endswith("#endif")
+for audit in ("LabNeonReview.cpp","LabContactAudit.cpp"):
+    review = read(sources[audit]).strip()
+    assert review.startswith('#include "LabChemistCharacter.h"\n#if WITH_EDITOR\n') and review.endswith("#endif")
 print("PASS local include pairs and delimiters,", len(headers), "headers,", len(sources), "sources, 1 USH")
 
 abi = read(core / "include/chemsim/chemsim_c_api.h")
@@ -365,8 +366,10 @@ realism_keys = {
 interaction_keys = {"CapOpened", "CapClosed", "BuretteDose", "ScoopAction", "SpoonEmpty", "SpoonPour", "DropAction", "BuretteTool",
                     "DrawerPull", "DrawerPush", "InspectShow", "InspectHide", "IndicatorChange",
                     "FreeDrop", "LiftEmpty", "GlassImpact", "RestoreGlass", "SelectAction", "SampleTongs"}
-assert len(translations["en"]) == 526 and (realism_keys | interaction_keys) <= translations["en"].keys()
+interaction_keys.update({"GasVented","LevelBadge","XpBadge","Dye0",*(f"Tip{i}" for i in range(1,9))})
+assert len(translations["en"]) == 537 and (realism_keys | interaction_keys) <= translations["en"].keys()
 for lang, table in translations.items():
+    assert len({table[f"Tip{i}"] for i in range(1,9)})==8 and table["Dye0"]!=table["Off"], lang
     assert table.keys() == translations["en"].keys() and table, lang
     assert all(not set("?□�").intersection(table[key]) for key in realism_keys | interaction_keys), lang
     assert all(part.strip() for part in table["GasStopperSealed"].partition(" · ")), lang

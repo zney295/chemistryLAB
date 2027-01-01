@@ -84,7 +84,7 @@ def run():
         check(renderer.get_editor_property("material").get_name().startswith("M_LabParticle"),name)
         check("User." in renderer.get_editor_property("material_parameters").export_text(),name)
 
-    for folder, cls, expected in (("Materials", ue.Material, 191), ("Art/Labels", ue.Texture2D, 102), ("Art/Catalog", ue.Texture2D, 107), ("Art/RealismKit", ue.StaticMesh, 9)):
+    for folder, cls, expected in (("Materials", ue.Material, 193), ("Art/Labels", ue.Texture2D, 102), ("Art/Catalog", ue.Texture2D, 107), ("Art/RealismKit", ue.StaticMesh, 9)):
         files = sorted((ROOT / "Content" / folder).rglob("*.uasset"))
         result[folder] = len(files)
         check(len(files) == expected, folder)
@@ -121,8 +121,18 @@ def run():
     bottles = counts["bottles"] = sum(
         a.get_editor_property("kind") in (ue.LabToolKind.REAGENT_BOTTLE, ue.LabToolKind.POWDER_JAR, ue.LabToolKind.ALKALI_JAR)
         for a in actors if isinstance(a, ue.LabDirectToolActor))
-    check(bottles == 22 and counts["LabDirectToolActor"] == 38, counts)
+    check(bottles == 24 and counts["LabDirectToolActor"] == 40, counts)
     check(counts["LabGasCollectorActor"] == 1, counts)
+    receiver, = [a for a in actors if isinstance(a,ue.LabGasCollectorActor)]
+    check(80 < receiver.get_actor_location().y < 130,"dedicated collector bay")
+    line=asset("/Game/Materials/M_LabDeliveryGlass",ue.Material)
+    stopper, = [a.get_editor_property("body") for a in actors if isinstance(a,ue.LabDirectToolActor)
+                and a.get_editor_property("kind")==ue.LabToolKind.GAS_STOPPER]
+    check(node(line,ue.MaterialProperty.MP_WORLD_POSITION_OFFSET) is not None and
+          line in [stopper.get_material(i) for i in range(stopper.get_num_materials())],"delivery line")
+    frosted, = [a for a in actors if "FrostedPanes" in map(str,a.get_editor_property("tags"))]
+    check(frosted.static_mesh_component.get_material(0).get_name()=="M_LabSkyWindow" and
+          any("WashLight" in map(str,a.get_editor_property("tags")) for a in lights),"sink lighting")
     check(counts["LabVesselActor"] == 17 and counts["LabStationActor"] == 139, counts)
     door, = [a for a in actors if isinstance(a,ue.LabStationActor)
              and a.get_editor_property("station_kind")==ue.LabStationKind.TERRACE_DOOR]
@@ -159,6 +169,12 @@ def run():
     check(rack.keys() == {1, 2, 3, 4} and all(a.get_editor_property("capacity_ml") == 20 for a in rack.values()),
           "Tube rack capacity and slots")
     result["instruments"] = {"tube_capacity_ml": 20, "scale_pan_cm": 99.2, "hotplate_deck_cm": 100}
+    screens={"Analytical scale":2,"Magnetic hotplate":2,"Benchtop pH meter base":4,"Digital lab timer":2}
+    for label,n in screens.items():
+        panel, = [a.root_component for a in actors if a.get_actor_label()==label]
+        slots=[panel.get_material(i).get_name() for i in range(panel.get_num_materials())]
+        check("M_LabFabScreen" in slots and slots.count("M_LabInactiveLCD")==n,(label,slots))
+    result["instruments"]["masked_digit_slots"]=screens
 
     burette, = [a for a in actors if isinstance(a,ue.LabDirectToolActor) and
                 a.get_editor_property("kind") == ue.LabToolKind.TITRATION_BURETTE]
@@ -182,7 +198,7 @@ def run():
         label = body.get_material(body.get_material_index("PaperLabel_UV"))
         check(label and key in label.get_name(), (key, label))
         jars[key] = str(actor.get_editor_property("display_label"))
-    check(len(jars) == 9 and {"lithium-chloride", "calcium-chloride", "glucose"} <= jars.keys(), jars)
+    check(len(jars) == 10 and {"lithium-chloride", "calcium-chloride", "glucose","starch","sodium-carbonate"} <= jars.keys(), jars)
     contact = result["bench_contact_cm"] = {}
     surfaces = result["support_traces_cm"] = {}
     loose = [a for a in actors if isinstance(a, (ue.LabDirectToolActor, ue.LabVesselActor))]
@@ -191,7 +207,9 @@ def run():
     tier_supports = {"Reagent riser": 0, "Salt tray": 0, "SupplyCabinet": 0}
     slots = [a for a in actors if isinstance(a,ue.LabDirectToolActor) and a.get_editor_property("slot_type")]
     labels = {key:mat for a in slots for key,mat in a.get_editor_property("cabinet_labels").items()}
-    check(len(slots)==3 and len(labels)==83 and all(key in mat.get_name() for key,mat in labels.items()), "Cabinet label mapping")
+    check(sorted(str(a.get_editor_property("slot_type")) for a in slots)==["amber","clear","clear","powder","powder"]
+          and bottles-len(slots)==19 and len(labels)==83 and all(key in mat.get_name() for key,mat in labels.items()),
+          "Cabinet label mapping")
     result["cabinet_labels"] = len(labels)
     physical = [a for a in actors if isinstance(a,ue.LabVesselActor)]
     dish, = [a for a in physical if a.get_editor_property("wide_dish")]
@@ -229,6 +247,17 @@ def run():
                   "hydrogen-peroxide","ammonium-nitrate","strontium-chloride","barium-chloride"}
     # Synchronously flush UE 5.9 async StaticMesh physics/collision compilation before tracing.
     sm = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
+    lods=result["glass_lods"]={}
+    for actor in actors:
+        if not isinstance(actor,ue.LabDirectToolActor): continue
+        for part in ("body","stock_liquid"):
+            mesh=actor.get_editor_property(part).get_editor_property("static_mesh")
+            if not mesh or not any(x in mesh.get_name() for x in ("SM_Bottle_","SM_Jar_","SM_Stock")): continue
+            check(sm.get_lod_count(mesh)>=2 and .29<sm.get_lod_screen_sizes(mesh)[1]<.31,mesh.get_name())
+            triangles=[mesh.get_num_triangles(i) for i in range(2)]
+            check(0<triangles[1]<.56*triangles[0],triangles)
+            lods[mesh.get_name()]=triangles
+    check(len(lods)==6,lods)
     flushed = set()
     for actor in actors:
         for comp in actor.get_components_by_class(ue.StaticMeshComponent):
@@ -290,8 +319,8 @@ def run():
                 tier_supports[tier] += 1
             surfaces[actor.get_name()] = dict(label=actor.get_actor_label(),supports=sorted(hit_names),gaps=gaps)
     result["reagent_shelf"] = tier_supports
-    check(tier_supports == {"Reagent riser":8, "Salt tray":3,"SupplyCabinet":3}, tier_supports)
-    check(len(contact) == 55, contact)
+    check(tier_supports == {"Reagent riser":8, "Salt tray":3,"SupplyCabinet":5}, tier_supports)
+    check(len(contact)==57 and len(contact)-len(slots)==52, contact)
     for detail in surfaces.values():
         gaps=detail["gaps"]
         check(all(g is not None and abs(g) < .05 for g in gaps[1:]),detail)

@@ -22,13 +22,13 @@ FString EquationText(const FString& Raw)
     return (Eq.Left+Eq.Arrow+Eq.Right).Replace(TEXT("<phase>"),TEXT("")).Replace(TEXT("</>"),TEXT("")).Replace(TEXT("</phase>"),TEXT(""));
 }
 
-int32 AwardGroup(const FString& Key)
+int32 AwardGroup(const FString& Key,bool Contract)
 {
     if (Key==TEXT("Journal:1") || Key==TEXT("Journal:3") || Key==TEXT("Safe:1")) return 1;
     if (Key==TEXT("Rainbow") || Key==TEXT("Precision")) return 3;
     if (Key==TEXT("Respirator") || Key.StartsWith(TEXT("Safe:"))) return 5;
     if (Key.StartsWith(TEXT("Purity:")) || Key.StartsWith(TEXT("Play:")) || Key==TEXT("Journal:15")) return 6;
-    if (Key.Contains(TEXT("-")) || Key.StartsWith(TEXT("Forensic:")) || Key.StartsWith(TEXT("Synthesis:"))) return 4;
+    if (Contract || Key.StartsWith(TEXT("Forensic:")) || Key.StartsWith(TEXT("Synthesis:"))) return 4;
     return 2;
 }
 }
@@ -182,7 +182,8 @@ void SLabMenuOverlay::Achievements()
     int32 Index=0;
     for (const auto& Id : All)
     {
-        const int32 Group=AwardGroup(Id);
+        const bool Contract=Sim->IsCatalogContract(Id);
+        const int32 Group=AwardGroup(Id,Contract);
         if (AwardFilter && AwardFilter!=Group) continue;
         const bool Open=Sim->Profile.Achievements.Contains(Id);
         const auto Progress=Sim->MilestoneProgress(Id);
@@ -215,7 +216,7 @@ void SLabMenuOverlay::Achievements()
         else if (Id.StartsWith(TEXT("Purity:"))) Hint=Tr(TEXT("HintPurity"));
         else if (Id.StartsWith(TEXT("Journal:"))) Hint=Tr(TEXT("HintJournal"));
         else if (Id.Contains(TEXT(":"))) Hint=Tr(TEXT("HintJobs"));
-        else if (Id.Contains(TEXT("-"))) Hint=Tr(TEXT("CompleteJob"));
+        else if (Contract) Hint=Tr(TEXT("CompleteJob"));
         else Hint=Loc->Text(TEXT("Hint")+Id);
         Content->AddSlot().FillHeight(1).Padding(0,0,0,8)[LabText(Hint,12,TextSecondary)];
         if (Progress.Value)

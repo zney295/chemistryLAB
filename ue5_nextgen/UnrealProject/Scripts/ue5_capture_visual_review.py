@@ -140,9 +140,9 @@ def verify(start):
 
 
 if __name__ == "__main__":
-    if "--playability" in sys.argv:
+    if "--playability" in sys.argv or "--cards" in sys.argv:
         from ue5_playability_review import capture as playability
-        playability()
+        playability(["dx11"] if "--potato" in sys.argv else ["dx12"] if "--dx12" in sys.argv else [])
     elif "--pour" in sys.argv:
         from phase5_capture import run
         size=(1280,720) if "--potato" in sys.argv else (1920,1080)

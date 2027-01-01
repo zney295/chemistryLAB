@@ -24,15 +24,19 @@
     },
     {
       "Name": "NiagaraFluids",
-      "Enabled": true
+      "Enabled": false
     },
     {
       "Name": "CommonUI",
-      "Enabled": true
+      "Enabled": false
     },
     {
       "Name": "GPULightmass",
-      "Enabled": true
+      "Enabled": false
+    },
+    {
+      "Name": "Fab",
+      "Enabled": false
     }
   ]
 }

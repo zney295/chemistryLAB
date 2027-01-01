@@ -14,12 +14,14 @@ bool ULabSimSubsystem::ClaimDay(int32 Day)
     const int32 Next=(Day==Profile.CheckinDay+1 ? Profile.CheckinStreak%7 : 0)+1;
     Profile.CheckinDay=Day;
     Profile.CheckinStreak=Next;
-    Profile.Credits=FMath::Min(1000000,Profile.Credits+Reward(Next));
+    const int32 NoticeCount=Notices.Num();
+    ChangeCredits(Reward(Next),TEXT("Daily"),true);
     const auto& Item=Supplies()[(Next-1)%3];
     const double Stock=Profile.Stock.Contains(Item.Chemical) ? Profile.Stock.FindRef(Item.Chemical) : Item.Quantity;
     Profile.Stock.Add(Item.Chemical,FMath::Min(10000.,Stock+Item.Quantity));
     if (Next==3 || Next==7) Profile.SpecialTickets=FMath::Min(999,Profile.SpecialTickets+1);
     if (SaveProfile()) return true;
+    Notices.SetNum(NoticeCount);
     Profile=Before;
     return false;
 }

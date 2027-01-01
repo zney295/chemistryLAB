@@ -37,6 +37,7 @@ static FString LabProfilePath()
 void ULabSimSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
     Super::Initialize(Collection);
+    LoadTemplate();
     InitUiAudio();
     if (!GIsEditor && FParse::Param(FCommandLine::Get(),TEXT("LabRCReview"))) return;
 #if WITH_EDITOR

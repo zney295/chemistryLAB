@@ -11,7 +11,7 @@ allowed={r['id'] for r in data}
 levels=u.get_editor_subsystem(u.LevelEditorSubsystem)
 if not levels.load_level('/Game/Maps/L_ChemistryLab'):
     raise RuntimeError('Missing lab')
-slots=0
+slots=[]
 seen=set()
 for actor in u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors():
     if not isinstance(actor,u.LabDirectToolActor): continue
@@ -22,7 +22,8 @@ for actor in u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors
     actor.modify()
     actor.set_editor_property('cabinet_labels',filtered)
     seen.update(filtered)
-    slots+=1
-if slots!=3 or len(seen)!=len(allowed)-19: raise RuntimeError((slots,seen))
+    if str(actor.get_editor_property('chemical')) not in filtered: raise RuntimeError('Stock excluded from demo')
+    slots.append(str(actor.get_editor_property('slot_type')))
+if sorted(slots)!=['amber','clear','clear','powder','powder'] or len(seen)!=len(allowed)-19: raise RuntimeError((slots,seen))
 if not levels.save_current_level(): raise RuntimeError('Demo map save failed')
 u.log('DEMO_MAP_OK '+str(len(seen)))

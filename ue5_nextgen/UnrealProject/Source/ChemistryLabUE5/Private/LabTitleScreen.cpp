@@ -75,7 +75,7 @@ void SLabMenuOverlay::TitleScreen()
     Hints->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,18,0)[LabText(Tr(TEXT("Menu")),12,TextSecondary,false,false)];
     Hints->AddSlot().AutoWidth().Padding(0,0,8,0)[Keycap(TEXT("Enter"))];
     Hints->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,18,0)[LabText(Tr(TEXT("SelectAction")),12,TextSecondary,false,false)];
-    if (!Sim->bSpecialRoom)
+    if (!Sim->bSpecialRoom && !P.bNeedsShower)
     {
         Hints->AddSlot().AutoWidth().Padding(0,0,8,0)[Keycap(TEXT("F1"))];
         Hints->AddSlot().AutoWidth().VAlign(VAlign_Center)[LabText(Tr(TEXT("Tutorial")),12,TextSecondary,false,false)];
@@ -96,11 +96,12 @@ void SLabMenuOverlay::TitleScreen()
     };
     Top->AddSlot().AutoWidth().Padding(0,0,8,0)[Pill(SNew(SHorizontalBox)
         +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Icon(TEXT("award"),18,AccentIce)]
-        +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8,0,0,0)[LabText(FString::Printf(TEXT("LV %02d  ·  %d XP"),Sim->Rank(),P.RankXp),13,TextPrimary,true,false)])];
+        +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8,0,0,0)[LabText(FString::Printf(TEXT("%s %02d  ·  %d %s"),
+            *Tr(TEXT("LevelBadge")),Sim->Rank(),P.RankXp,*Tr(TEXT("XpBadge"))),13,TextPrimary,true,false)])];
     Top->AddSlot().AutoWidth().Padding(0,0,8,0)[Pill(SNew(SHorizontalBox)
         +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Icon(TEXT("coins"),18,GoldGlow)]
         +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8,0,0,0)[LabText(FString::FromInt(P.Credits),13,GoldGlow,true,false)])];
-    if (Sim->HasPendingContract() && !Sim->bSpecialRoom)
+    if (Sim->HasPendingContract() && !Sim->bSpecialRoom && !P.bNeedsShower)
         Top->AddSlot().AutoWidth().Padding(0,0,8,0)[SNew(SBox).HeightOverride(46)[Button(Tr(TEXT("Daily")),[this]{ Navigate(Sim->bSpecialRoom ? ELabPage::Special : ELabPage::Daily); },false,TEXT("gift"))]];
     Top->AddSlot().AutoWidth()[SNew(SBox).HeightOverride(46)[Button(Tr(TEXT("Settings")),[this]{ Navigate(ELabPage::General); },false,TEXT("settings_2"))]];
     auto Brand=LabFont::Get("Bold",24);
@@ -111,7 +112,7 @@ void SLabMenuOverlay::TitleScreen()
             +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(STextBlock).Text(FText::FromString(Tr(TEXT("Brand"))+TEXT(" ")+Tr(TEXT("BrandLab")))).Font(Brand).ColorAndOpacity(TextPrimary)]];
     Body->AddSlot().FillHeight(.30f)[SNullWidget::NullWidget];
 #if LAB_DEMO_BUILD
-    Body->AddSlot().AutoHeight().Padding(4,0,0,10)[Button(TEXT("DEMO"),[this]{ Navigate(ELabPage::DemoEnd); },false,TEXT("award"))];
+    if (!P.bNeedsShower) Body->AddSlot().AutoHeight().Padding(4,0,0,10)[Button(TEXT("DEMO"),[this]{ Navigate(ELabPage::DemoEnd); },false,TEXT("award"))];
 #endif
     if (Chemist->bEvacuated) Label(Tr(TEXT("GameOver5")));
     if (Sim->bSaveFailed) Label(Tr(TEXT("SaveError")));
@@ -120,6 +121,11 @@ void SLabMenuOverlay::TitleScreen()
     Body->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0,0,0,30)[Button(Tr(TEXT("Quit")),[this]{
         Sim->SaveProfile(); UKismetSystemLibrary::QuitGame(Chemist.Get(),nullptr,EQuitPreference::Quit,false);
     },false,TEXT("log_out"))];
+    if (P.bNeedsShower)
+    {
+        PrimaryAction=HomeRows[0];
+        return;
+    }
     const bool Job=Sim->HasPendingContract();
     const FString Feature=Sim->bSpecialRoom ? AccessText() : Job ? (Sim->IsDispatch() ? Tr(TEXT("@dispatch")) : Loc->Text(Sim->ActiveContract)) :
         (Ready ? Tr(TEXT("ClaimDaily")) : Tr(TEXT("Claimed")));
@@ -171,6 +177,12 @@ void SLabMenuOverlay::Home()
         HomeRows.Add(Action);
         Navigation->AddSlot().AutoHeight().Padding(0,2)[Action];
     };
+    if (Sim->Profile.bNeedsShower)
+    {
+        Row(Tr(TEXT("Resume")),TEXT("play"),[this]{ Enter(); });
+        Label(Tr(TEXT("EmergencyShower")));
+        return;
+    }
     if (Sim->bSpecialRoom)
     {
         Row(Tr(TEXT("SpecialLab")),TEXT("flask_conical"),[this]{ Navigate(ELabPage::Special); });
@@ -180,14 +192,11 @@ void SLabMenuOverlay::Home()
     {
         if (!bLobby || Sim->Profile.bStarted)
             Row(Tr(bLobby ? TEXT("Continue") : TEXT("Resume")),TEXT("play"),[this]{ Enter(); });
-        Row(Tr(TEXT("Shop")),TEXT("shopping_bag"),[this]{
-            if (bLobby && Sim->Mode==ELabMode::ChaosSandbox) Sim->SetMode(ELabMode::Synthesis);
-            ShowCategory(3);
-        });
+        Row(Tr(TEXT("Shop")),TEXT("shopping_bag"),[this]{ ShowCategory(3); });
     }
     const int32 Discoveries=Sim->Profile.Journal.Num();
     Row(Tr(TEXT("Journal")),TEXT("book_open"),[this]{ Navigate(ELabPage::Journal); },
-        Discoveries<15 ? FString::Printf(TEXT("%d / 15"),Discoveries) : FString::FromInt(Discoveries));
+        FString::FromInt(Discoveries));
     Row(Tr(TEXT("Cabinet5")),TEXT("beaker"),[this]{ Navigate(ELabPage::Cabinet); });
     Row(Tr(TEXT("Achievements")),TEXT("award"),[this]{ Navigate(ELabPage::Achievements); });
     if (!Sim->bSpecialRoom) Row(Tr(TEXT("Tutorial")),TEXT("graduation_cap"),[this]{ Navigate(ELabPage::Tutorial); });
@@ -198,6 +207,13 @@ void SLabMenuOverlay::Home()
 void SLabMenuOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
 {
     SCompoundWidget::Tick(Geometry,Now,Dt);
+    if (CurrentPage==ELabPage::Video && Dt>0.f)
+    {
+        const double Sample=FMath::Clamp(double(Dt),.001,.25);
+        const double Alpha=1.-FMath::Exp(-Sample/.6);
+        VideoFrameSeconds=VideoFrameSeconds>0. ? FMath::Lerp(VideoFrameSeconds,Sample,Alpha) : Sample;
+    }
+    else VideoFrameSeconds=0.;
     if (PageFade>0)
     {
         PageFade=Sim.IsValid() && !Sim->Profile.bReducedMotion ? FMath::Max(0.f,PageFade-Dt) : 0.f;
@@ -243,6 +259,7 @@ void SLabMenuOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
 #endif
     Chemist->bTitleSampleReady=DisplayFlask->Glass->GetStaticMesh() && DisplayFlask->Glass->GetMaterial(0) &&
         DisplayFlask->Fluid->GetStaticMesh() && DisplayFlask->Optics->Liquid && Snapshot.LiquidVolumeLitres>0;
+    DisplayFlask->InvalidatePresentation();
     DisplayFlask->Fluid->SetVisibility(Snapshot.LiquidVolumeLitres>0);
     DisplayFlask->Precipitate->SetVisibility(Snapshot.PrecipitateHeightM>1.e-5);
     DisplayFlask->Optics->Push(Snapshot,nullptr,Graphics->ActiveTier<=ELabGraphicsTier::Balanced_BakedSSR,DisplayFlask->CapacityMl);

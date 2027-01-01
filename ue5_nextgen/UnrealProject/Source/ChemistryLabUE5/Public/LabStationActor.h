@@ -81,6 +81,9 @@ private:
     ECollisionEnabled::Type StoredCollision = ECollisionEnabled::QueryOnly;
     TWeakObjectPtr<ALabDirectToolActor> Stored;
     UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> AlpineSky;
+    UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> FrostedPanes;
+    TWeakObjectPtr<class ULightComponent> WashLight;
+    bool bLastSkyFill = false;
     TWeakObjectPtr<class USkyLightComponent> Skylight;
     TWeakObjectPtr<class UExponentialHeightFogComponent> HeightFog;
     double LastSolarHour = -1.;

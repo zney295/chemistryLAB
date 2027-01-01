@@ -7,7 +7,7 @@ public class ChemistryLabUE5 : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         CppStandard = CppStandardVersion.Cpp20;
-        PublicDependencyModuleNames.AddRange(new[] {"Core","CoreUObject","Engine","ProceduralMeshComponent","InputCore","EnhancedInput","Niagara","UMG","CommonUI"});
+        PublicDependencyModuleNames.AddRange(new[] {"Core","CoreUObject","Engine","ProceduralMeshComponent","InputCore","EnhancedInput","Niagara"});
         PrivateDependencyModuleNames.AddRange(new[] {"RHI","RenderCore","PhysicsCore","Slate","SlateCore","Json","JsonUtilities","MoviePlayer","ApplicationCore"});
         string root = Path.GetFullPath(Path.Combine(ModuleDirectory,"../../../ChemSimCore"));
         PublicDefinitions.Add("LAB_DEMO_BUILD=" + (System.Environment.GetEnvironmentVariable("LAB_DEMO_BUILD")=="1" ? "1" : "0"));

@@ -85,7 +85,7 @@ public:
         if (Series.Num()>1)
             FSlateDrawElement::MakeLines(Out,Layer+4,Geo.ToPaintGeometry(),MoveTemp(Series),ESlateDrawEffect::None,GraphCurve,true,2.6f);
         const float Marker=Titration ? Data.Endpoint : Data.Peak;
-        if (Marker>=Min)
+        if (Marker>=Min && Marker<=Max)
         {
             const auto Mark=Point(Marker,Titration ? Top : Data.Height);
             Line(Mark,Point(Marker,0),AccentSecondary,1.6f);
@@ -157,10 +157,17 @@ void SLabMenuOverlay::Desk()
     }
     else
     {
-        const FString Peak=Curve.Height>0 ? FString::Printf(TEXT("λmax   %.0f\u00A0nm      ·      Amax   %.4g\u00A0AU"),Curve.Peak,Curve.Height)
-            : FString(TEXT("A   0.000 AU"));
+        FString Peak=TEXT("A   0.000 AU");
+        if (Curve.Height>0)
+        {
+            if (Curve.Peak<=380 || Curve.Peak>=750)
+                Peak=FString::Printf(TEXT("λmax %s %.0f\u00A0nm    ·    A(%.0f)   %.4g\u00A0AU"),
+                    Curve.Peak<=380 ? TEXT("≤") : TEXT("≥"),Curve.Peak,Curve.Peak,Curve.Height);
+            else Peak=FString::Printf(TEXT("λmax   %.0f\u00A0nm      ·      Amax   %.4g\u00A0AU"),Curve.Peak,Curve.Height);
+        }
         Header->AddSlot().FillWidth(1)[LabText(Peak,15,TextPrimary,true)];
-        Header->AddSlot().AutoWidth()[Badge(Curve.Height>2.5f ? TEXT("> 2.5 AU") : TEXT("380 – 750 nm"),Curve.Height>2.5f ? StatusWarn : AccentPrimary)];
+        if (Curve.Height>2.5f) Header->AddSlot().AutoWidth().Padding(0,0,8,0)[Badge(TEXT("> 2.5 AU"),StatusWarn)];
+        Header->AddSlot().AutoWidth()[Badge(TEXT("380 – 750 nm"),AccentPrimary)];
     }
     Plot->AddSlot().AutoHeight().Padding(0,10,0,0)[LightCard(SNew(SLabPlot).Curve(Curve).Titration(Ph),FMargin(10),true)];
     if (!Ph)

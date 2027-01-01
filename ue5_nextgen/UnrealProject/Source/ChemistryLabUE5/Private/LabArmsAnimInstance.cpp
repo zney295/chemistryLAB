@@ -6,6 +6,28 @@
 
 namespace
 {
+// Offsets from the authored bottle grip, measured in the closure frame.
+// Wrist in cm above the cap, MCP/PIP/DIP flexion and abduction in degrees.
+struct FClosureGrip
+{
+    FVector Wrist;
+    FVector Flex[5];
+    double Spread[5];
+    double ThumbRoll,ThumbOpposition;
+};
+const FClosureGrip StopperGrip{
+    {-9.599,-.410,5.477},
+    {{-1.53,5.27,1.50},{-10.74,7.24,2.29},{-2.44,4.01,.97},{-1.56,1.39,.39},{11.97,-.66,-.70}},
+    {1.80,3.21,5.40,-.87,-24.19},-12.10,-9.57};
+const FClosureGrip ScrewGrip{
+    {-9.463,-.629,5.607},
+    {{-4.27,-7.67,-1.19},{-11.74,-4.42,-.52},{-4.09,-.68,-.28},{-1.66,-.64,-.22},{14.70,11.55,5.85}},
+    {4.26,2.76,1.81,-.85,-20.40},-9.76,-8.49};
+const FClosureGrip JarGrip{
+    {-9.827,-1.757,5.725},
+    {{-18.54,-10.80,-.66},{-22.34,-6.70,1.82},{.15,-2.02,1.19},{-.95,-2.34,.03},{26.11,17.84,4.65}},
+    {6.76,1.81,-1.33,-.89,-15.31},-6.31,-6.79};
+
 struct FLabArmsProxy final : FAnimInstanceProxy
 {
     explicit FLabArmsProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance) {}
@@ -15,6 +37,8 @@ struct FLabArmsProxy final : FAnimInstanceProxy
     double Time = 0;
     float Fade = 1, Reach = 0;
     FTransform Contact;
+    float CapRadiusCm=2.485f;
+    bool bCarryGrip=false;
     FQuat RestGripFrame=FQuat::Identity;
     FQuat GripFrame=FQuat::Identity;
     float GripWeight=0;
@@ -55,10 +79,14 @@ struct FLabArmsProxy final : FAnimInstanceProxy
         // The Blender clip turns out and back. Sample its first half from the actual valve.
         if (Arms->ValveProgress>=0 && Sequence)
             Time=FMath::Acos(1.f-2.f*Arms->ValveProgress)*Sequence->GetPlayLength()/(2.f*PI);
-        // The pinch clip contains a repeating squeeze. Drive it from actual use only.
-        else Time=Arms->bInstant || Arms->bSteadyPinch || Changed ? 0. : Time+Dt;
+        // The authored finger sway is for idle poses. A closed hand on
+        // rigid glass must keep the same spacing across the whole twist.
+        else Time=Arms->bInstant || Arms->bSteadyPinch || Arms->bCarryGrip ||
+            Arms->Reach>0.f || Changed ? 0. : Time+Dt;
         Reach=Arms->bInstant ? 0.f : Arms->Reach;
         Contact=Arms->Contact;
+        CapRadiusCm=Arms->CapRadiusCm;
+        bCarryGrip=Arms->bCarryGrip;
         if (Arms->bSideGrip)
         {
             RestGripFrame=Arms->RestGripFrame;
@@ -162,6 +190,28 @@ struct FLabArmsProxy final : FAnimInstanceProxy
                         Pose[Thumb].SetRotation(Frame.Inverse()*Delta*Frame*Pose[Thumb].GetRotation());
                     }
                 }
+                if (bCarryGrip)
+                {
+                    // The beaker has a straight wall. Open the knuckles,
+                    // then bring the distal pads round to meet the glass.
+                    static const FName Joints[5][3]={
+                        {TEXT("index_01_r"),TEXT("index_02_r"),TEXT("index_03_r")},
+                        {TEXT("middle_01_r"),TEXT("middle_02_r"),TEXT("middle_03_r")},
+                        {TEXT("ring_01_r"),TEXT("ring_02_r"),TEXT("ring_03_r")},
+                        {TEXT("pinky_01_r"),TEXT("pinky_02_r"),TEXT("pinky_03_r")},
+                        {TEXT("thumb_01_r"),TEXT("thumb_02_r"),TEXT("thumb_03_r")}};
+                    static constexpr double Bend[5][3]={{-8.74,1.90,6.22},{-10.32,-.31,4.11},
+                        {-11.74,2.61,5.97},{-10.95,8.48,10.17},{-2.21,4.38,8.95}};
+                    for (int32 Digit=0;Digit<5;++Digit)
+                        for (int32 Link=2;Link>=0;--Link)
+                        {
+                            const auto Bone=Index(Joints[Digit][Link]);
+                            if (Bone.GetInt()<0) continue;
+                            const FQuat Frame=Component(Pose.GetParentBoneIndex(Bone)).GetRotation();
+                            const FQuat Delta(ViewFrame.GetUpVector(),FMath::DegreesToRadians(Bend[Digit][Link]*SmoothGrip));
+                            Pose[Bone].SetRotation(Frame.Inverse()*Delta*Frame*Pose[Bone].GetRotation());
+                        }
+                }
                 if (PinchTuck>1.e-3f || BulbSqueeze>1.e-3f)
                 {
                     // Tuck lower fingers (ring/pinky) into the palm on bulb pipettes & short handles
@@ -262,7 +312,8 @@ struct FLabArmsProxy final : FAnimInstanceProxy
             Pose[Finger].GetTranslation()-Pose[Pinky].GetTranslation()).ToQuat();
         const FQuat Aim=Contact.GetRotation();
         const double Unit=FVector::Distance(Old.GetLocation(),Arm.GetLocation())/27.;
-        const FVector Goal=Contact.GetLocation()+Aim.RotateVector(FVector(-10.9,1.0,1.18)*Unit);
+        const FClosureGrip& Fit=CapRadiusCm<2.f ? StopperGrip : CapRadiusCm>3.f ? JarGrip : ScrewGrip;
+        const FVector Goal=Contact.GetLocation()+Aim.RotateVector(Fit.Wrist*Unit);
         FVector Point=FMath::Lerp(Old.GetLocation(),Goal,double(Reach));
         Point+=Aim.GetUpVector()*(16.*Unit*Reach*(1.-Reach));
         FTransform NewArm=Arm;
@@ -293,6 +344,26 @@ struct FLabArmsProxy final : FAnimInstanceProxy
             const FQuat Curl(Aim.GetRightVector(),(Parent==Wrist ? .46 : .63)*Reach);
             Pose[I].SetRotation(Frame.Inverse()*Curl*Frame*Pose[I].GetRotation());
         }
+        // Work fingertip to knuckle so each axis is expressed in the same
+        // pre-contact frame. The thumb opposes the first two fingers.
+        if (Reach<=0.f) return;
+        static const FName Joints[5][3]={
+            {TEXT("index_01_l"),TEXT("index_02_l"),TEXT("index_03_l")},
+            {TEXT("middle_01_l"),TEXT("middle_02_l"),TEXT("middle_03_l")},
+            {TEXT("ring_01_l"),TEXT("ring_02_l"),TEXT("ring_03_l")},
+            {TEXT("pinky_01_l"),TEXT("pinky_02_l"),TEXT("pinky_03_l")},
+            {TEXT("thumb_01_l"),TEXT("thumb_02_l"),TEXT("thumb_03_l")}};
+        for (int32 Digit=0;Digit<5;++Digit)
+            for (int32 Link=2;Link>=0;--Link)
+            {
+                const auto Bone=Index(Joints[Digit][Link]);
+                if (Bone.GetInt()<0) continue;
+                const FVector Angles(Digit==4 && Link==0 ? Fit.ThumbRoll : 0.,Fit.Flex[Digit][Link],
+                    Link==0 ? Fit.Spread[Digit] : Digit==4 && Link==1 ? Fit.ThumbOpposition : 0.);
+                const FQuat Delta=FQuat::MakeFromRotationVector(Aim.RotateVector(Angles)*FMath::DegreesToRadians(double(Reach)));
+                const FQuat Frame=Component(Pose.GetParentBoneIndex(Bone)).GetRotation();
+                Pose[Bone].SetRotation(Frame.Inverse()*Delta*Frame*Pose[Bone].GetRotation());
+            }
     }
 };
 }

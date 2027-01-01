@@ -16,6 +16,8 @@ public:
     float Reach = 0;
     float Transition = 1; // Current normalized clip time within a crossfade.
     FTransform Contact;
+    float CapRadiusCm=2.485f;
+    bool bCarryGrip=false;
     bool bSideGrip=false;
     float GripSpread=0.f;
     float PinchTuck=0.f;

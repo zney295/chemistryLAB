@@ -1,7 +1,7 @@
 ﻿"""Keep the original UAT symbols in the private build directory for crash analysis."""
 import sys, json
 from phase5_package import Edition
-from phase5_run import sha,save,reports,game,root,check,snapshot
+from phase5_run import sha,save,reports,game,root,check,snapshot,archive_for
 
 def separate(name):
     check()
@@ -12,7 +12,7 @@ def separate(name):
     proof=reports/(name+'Verify.json')
     result=json.loads(proof.read_text('utf8'))
     assert result['sha256']==sha(manifest)
-    assert folder.resolve()==root/'Builds'/(name+'_Win64')/'Windows'
+    assert folder.resolve()==archive_for(name)/'Windows'
     assert e.base.resolve()==root/'Builds'/('P5D' if e.demo else 'P5F')
     before={line.split('  ',1)[1]:line.split('  ',1)[0] for line in manifest.read_text('utf8').splitlines()}
     items=[folder/game/'Binaries/Win64'/(game+'-Win64-Shipping.pdb'),folder/'Manifest_DebugFiles_Win64.txt']

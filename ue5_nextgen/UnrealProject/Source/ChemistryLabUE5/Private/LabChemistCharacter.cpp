@@ -97,7 +97,7 @@ void ALabChemistCharacter::BeginPlay()
         {
             Arms->SetVisibility(false);
             StartupProgress=MakeShared<std::atomic<float>,ESPMode::ThreadSafe>(.92f);
-            StartupCover=LabLoadingScreen(GetGameInstance()->GetSubsystem<ULabLocalizationSubsystem>()->Text(TEXT("Tip5")),
+            StartupCover=LabLoadingScreen(GetGameInstance()->GetSubsystem<ULabLocalizationSubsystem>()->LoadingTip(),
                 GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bReducedMotion,StartupProgress.ToSharedRef());
             View->AddViewportWidgetContent(StartupCover.ToSharedRef(),1000);
         }

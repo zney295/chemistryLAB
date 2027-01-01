@@ -2,6 +2,7 @@
 #include "LabLocalizationSubsystem.h"
 #include "LabVesselActor.h"
 #include "LabDirectToolActor.h"
+#include "LabGasCollectorActor.h"
 #include "LabStationActor.h"
 #include "EngineUtils.h"
 #if LAB_NATIVE
@@ -12,20 +13,27 @@
 
 namespace
 {
-const TCHAR* const Cases[] = { TEXT("unknown-acid"), TEXT("unknown-silver"), TEXT("unknown-iron"),
-    TEXT("golden-rain"), TEXT("schweizer"), TEXT("neutral-salt"), TEXT("glucose-standard"),
-    TEXT("glucose-dilution"), TEXT("salt-standard"), TEXT("chalk-filter"), TEXT("brine-recovery"), TEXT("fine-glucose") };
 constexpr int32 Goals[] = {1,3,8,15};
+// Retain the original profile keys, including the intermediate 7, 9, 10 and 11 awards.
+constexpr int32 JobGoals[] = {6,7,9,10,11,12,18,24,30};
 }
 
-TArray<FString> ULabSimSubsystem::Milestones()
+bool ULabSimSubsystem::IsCatalogContract(const FString& Id) const
+{
+    return ContractIds.Contains(Id);
+}
+
+TArray<FString> ULabSimSubsystem::Milestones() const
 {
     TArray<FString> Result = {TEXT("Rain"),TEXT("Cold"),TEXT("Foam"),TEXT("Sodium"),TEXT("Potassium"),TEXT("Precision"),
         TEXT("Mirror"),TEXT("Rainbow")};
     for (int32 N : Goals) Result.Add(FString::Printf(TEXT("Journal:%d"),N));
-    for (const TCHAR* Id : Cases) Result.Add(Id);
-    for (const TCHAR* Key : {TEXT("Forensic:3"), TEXT("Synthesis:3"), TEXT("Play:6"), TEXT("Play:7"), TEXT("Play:9"), TEXT("Play:10"), TEXT("Play:11"), TEXT("Play:12"),
-        TEXT("Safe:1"), TEXT("Safe:3"), TEXT("Safe:10"), TEXT("Purity:95%"),
+    Result.Append(ContractIds);
+    Result.Add(TEXT("Forensic:3"));
+    Result.Add(TEXT("Synthesis:3"));
+    for (int32 N : JobGoals)
+        if (N<=ContractIds.Num()) Result.Add(FString::Printf(TEXT("Play:%d"),N));
+    for (const TCHAR* Key : {TEXT("Safe:1"), TEXT("Safe:3"), TEXT("Safe:10"), TEXT("Purity:95%"),
         TEXT("Purity:99%"), TEXT("Respirator")}) Result.Add(Key);
     return Result;
 }
@@ -62,20 +70,16 @@ void ULabSimSubsystem::CheckAchievements()
     for (int32 N : Goals)
         if (Profile.Journal.Num() >= N) Unlock(FString::Printf(TEXT("Journal:%d"),N));
     int32 Counts[2] = {};
-    for (int32 I=0; I<UE_ARRAY_COUNT(Cases); ++I)
-        if (Profile.CompletedContracts.Contains(Cases[I]))
+    for (const FString& Id : ContractIds)
+        if (Profile.CompletedContracts.Contains(Id))
         {
-            ++Counts[I<3 ? 0 : 1];
-            Unlock(Cases[I]);
+            ++Counts[ForensicContracts.Contains(Id) ? 0 : 1];
+            Unlock(Id);
         }
-    if (Counts[0]==3) Unlock(TEXT("Forensic:3"));
+    if (Counts[0]>=3) Unlock(TEXT("Forensic:3"));
     if (Counts[1]>=3) Unlock(TEXT("Synthesis:3"));
-    if (Counts[0]+Counts[1]>=6) Unlock(TEXT("Play:6"));
-    if (Counts[0]+Counts[1]>=7) Unlock(TEXT("Play:7"));
-    if (Counts[0]+Counts[1]>=9) Unlock(TEXT("Play:9"));
-    if (Counts[0]+Counts[1]>=10) Unlock(TEXT("Play:10"));
-    if (Counts[0]+Counts[1]>=11) Unlock(TEXT("Play:11"));
-    if (Counts[0]+Counts[1]==UE_ARRAY_COUNT(Cases)) Unlock(TEXT("Play:12"));
+    for (int32 N : JobGoals)
+        if (Counts[0]+Counts[1]>=N) Unlock(FString::Printf(TEXT("Play:%d"),N));
     for (int32 N : {1,3,10})
         if (Profile.SafeStreak >= N) Unlock(FString::Printf(TEXT("Safe:%d"),N));
     if (Profile.BestPurity >= .95) Unlock(TEXT("Purity:95%"));
@@ -118,8 +122,8 @@ bool ULabSimSubsystem::ChangeGear(int32 Slot)
 
 bool ULabSimSubsystem::ProtectedAction()
 {
-    if (Mode == ELabMode::ChaosSandbox) return true;
     if (Profile.Health <= 0 || Profile.bNeedsShower) return false;
+    if (Mode == ELabMode::ChaosSandbox) return true;
     // A blocked input alone is not an accident. Actual exposure is tracked below.
     return Worn==FullKit;
 }
@@ -129,7 +133,8 @@ bool ULabSimSubsystem::ProtectedAction()
 struct FLabPracticeState
 {
     TMap<int32,ChemLabSim*> Samples;
-    TMap<int32,int32> DiscoveryIndex, PreviousRisks, Observed, Hazards;
+    TMap<int32,int32> DiscoveryIndex, PreviousRisks, Observed, Hazards, TrapSources;
+    TMap<TWeakObjectPtr<ALabGasCollectorActor>,FLabCollectorSnapshot> Collectors;
     TMap<int32,double> GasSeconds;
     TMap<int32,FString> Unknowns;
     FLabVisual Residue;
@@ -161,6 +166,19 @@ struct FLabPracticeState
     }
 };
 
+void ULabSimSubsystem::ResetCollectors()
+{
+    for (TActorIterator<ALabGasCollectorActor> It(GetWorld());It;++It) It->ResetCollector();
+    // Also release any native pair whose source actor vanished during travel.
+    TArray<int32> Remaining;
+    TrapSources.GetKeys(Remaining);
+    for (const int32 Trap : Remaining)
+    {
+        SetVesselSealed(TrapSources.FindRef(Trap),false);
+        ResetGasTrap(Trap);
+    }
+}
+
 bool ULabSimSubsystem::BeginGuidance(int32 Lesson)
 {
     if (Profile.bNeedsShower || bSpecialRoom || Lesson<0 || Lesson>=20 || HasPendingContract() || Profile.Health<=0) return false;
@@ -178,6 +196,9 @@ bool ULabSimSubsystem::BeginGuidance(int32 Lesson)
     Snapshot->DiscoveryIndex=DiscoveryIndex;
     Snapshot->PreviousRisks=PreviousRisks;
     Snapshot->GasSeconds=GasSeconds;
+    Snapshot->TrapSources=TrapSources;
+    for (TActorIterator<ALabGasCollectorActor> It(GetWorld());It;++It)
+        Snapshot->Collectors.Add(*It,It->CaptureState());
     Snapshot->Observed=Observed;
     Snapshot->Unknowns=UnidentifiedSamples;
     Snapshot->Hazards=VesselHazards;
@@ -195,6 +216,7 @@ bool ULabSimSubsystem::BeginGuidance(int32 Lesson)
             It->Kind==ELabToolKind::FilterFunnel || It->Kind==ELabToolKind::TransferPipette)
             Snapshot->Tools.Add({*It,It->FilterSource,It->Chemical,It->SampleLabel,It->Grams,It->bMilled});
     PracticeState=MoveTemp(Snapshot);
+    ResetCollectors();
     Profile.Mode=Mode;
     GuidedLesson=Lesson;
     bLessonVerified=false;
@@ -214,6 +236,7 @@ void ULabSimSubsystem::EndGuidance(bool CompletedLesson)
     if (PracticeState)
     {
         auto& Saved=*PracticeState;
+        ResetCollectors();
         if (DishId!=INDEX_NONE && !Saved.Samples.Contains(DishId)) ReleaseVessel(DishId);
         for (auto& Pair : Saved.Samples)
             if (auto** Current=Vessels.Find(Pair.Key)) Swap(*Current,Pair.Value);
@@ -222,10 +245,11 @@ void ULabSimSubsystem::EndGuidance(bool CompletedLesson)
         GasSeconds=MoveTemp(Saved.GasSeconds);
         Observed=MoveTemp(Saved.Observed);
         UnidentifiedSamples=MoveTemp(Saved.Unknowns);
+        TrapSources=MoveTemp(Saved.TrapSources);
         VesselHazards=MoveTemp(Saved.Hazards);
         ActiveHazards=0;
         for (auto It=VesselHazards.CreateIterator();It;++It)
-            if (Vessels.Contains(It.Key())) ActiveHazards|=It.Value();
+            if (Vessels.Contains(It.Key()) || TrapSources.Contains(It.Key())) ActiveHazards|=It.Value();
             else It.RemoveCurrent();
         bHoodOn=Saved.Hood;
         bDistilling=Saved.Distilling;
@@ -250,6 +274,8 @@ void ULabSimSubsystem::EndGuidance(bool CompletedLesson)
                 Actor->SetSample(Item.Chemical,Item.Label,Item.Grams);
                 Actor->bMilled=Item.Milled;
             }
+        for (const auto& Pair : Saved.Collectors)
+            if (auto* Collector=Pair.Key.Get()) Collector->RestoreState(Pair.Value);
         PracticeState.Reset();
     }
     Mode=Profile.Mode;
@@ -270,9 +296,9 @@ void ULabSimSubsystem::SetMode(ELabMode NewMode)
     SaveProfile();
 }
 
-void ULabSimSubsystem::ChangeCredits(int32 Delta,const FString& Reason)
+void ULabSimSubsystem::ChangeCredits(int32 Delta,const FString& Reason,bool ProfileReward)
 {
-    if (Mode == ELabMode::ChaosSandbox) return;
+    if (Mode == ELabMode::ChaosSandbox && !ProfileReward) return;
     const int32 Old = Profile.Credits;
     // Unpaid treatment and maintenance are settled from subsequent earnings.
     const int32 Debt = Profile.Outstanding;
@@ -339,9 +365,9 @@ TPair<int32,int32> ULabSimSubsystem::MilestoneProgress(const FString& Id) const
     else if (Name==TEXT("Safe")) Count=Profile.SafeStreak;
     else if (Name==TEXT("Purity")) Count=FMath::FloorToInt(Profile.BestPurity*100.);
     else
-        for (int32 I=0;I<UE_ARRAY_COUNT(Cases);++I)
-            if ((Name==TEXT("Play") || Name==(I<3 ? TEXT("Forensic") : TEXT("Synthesis"))) &&
-                Profile.CompletedContracts.Contains(Cases[I])) ++Count;
+        for (const FString& Key : ContractIds)
+            if ((Name==TEXT("Play") || Name==(ForensicContracts.Contains(Key) ? TEXT("Forensic") : TEXT("Synthesis"))) &&
+                Profile.CompletedContracts.Contains(Key)) ++Count;
     return {Profile.Achievements.Contains(Id) ? Goal : FMath::Min(Count,Goal),Goal};
 }
 
@@ -644,32 +670,42 @@ void ULabSimSubsystem::GlassIncident()
     SaveProfile();
 }
 
-void ULabSimSubsystem::TrackRisks(int32 Id,bool Toxic,bool Hot,double Dt)
+void ULabSimSubsystem::TrackRisks(int32 Id,bool Toxic,bool Hot,double Dt,int32 Flags,bool Heating)
 {
+    if (Mode==ELabMode::ChaosSandbox || Profile.bClassroom)
+    {
+        GasSeconds.Remove(Id);
+        PreviousRisks.Remove(Id);
+        return;
+    }
     // Exposure time is per source. Ventilation ends that particular exposure.
     if (!Toxic) GasSeconds.Remove(Id);
     else if (Dt>0)
     {
         double& Seconds=GasSeconds.FindOrAdd(Id);
         Seconds+=Dt;
-        if (Seconds>=12 && Mode!=ELabMode::ChaosSandbox && !Profile.bClassroom &&
-            !Profile.bNeedsShower && Profile.Health>0)
+        if (Seconds>=12 && !Profile.bNeedsShower && Profile.Health>0)
         {
             bIncident=Profile.bSafetyPenalty=true;
+            Profile.SafeStreak=0;
             Profile.Health=0;
             SaveProfile();
         }
     }
     // Apply the immediate game penalty only once per exposure.
-    constexpr int32 GasExposure = 1, HeatExposure = 2;
-    const int32 Risks = (Toxic ? GasExposure : 0) | (Hot ? HeatExposure : 0);
+    constexpr int32 GasExposure=1, HeatExposure=2, CorrosiveExposure=4, OxidizerConflict=8;
+    int32 Risks=(Toxic ? GasExposure : 0) | (Hot ? HeatExposure : 0);
+#if LAB_NATIVE
+    if ((Flags & CHEM_CORROSIVE) && Worn!=FullKit) Risks|=CorrosiveExposure;
+    if ((Flags & CHEM_OXIDIZER) && (Heating || Hot || (Flags & CHEM_FLAMMABLE))) Risks|=OxidizerConflict;
+#endif
+    if (!Risks) { PreviousRisks.Remove(Id); return; }
     int32& Last = PreviousRisks.FindOrAdd(Id);
     const int32 New = Risks & ~Last;
     Last = Risks;
-    if (!New || Mode == ELabMode::ChaosSandbox || Profile.Health == 0 || Profile.bNeedsShower) return;
-    bIncident = true;
+    if (!New || Profile.Health == 0 || Profile.bNeedsShower) return;
+    bIncident = Profile.bSafetyPenalty = true;
     Profile.SafeStreak = 0;
-    if (Profile.bClassroom) return;
     if (New & GasExposure)
     {
         Profile.Health -= Worn==FullKit ? 15 : 35;
@@ -679,6 +715,16 @@ void ULabSimSubsystem::TrackRisks(int32 Id,bool Toxic,bool Hot,double Dt)
     {
         Profile.Health -= Worn==FullKit ? 20 : 40;
         ChangeCredits(-15,TEXT("Hot"));
+    }
+    if (New & CorrosiveExposure)
+    {
+        Profile.Health -= 15;
+        ChangeCredits(-10,TEXT("Corrosive"));
+    }
+    if (New & OxidizerConflict)
+    {
+        Profile.Health -= Worn==FullKit ? 10 : 25;
+        ChangeCredits(-15,TEXT("Oxidizer"));
     }
     Profile.Health = FMath::Max(0,Profile.Health);
     SaveProfile();
@@ -752,7 +798,18 @@ bool ULabSimSubsystem::ProgressTest()
     if (!FParse::Param(FCommandLine::Get(), TEXT("LabProgressTest"))) return false;
 #define LAB_VERIFY(expr) if (!(expr)) { UE_LOG(LogTemp,Error,TEXT("Progress check failed at %d"),__LINE__); return false; }
     const int32 Id = CreateVessel();
-    LAB_VERIFY(Id != INDEX_NONE && Milestones().Num() == 38);
+    const auto All=Milestones();
+    LAB_VERIFY(Id != INDEX_NONE && ContractIds.Num()==30 && ForensicContracts.Num()==10 && All.Num()==59);
+    // v1–v5 profile keys are stable even though the catalog now spans five chapters.
+    const TArray<FString> LegacyKeys={TEXT("Rain"),TEXT("Cold"),TEXT("Foam"),TEXT("Sodium"),TEXT("Potassium"),
+        TEXT("Precision"),TEXT("Mirror"),TEXT("Rainbow"),TEXT("Journal:1"),TEXT("Journal:3"),TEXT("Journal:8"),
+        TEXT("Journal:15"),TEXT("unknown-acid"),TEXT("unknown-silver"),TEXT("unknown-iron"),TEXT("golden-rain"),
+        TEXT("schweizer"),TEXT("neutral-salt"),TEXT("glucose-standard"),TEXT("glucose-dilution"),TEXT("salt-standard"),
+        TEXT("chalk-filter"),TEXT("brine-recovery"),TEXT("fine-glucose"),TEXT("Forensic:3"),TEXT("Synthesis:3"),
+        TEXT("Play:6"),TEXT("Play:7"),TEXT("Play:9"),TEXT("Play:10"),TEXT("Play:11"),TEXT("Play:12"),
+        TEXT("Safe:1"),TEXT("Safe:3"),TEXT("Safe:10"),TEXT("Purity:95%"),TEXT("Purity:99%"),TEXT("Respirator")};
+    LAB_VERIFY(LegacyKeys.Num()==38);
+    for (const auto& Key : LegacyKeys) { LAB_VERIFY(All.Contains(Key)); }
     const FString File = FPaths::ProjectSavedDir() / TEXT("Automation/LabUserProfile.json");
     const FString Future = TEXT("{\"schemaVersion\":99,\"mode\":\"Forensic\",\"credits\":40}");
     LAB_VERIFY(FFileHelper::SaveStringToFile(Future,*File) && !LoadProfile() && !SaveProfile());
@@ -921,6 +978,57 @@ bool ULabSimSubsystem::ProgressTest()
     LAB_VERIFY(StartContractOnVessel(Id,TEXT("unknown-acid")) && Submit(Id,TEXT("axit")));
     LAB_VERIFY(BuySupply(TEXT("glucose")) && Available(TEXT("glucose"))==5);
     LAB_VERIFY(LoadProfile() && Profile.Credits==35 && Profile.Health==100 && Profile.Journal.Num()==4);
+    const auto FinalProfile=Profile;
+    Profile.CompletedContracts.Reset();
+    Profile.Achievements.Reset();
+    for (int32 I=0;I<ContractIds.Num();++I)
+    {
+        Profile.CompletedContracts.Add(ContractIds[I]);
+        CheckAchievements();
+        LAB_VERIFY(Profile.Achievements.Contains(ContractIds[I]) && MilestoneProgress(TEXT("Play:30")).Key==I+1);
+        LAB_VERIFY(Profile.Achievements.Contains(TEXT("Play:12"))==(I>=11));
+    }
+    LAB_VERIFY(Profile.Achievements.Contains(TEXT("Play:30")) && Profile.Achievements.Contains(TEXT("Forensic:3")) &&
+        Profile.Achievements.Contains(TEXT("Synthesis:3")) && Profile.Achievements.Contains(TEXT("barite")));
+    Notices.Reset();
+    CheckAchievements();
+    LAB_VERIFY(Notices.IsEmpty());
+    Profile=FinalProfile;
+    Profile.Credits=100;
+    Profile.SafeStreak=3;
+    Profile.bSafetyPenalty=false;
+    Worn=FullKit;
+    TrackRisks(Id,false,false,0,CHEM_CORROSIVE|CHEM_OXIDIZER);
+    LAB_VERIFY(Profile.Credits==100 && Profile.Health==100 && Profile.SafeStreak==3);
+    Worn=0;
+    TrackRisks(Id,false,false,0,CHEM_CORROSIVE);
+    TrackRisks(Id,false,false,0,CHEM_CORROSIVE);
+    LAB_VERIFY(Profile.Credits==90 && Profile.Health==85 && !Profile.SafeStreak && Profile.bSafetyPenalty);
+    TrackRisks(Id,false,false,0,CHEM_OXIDIZER|CHEM_FLAMMABLE);
+    TrackRisks(Id,false,false,0,CHEM_OXIDIZER,true);
+    LAB_VERIFY(Profile.Credits==75 && Profile.Health==60);
+    TrackRisks(Id,false,false);
+    Worn=FullKit;
+    TrackRisks(Id,false,false,0,CHEM_OXIDIZER,true);
+    LAB_VERIFY(Profile.Credits==60 && Profile.Health==50);
+    Worn=0;
+    Profile.bClassroom=true;
+    Profile.SafeStreak=2;
+    Profile.bSafetyPenalty=false;
+    TrackRisks(Id,true,true,15,CHEM_CORROSIVE|CHEM_OXIDIZER,true);
+    LAB_VERIFY(Profile.Credits==60 && Profile.Health==50 && Profile.SafeStreak==2 && !Profile.bSafetyPenalty);
+    Profile.bClassroom=false;
+    Mode=ELabMode::ChaosSandbox;
+    TrackRisks(Id,true,true,15,CHEM_CORROSIVE|CHEM_OXIDIZER|CHEM_FLAMMABLE);
+    LAB_VERIFY(Profile.Credits==60 && Profile.Health==50 && !ExposureSeconds() && !Profile.bSafetyPenalty);
+    Profile.Outstanding=20;
+    Notices.Reset();
+    LAB_VERIFY(ClaimDay(100) && !ClaimDay(100) && Profile.Outstanding==0 && Profile.Credits==70 &&
+        Notices.Num()==2 && Notices.Last().Kind==ELabNotice::Success);
+    Profile=FinalProfile;
+    Mode=Profile.Mode;
+    Worn=Profile.EquippedKit;
+    LAB_VERIFY(SaveProfile());
     ReleaseVessel(Id);
     return true;
 #undef LAB_VERIFY

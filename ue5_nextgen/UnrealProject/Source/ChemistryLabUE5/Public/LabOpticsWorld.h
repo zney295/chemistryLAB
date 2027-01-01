@@ -13,6 +13,12 @@ public:
 private:
     TArray<TWeakObjectPtr<AActor>> Clusters;
     TMap<TWeakObjectPtr<AActor>,float> StockLevels;
+    struct FReceiver
+    {
+        FVector Foot=FVector::ZeroVector;
+        bool bHorizontal=false;
+    };
+    TMap<TWeakObjectPtr<AActor>,FReceiver> Receivers;
     TWeakObjectPtr<class ADirectionalLight> Sun;
     UPROPERTY(Transient) TObjectPtr<class UInstancedStaticMeshComponent> Quads;
     UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> Projection;

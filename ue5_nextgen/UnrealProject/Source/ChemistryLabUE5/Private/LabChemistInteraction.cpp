@@ -141,10 +141,14 @@ void ALabChemistCharacter::PositionBeaker()
     auto* Cup=CarriedBeaker.Get();
     if (!Cup || !Cup->Glass->GetStaticMesh()) return;
     const FBox Box=Cup->Glass->GetStaticMesh()->GetBoundingBox();
-    const FVector Center=Box.GetCenter()*Cup->GetActorScale3D();
-    const FQuat Orientation=Camera->GetComponentQuat()*FRotator(0,90,0).Quaternion();
+    // The projecting lip shifts the bounds. Grip the cylinder around its
+    // pivot and face the spout away from the thumb.
+    const FVector Center=FVector(0,0,Box.GetCenter().Z)*Cup->GetActorScale3D();
+    const FQuat View=Camera->GetComponentQuat();
+    const FQuat Orientation=View*FRotator(0,160,0).Quaternion();
     const FVector Socket=Arms->GetSocketLocation(TEXT("tool_grip_r"));
-    Cup->SetActorLocationAndRotation(Socket-Orientation.RotateVector(Center+FVector(-.85,-2.35,0)),Orientation);
+    const FVector Axis=Socket+View.RotateVector(FVector(-.877,-1.461,.32));
+    Cup->SetActorLocationAndRotation(Axis-Orientation.RotateVector(Center),Orientation);
 }
 
 void ALabChemistCharacter::ReturnBeaker()
@@ -205,6 +209,11 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
     AActor* Surface = Trace(&Hit);
     if (auto* Cup=CarriedBeaker.Get())
     {
+        if (auto* Sink=Cast<ALabStationActor>(Surface); !Modified && Sink && Sink->StationKind==ELabStationKind::SinkWash)
+        {
+            Sink->Interact(this);
+            return;
+        }
         if (Modified)
         {
             if (!TryDropGlass(Cup,Hit)) Status(TEXT("Unavailable"));
@@ -340,17 +349,25 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
     if (IsValid(Held))
     {
         const bool SafeToDrop=Held->CanFreeDrop();
-        Held->FilterSource.Reset();
-        Held->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
         const bool DropRequested=Modified && !bPickupPhysics && SafeToDrop && Hit.bBlockingHit;
         const float Height=DropRequested ?
             FMath::Clamp(float(Held->Body->Bounds.GetBox().Min.Z-Hit.ImpactPoint.Z),0.f,FLabGravityDrop::MaxHeight) : 0.f;
         FTransform Placement;
         const bool bPlaced=ResolveLabSupport(GetWorld(),Held->Body,PickupTransform,Hit,Height,Placement);
-        if (!bPlaced) Placement=PickupTransform;
         const bool bDocked = !bPlaced && PickupScale.IsValid() && PickupScale->DockBoat(Held);
-        if (bPlaced || !bDocked)
+        if (!bPlaced && !bDocked)
+        {
+            GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->UiSound(ELabUiSound::Error);
+            TriggerFeelPulse(0.f, 0.f, 0.28f, 1.2f, -1.0f, 0.10f);
+            Status(TEXT("Unavailable"));
+            return;
+        }
+        Held->FilterSource.Reset();
+        if (bPlaced)
+        {
+            Held->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
             Held->SetActorTransform(Placement,false,nullptr,ETeleportType::TeleportPhysics);
+        }
         Held->Footprint->SetVisibility(true);
         Held->Body->SetCastShadow(bPickupCastShadow);
         Held->Body->SetCollisionEnabled(PickupCollision);
@@ -358,17 +375,11 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
         Held->ReleaseSlosh(bReducedMotion);
         if (bPlaced && Height>0.f)
             Held->BeginDrop(Height,bReducedMotion);
-        else if (bPlaced || bDocked)
+        else
         {
             Held->Clink();
             Held->NotifyPlacementSlosh(0.75f, bReducedMotion);
             TriggerFeelPulse(0.32f, 0.f, -0.55f, -1.8f, 1.1f, 0.14f);
-        }
-        else
-        {
-            if (auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>()) Lab->UiSound(ELabUiSound::Error);
-            TriggerFeelPulse(0.f, 0.f, 0.28f, 1.2f, -1.0f, 0.10f);
-            Status(TEXT("Unavailable"));
         }
         Held = nullptr;
     }
@@ -658,6 +669,7 @@ void ALabChemistCharacter::OnWaterDispensed(ALabVesselActor* Target)
 
 void ALabChemistCharacter::ToggleInspector()
 {
+    if (GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bNeedsShower) return;
     bComposition=!bComposition;
     if (PracticeStep==3 && bComposition)
         UpdatePractice(Cast<ALabVesselActor>(Trace()));
@@ -714,6 +726,7 @@ void ALabChemistCharacter::RestartLab()
     Dose(false);
     Held = nullptr;
     ReturnBeaker();
+    GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->ResetCollectors();
     DrawerInReach.Reset();
     BuretteTarget.Reset();
     PickupScale.Reset();
@@ -761,6 +774,7 @@ void ALabChemistCharacter::CycleIndicator()
 void ALabChemistCharacter::ToggleHood()
 {
     auto* Sim = GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+    if (Sim->Profile.bNeedsShower) return;
     Sim->bHoodOn = !Sim->bHoodOn;
     Sim->ConfirmLesson(4);
     TriggerFeelEvent(uint8(ELabFeelTier::Small), false);

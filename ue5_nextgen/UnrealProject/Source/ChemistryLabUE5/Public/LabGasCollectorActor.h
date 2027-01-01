@@ -9,6 +9,17 @@ class ALabDirectToolActor;
 class ALabChemistCharacter;
 class UStaticMeshComponent;
 
+struct FLabCollectorSnapshot
+{
+    TWeakObjectPtr<ALabVesselActor> Source;
+    TWeakObjectPtr<ALabDirectToolActor> Stopper;
+    FLabGasTrapState Trap;
+    int32 Method=1;
+    bool SealedPlate=false, CloudVisible=false;
+    float FeedbackSeconds=0, FlashIntensity=0;
+    double WarningSeconds=0;
+};
+
 UCLASS()
 class CHEMISTRYLABUE5_API ALabGasCollectorActor : public AActor
 {
@@ -39,8 +50,12 @@ public:
     bool IsWaterAbsorbed() const { return TrapState.bWaterAbsorbed; }
     bool IsWrongDensity() const { return TrapState.bWrongDensity; }
 
-    void ConnectSource(ALabVesselActor* Source);
+    static constexpr double MaxDistanceCm=180.;
+    bool ConnectSource(ALabVesselActor* Source);
     void DisconnectSource();
+    FLabCollectorSnapshot CaptureState() const;
+    void ResetCollector();
+    void RestoreState(const FLabCollectorSnapshot& Saved);
     void CycleMethod(ALabChemistCharacter* User);
     bool TestSplint(ALabDirectToolActor* Tool);
 
@@ -51,6 +66,7 @@ private:
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Cloud;
     UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> CloudMat;
     FTransform UprightJar, WaterRest;
+    int32 DefaultMethod=1;
     double NextWarning=0;
     float FeedbackTime=0;
     void UpdateGeometry();

@@ -7,6 +7,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "EngineUtils.h"
 #include "Engine/DirectionalLight.h"
+#include "Engine/RectLight.h"
 #include "Engine/SkyLight.h"
 #include "Engine/ExponentialHeightFog.h"
 #include "Components/ExponentialHeightFogComponent.h"
@@ -65,7 +66,10 @@ void ALabStationActor::BeginPlay()
             auto* Part = It->GetStaticMeshComponent();
             if (It->ActorHasTag(TEXT("Monitor"))) Monitor = Part->CreateDynamicMaterialInstance(0);
             if (It->ActorHasTag(TEXT("AlpineSky"))) AlpineSky = Part->CreateDynamicMaterialInstance(0);
+            if (It->ActorHasTag(TEXT("FrostedPanes"))) FrostedPanes = Part->CreateDynamicMaterialInstance(0);
         }
+        for (TActorIterator<ARectLight> It(GetWorld()); It; ++It)
+            if (It->ActorHasTag(TEXT("WashLight"))) WashLight = It->GetLightComponent();
         for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) Sun = *It;
         for (TActorIterator<ASkyLight> It(GetWorld()); It; ++It) Skylight = It->GetLightComponent();
         for (TActorIterator<AExponentialHeightFog> It(GetWorld()); It; ++It) HeightFog = It->GetComponent();
@@ -164,7 +168,11 @@ void ALabStationActor::Tick(float Dt)
 
 void ALabStationActor::UpdateDaylight()
 {
-    if (!Sim || FMath::Abs(LastSolarHour-Sim->SolarHour) < 1./120.) return;
+    if (!Sim) return;
+    const auto* Graphics = GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
+    const bool WithoutGI = Graphics && Graphics->NeedsSkyFill();
+    if (FMath::Abs(LastSolarHour-Sim->SolarHour) < 1./120. && bLastSkyFill==WithoutGI) return;
+    bLastSkyFill=WithoutGI;
     LastSolarHour = Sim->SolarHour;
     const float Angle = float((LastSolarHour-6.)*UE_DOUBLE_PI/12.);
     const float Height = FMath::Sin(Angle);
@@ -172,6 +180,13 @@ void ALabStationActor::UpdateDaylight()
     const float Noon = FMath::SmoothStep(.055f,.53f,Height);
     const float Dusk = Day*(1.f-Noon);
     if (AlpineSky) AlpineSky->SetScalarParameterValue(TEXT("SolarAngle"),Angle);
+    const float Daylight=Day*(.23f+.77f*Noon);
+    if (FrostedPanes) FrostedPanes->SetScalarParameterValue(TEXT("Daylight"),Daylight);
+    if (WashLight.IsValid())
+    {
+        WashLight->SetTemperature(FMath::Lerp(3490.f,5120.f,Daylight));
+        WashLight->SetIntensity(FMath::Lerp(WithoutGI ? 3010.f : 2610.f,2010.f,Daylight));
+    }
 
     // Incoming rays must clear the 3.18 m lintel and reach the 95 cm bench
     // seven metres from the east wall. A single shadow map serves sun and moon.
@@ -181,14 +196,12 @@ void ALabStationActor::UpdateDaylight()
         Sun->SetActorRotation((-ToLight).Rotation());
         auto* Key = Sun->GetLightComponent();
         Key->SetTemperature(FMath::Lerp(8500.f, FMath::Lerp(3400.f,5300.f,Noon),Day));
-        Key->SetIntensity(FMath::Lerp(.26f, FMath::Lerp(3.2f,5.2f,Noon),Day));
+        Key->SetIntensity(FMath::Lerp(.20f, FMath::Lerp(2.8f,3.95f,Noon),Day));
         Key->SetLightColor(FMath::Lerp(FLinearColor(.38f,.61f,1.f), FLinearColor(1.f,.95f,.88f),Day));
     }
     if (Skylight.IsValid())
     {
-        const auto* Graphics = GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
-        const bool WithoutGI = Graphics && Graphics->NeedsSkyFill();
-        Skylight->SetIntensity(FMath::Lerp(.99f,WithoutGI ? 1.23f : 1.12f,Day));
+        Skylight->SetIntensity(FMath::Lerp(WithoutGI ? 1.25f : .99f,WithoutGI ? 1.37f : 1.12f,Day));
         Skylight->SetLightColor(FMath::Lerp(FLinearColor(.83f,.91f,1.f),FLinearColor(.94f,.91f,1.f),Dusk));
     }
     if (HeightFog.IsValid())
@@ -540,7 +553,13 @@ bool ALabStationActor::Interact(ALabChemistCharacter* User)
     }
     else
     {
-        auto* Target = User->NearestVessel(GetActorLocation());
+        auto* Target = User->CarriedVessel();
+        if (!Target)
+        {
+            Target=User->NearestVessel(GetActorLocation());
+            if (Target && FVector::DistSquared(GetActorLocation(),Target->GetActorLocation())>180.*180.)
+                Target=nullptr;
+        }
         if (!Target || !Target->ResetVessel()) { User->Status(TEXT("Unavailable")); return false; }
         LabAudio::Play(this,TEXT("/Game/Audio/SFX_GlassClink.SFX_GlassClink"));
         User->Status(TEXT("Washed"));

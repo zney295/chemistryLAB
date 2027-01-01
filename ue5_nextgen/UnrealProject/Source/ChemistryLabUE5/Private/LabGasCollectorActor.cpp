@@ -45,7 +45,7 @@ void ALabGasCollectorActor::BeginPlay()
     UprightJar=GasJar->GetRelativeTransform();
     WaterRest=TroughWater->GetRelativeTransform();
     if (GasVolume->GetMaterial(0)) VolumeMat=GasVolume->CreateDynamicMaterialInstance(0);
-    CollectionMethod=FMath::Clamp(CollectionMethod,1,3);
+    DefaultMethod=CollectionMethod=FMath::Clamp(CollectionMethod,1,3);
     UpdateGeometry();
 }
 
@@ -61,17 +61,63 @@ FString ALabGasCollectorActor::GetMethodLabelKey() const
         CollectionMethod==2 ? TEXT("GasUpwardAir") : TEXT("GasDownwardAir");
 }
 
-void ALabGasCollectorActor::ConnectSource(ALabVesselActor* Source)
+FLabCollectorSnapshot ALabGasCollectorActor::CaptureState() const
 {
-    if (!IsValid(Source) || Source->bBroken || !Sim || SourceVessel.Get()==Source) return;
-    DisconnectSource();
+    FLabCollectorSnapshot Saved;
+    Saved.Source=SourceVessel;
+    if (auto* Source=SourceVessel.Get()) Saved.Stopper=Source->MountedStopper;
+    Saved.Method=CollectionMethod;
+    Saved.SealedPlate=bSealedPlate;
+    Saved.Trap=TrapState;
+    Saved.CloudVisible=Cloud->IsVisible();
+    Saved.FeedbackSeconds=FeedbackTime;
+    Saved.FlashIntensity=Flash->Intensity;
+    Saved.WarningSeconds=FMath::Max(0.,NextWarning-GetWorld()->GetTimeSeconds());
+    return Saved;
+}
+
+void ALabGasCollectorActor::ResetCollector()
+{
+    CollectionMethod=DefaultMethod;
+    if (auto* Source=SourceVessel.Get(); Source && Source->MountedStopper.IsValid())
+        Source->MountedStopper->ResetTool();
+    else DisconnectSource();
+}
+
+void ALabGasCollectorActor::RestoreState(const FLabCollectorSnapshot& Saved)
+{
+    CollectionMethod=Saved.Method;
+    auto* Source=Saved.Source.Get();
+    auto* Stopper=Saved.Stopper.Get();
+    if (!Source || !Stopper || !Stopper->MountOn(Source,this))
+    {
+        if (Source) Sim->SetVesselSealed(Source->VesselId,false);
+        DisconnectSource();
+        return;
+    }
+    TrapState=Saved.Trap;
+    bSealedPlate=Saved.SealedPlate;
+    Sim->SetVesselSealed(Source->VesselId,TrapState.bSealed);
+    NextWarning=GetWorld()->GetTimeSeconds()+Saved.WarningSeconds;
+    FeedbackTime=Saved.FeedbackSeconds;
+    Flash->SetIntensity(Sim->Profile.bReduceFlash ? 0.f : Saved.FlashIntensity);
+    Cloud->SetVisibility(Saved.CloudVisible);
+    UpdateGeometry();
+}
+
+bool ALabGasCollectorActor::ConnectSource(ALabVesselActor* Source)
+{
+    if (!IsValid(Source) || Source->bBroken || !Sim || SourceVessel.IsValid() ||
+        GetDistanceTo(Source)>MaxDistanceCm) return false;
+    // A restored trap already lives in the cloned simulator. Read it without clearing it.
+    if (!Sim->CollectGasStep(Source->VesselId,TrapVesselId,CollectionMethod,0,TrapState)) return false;
     SourceVessel=Source;
     AddTickPrerequisiteActor(Source);
-    Sim->CollectGasStep(Source->VesselId,TrapVesselId,CollectionMethod,0,TrapState);
     bSealedPlate=false;
     NextWarning=0;
     UpdateGeometry();
     SetActorTickEnabled(true);
+    return true;
 }
 
 void ALabGasCollectorActor::DisconnectSource()
@@ -86,6 +132,7 @@ void ALabGasCollectorActor::DisconnectSource()
     TrapState={};
     bSealedPlate=false;
     FeedbackTime=0;
+    NextWarning=0;
     Cloud->SetVisibility(false);
     Flash->SetIntensity(0);
     UpdateGeometry();
@@ -99,7 +146,14 @@ void ALabGasCollectorActor::CycleMethod(ALabChemistCharacter* User)
     Sim->ResetGasTrap(TrapVesselId);
     TrapState={};
     if (auto* Source=SourceVessel.Get())
-        Sim->CollectGasStep(Source->VesselId,TrapVesselId,CollectionMethod,0,TrapState);
+    {
+        if (!Sim->SetVesselSealed(Source->VesselId,true) ||
+            !Sim->CollectGasStep(Source->VesselId,TrapVesselId,CollectionMethod,0,TrapState))
+        {
+            ResetCollector();
+            return;
+        }
+    }
     bSealedPlate=false;
     NextWarning=0;
     UpdateGeometry();
@@ -128,21 +182,8 @@ void ALabGasCollectorActor::UpdateGeometry()
     DeliveryTube->SetVisibility(SourceVessel.IsValid() && !bSealedPlate);
     if (auto* Source=SourceVessel.Get())
     {
-        const UStaticMesh* Tube=DeliveryTube->GetStaticMesh();
-        if (Tube)
-        {
-            const FVector Start=Source->MouthPosition()+FVector(0,0,1.);
-            const FBox Local=Tube->GetBoundingBox();
-            const FVector Size=Local.GetSize();
-            const int32 Axis=Size.X>=Size.Y && Size.X>=Size.Z ? 0 : Size.Y>=Size.Z ? 1 : 2;
-            FVector Direction=FVector::ZeroVector;
-            Direction[Axis]=1;
-            const FQuat Rot=FQuat::FindBetweenNormals(Direction,(Mouth-Start).GetSafeNormal());
-            FVector Scale=DeliveryTube->GetComponentScale();
-            Scale[Axis]=FVector::Dist(Start,Mouth)/FMath::Max(.001,Size[Axis]);
-            DeliveryTube->SetWorldScale3D(Scale);
-            DeliveryTube->SetWorldLocationAndRotation((Start+Mouth)*.5-Rot.RotateVector(Scale*Local.GetCenter()),Rot);
-        }
+        if (Source->MountedStopper.IsValid())
+            Source->MountedStopper->FitDeliveryLine(Mouth,Inverted,bSealedPlate);
     }
     UpdateFill();
 }
@@ -181,26 +222,39 @@ void ALabGasCollectorActor::Tick(float Dt)
     auto* Source=SourceVessel.Get();
     if (!Source || Source->bBroken || !Source->MountedStopper.IsValid())
     {
-        DisconnectSource();
+        ResetCollector();
         return;
     }
+    if (GetDistanceTo(Source)>MaxDistanceCm) { ResetCollector(); return; }
     const double PreviousMl=GetCollectedMl();
     if (VolumeMat) VolumeMat->SetScalarParameterValue(TEXT("BubbleFlow"),0.f);
-    if (!bSealedPlate && Sim->CollectGasStep(Source->VesselId,TrapVesselId,CollectionMethod,Dt,TrapState))
+    if (!bSealedPlate)
     {
+        if (!Sim->CollectGasStep(Source->VesselId,TrapVesselId,CollectionMethod,Dt,TrapState))
+        {
+            ResetCollector();
+            return;
+        }
         if (VolumeMat && CollectionMethod==1 && GetCollectedMl()>PreviousMl && !Sim->Profile.bReducedMotion)
             VolumeMat->SetScalarParameterValue(TEXT("BubbleFlow"),1.f);
         if (!TrapState.bSealed) { Source->MountedStopper->ResetTool(); return; }
         if (GetCapacityMl()>0 && GetCollectedMl()>=GetCapacityMl()-1.e-5)
         {
+            // The plate seals the receiver only. Open the source outlet even
+            // while the plug stays mounted, preserving the sample for testing.
+            if (!Sim->SetVesselSealed(Source->VesselId,false)) { ResetCollector(); return; }
+            TrapState.bSealed=false;
             bSealedPlate=true;
             if (auto* User=Cast<ALabChemistCharacter>(UGameplayStatics::GetPlayerPawn(this,0)))
+            {
+                User->Status(TEXT("GasVented"));
                 User->TriggerFeelEvent(uint8(ELabFeelTier::Small),false);
+            }
             UpdateGeometry();
         }
         else UpdateFill();
         const double Now=GetWorld()->GetTimeSeconds();
-        if ((IsWaterAbsorbed() || IsWrongDensity()) && Now>=NextWarning)
+        if (!bSealedPlate && (IsWaterAbsorbed() || IsWrongDensity()) && Now>=NextWarning)
         {
             if (auto* User=Cast<ALabChemistCharacter>(UGameplayStatics::GetPlayerPawn(this,0)))
             {
@@ -231,7 +285,7 @@ bool ALabGasCollectorActor::TestSplint(ALabDirectToolActor* Tool)
     {
     case FLabGasTrapState::Pop:
         Flash->SetLightColor(FLinearColor(1.f,.42f,.12f));
-        Flash->SetIntensity(Quiet ? 2.f : 185.f);
+        Flash->SetIntensity(Sim->Profile.bReduceFlash ? 0.f : Quiet ? 2.f : 185.f);
         Tool->ShowFlame(FLinearColor(1.f,.45f,.12f),1.3f);
         FeedbackTime=.19f;
         LabAudio::Play(this,TEXT("/Game/Audio/SFX_Blast.SFX_Blast"));
@@ -239,7 +293,7 @@ bool ALabGasCollectorActor::TestSplint(ALabDirectToolActor* Tool)
     case FLabGasTrapState::Relight:
         Tool->ShowFlame(FLinearColor(.84f,.93f,1.f),1.65f);
         Flash->SetLightColor(FLinearColor(.65f,.85f,1.f));
-        Flash->SetIntensity(Quiet ? 3.f : 35.f);
+        Flash->SetIntensity(Sim->Profile.bReduceFlash ? 0.f : Quiet ? 3.f : 35.f);
         FeedbackTime=.85f;
         LabAudio::Play(this,TEXT("/Game/Audio/SFX_PhBeep.SFX_PhBeep"));
         break;
@@ -247,7 +301,7 @@ bool ALabGasCollectorActor::TestSplint(ALabDirectToolActor* Tool)
         if (Tool->Kind==ELabToolKind::AlcoholLamp) Tool->ToggleCap();
         else Tool->ShowFlame(FLinearColor::Black,0);
         Flash->SetLightColor(FLinearColor(.1f,.36f,.78f));
-        Flash->SetIntensity(Quiet ? 1.f : 7.f);
+        Flash->SetIntensity(Sim->Profile.bReduceFlash ? 0.f : Quiet ? 1.f : 7.f);
         FeedbackTime=.55f;
         LabAudio::Play(this,TEXT("/Game/Audio/SFX_DropDrip.SFX_DropDrip"));
         break;
