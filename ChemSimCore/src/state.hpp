@@ -14,7 +14,9 @@ struct Reagent {
   std::string formula;
   double mass, density, fraction;
   std::vector<std::string> species;
-  double stock_molar = 1;
+  double solubility_g_l = 0;
+  int dry_hazards = 0;
+  std::array<float,3> solid_rgb{1.f,1.f,1.f};
 };
 using GasAmounts = std::array<double, 6>;
 struct GasTrap {
@@ -67,7 +69,7 @@ struct Contract {
   uint32_t required = 0;
   double mass = 0;
   bool multi = false;
-  std::map<std::string, double> setup;
+  std::map<std::string, double> setup, setup_g;
   std::vector<std::string> answers, spectators;
   double molarity = 0, goal = 0, purity = 0, yield_tolerance = 0;
   std::vector<double> ph;

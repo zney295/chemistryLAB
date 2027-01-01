@@ -35,6 +35,7 @@ class Lab:
         self.lib.chemsim_create.restype = ct.c_void_p
         self.sim = ct.c_void_p(self.lib.chemsim_create(str(DATA).encode("utf8")))
         assert self.sim
+        self.catalog = {r["id"]: r for r in json.loads((DATA / "reagents.json").read_bytes())}
         for vessel in (1, 2, 3):
             self.reset(vessel)
             assert self.lib.chemsim_vessel_configure(self.sim, vessel, double(250), 1)
@@ -50,15 +51,13 @@ class Lab:
             self.actions.append(dict(action=action, item=item, amount=amount))
 
     def dose(self, stock, ml):
+        if stock in self.catalog:
+            assert self.catalog[stock]["phase"] != "solid", stock
         self.record("pour", stock, ml)
         assert self.lib.chemsim_vessel_dose_volume_ml(self.sim, 1, stock.encode(), double(ml)), stock
 
-    def drop(self, stock, count):
-        self.record("drop", stock.removesuffix("-supply"), count)
-        for _ in range(count):
-            assert not self.lib.chemsim_instrument_dose_ml(self.sim, 1, stock.encode(), double(.05)), stock
-
     def powder(self, stock, grams, milled=False):
+        assert self.catalog[stock]["phase"] == "solid", stock
         self.record("mill" if milled else "powder", stock, grams)
         fn = self.lib.chemsim_vessel_add_milled_sample if milled else self.lib.chemsim_vessel_add_reagent
         assert fn(self.sim, 1, stock.encode(), double(grams)), stock
@@ -78,14 +77,20 @@ class Lab:
 
     def titration(self, acid_first):
         self.reset()
+        self.reset(2)
+        # Prepare the base in its own vessel. Both directions consume the
+        # titrant through the same finite aliquot transfer used in gameplay.
+        acid, base = (1, 2) if acid_first else (2, 1)
+        acid_ml, base_ml = (10, 20) if acid_first else (20, 10)
+        assert self.lib.chemsim_vessel_dose_volume_ml(self.sim, acid, b"HCl-1M", double(acid_ml))
+        assert self.lib.chemsim_vessel_add_reagent(self.sim, base, b"sodium-hydroxide", double(.04 * base_ml))
+        assert self.lib.chemsim_vessel_dose_volume_ml(self.sim, base, b"water", double(base_ml))
         self.dose("water", 50)
-        first, second = "HCl-1M", "sodium-hydroxide-supply"
-        if not acid_first:
-            first, second = second, first
-        self.dose(first, 10)
         assert self.lib.chemsim_vessel_set_indicator(self.sim, 1, 3)
         assert not self.lib.chemsim_titration_start(self.sim, 1, 1)
-        self.drop(second, 400)
+        for _ in range(400):
+            assert not self.lib.chemsim_pipette_transfer_ml(self.sim, 2, self.sim, 1, double(.05))
+        assert self.lib.chemsim_pipette_transfer_ml(self.sim, 2, self.sim, 1, double(.05))
         info = Summary()
         assert not self.lib.chemsim_titration_read(self.sim, 1, ref(info), None, 0)
         assert info.count == 401 and info.recording == 1
@@ -116,24 +121,17 @@ class Lab:
         guess = (",".join(reversed(answers)) if row.get("multi") else next(iter(answers), "")).encode()
         before = grade(1, b"")
         assert before < 100, name
-        drops = {
-            "neutral-salt": ("sodium-hydroxide-supply", 200),
-            "barite": ("sodium-sulfate-supply", 100),
-            "blood-red": ("potassium-thiocyanate-supply", 200),
-            "permanganate": ("potassium-permanganate-supply", 200),
-            "prussian": ("potassium-ferrocyanide-supply", 60),
-            "phenol-test": ("iron-iii-chloride-supply", 200),
-            "iodometry": ("sodium-thiosulfate-supply", 100),
-        }
         powders = {
+            "neutral-salt": ("sodium-hydroxide", .400), "barite": ("sodium-sulfate", .710),
+            "blood-red": ("potassium-thiocyanate", .010), "permanganate": ("potassium-permanganate", .016),
+            "prussian": ("potassium-ferrocyanide", .111), "phenol-test": ("iron-iii-chloride", .163),
+            "iodometry": ("sodium-thiosulfate", .008),
             "glucose-standard": ("glucose", .901), "fine-glucose": ("glucose", 1.802),
             "golden-rain": ("potassium-iodide", 3.35), "chromium": ("sodium-sulfite", .189),
             "tollens": ("glucose", .2), "citrate": ("sodium-bicarbonate", .30),
             "starch-iodine": ("starch", .05),
         }
-        if name in drops:
-            self.drop(*drops[name])
-        elif name in powders:
+        if name in powders:
             self.powder(*powders[name], milled=name == "fine-glucose")
             self.tick(180)
         elif name in ("salt-standard", "glucose-dilution"):
@@ -150,7 +148,7 @@ class Lab:
             self.dose("hexane", 10.)
         elif name == "organic-unknown":
             assert grade(1, guess) == 0
-            self.dose("iron-iii-chloride-supply", 2)
+            self.powder("iron-iii-chloride", .050)
         elif row.get("multi"):
             assert grade(1, guess) == 0
             if row["required"] & 1:
@@ -160,9 +158,9 @@ class Lab:
                 self.record("flame")
                 assert not self.lib.chemsim_observe(self.sim, 1, 2)
             if name in ("case-01", "case-04"):
-                self.dose("sodium-chloride-supply", 5)
+                self.powder("sodium-chloride", .300)
             elif name in ("case-02", "case-06"):
-                self.dose("sodium-sulfate-supply", 5)
+                self.powder("sodium-sulfate", .700)
             elif name == "case-03":
                 self.powder("potassium-iodide", .8)
             elif name == "case-05":
@@ -201,18 +199,18 @@ def measure(playback=None):
         spectra = {}
         for name, components in {
             "H₂O": [("water", 100)],
-            "KMnO₄": [("water", 92), ("KMnO4-supply", 8)],
-            "[Fe(SCN)]²⁺": [("water", 100), ("FeCl3", .1), ("KSCN-supply", 4)],
-            "Cu²⁺": [("water", 90), ("CuSO4", 10)],
-            "[Cu(NH₃)₄]²⁺": [("water", 90), ("CuSO4", 2), ("NH3-1M", 8)],
-            "Ni²⁺": [("water", 80), ("NiSO4", 20)],
-            "Co²⁺": [("water", 80), ("CoCl2", 20)],
-            "Cr₂O₇²⁻": [("water", 99.7), ("K2Cr2O7", .3)],
-            "Fe₄[Fe(CN)₆]₃": [("water", 99.72), ("FeCl3-supply", .16), ("K4[Fe(CN)6]-supply", .12)],
+            "KMnO₄": [("water", 100), ("potassium-permanganate", .013)],
+            "[Fe(SCN)]²⁺": [("water", 100), ("iron-iii-chloride", .016), ("potassium-thiocyanate", .004)],
+            "Cu²⁺": [("water", 100), ("copper-sulfate", 1.596)],
+            "[Cu(NH₃)₄]²⁺": [("water", 100), ("copper-sulfate", .319), ("ammonia", .65)],
+            "Ni²⁺": [("water", 100), ("nickel-sulfate", 3.095)],
+            "Co²⁺": [("water", 100), ("cobalt-chloride", 2.597)],
+            "Cr₂O₇²⁻": [("water", 100), ("potassium-dichromate", .088)],
+            "Fe₄[Fe(CN)₆]₃": [("water", 100), ("iron-iii-chloride", .003), ("potassium-ferrocyanide", .004)],
         }.items():
             lab.reset()
-            for reagent, volume in components:
-                lab.dose(reagent, volume)
+            for reagent, amount in components:
+                (lab.powder if lab.catalog[reagent]["phase"] == "solid" else lab.dose)(reagent, amount)
             spectra[name] = lab.spectrum()
         assert spectra["H₂O"]["au"] == 0
         for key, nm in zip(list(spectra)[1:], (525, 480, 750, 610, 395, 510, 440, 700)):

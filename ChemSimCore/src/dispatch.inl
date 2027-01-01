@@ -111,7 +111,7 @@ int32_t chemsim_endless_generate(ChemLabSim *s,uint64_t seed,int32_t tier,int32_
   Vessel v=emptyVessel(*s,id);
   v.contract="@dispatch";
   v.blind=true;
-  double ml[3]{}, water=50.;
+  double mmol[3]{}, water=50.;
   for (size_t i=0;i<d.components.size();++i) {
     double molar=d.concentration;
     if (tier>=2) {
@@ -119,11 +119,15 @@ int32_t chemsim_endless_generate(ChemLabSim *s,uint64_t seed,int32_t tier,int32_
       if (i==color_index) molar=d.color_molar;
       if (i>color_index) molar=d.flame_molar;
     }
-    ml[i]=50.*molar;
-    water-=ml[i];
+    mmol[i]=50.*molar;
+    if (string_view(d.components[i].stock).ends_with("-1M")) water-=mmol[i];
   }
   dose(*s,v,"water",water,true);
-  for (size_t i=0;i<d.components.size();++i) dose(*s,v,d.components[i].stock,ml[i],true);
+  for (size_t i=0;i<d.components.size();++i) {
+    const auto *key=d.components[i].stock;
+    if (string_view(key).ends_with("-1M")) dose(*s,v,key,mmol[i],true);
+    else dose(*s,v,key,mmol[i]*.001*s->catalog.at(key).mass,false);
+  }
   Json brief={{"case",to_string(seed)},{"tier",tier},{"budget",d.budget},
     {"methods",{"pH","UV-Vis","flame","filter","precipitation"}},{"volume_ml",50}};
   if (writeText(brief.dump(),buf,size)) return 1;

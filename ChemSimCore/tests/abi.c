@@ -145,6 +145,12 @@ int main(void) {
        chemsim_vessel_get_surface_state(sim,1,&surface) &&
        surface.sodium_moles>0 && (surface.flags&CHEM_SURFACE_BUBBLES);
   ok = ok && gas_abi(sim);
+  ok = ok && chemsim_vessel_reset(sim,1,25) &&
+       !chemsim_vessel_dose_volume_ml(sim,1,"copper-sulfate-supply",1) &&
+       chemsim_vessel_add_reagent(sim,1,"copper-sulfate",.15961) &&
+       chemsim_vessel_get_visual_snapshot(sim,1,&v) && v.liquid_volume_litres==0 && v.solid_volume_litres>0 &&
+       chemsim_vessel_dose_volume_ml(sim,1,"water",50) &&
+       chemsim_vessel_get_visual_snapshot(sim,1,&v) && v.solid_volume_litres==0 && v.absorbance_rgb[0]>0;
   ok = ok && !chemsim_endless_generate(sim,42,1,1,buf,sizeof buf) &&
        chemsim_vessel_get_composition_json_utf8(sim,1,buf,sizeof buf) &&
        !chemsim_endless_reveal(sim,1) &&

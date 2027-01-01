@@ -539,6 +539,20 @@ void dissolveDry(const ChemLabSim &sim, Vessel &v, double dt, double stir) {
     return;
   for (auto entry = v.dry.begin(); entry != v.dry.end();) {
     const auto &reagent = sim.catalog.at(entry->first);
+    // A finite solubility is specified for molecular crystals. Residue remains
+    // available to dissolve after dilution, extraction or consumption of solute.
+    if (reagent.solubility_g_l > 0) {
+      const double room = reagent.solubility_g_l * v.aqueous / reagent.mass -
+                          v.get(reagent.species.front().c_str());
+      if (room < entry->second) {
+        if (room > 0) {
+          dissolve(v, reagent, room, true);
+          entry->second -= room;
+        }
+        ++entry;
+        continue;
+      }
+    }
     if (v.gradual_glucose && reagent.species.front() == "glucose") {
       const double k = .22 + .85 * stir;
       // Grinding increases the effective surface area of its own portion.
@@ -573,11 +587,15 @@ void dose(ChemLabSim &sim, Vessel &v, string id, double amount, bool volume) {
       break;
     }
   auto &r = sim.catalog.at(id);
+  // Bare volume keys and -1M remain available for prepared ABI standards.
+  // A cabinet supply is the actual material, never an implicit solution.
+  if (supply && (stock || (volume && !r.fraction)))
+    throw invalid_argument("solid supply requires grams");
   stock |= volume && !r.fraction;
   double density = stock ? 1.05 : r.density;
   double grams = volume ? amount * density : amount;
   double ml = grams / density;
-  double x = stock ? ml * .001 * (supply ? r.stock_molar : 1.) : grams * (r.fraction ? r.fraction : 1) / r.mass;
+  double x = stock ? ml * .001 : grams * (r.fraction ? r.fraction : 1) / r.mass;
   double water = stock ? grams - x * r.mass : grams * (1 - r.fraction);
   auto &key = r.species.front();
   bool solid = key == "NaMetal" || key == "KMetal" || key == "CuMetal" ||
@@ -591,14 +609,13 @@ void dose(ChemLabSim &sim, Vessel &v, string id, double amount, bool volume) {
   v.capacity += grams * (stock || key == "H2O" ? 4.18 : r.fraction ? 2.5 : .8);
   if (solid || organic)
     v.mol[key] += x;
-  else if (!stock && !r.fraction && (!v.aqueous || (v.gradual_glucose && key == "glucose")))
+  else if (!stock && !r.fraction) {
     v.dry[id] += x;
-  else {
-    if (stock || r.fraction) {
-      v.aqueous += ml * .001;
-      v.mol["H2O"] += water / 18.015;
-    }
-    dissolve(v, r, x, !stock && !r.fraction);
+    dissolveDry(sim, v, 0, 0);
+  } else {
+    v.aqueous += ml * .001;
+    v.mol["H2O"] += water / 18.015;
+    dissolve(v, r, x, false);
     if (stock && r.formula == "H2SO4")
       v.dilution -= x;
     dissolveDry(sim, v, 0, 0);
@@ -679,8 +696,11 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
        14*n("MgMetal")+7.1*n("FeMetal")+10*n("AlMetal")+10.3*n("AgMetal")+
        16.8 * n("lime") + 33.5 * n("portlandite") + 10.3 * n("mirror") +
        23.75 * n("NaMetal") + 45.36 * n("KMetal") + 17.35 * n("catalyst"));
+  int dryHazards = 0;
+  double largestDry = 0;
   for (auto &[id, x] : v.dry) {
     auto &r = sim.catalog.at(id);
+    if (x > 0) dryHazards |= r.dry_hazards;
     // Legacy records share a placeholder density. Use anhydrous crystal
     // densities (g/mL) for dry volume only, preserving stock dosing.
     static constexpr pair<const char *, double> crystals[] = {
@@ -691,7 +711,15 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
       for (auto [formula, value] : crystals)
         if (r.formula == formula)
           density = value;
-    s.solid_volume_litres += .001 * x * r.mass / density;
+    const auto dryVolume = .001 * x * r.mass / density;
+    s.solid_volume_litres += dryVolume;
+    if (dryVolume > largestDry) {
+      // Reuse the solid layer's appearance without reporting a chemical
+      // precipitate or clouding a clear solution. Actual precipitates win.
+      largestDry = dryVolume;
+      s.precipitate_morphology = CHEM_MORPH_CRYSTALLINE;
+      copy_n(r.solid_rgb.begin(), 3, s.precipitate_rgb);
+    }
   }
   double largest = 0;
   for (auto &m : minerals) {
@@ -721,7 +749,7 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
   const int risks = ((n("hexane")+n("toluene")+n("methanol")+n("isopropanol")+n("acetone")+n("EtOH"))>0 ? CHEM_FLAMMABLE : 0) |
       ((n("MnO4")+n("dichromate")+n("ClO")+n("nitrite")+n("peroxide"))>1e-12 ? CHEM_OXIDIZER : 0) |
       ((n("Cd")+n("Pb")+n("Co")+n("Ni")+n("CoCl4")+n("phenol")+n("methanol")+n("dichromate")+n("nitrite"))>1e-9 ? CHEM_TOXIC : 0);
-  s.hazard_flags = risks | v.hazard | gasHazards(v.trap.moles) | (v.temp > 60 ? CHEM_HOT : 0) |
+  s.hazard_flags = risks | dryHazards | v.hazard | gasHazards(v.trap.moles) | (v.temp > 60 ? CHEM_HOT : 0) |
                    (s.ph < 2 || s.ph > 12 ? CHEM_CORROSIVE : 0);
   // Condensed steam is separate from the chemical gas and trap budgets.
   // Gas-specific colors and risk tracking take priority over steam.
@@ -839,6 +867,22 @@ string speciesFormula(const string &id) {
   return id;
 }
 
+void prepareSample(ChemLabSim &sim, Vessel &sample, const Contract &c) {
+  // The client receives an already prepared standard. Subsequent additions
+  // by the player still use this vessel's timed glucose dissolution model.
+  const bool gradual = sample.gradual_glucose;
+  sample.gradual_glucose = false;
+  for (const auto &[key, ml] : c.setup) {
+    if (!valid(ml) || !ml) throw invalid_argument("invalid setup volume");
+    dose(sim, sample, key, ml, true);
+  }
+  for (const auto &[key, grams] : c.setup_g) {
+    if (!valid(grams) || !grams || sim.catalog.at(key).fraction)
+      throw invalid_argument("invalid setup powder");
+    dose(sim, sample, key, grams, false);
+  }
+  sample.gradual_glucose = gradual;
+}
 void loadContracts(ChemLabSim &sim, const Json &data) {
   size_t order = 0;
   for (const auto &row : data)
@@ -859,14 +903,11 @@ void loadContracts(ChemLabSim &sim, const Json &data) {
       if (c.chapter<1 || c.chapter>5) continue;
       row.at("title").get_to(c.title);
       row.at("setup_ml").get_to(c.setup);
+      if (row.contains("setup_g")) row.at("setup_g").get_to(c.setup_g);
       if (id.empty() || c.setup.empty())
         continue;
       Vessel sample;
-      for (auto &[key, ml] : c.setup) {
-        if (!valid(ml) || !ml)
-          throw invalid_argument("invalid setup");
-        dose(sim, sample, key, ml, true);
-      }
+      prepareSample(sim, sample, c);
       if (c.type == "forensic") {
         row.at("answers").get_to(c.answers);
         if (c.answers.empty())
@@ -918,12 +959,28 @@ static ChemLabSim *createCatalog(Json data, const Json &contracts) {
   for (auto &item : data) {
     Reagent r{item.at("formula"), item.at("molar_mass"), item.at("density"),
               item.at("mass_fraction"), item.at("species")};
-    r.stock_molar=item.value("stock_molar",1.);
-    if (r.stock_molar<=0 || r.stock_molar>10) return nullptr;
+    const string container=item.at("container"), phase=item.at("phase");
+    const bool jar=container=="powder" || container=="alkali";
+    if ((!jar && container!="clear" && container!="amber") ||
+        jar!=(phase=="solid") || jar!=(r.fraction==0) ||
+        (!jar && phase!="solution" && phase!="liquid") ||
+        item.contains("supplied_phase") || item.contains("stock_molar")) return nullptr;
+    r.solubility_g_l=item.value("solubility_g_l",0.);
+    if (!valid(r.solubility_g_l) || (r.solubility_g_l && (!jar || r.species.size()!=1))) return nullptr;
+    for (const auto &symbol : item.at("ghs")) {
+      if (symbol=="toxic") r.dry_hazards |= CHEM_TOXIC;
+      if (symbol=="oxidizer") r.dry_hazards |= CHEM_OXIDIZER;
+      if (symbol=="corrosion") r.dry_hazards |= CHEM_CORROSIVE;
+      if (symbol=="flame") r.dry_hazards |= CHEM_FLAMMABLE;
+    }
     const auto tint=item.value("stock_rgb",std::string("FFFFFF"));
     if (tint.size()!=6 || !all_of(tint.begin(),tint.end(),[](unsigned char ch){return isxdigit(ch);})) return nullptr;
+    for (size_t i=0; i<3; ++i) {
+      const double c = stoi(tint.substr(2*i,2),nullptr,16)/255.;
+      r.solid_rgb[i] = static_cast<float>(c<=.04045 ? c/12.92 : pow((c+.055)/1.055,2.4));
+    }
     supplies.push_back({{"stock_rgb",tint},{"id",item.at("id")},{"formula",r.formula},
-        {"container",item.value("container","powder")},{"molar",item.value("stock_molar",0.)}});
+        {"container",container},{"phase",phase},{"molar",0.}});
     for (auto field : {"optics","products"}) {
       if (!item.contains(field)) continue;
       for (auto &[key,value] : item.at(field).items()) {
@@ -1031,6 +1088,7 @@ static int32_t transferLiquid(ChemLabSim *source, int32_t from, ChemLabSim *rece
   auto &target = receiver->vessels.at(to);
   Vessel a = original, b = target;
   if (ml > a.aqueous*1000 + 1e-9 || organicVolume(a) > 0 || a.indicator) return 0;
+  if (pipette && !a.dry.empty()) return 0;
   const double fraction = abs(ml-a.aqueous*1000.) <= 1e-9 ? 1. : min(1., ml*.001 / a.aqueous);
   // Only species explicitly modelled as dissolved pass through the filter.
   static constexpr string_view dissolved[] = {
@@ -1395,8 +1453,7 @@ int32_t chemsim_contract_setup_vessel(ChemLabSim *s, int32_t id,
   Vessel v = emptyVessel(*s, id);
   v.contract = key;
   v.indicator=c.indicator;
-  for (const auto &[name, ml] : c.setup)
-    dose(*s, v, name, ml, true);
+  prepareSample(*s, v, c);
   s->vessels.insert_or_assign(id, std::move(v));
   return 0;
 } catch (...) {

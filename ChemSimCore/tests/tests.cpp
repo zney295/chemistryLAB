@@ -1356,6 +1356,25 @@ TEST_CASE("UFS memory and file catalogs are equivalent") {
   }
 }
 
+CASE("a dry dose has a visible colour without false precipitate or suspended solids") {
+  g("copper-sulfate",.4);
+  const auto powder=snap();
+  CHECK(powder.solid_volume_litres>0);
+  CHECK(powder.precipitate_morphology==CHEM_MORPH_CRYSTALLINE);
+  CHECK(powder.precipitate_rgb[2]>powder.precipitate_rgb[0]);
+  CHECK(powder.precipitate_height_m==0);
+  CHECK(powder.turbidity==0);
+  ml("water",50);
+  CHECK(snap().solid_volume_litres==0);
+  CHECK(snap().precipitate_morphology==CHEM_MORPH_NONE);
+  reset();
+  ml("water",25);
+  g("iodine",.25);
+  REQUIRE(chemsim_vessel_reset(s,2,25));
+  CHECK(chemsim_pipette_transfer_ml(s,1,s,2,.05)!=0);
+  CHECK(snap().liquid_volume_litres==Approx(.025));
+}
+
 CASE("natural cabinet preserves inert minerals, carbonate equivalents and adsorption") {
   for (auto id: {"quartz","pyrite","native-sulfur"}) {
     reset(); ml("water",50); g(id,.2); tick();
@@ -1374,7 +1393,7 @@ CASE("natural cabinet preserves inert minerals, carbonate equivalents and adsorp
   CHECK(n("Fe3")*.5+n("hematite")==Approx(.1/159.687));
   reset(); ml("water",50); g("halite",.1);
   CHECK(n("Na")==Approx(.1/58.44)); CHECK(n("Cl")==Approx(n("Na")));
-  ml("iodine-supply",2);
+  g("iodine",.001);
   const double iodine=n("I2");
   REQUIRE(iodine>0);
   g("activated-carbon",.5);
@@ -1442,11 +1461,11 @@ CASE("narrow vessel warns before a local break and reset clears all stress") {
 CASE("surface hazard separates dissolved toxicity from a gas release") {
   ChemSurfaceState f{};
   REQUIRE(chemsim_vessel_set_shape(s,1,CHEM_SHAPE_OPEN));
-  ml("water",100); ml("nickel-sulfate-supply",3); tick(.05);
+  ml("water",100); g("nickel-sulfate",.46425); tick(.05);
   CHECK((snap().hazard_flags&CHEM_TOXIC)!=0);
   REQUIRE(chemsim_vessel_get_surface_state(s,1,&f));
   CHECK(f.vapour_opacity==0); CHECK(f.flags==0);
-  reset(); ml("sodium-sulfide-supply",5); ml("HCl-1M",15); tick(.05);
+  reset(); g("sodium-sulfide",.3902); ml("HCl-1M",15); tick(.05);
   REQUIRE(chemsim_vessel_get_surface_state(s,1,&f));
   CHECK((f.flags&CHEM_TOXIC_VAPOUR)!=0); CHECK(f.vapour_opacity>0);
   tick(30,1);

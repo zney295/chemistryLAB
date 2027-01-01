@@ -2,13 +2,19 @@ CASE("All cabinet entries dispense through the advertised container") {
   char list[32768];
   REQUIRE(!chemsim_supply_list_json_utf8(s,list,sizeof list));
   auto items=nlohmann::json::parse(list);
-  CHECK(items.size()>=80);
+  REQUIRE(items.size()==102);
+  std::map<std::string,int> counts;
   for (const auto& row:items) {
     reset();
     const auto key=row.at("id").get<std::string>();
     CAPTURE(key);
     auto container=row.at("container");
+    ++counts[container.get<std::string>()];
     if (container=="powder" || container=="alkali") {
+      CHECK(row.at("phase")=="solid");
+      CHECK(row.at("molar")==0);
+      CHECK_FALSE(chemsim_vessel_dose_volume_ml(s,1,(key+"-supply").c_str(),.05));
+      CHECK(chemsim_instrument_dose_ml(s,1,(key+"-supply").c_str(),.05));
       g(key.c_str(),.05);
       CHECK(snap().liquid_volume_litres==0);
       CHECK(snap().solid_volume_litres>0);
@@ -17,6 +23,74 @@ CASE("All cabinet entries dispense through the advertised container") {
     CHECK(std::isfinite(snap().ph));
     tick();
     for (const auto& [name,moles]:s->vessels.at(1).mol) CHECK(moles>=-1e-12);
+  }
+  CHECK(counts["powder"]==81);
+  CHECK(counts["alkali"]==2);
+  CHECK(counts["clear"]==16);
+  CHECK(counts["amber"]==3);
+}
+
+CASE("Contract preparation uses solids by mass and preserves later dissolution timing") {
+  REQUIRE(s->contracts.size()==30);
+  for (const auto &[id,job] : s->contracts) {
+    CAPTURE(id);
+    for (const auto &[key,amount] : job.setup) {
+      const auto reagent=key.ends_with("-1M") ? key.substr(0,key.size()-3) : key;
+      CHECK(s->catalog.at(reagent).fraction>0);
+      CHECK(amount>0);
+    }
+    for (const auto &[key,amount] : job.setup_g) {
+      CHECK(s->catalog.at(key).fraction==0);
+      CHECK(amount>0);
+    }
+  }
+  REQUIRE(chemsim_vessel_configure(s,1,250,1));
+  REQUIRE(!chemsim_contract_setup_vessel(s,1,"glucose-dilution"));
+  CHECK(snap().liquid_volume_litres==Approx(.005));
+  CHECK(n("glucose")==Approx(.005));
+  CHECK(snap().solid_volume_litres==0);
+  g("glucose",.5);
+  CHECK(snap().solid_volume_litres>0);
+  CHECK(n("glucose")==Approx(.005));
+}
+
+CASE("Crystal doses conserve moles in both orders and do not supply solvent") {
+  for (const auto key : {"CuSO4","NaOH","FeCl3","FeSO4","KMnO4","NaCl","AgNO3",
+       "Na2SO4","Na2S","KSCN","K4[Fe(CN)6]","NiSO4","CoCl2","K2Cr2O7","Na2S2O3","I2","phenol"}) {
+    CAPTURE(key);
+    const auto &r=s->catalog.at(key);
+    const double grams=.00001*r.mass;
+    REQUIRE(r.fraction==0);
+    reset();
+    g(key,grams);
+    CHECK(snap().liquid_volume_litres==0);
+    CHECK(snap().solid_volume_litres==Approx(.001*grams/r.density));
+    CHECK(n("H2O")==0);
+    ml("water",50);
+    CHECK(snap().liquid_volume_litres==Approx(.05));
+    CHECK(snap().solid_volume_litres==Approx(0));
+    const auto first=s->vessels.at(1).mol;
+    reset();
+    ml("water",50);
+    g(key,grams);
+    CHECK(s->vessels.at(1).dry.empty());
+    CHECK(s->vessels.at(1).mol==first);
+    for (const auto &species : r.species)
+      CHECK(n(species.c_str())==Approx(.00001*std::count(r.species.begin(),r.species.end(),species)));
+  }
+}
+
+CASE("Undissolved iodine and phenol remain available on dilution") {
+  for (auto [key,grams] : {std::pair{"iodine",.012},{"phenol",2.0}}) {
+    const auto &r=s->catalog.at(key);
+    ml("water",10);
+    g(key,grams);
+    CHECK(snap().solid_volume_litres>0);
+    CHECK(n(r.species.front().c_str())*r.mass==Approx(.01*r.solubility_g_l));
+    ml("water",40);
+    CHECK(snap().solid_volume_litres==0);
+    CHECK(n(r.species.front().c_str())*r.mass==Approx(grams));
+    reset();
   }
 }
 
@@ -29,13 +103,13 @@ CASE("Spectra scale with concentration and resolve actual complexes") {
   };
   ml("water",99);
   scan(); CHECK(peak==0); CHECK(nm==0);
-  ml("KMnO4-supply",1);
+  ml("water",1); g("KMnO4",.00158034);
   scan(); CHECK(nm>=525); CHECK(nm<=530);
   float before=peak;
   ml("water",100); scan(); CHECK(peak==Approx(before*.5));
-  reset(); ml("CuSO4",1); scan(); CHECK(nm==750);
+  reset(); ml("water",1); g("CuSO4",.15961); scan(); CHECK(nm==750);
   ml("NH3-1M",5); scan(); CHECK(nm==610);
-  reset(); ml("FeCl3-supply",1); ml("KSCN-supply",10);
+  reset(); ml("water",11); g("FeCl3",.01622); g("KSCN",.009718);
   scan(); CHECK(std::abs(nm-480)<=1);
   CHECK(n("FeSCN")+n("SCN")==Approx(.0001));
   const double amount=n("FeSCN");
@@ -50,7 +124,7 @@ CASE("Spectra scale with concentration and resolve actual complexes") {
 }
 
 CASE("Prussian blue attenuates the red band until filtration") {
-  ml("water",110); ml("FeCl3-supply",40); ml("K4[Fe(CN)6]-supply",30);
+  ml("water",180); g("FeCl3",.6488); g("K4[Fe(CN)6]",1.10505);
   CHECK(n("Prussian")==Approx(.001));
   const auto v=snap();
   CHECK(v.precipitate_height_m>0);
@@ -104,7 +178,7 @@ CASE("Acid and neutral reduction branches, sulfur and iodine") {
   g("starch",.2);CHECK(n("starchI")==Approx(.001));
   ml("Na2S2O3",2); CHECK(n("starchI")==0); CHECK(n("I")==Approx(.002));
   for (auto solvent:{"hexane","toluene"}) {
-    reset();ml("iodine",20); ml(solvent,10);
+    reset(); g("iodine",.00507618); ml("water",20); ml(solvent,10);
     CHECK(snap().organic_layer_fraction==Approx(1./3));
     CHECK(snap().organic_absorbance_rgb[1]>0);
     CHECK(n("I2")+n("Iorg")==Approx(.00002));
@@ -152,19 +226,21 @@ CASE("All five chapters, including separation and evidence gates") {
     REQUIRE(!chemsim_contract_grade(s,id,key,guess,0,&result));
     return result.score;
   };
-  for (auto [key,stock,mls]:{std::tuple{"barite","Na2SO4",5.},
-       {"permanganate","KMnO4-supply",10.},{"chromium","Na2SO3",1.5},
-       {"blood-red","KSCN-supply",10.},{"prussian","K4[Fe(CN)6]-supply",3.},
+  for (auto [key,stock,mmol]:{std::tuple{"barite","Na2SO4",5.},
+       {"permanganate","KMnO4",.1},{"chromium","Na2SO3",1.5},
+       {"blood-red","KSCN",.1},{"prussian","K4[Fe(CN)6]",.3},
        {"tollens","glucose",1.},{"starch-iodine","starch",1.},
-       {"phenol-test","FeCl3-supply",10.},{"citrate","NaHCO3",3.},
-       {"extraction","hexane",10.},{"iodometry","Na2S2O3-supply",5.}}) {
+       {"phenol-test","FeCl3",1.},{"citrate","NaHCO3",3.},
+       {"extraction","hexane",10.},{"iodometry","Na2S2O3",.05}}) {
     CAPTURE(key); REQUIRE(!chemsim_contract_setup_vessel(s,1,key));
     CHECK(grade(key)<100);
-    ml(stock,mls); CHECK(grade(key)==100);
+    if (std::string(key)=="extraction") ml(stock,10);
+    else g(stock,mmol*.001*s->catalog.at(stock).mass);
+    CHECK(grade(key)==100);
   }
   REQUIRE(!chemsim_contract_setup_vessel(s,1,"organic-unknown"));
   CHECK(grade("organic-unknown","C7H6O3")==0);
-  ml("FeCl3",1); CHECK(grade("organic-unknown","C7H6O3")==100);
+  g("FeCl3",.162); CHECK(grade("organic-unknown","C7H6O3")==100);
   for (auto [key,probe,answer]:{std::tuple{"case-01","NaCl","Cu²⁺,Ag⁺"},
        {"case-02","Na2SO4","Ba2+,Fe3+"},{"case-03","KI","Na+,Pb2+"},
        {"case-04","NaCl","Li+,Fe3+,Ag+"},{"case-05","Na2CO3","Ca2+,Cu2+,K+"},
@@ -174,7 +250,7 @@ CASE("All five chapters, including separation and evidence gates") {
     CHECK(grade(key,answer)==0);
     REQUIRE(!chemsim_observe(s,1,CHEM_SCAN));
     if (s->contracts.at(key).required & CHEM_FLAME) REQUIRE(!chemsim_observe(s,1,CHEM_FLAME));
-    ml(probe,5); CHECK(grade(key,answer)==0);
+    g(probe,.005*s->catalog.at(probe).mass); CHECK(grade(key,answer)==0);
     REQUIRE(chemsim_vessel_reset(s,2,25));REQUIRE(chemsim_vessel_reset(s,3,25));
     double grams=0;
     REQUIRE(chemsim_filter_recover(s,1,s,2,s,3,&grams));
@@ -247,7 +323,8 @@ CASE("Only pipetted aliquots advance the receiving titration trace") {
   REQUIRE(!chemsim_contract_setup_vessel(s,1,"neutral-salt"));
   REQUIRE(!chemsim_titration_start(s,1,1));
   REQUIRE(chemsim_vessel_reset(s,2,25));
-  REQUIRE(chemsim_vessel_dose_volume_ml(s,2,"NaOH-supply",12.));
+  REQUIRE(chemsim_vessel_add_reagent(s,2,"NaOH",.48));
+  REQUIRE(chemsim_vessel_dose_volume_ml(s,2,"water",12.));
   REQUIRE(chemsim_filter_ml(s,2,s,1,1.));
   REQUIRE(!chemsim_pipette_transfer_ml(s,2,s,1,5.));
   CHECK(chemsim_pipette_transfer_ml(s,2,s,1,10.));
@@ -264,7 +341,11 @@ CASE("Only pipetted aliquots advance the receiving titration trace") {
 CASE("Career objectives are attainable at cabinet and scale resolution") {
   for (auto [id,reagent,amount]:{std::tuple{"chromium","sodium-sulfite",.189},
        {"starch-iodine","starch",.05},{"citrate","sodium-bicarbonate",.30},
-       {"tollens","glucose",.20},{"golden-rain","potassium-iodide",3.32}}) {
+        {"tollens","glucose",.20},{"golden-rain","potassium-iodide",3.32},
+        {"neutral-salt","sodium-hydroxide",.400},{"barite","sodium-sulfate",.710},
+        {"permanganate","potassium-permanganate",.016},{"blood-red","potassium-thiocyanate",.010},
+        {"prussian","potassium-ferrocyanide",.111},{"phenol-test","iron-iii-chloride",.163},
+        {"iodometry","sodium-thiosulfate",.008}}) {
     CAPTURE(id);
     REQUIRE(!chemsim_contract_setup_vessel(s,1,id));
     g(reagent,amount);
@@ -273,19 +354,10 @@ CASE("Career objectives are attainable at cabinet and scale resolution") {
     REQUIRE(!chemsim_contract_grade(s,1,id,"",0,&grade));
     CHECK(grade.score==100);
   }
-  for (auto [id,stock,drops]:{std::tuple{"barite","sodium-sulfate-supply",100},
-       {"permanganate","potassium-permanganate-supply",200},
-       {"blood-red","potassium-thiocyanate-supply",200},
-       {"prussian","potassium-ferrocyanide-supply",60},
-       {"phenol-test","iron-iii-chloride-supply",200},
-       {"extraction","hexane-supply",200},
-       {"iodometry","sodium-thiosulfate-supply",100}}) {
-    CAPTURE(id);
-    REQUIRE(!chemsim_contract_setup_vessel(s,1,id));
-    for (int i=0;i<drops;++i) REQUIRE(!chemsim_instrument_dose_ml(s,1,stock,.05));
-    tick();
-    ChemContractGrade grade{};
-    REQUIRE(!chemsim_contract_grade(s,1,id,"",0,&grade));
-    CHECK(grade.score==100);
-  }
+  REQUIRE(!chemsim_contract_setup_vessel(s,1,"extraction"));
+  for (int i=0;i<200;++i) REQUIRE(!chemsim_instrument_dose_ml(s,1,"hexane-supply",.05));
+  tick();
+  ChemContractGrade grade{};
+  REQUIRE(!chemsim_contract_grade(s,1,"extraction","",0,&grade));
+  CHECK(grade.score==100);
 }

@@ -1,6 +1,12 @@
 # ChemSimCore
 
-Engine-agnostic C++20 chemistry simulation core behind an additive-only **C99 ABI** (`include/chemsim/chemsim_c_api.h`, **50 exported functions**, **22-field** `ChemVesselVisualSnapshot`, **87/87 tests & 15,576 assertions PASS**).
+Engine-agnostic C++20 chemistry simulation core behind an additive-only **C99 ABI** (`include/chemsim/chemsim_c_api.h`, **50 exported functions**, **22-field** `ChemVesselVisualSnapshot`, **91/91 tests & 15,759 assertions PASS**).
+
+## Physical supplies
+
+The cabinet uses the catalog phase as its dosing unit. The Full catalog contains 83 solids (81 powders or crystals and two alkali metals) and 19 liquids. Use `chemsim_vessel_add_reagent` in grams for solids. Volume-based supply calls reject a solid ID suffixed with `-supply`. Explicit reference solutions remain available to legacy simulation clients. Contracts specify solid masses with `setup_g` and liquid volumes with `setup_ml`. Dispatches prepare their samples with the same units. The solvent can enter before or after a solid. A measured transfer between vessels debits the source and records each accepted aliquot on the receiver's titration curve.
+
+The educational model uses approximate room-temperature aqueous solubility limits for [iodine](https://inchem.org/documents/icsc/icsc/eics0167.htm) and [phenol](https://inchem.org/documents/icsc/icsc/eics0070.htm). See also the [WHO phenol physical properties](https://inchem.org/documents/hsg/hsg/hsg88_e.htm). The simulation does not supply laboratory operating or safety guidance.
 
 ## Build
 
@@ -23,13 +29,13 @@ cmake --build build/pc
 ctest --test-dir build/pc --output-on-failure
 ```
 
-Use `include/chemsim/chemsim_c_api.h` from C99 or C++. On Windows stage `ChemSimCore.dll` (or link `lib/Win64/ChemSimCore.lib` with `/MD`) alongside `data/reagents.json` and `data/contracts.json` (synced byte-for-byte to `../UnrealProject/ChemSimData/`). Pass the absolute UTF-8 path of the directory containing `reagents.json` to `chemsim_create`, or use `chemsim_create_from_memory` for packaged UFS builds. Build with `-DBUILD_TESTING=OFF` for library-only cross-compilation.
+Use `include/chemsim/chemsim_c_api.h` from C99 or C++. On Windows stage `ChemSimCore.dll` (or link `lib/Win64/ChemSimCore.lib` with `/MD`) alongside `data/reagents.json` and `data/contracts.json` (synced byte-for-byte to `../UnrealProject/ChemSimData/` and `../UnrealProject/Content/Data/`). Pass the absolute UTF-8 path of the directory containing `reagents.json` to `chemsim_create`, or use `chemsim_create_from_memory` for packaged UFS builds. Build with `-DBUILD_TESTING=OFF` for library-only cross-compilation.
 
 ## Calling convention
 
 Create returns null on failure. Reset each nonnegative vessel ID before use. The original integer calls return 1 on success and 0 on failure, including insufficient buffer length. The equation buffer includes the terminating null. Serialize access per handle. Read snapshots after doses or ticks. Heating adds energy immediately. Tick advances cooling, gas clearance and slow reactions. Destroy the handle once.
 
-Use catalog IDs or formula aliases. Gram doses use the listed commercial mass fraction or dry solid. For volume doses, commercial liquids use their listed density. Soluble dry reagents default to 1 M. Append -1M to request an aqueous stock explicitly, including HCl-1M. Stock density is estimated at 1.05 g/mL. Hazards are combinable bits. The RGB snapshot channels are calibrated as natural optical depths at a 1 cm reference in the real-time renderer. Use exp(-tau * path_cm / RefCm) per phase, RefCm = 1 cm when coordinates are in world centimetres. The vessel profile sets the actual path. Do not apply ln(10) a second time or normalize by vessel diameter. This display convention is separate from decadic spectrophotometer readings.
+Use catalog IDs or formula aliases. Gram doses use the listed commercial mass fraction or dry solid. For volume doses, commercial liquids use their listed density. For compatibility, an unsuffixed volume call on a soluble solid still represents a prepared 1 M reference solution. Use `-1M` for an explicit standard such as `HCl-1M`. Reference solutions use an estimated density of 1.05 g/mL. The cabinet never dispenses these standards. Hazards are combinable bits. The RGB snapshot channels are calibrated as natural optical depths at a 1 cm reference in the real-time renderer. Use exp(-tau * path_cm / RefCm) per phase, RefCm = 1 cm when coordinates are in world centimetres. The vessel profile sets the actual path. Do not apply ln(10) a second time or normalize by vessel diameter. This display convention is separate from decadic spectrophotometer readings.
 
 ## Scope
 
@@ -85,14 +91,15 @@ calls use zero for success. The evidence getter returns a bit mask. Old
 success conventions and struct layouts are unchanged. Build the static
 library for the UE module with MSVC 14.38, CMake Release and
 `CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL` (/MD). Copy both catalogs
-byte for byte to `UnrealProject/ChemSimData`.
+byte for byte to `UnrealProject/ChemSimData` and `UnrealProject/Content/Data`.
 
-- The supply list returns stable IDs, labels, containers and prepared stock
-  molarity. Use the ID for a weighed dry sample. Append `-supply` to a
-  volume dose to use the prepared stock concentration on the label.
-  The unsuffixed volume convention remains available to existing clients.
-  `phase` refers to the substance, while `supplied_phase` distinguishes a
-  prepared solution of a solid. Solubility classes are descriptive.
+- The supply list returns IDs, labels, phases and containers. The legacy
+  molarity field is zero. Cabinet stock uses the catalog phase directly.
+  `-supply` volume calls are valid for liquids and solutions. Solid jars
+  require grams. Both dosing orders work with water. Only iodine and phenol
+  currently model a finite aqueous saturation limit among the 17 converted
+  reagents. Dry volume and heap size are estimates. A dry dose uses the
+  solid layer's colour and morphology with zero chemical precipitate height.
 - `optics` and `products` map species IDs to RGB extinction coefficients
   and a set of bands. Each band contains center in nm, Gaussian standard
   deviation in nm, and peak molar absorptivity. The spectrum uses a 1 cm

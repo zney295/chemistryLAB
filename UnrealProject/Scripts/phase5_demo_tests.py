@@ -20,10 +20,12 @@ def test(data):
         scores=[lab.contract(row)['score'] for row in jobs]
         assert scores==[100]*12
         peaks=[]
-        for stock,expected in [([('KMnO4-supply',8)],525),([('FeCl3',.1),('KSCN-supply',4)],480),([('CuSO4',10)],750)]:
+        for stock,expected in [([('potassium-permanganate',.013)],525),
+                               ([('iron-iii-chloride',.016),('potassium-thiocyanate',.004)],480),
+                               ([('copper-sulfate',1.596)],750)]:
             lab.reset()
             lab.dose('water',100)
-            for name,ml in stock: lab.dose(name,ml)
+            for name,grams in stock: lab.powder(name,grams)
             peaks.append(lab.spectrum()['nm'])
             assert abs(peaks[-1]-expected)<3
         endpoints=[lab.titration(flag)['endpoint'] for flag in (True,False)]

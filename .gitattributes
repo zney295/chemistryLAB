@@ -1,6 +1,10 @@
 # Delivery.json records a hash of the complete two-edition manifest.
 Reports/SHA256.txt text eol=lf
 
+# Keep the authoritative catalogs and both runtime copies byte-identical on Windows.
+**/reagents.json text eol=lf
+**/contracts.json text eol=lf
+
 # GitHub Linguist: exclude vendored headers and generated report assets from language stats
 ChemSimCore/third_party/** linguist-vendored
 Reports/** linguist-documentation
