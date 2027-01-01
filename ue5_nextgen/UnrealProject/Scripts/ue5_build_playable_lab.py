@@ -565,7 +565,7 @@ def verify_realism_meshes(editor):
     REPORT["realism_sockets"] = [f"{name}.{key}" for name,key in REALISM_SOCKETS]
 
 
-def imports(pngs):
+def import_textures(pngs):
     # Reimporting every catalog image for a map-only edit invalidates streaming
     # data and repeatedly scans unrelated Interchange importers.
     tasks = {}
@@ -595,6 +595,31 @@ def imports(pngs):
             for k,v in props.items():
                 tex.set_editor_property(k,v)
             require(E.save_loaded_asset(tex, False), name)
+
+
+def preserve_glass_normals(sm, mesh):
+    # import_lod defaults to recomputing normals, independently of the FBX
+    # normal_import_method on LOD0. Preserve the authored splits at the rim.
+    settings = sm.get_lod_build_settings(mesh, 1)
+    if settings.recompute_normals:
+        settings.recompute_normals = False
+        sm.set_lod_build_settings(mesh, 1, settings)
+    require(not sm.get_lod_build_settings(mesh, 1).recompute_normals, mesh.get_name())
+
+
+def import_glass_lod(sm, mesh, source, reuse=False):
+    if not reuse or sm.get_lod_count(mesh)<2:
+        require(sm.import_lod(mesh,1,str(source))==1,"LOD import "+source.stem)
+        require(sm.set_lod_screen_sizes(mesh,[1.,.30]),"LOD screen size "+source.stem)
+    if not source.stem.endswith("LiquidVolume"):
+        preserve_glass_normals(sm,mesh)
+    levels=[mesh.get_num_triangles(i) for i in range(2)]
+    require(0<levels[1]<.56*levels[0],"LOD triangles "+source.stem+" "+str(levels))
+    REPORT.setdefault("glass_lods",{})[source.stem]=levels
+
+
+def imports(pngs):
+    import_textures(pngs)
     groups = {}
     for folder, path in FBX.items():
         dest = "/Game/Art/" + folder
@@ -645,15 +670,10 @@ def imports(pngs):
     # Keep the authored collision, sockets and 128-sided silhouette close up.
     # The screen-size threshold uses the enclosing sphere, so tall bottles
     # return to the full mesh before their rim reaches 250 px at 1080p.
-    lods=REPORT["glass_lods"]={}
     for source in sorted((EXPORT/"GlassLOD1").glob("*.fbx")):
         mesh=require(MESH.get(source.stem),"No LOD parent "+source.stem)
-        require(sm.import_lod(mesh,1,str(source))==1,"LOD import "+source.stem)
-        require(sm.set_lod_screen_sizes(mesh,[1.,.30]),"LOD screen size "+source.stem)
-        levels=[mesh.get_num_triangles(i) for i in range(2)]
-        require(0<levels[1]<.56*levels[0],"LOD triangles "+source.stem+" "+str(levels))
-        lods[source.stem]=levels
-    require(len(lods)==9,"Nine glass LODs required")
+        import_glass_lod(sm,mesh,source)
+    require(len(REPORT["glass_lods"])==10,"Ten glass LODs required")
     verify_realism_meshes(sm)
     REPORT["cap_meshes"] = {name: require(MESH.get(name), name).get_path_name() for name in parts}
     merged_children = []
@@ -2495,6 +2515,35 @@ def stations():
     REPORT["stations"] += len(rows)
 
 
+def refresh(scope):
+    """Update referenced assets in place without resaving the level or unrelated imports."""
+    global AT, E, MEL
+    AT = u.AssetToolsHelpers.get_asset_tools()
+    E, MEL = u.EditorAssetLibrary, u.MaterialEditingLibrary
+    REPORT["refresh"] = scope
+    require(u.get_editor_subsystem(u.LevelEditorSubsystem).load_level(MAP), MAP)
+    if scope == "glasslod":
+        sm = u.get_editor_subsystem(u.StaticMeshEditorSubsystem)
+        for source in sorted((EXPORT/"GlassLOD1").glob("*.fbx")):
+            path = "/Game/Art/Glassware/"+FBX["Glassware"].stem+"_"+source.stem
+            mesh = require(cached(path, u.StaticMesh), path)
+            import_glass_lod(sm, mesh, source, reuse=True)
+            require(E.save_loaded_asset(mesh, only_if_is_dirty=True), path)
+        require(len(REPORT["glass_lods"])==10, "Ten glass LODs required")
+    elif scope == "modecards":
+        cards = ["Scene_"+name for name in ("Career", "Special", "Endless", "Training")]
+        pngs = {k: ("Catalog", EXPORT/"Catalog"/(k+".png")) for k in cards}
+        for _, path in pngs.values():
+            header = path.read_bytes()[:26]
+            require(header[16:24] == (1920).to_bytes(4,"big")+(1080).to_bytes(4,"big")
+                    and header[25] == 6, str(path))
+        import_textures(pngs)
+        REPORT["textures"] = sorted(TEX)
+    else:
+        raise ValueError("Unknown refresh scope "+scope)
+    REPORT["status"] = "passed"
+
+
 def build():
     global AT, E, MEL, A, DIM, VFX
     pngs, DIM = sources()
@@ -2587,9 +2636,13 @@ if __name__ == "__main__":
         print(json.dumps(REPORT, indent=2))
     else:
         import unreal as u
-        report_file = PROJECT / "Saved/ue5_import_report.json"
+        scope = re.search(r"(?:^|\s)-LabRefresh=(\w+)", u.SystemLibrary.get_command_line(), re.I)
+        report_file = PROJECT / "Saved" / ("ue5_refresh_report.json" if scope else "ue5_import_report.json")
         try:
-            build()
+            if scope:
+                refresh(scope.group(1).lower())
+            else:
+                build()
         except Exception:
             REPORT["error"] = traceback.format_exc()
             u.log_error(REPORT["error"])

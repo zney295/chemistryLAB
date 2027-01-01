@@ -6,7 +6,7 @@ import time
 import json
 import re
 import tempfile
-from PIL import Image, ImageStat
+from PIL import Image, ImageChops, ImageStat
 
 root = Path(__file__).resolve().parents[1]
 reports = root.parent / "Reports"
@@ -16,6 +16,27 @@ waves = "--waves" in sys.argv or cards
 phase = reports / ("Waves" if waves else "Phase6_3_PourVFX" if pour else "Phase6_2_Playability")
 phase.mkdir(exist_ok=True)
 editor = Path.home() / "Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe"
+
+
+def check_bottle_highlights(image):
+    # Fixed 16:9 Hold Bottle / Toggle Cap camera. Whole-frame luminance can
+    # hide a blown-out neck against the windows, so check each group locally.
+    regions = {"front": (619,429,678,487), "riser": (990,304,1040,357),
+               "right": (1121,430,1175,486), "tray": (1175,248,1203,283),
+               "Na": (828,454,905,506), "K": (1354,467,1431,511),
+               "clear": (540,332,937,364)}
+    counts = {}
+    for key, box in regions.items():
+        area = image.crop(tuple(round(x*image.width/1920) for x in box)).convert("RGB")
+        r, g, b = area.split()
+        white = ImageChops.darker(ImageChops.darker(r, g), b)
+        counts[key] = sum(white.histogram()[245:])
+        # Permit thin highlights, reject broad white cores even on a single jar.
+        if counts[key] > .01*area.width*area.height:
+            raise ValueError(f"Bench highlight {key}: {counts[key]} near-white pixels in {area.size}")
+    return counts
+
+
 def capture(apis=()):
     for api, w, h in (("dx12", 1920, 1080), ("dx11", 1280, 720)):
         if apis and api not in apis:
@@ -40,7 +61,9 @@ def capture(apis=()):
                 *(["-LabWaveReview"] if waves else []),*(["-LabWaveCards"] if cards else []),
                 *(["-LabPotato"] if api=="dx11" else [])],check=True,timeout=900,startupinfo=info)
         lines=log.read_text("utf8",errors="replace")
-        assert not any(x in lines for x in ("Ensure condition failed","Failed to compile Material","Fatal error"))
+        assert ("LogD3D11RHI:" if api=="dx11" else "LogD3D12RHI:") in lines
+        assert not any(x in lines for x in ("Ensure condition failed","Failed to compile Material","Fatal error",
+                                            "Could not find Glyph Index 0"))
         shots=[line.split("LAB_PLAY ")[1] for line in lines.splitlines() if "LAB_PLAY " in line]
         assert len(shots)==(4 if cards else 13 if api=="dx11" else 12)
         if cards:
@@ -65,6 +88,8 @@ def capture(apis=()):
                 assert stat.stddev[0]>5
                 results.append(dict(frame=row,mean=round(stat.mean[0],2),
                     white_pct=round(sum(im.convert("L").histogram()[250:])*100/(w*h),3)))
+                if waves and not cards and number in (4,13):
+                    results[-1]["shoulder_pixels_rgb_ge245"]=check_bottle_highlights(im)
         (phase/(tag+".json")).write_text(json.dumps(results,indent=2),"utf8")
 
 

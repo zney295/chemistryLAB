@@ -879,6 +879,10 @@
       "triangles": 5536,
       "sides": 64
     },
+    "SM_Burette_Titration_50ml_Stand": {
+      "triangles": 5492,
+      "sides": 64
+    },
     "SM_Flask250_LiquidVolume": {
       "triangles": 256,
       "sides": 64

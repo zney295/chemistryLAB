@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$DX11)
+param([switch]$DX11, [ValidateSet('GlassLOD', 'ModeCards')][string]$Refresh)
 $ErrorActionPreference = 'Stop'
 $editor = 'C:\Users\admin\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 $root = Split-Path -Parent $PSScriptRoot
@@ -7,6 +7,7 @@ $project = Join-Path $root 'ChemistryLabUE5.uproject'
 $scriptPath = Join-Path $PSScriptRoot 'ue5_build_playable_lab.py'
 $saved = Join-Path $root 'Saved'
 $report = Join-Path $saved 'ue5_import_report.json'
+if ($Refresh) { $report = Join-Path $saved 'ue5_refresh_report.json' }
 foreach ($file in @($editor, $project, $scriptPath)) {
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing $file" }
 }
@@ -22,6 +23,7 @@ $arguments = @(
     ('-abslog="{0}"' -f $log)
 )
 if ($DX11) { $arguments += '-dx11' }
+if ($Refresh) { $arguments += "-LabRefresh=$Refresh" }
 $process = Start-Process -FilePath $editor -ArgumentList $arguments -WorkingDirectory $root -PassThru -WindowStyle Hidden
 if (!$process.WaitForExit(1680000)) { taskkill.exe /PID $process.Id /T /F; throw "Map timeout" }
 $process.WaitForExit()
@@ -34,6 +36,11 @@ if (!(Test-Path -LiteralPath $report) -or (Get-Item -LiteralPath $report).LastWr
 }
 $data = Get-Content -LiteralPath $report -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($data.status -ne 'passed') { throw "Import failed. See $report" }
+if ($Refresh) {
+    if ($data.refresh -ne $Refresh) { throw "Wrong refresh scope. See $report" }
+    $data | ConvertTo-Json -Depth 4
+    return
+}
 [ordered]@{
     status = $data.status
     map = $data.map

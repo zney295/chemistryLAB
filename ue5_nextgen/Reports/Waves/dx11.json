@@ -1,0 +1,85 @@
+[
+  {
+    "frame": "01_Room_Day_Lighting focus=None parts=0 stream=0 ml=55.00",
+    "mean": 119.43,
+    "white_pct": 0.0
+  },
+  {
+    "frame": "02_Room_Evening_Sink focus=None parts=0 stream=0 ml=55.00",
+    "mean": 102.53,
+    "white_pct": 0.001
+  },
+  {
+    "frame": "03_FPS_Hands_Idle focus=LabVesselActor_10 parts=1 stream=0 ml=55.00",
+    "mean": 124.76,
+    "white_pct": 0.538
+  },
+  {
+    "frame": "04_FPS_Hold_Bottle focus=LabVesselActor_10 parts=1 stream=0 ml=55.00",
+    "mean": 121.41,
+    "white_pct": 0.497,
+    "shoulder_pixels_rgb_ge245": {
+      "front": 0,
+      "riser": 0,
+      "right": 0,
+      "tray": 0,
+      "Na": 0,
+      "K": 0,
+      "clear": 0
+    }
+  },
+  {
+    "frame": "05_FPS_Hold_Bunsen focus=LabVesselActor_10 parts=1 stream=0 ml=55.00",
+    "mean": 119.88,
+    "white_pct": 0.651
+  },
+  {
+    "frame": "06_Pour_Stream_Liquid focus=LabVesselActor_10 parts=1 stream=1 ml=55.59",
+    "mean": 111.01,
+    "white_pct": 0.182
+  },
+  {
+    "frame": "07_Focus_Outline_Drawer_And_Sink focus=LabStationActor_254 parts=4 stream=0 ml=56.24",
+    "mean": 147.63,
+    "white_pct": 0.009
+  },
+  {
+    "frame": "08_Focus_Outline_Flask_CloseUp focus=LabVesselActor_10 parts=1 stream=0 ml=56.24",
+    "mean": 119.3,
+    "white_pct": 0.062
+  },
+  {
+    "frame": "09_Potato_DX11_Check focus=LabVesselActor_10 parts=1 stream=1 ml=57.13",
+    "mean": 113.61,
+    "white_pct": 0.213
+  },
+  {
+    "frame": "10_Drawer focus=LabStationActor_9 parts=1 stream=0 ml=57.78",
+    "mean": 115.16,
+    "white_pct": 0.002
+  },
+  {
+    "frame": "11_Powder focus=LabVesselActor_10 parts=1 stream=1 ml=57.78",
+    "mean": 114.43,
+    "white_pct": 0.219
+  },
+  {
+    "frame": "12_ReducedMotion focus=LabVesselActor_10 parts=1 stream=1 ml=62.36",
+    "mean": 119.46,
+    "white_pct": 0.189
+  },
+  {
+    "frame": "13_ToggleCap focus=LabVesselActor_10 parts=1 stream=0 ml=63.06",
+    "mean": 133.03,
+    "white_pct": 0.393,
+    "shoulder_pixels_rgb_ge245": {
+      "front": 0,
+      "riser": 0,
+      "right": 0,
+      "tray": 0,
+      "Na": 0,
+      "K": 0,
+      "clear": 0
+    }
+  }
+]

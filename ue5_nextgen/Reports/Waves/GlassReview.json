@@ -1,0 +1,157 @@
+{
+  "fixed_camera_boxes_1920x1080": {
+    "front": [
+      619,
+      429,
+      678,
+      487
+    ],
+    "riser": [
+      990,
+      304,
+      1040,
+      357
+    ],
+    "right": [
+      1121,
+      430,
+      1175,
+      486
+    ],
+    "tray": [
+      1175,
+      248,
+      1203,
+      283
+    ],
+    "Na": [
+      828,
+      454,
+      905,
+      506
+    ],
+    "K": [
+      1354,
+      467,
+      1431,
+      511
+    ],
+    "clear": [
+      540,
+      332,
+      937,
+      364
+    ]
+  },
+  "near_white": "min(R,G,B) >= 245",
+  "saturated_amber": "R >= 250, G >= 120, B < G - 50",
+  "test": "Seven bench regions checked separately. Reject >1% near-white coverage in any region. The amber count is diagnostic.",
+  "cases": [
+    {
+      "image": "VisualReview/Waves_BeforePolish_dx12_1920x1080_vi/04_FPS_Hold_Bottle.png",
+      "white": 4448,
+      "amber": 3786,
+      "over_limit": [
+        "front",
+        "riser",
+        "right",
+        "tray",
+        "Na",
+        "K",
+        "clear"
+      ]
+    },
+    {
+      "image": "VisualReview/Waves_BeforePolish_dx12_1920x1080_vi/13_ToggleCap.png",
+      "white": 2258,
+      "amber": 2388,
+      "over_limit": [
+        "front",
+        "right",
+        "tray",
+        "K",
+        "clear"
+      ]
+    },
+    {
+      "image": "VisualReview/Waves_Probe_Auto/04_FPS_Hold_Bottle.png",
+      "white": 4535,
+      "amber": 3704,
+      "over_limit": [
+        "front",
+        "riser",
+        "right",
+        "tray",
+        "Na",
+        "K",
+        "clear"
+      ]
+    },
+    {
+      "image": "VisualReview/Waves_Probe_Auto/13_ToggleCap.png",
+      "white": 2150,
+      "amber": 2283,
+      "over_limit": [
+        "front",
+        "right",
+        "tray",
+        "K",
+        "clear"
+      ]
+    },
+    {
+      "image": "VisualReview/Waves_Probe_FullLOD/04_FPS_Hold_Bottle.png",
+      "white": 0,
+      "amber": 20,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Probe_FullLOD/13_ToggleCap.png",
+      "white": 0,
+      "amber": 2,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Probe_Normals/04_FPS_Hold_Bottle.png",
+      "white": 0,
+      "amber": 23,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Probe_Normals/13_ToggleCap.png",
+      "white": 0,
+      "amber": 2,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Playability_dx12_1920x1080_vi/04_FPS_Hold_Bottle.png",
+      "white": 0,
+      "amber": 21,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Playability_dx12_1920x1080_vi/13_ToggleCap.png",
+      "white": 0,
+      "amber": 2,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Playability_dx11_1280x720_vi/04_FPS_Hold_Bottle.png",
+      "white": 0,
+      "amber": 5,
+      "over_limit": []
+    },
+    {
+      "image": "VisualReview/Waves_Playability_dx11_1280x720_vi/13_ToggleCap.png",
+      "white": 0,
+      "amber": 0,
+      "over_limit": []
+    }
+  ],
+  "mode_cards_sha256": {
+    "Scene_Career.png": "228e2cf0e6ea17982c56f29939ca2f41803f0be7d767707ab1218a5fe7e817d5",
+    "Scene_Special.png": "9866b876f5e230d7f0084a550cf7f96aae79284577310fccd695c000c62ea413",
+    "Scene_Endless.png": "cb867b419d7adf0eb9a3298dc65c90bdfca814039067a6b0e55188d1d234fd6b",
+    "Scene_Training.png": "9bdf056484be3f9553513003aeb4a153b112504936734bf22d9889293569ae8c"
+  }
+}

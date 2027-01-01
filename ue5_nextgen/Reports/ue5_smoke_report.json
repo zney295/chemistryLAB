@@ -442,7 +442,17 @@
     "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_AlcoholLamp": "StaticMesh",
     "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Tool_TestTubeClamp": "StaticMesh",
     "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Trough_WaterVolume": "StaticMesh",
-    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Vessel_GasJar": "StaticMesh"
+    "/Game/Art/RealismKit/SM_LabRealismKit_UE5_SM_Vessel_GasJar": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Beaker_Griffin_250ml": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Burette_Titration_50ml_Stand": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Flask250_LiquidVolume": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Flask_Erlenmeyer_250ml": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume": "StaticMesh",
+    "/Game/Art/Glassware/SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume": "StaticMesh"
   },
   "map": "/Game/Maps/L_ChemistryLab",
   "arm_tangents": "FBX",
@@ -1328,30 +1338,58 @@
     "narrow": 5
   },
   "glass_lods": {
-    "SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml": [
-      11040,
-      5536
-    ],
-    "SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume": [
-      1280,
-      640
+    "SM_LabGlasswareAndTools_UE5_SM_Beaker_Griffin_250ml": [
+      2956,
+      1488
     ],
     "SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml": [
       7456,
       3744
     ],
-    "SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume": [
-      1280,
-      640
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml": [
+      11040,
+      5536
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Burette_Titration_50ml_Stand": [
+      11904,
+      5492
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Flask250_LiquidVolume": [
+      512,
+      256
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Flask_Erlenmeyer_250ml": [
+      3468,
+      1740
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml": [
+      7968,
+      4000
     ],
     "SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g": [
       7968,
       4000
     ],
-    "SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml": [
-      7968,
-      4000
+    "SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume": [
+      1280,
+      640
+    ],
+    "SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume": [
+      1280,
+      640
     ]
+  },
+  "glass_lod_components": {
+    "SM_LabGlasswareAndTools_UE5_SM_Beaker_Griffin_250ml": 0,
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_AmberNarrow_250ml": 4,
+    "SM_LabGlasswareAndTools_UE5_SM_Bottle_ClearReagent_250ml": 8,
+    "SM_LabGlasswareAndTools_UE5_SM_Burette_Titration_50ml_Stand": 1,
+    "SM_LabGlasswareAndTools_UE5_SM_Flask250_LiquidVolume": 0,
+    "SM_LabGlasswareAndTools_UE5_SM_Flask_Erlenmeyer_250ml": 0,
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_AlkaliOilImmersion_150ml": 2,
+    "SM_LabGlasswareAndTools_UE5_SM_Jar_WideMouthPowder_200g": 10,
+    "SM_LabGlasswareAndTools_UE5_SM_StockAmber_LiquidVolume": 4,
+    "SM_LabGlasswareAndTools_UE5_SM_StockClear_LiquidVolume": 8
   },
   "support_meshes": {
     "Analytical scale": {

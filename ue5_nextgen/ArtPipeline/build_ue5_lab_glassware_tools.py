@@ -3,7 +3,8 @@ sys.path.insert(0,os.path.dirname(__file__))
 from lab_common import *
 import numpy as np
 import runpy
-LOD1=globals().get("LOD1", False)
+ONLY_LOD=sys.argv[sys.argv.index("--lod-only")+1] if "--lod-only" in sys.argv else None
+LOD1=globals().get("LOD1", False) or bool(ONLY_LOD)
 reset()
 materials=[mat('BorosilicateClear',(.74,.93,1),0,.09),mat('BorosilicateAmber',(.38,.105,.018),0,.16),
            mat('HDPE_Translucent',(.88,.93,.94)),mat('StainlessBrushed',(.48,.55,.61),.9,.27),
@@ -224,10 +225,13 @@ finish('Burette_Base',(450,230,0))
 for z in (270,580):
     rod((-103,0,z),(0,0,z),5)
     for x in (-103,0): lathe([(-9,8),(-9,13),(9,13),(9,8)],3,(x,0,z),closed=True)
-lathe([(50,1),(75,3),(96,3),(110,6.8),(701,6.8),(708,9),(708,7),(700,5.35),(110,5.35),(76,1.5),(50,.6)],0,n=96,closed=True)
+lathe([(50,1),(75,3),(96,3),(110,6.8),(701,6.8),(708,9),(708,7),(700,5.35),(110,5.35),(76,1.5),(50,.6)],0,n=64 if LOD1 else 96,closed=True)
 def tube_tick(radius,z,width,height):
-    for k in range(9):
-        angle=(k/8-.5)*width/radius
+    # Preserve all 501 graduations. A chord <= 1.5 mm keeps the midpoint
+    # outside the 6.8 mm tube, even with just 0.06 mm of ink clearance.
+    segments=ceil(width/1.5) if LOD1 and radius==6.8 else 8
+    for k in range(segments+1):
+        angle=(k/segments-.5)*width/radius
         for zz in (z-height/2,z+height/2):
             v.append(V(((radius+.06)*sin(angle),-(radius+.06)*cos(angle),zz))*.001)
         if k:
@@ -348,9 +352,13 @@ if not LOD1:
 else:
     folder=E/'GlassLOD1'
     folder.mkdir(exist_ok=True)
-    for key in ('Bottle_ClearReagent_250ml','Bottle_AmberNarrow_250ml','Jar_WideMouthPowder_200g',
+    keys=('Bottle_ClearReagent_250ml','Bottle_AmberNarrow_250ml','Jar_WideMouthPowder_200g',
                 'Jar_AlkaliOilImmersion_150ml','Beaker_Griffin_250ml','Flask_Erlenmeyer_250ml',
-                'StockClear_LiquidVolume','StockAmber_LiquidVolume','Flask250_LiquidVolume'):
+                'StockClear_LiquidVolume','StockAmber_LiquidVolume','Flask250_LiquidVolume',
+                'Burette_Titration_50ml_Stand')
+    if ONLY_LOD and ONLY_LOD not in keys:
+        raise ValueError(ONLY_LOD)
+    for key in (ONLY_LOD,) if ONLY_LOD else keys:
         obj_lod=bpy.data.objects['SM_'+key]
         obj_lod.parent=None
         obj_lod.location=(0,0,0)

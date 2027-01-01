@@ -225,6 +225,13 @@ for path in sorted((E/'GlassLOD1').glob('*.fbx')):
     check(all(t.area>1.e-14 for t in obj.data.loop_triangles),'LOD triangles '+obj.name)
     if obj.name in base['closeups']:
         check(triangles<.56*base['closeups'][obj.name]['triangles'], 'LOD reduction '+obj.name)
+    if obj.name=='SM_Burette_Titration_50ml_Stand':
+        ink=next(i for i,m in enumerate(obj.data.materials) if m.name=='MI_PaperLabel_UV')
+        marks={round(obj.data.vertices[i].co.z,6) for p in obj.data.polygons if p.material_index==ink for i in p.vertices}
+        check(len(marks)==2*501, 'LOD burette graduations')
+        for p in obj.data.polygons:
+            if p.material_index==ink:
+                check(hypot(p.center.x,p.center.y)>.0068,'LOD tick inside bore')
     rings={}
     for vertex in obj.data.vertices:
         x,y,z=vertex.co
@@ -232,7 +239,7 @@ for path in sorted((E/'GlassLOD1').glob('*.fbx')):
     ring=sorted(max(rings.values(),key=len))
     check(len(ring)==64 and max(np.diff(ring+[ring[0]+2*pi]))<=2*pi/64+.00002,'LOD silhouette '+obj.name)
     lods[obj.name]=dict(triangles=triangles,sides=len(ring))
-check(len(lods)==9,'LOD mesh count')
+check(len(lods)==10,'LOD mesh count')
 images=list((E/'Textures').glob('*.png'))
 check(len(images)==6 and all(tuple(bpy.data.images.load(str(p)).size)==(1024,1024) for p in images),'textures')
 report['status']='FAIL' if report['errors'] else 'PASS'

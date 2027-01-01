@@ -248,16 +248,41 @@ def run():
     # Synchronously flush UE 5.9 async StaticMesh physics/collision compilation before tracing.
     sm = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
     lods=result["glass_lods"]={}
+    prefix="SM_LabGlasswareAndTools_UE5_"
+    usage=result["glass_lod_components"]={}
+    for source in sorted((ROOT.parent/"ArtPipeline/Exports/GlassLOD1").glob("*.fbx")):
+        name=prefix+source.stem
+        mesh=asset("/Game/Art/Glassware/"+name,ue.StaticMesh)
+        check(sm.get_lod_count(mesh)==2 and .29<sm.get_lod_screen_sizes(mesh)[1]<.31,name)
+        if not name.endswith("LiquidVolume"):
+            for i in (0,1):
+                check(not sm.get_lod_build_settings(mesh,i).recompute_normals,
+                      f"{name} LOD{i} must preserve authored glass normals")
+        sections=[[sm.get_lod_material_slot(mesh,i,j) for j in range(mesh.get_num_sections(i))] for i in range(2)]
+        check(sections[0]==sections[1] and -1 not in sections[1],(name,sections))
+        triangles=[mesh.get_num_triangles(i) for i in range(2)]
+        check(0<triangles[1]<.56*triangles[0],triangles)
+        lods[name]=triangles
+        usage[name]=0
+    check(len(lods)==10,lods)
+    # The level prefers fitted Fab glass and liquid pairs for the reaction
+    # vessels. Check the three fallback assets too, without counting them as live.
+    alternatives={"SM_Beaker_Griffin_250ml":"SM_Fab_Beaker250",
+                  "SM_Flask_Erlenmeyer_250ml":"SM_Fab_Flask250",
+                  "SM_Flask250_LiquidVolume":"SM_Fab_Flask250_Liquid"}
+    live=set()
     for actor in actors:
-        if not isinstance(actor,ue.LabDirectToolActor): continue
-        for part in ("body","stock_liquid"):
-            mesh=actor.get_editor_property(part).get_editor_property("static_mesh")
-            if not mesh or not any(x in mesh.get_name() for x in ("SM_Bottle_","SM_Jar_","SM_Stock")): continue
-            check(sm.get_lod_count(mesh)>=2 and .29<sm.get_lod_screen_sizes(mesh)[1]<.31,mesh.get_name())
-            triangles=[mesh.get_num_triangles(i) for i in range(2)]
-            check(0<triangles[1]<.56*triangles[0],triangles)
-            lods[mesh.get_name()]=triangles
-    check(len(lods)==6,lods)
+        if not isinstance(actor,(ue.LabDirectToolActor,ue.LabVesselActor)): continue
+        for comp in actor.get_components_by_class(ue.StaticMeshComponent):
+            mesh=comp.get_editor_property("static_mesh")
+            if not mesh: continue
+            name=mesh.get_name()
+            live.add(name)
+            if name not in usage: continue
+            check(comp.get_editor_property("forced_lod_model")==0, actor.get_actor_label()+" forced LOD")
+            usage[name]+=1
+    for name, count in usage.items():
+        check(count or alternatives.get(name.removeprefix(prefix)) in live, "Unused glass LOD "+name)
     flushed = set()
     for actor in actors:
         for comp in actor.get_components_by_class(ue.StaticMeshComponent):

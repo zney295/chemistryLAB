@@ -1,0 +1,22 @@
+[
+  {
+    "frame": "Scene_Career focus=StaticMeshActor_183 parts=0 stream=0 ml=94.00",
+    "mean": 95.13,
+    "white_pct": 0.233
+  },
+  {
+    "frame": "Scene_Special focus=LabVesselActor_10 parts=1 stream=0 ml=109.00",
+    "mean": 105.59,
+    "white_pct": 0.639
+  },
+  {
+    "frame": "Scene_Endless focus=StaticMeshActor_183 parts=0 stream=0 ml=10.00",
+    "mean": 106.31,
+    "white_pct": 0.044
+  },
+  {
+    "frame": "Scene_Training focus=LabVesselActor_10 parts=1 stream=1 ml=72.46",
+    "mean": 86.11,
+    "white_pct": 0.186
+  }
+]
