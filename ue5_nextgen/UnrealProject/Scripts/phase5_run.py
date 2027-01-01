@@ -41,7 +41,32 @@ def check():
         name=(proc.info['name'] or '').lower()
         if name.startswith(('unrealeditor','automationtool','unrealbuildtool','chemistrylabue5')) or (name=='dotnet.exe' and any(x.lower().endswith(('automationtool.dll','unrealbuildtool.dll')) for x in proc.info['cmdline'] or [])):
             raise RuntimeError(f'Busy {proc.pid}: {name}')
-def run(tag,cmd,timeout,cwd=root,guard=True,env=None):
+BENCH_CPU = 'Hidden process, Windows execution-speed throttling disabled, default priority and affinity'
+
+def benchmark_qos(proc):
+    """Let the hidden benchmark use the CPU scheduling available to a visible game.
+
+    On hybrid laptops Windows can confine a hidden, silent game to efficiency
+    cores. Opt out on this child only. The system power plan stays unchanged.
+    """
+    import ctypes as ct
+    api=ct.WinDLL('kernel32',use_last_error=True)
+    api.OpenProcess.restype=ct.c_void_p
+    handle=ct.c_void_p(api.OpenProcess(0x0200 | 0x1000,False,proc.pid))  # SET + QUERY_LIMITED_INFORMATION
+    if not handle: raise ct.WinError(ct.get_last_error())
+    try:
+        power_throttling=4  # PROCESS_INFORMATION_CLASS::ProcessPowerThrottling
+        # PROCESS_POWER_THROTTLING_STATE v1, control EXECUTION_SPEED only, disable it.
+        state=(ct.c_uint32 * 3)(1,1,0)
+        args=(handle,power_throttling,ct.byref(state),ct.sizeof(state))
+        if not api.SetProcessInformation(*args) or not api.GetProcessInformation(*args):
+            raise ct.WinError(ct.get_last_error())
+        if not state[1]&1 or state[2]&1:
+            raise RuntimeError('Could not disable execution-speed throttling on benchmark child')
+    finally:
+        api.CloseHandle(handle)
+
+def run(tag,cmd,timeout,cwd=root,guard=True,env=None,benchmark=False):
     if guard: check()
     start=time.monotonic()
     log=reports/(tag+'.log')
@@ -52,10 +77,17 @@ def run(tag,cmd,timeout,cwd=root,guard=True,env=None):
     info.wShowWindow=0
     with log.open('wb') as fp:
         proc=sp.Popen(list(map(str,cmd)),cwd=cwd,stdout=fp,stderr=sp.STDOUT,startupinfo=info,env=env)
-        try: code=proc.wait(timeout)
+        try:
+            if benchmark: benchmark_qos(proc)
+            code=proc.wait(timeout)
         except sp.TimeoutExpired:
             sp.run(['taskkill','/PID',str(proc.pid),'/T','/F'],timeout=30,stdout=fp,stderr=fp)
             code=-1
+        except Exception:
+            if proc.poll() is None:
+                proc.terminate()
+                proc.wait(30)
+            raise
     with (reports/"Gates.jsonl").open('a',encoding="utf8") as out:
         out.write(json.dumps(dict(tag=tag,timeout=timeout,elapsed=round(time.monotonic()-start,2),exit=code,log=log.name))+'\n')
     text=log.read_text('utf8',errors='replace')

@@ -11,47 +11,59 @@
   "warmup_frames_per_pose": 120,
   "target_fps": 60,
   "metric": "Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
-  "all_poses_at_target": false,
+  "target_p95_ms": 16.67,
+  "all_poses_at_target": true,
   "poses": [
     {
       "name": "01_Lab_Overview",
       "frames": 300,
-      "fps": 55.11,
-      "p95_ms": 26.62,
-      "max_ms": 43.0,
+      "fps": 100.86,
+      "p95_ms": 11.01,
+      "max_ms": 12.72,
       "screenshot": "VisualReview/HighBenchmark/01_Lab_Overview.png"
     },
     {
       "name": "02_Bench_Glassware_Labels",
       "frames": 300,
-      "fps": 43.18,
-      "p95_ms": 31.68,
-      "max_ms": 35.3,
+      "fps": 83.8,
+      "p95_ms": 13.59,
+      "max_ms": 15.63,
       "screenshot": "VisualReview/HighBenchmark/02_Bench_Glassware_Labels.png"
     },
     {
       "name": "03_Reaction_Color_Plume_Flame",
       "frames": 300,
-      "fps": 42.04,
-      "p95_ms": 30.64,
-      "max_ms": 39.09,
+      "fps": 86.97,
+      "p95_ms": 13.22,
+      "max_ms": 14.98,
       "screenshot": "VisualReview/HighBenchmark/03_Reaction_Color_Plume_Flame.png"
     },
     {
       "name": "04_FPS_Hands_View",
       "frames": 300,
-      "fps": 39.49,
-      "p95_ms": 30.09,
-      "max_ms": 33.1,
+      "fps": 84.06,
+      "p95_ms": 13.49,
+      "max_ms": 14.43,
       "screenshot": "VisualReview/HighBenchmark/04_FPS_Hands_View.png"
     },
     {
       "name": "05_HUD_And_Menu",
       "frames": 300,
-      "fps": 45.27,
-      "p95_ms": 29.69,
-      "max_ms": 49.19,
+      "fps": 86.84,
+      "p95_ms": 13.02,
+      "max_ms": 13.94,
       "screenshot": "VisualReview/HighBenchmark/05_HUD_And_Menu.png"
     }
-  ]
+  ],
+  "gpu_before_launch": {
+    "busy_percent": 0,
+    "vram_mib": 1720,
+    "temperature_c": 62
+  },
+  "gpu_after_exit": {
+    "busy_percent": 1,
+    "vram_mib": 1720,
+    "temperature_c": 64
+  },
+  "cpu_scheduling": "Hidden process, Windows execution-speed throttling disabled, default priority and affinity"
 }

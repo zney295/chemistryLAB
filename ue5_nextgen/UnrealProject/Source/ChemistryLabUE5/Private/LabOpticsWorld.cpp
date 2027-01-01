@@ -143,33 +143,33 @@ void ULabOpticsWorld::Tick(float Dt)
         Base+=8;
     }
     Elapsed+=Dt;
-    const bool Refresh=Changed || Elapsed>=.05f;
-    if (Refresh) Elapsed=0;
+    // Sort translucent layers every frame. Inventory and projected light
+    // only need the slower refresh, or an immediate update on a tier swap.
+    if (!Changed && Elapsed<.05f) return;
+    Elapsed=0;
     auto* Light=Sun.IsValid() ? Sun->GetLightComponent() : nullptr;
     const float Daylight=Light && Light->IsVisible() ? FMath::SmoothStep(.35f,5.2f,Light->Intensity) : 0.f;
     const float Ambient=.22f+.78f*Daylight;
+    const bool IncidentChanged=Changed || LastIncident!=Ambient;
+    LastIncident=Ambient;
     for (auto& Entry:Clusters)
     {
         if (auto* T=Cast<ALabDirectToolActor>(Entry.Get()))
         {
             if (!T->StockMat || !T->StockLiquid->GetStaticMesh()) continue;
-            const bool Held=T->GetAttachParentActor()!=nullptr;
-            if (Refresh || !StockLevels.Contains(T))
+            // Inventory may include reserves beyond this bottle. Sandbox supplies are unlimited.
+            const double Stock=Host->Sim->Available(T->Chemical);
+            const float Fraction=Stock<0 ? .88f : FMath::Clamp(float(Stock/250.),0.f,.88f);
+            if (Changed || T->StockFillFraction!=Fraction)
             {
-                // Inventory may include reserves beyond this bottle. Sandbox supplies are unlimited.
-                const double Stock=Host->Sim->Available(T->Chemical);
-                const float Fraction=Stock<0 ? .88f : FMath::Clamp(float(Stock/250.),0.f,.88f);
-                StockLevels.Add(T,Fraction);
                 T->StockFillFraction=Fraction;
                 T->StockLiquid->SetVisibility(Fraction>0);
-                T->StockMat->SetScalarParameterValue(TEXT("Incident"),Ambient);
+                // Held and settling bottles update their own plane until release.
+                if (!T->IsSloshActive()) T->ApplyStockPlane(FVector::UpVector);
             }
-            if (Refresh && !Held && !T->IsSloshActive())
-            {
-                T->ApplyStockPlane(FVector::UpVector);
-            }
+            if (IncidentChanged) T->StockMat->SetScalarParameterValue(TEXT("Incident"),Ambient);
         }
-        else if (Refresh)
+        else if (IncidentChanged)
         {
             auto* V=Cast<ALabVesselActor>(Entry.Get());
             if (V && V->Optics->GlassMat) V->Optics->GlassMat->SetScalarParameterValue(TEXT("Incident"),Ambient);
@@ -194,7 +194,7 @@ void ULabOpticsWorld::Tick(float Dt)
         Quads->SetTranslucentSortPriority(1);
         Quads->RegisterComponent();
     }
-    if (!Projection || !Refresh) return;
+    if (!Projection) return;
     const FVector Ray=Sun->GetActorForwardVector();
     const float Day=Daylight*FMath::Clamp(float(-Ray.Z*5),0.f,1.f);
     Quads->SetVisibility(Day>0);
@@ -223,9 +223,8 @@ void ULabOpticsWorld::Tick(float Dt)
             if (!T->StockMat || !T->StockLiquid->IsVisible()) continue;
             Body=T->Body;
             Tint=T->StockTint;
-            if (Body->GetStaticMesh() && Body->GetStaticMesh()->GetName().Contains(TEXT("Amber")))
-                Tint*=FLinearColor(.77f,.26f,.032f);
-            Fill=StockLevels.FindOrAdd(T);
+            if (T->bAmberStock) Tint*=FLinearColor(.77f,.26f,.032f);
+            Fill=T->StockFillFraction;
             Radius=T->StockLiquid->Bounds.BoxExtent.Y;
         }
         if (!Body || !Body->IsVisible() || Fill<=0) continue;

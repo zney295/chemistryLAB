@@ -12,7 +12,7 @@ public:
     virtual TStatId GetStatId() const override;
 private:
     TArray<TWeakObjectPtr<AActor>> Clusters;
-    TMap<TWeakObjectPtr<AActor>,float> StockLevels;
+    float LastIncident=-1.f;
     struct FReceiver
     {
         FVector Foot=FVector::ZeroVector;

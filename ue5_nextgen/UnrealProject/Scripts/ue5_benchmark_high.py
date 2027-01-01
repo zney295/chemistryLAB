@@ -27,6 +27,7 @@ def measure():
         raise RuntimeError("Close Unreal Editor before running the benchmark")
     log = root / "Saved/LabHighBenchmark.log"
     from phase5_capture import pre_benchmark_gpu, gpu_idle_sample
+    from phase5_run import run as run_hidden, BENCH_CPU
     from ue5_idle import wait_for_unreal_idle
     wait_for_unreal_idle()
     if pour:
@@ -34,13 +35,10 @@ def measure():
     before=pre_benchmark_gpu("--require-idle" in sys.argv)
     print("GPU before launch",before,flush=True)
     started = time.time()
-    startup = subprocess.STARTUPINFO()
-    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-    startup.wShowWindow = 0
-    subprocess.run([editor, root / "ChemistryLabUE5.uproject", "-game", "-dx12", "-windowed",
+    run_hidden("Dev_"+log.stem, [editor, root / "ChemistryLabUE5.uproject", "-game", "-dx12", "-windowed",
                     "-ResX=1920", "-ResY=1080", "-ForceRes", "-NoVSync", "-NoSound",
                     "-NoScreenMessages", "-unattended", "-nop4", "-nosplash", "-LabVisualReview",
-                    "-LabHighBenchmark", *(["-LabPourPlay"] if pour else []), *(["-LabPhase4Benchmark"] if phase4 else ["-LabPhase3Benchmark"] if phase3 else []), f"-abslog={log}"], check=True, timeout=900, startupinfo=startup)
+                    "-LabHighBenchmark", *(["-LabPourPlay"] if pour else []), *(["-LabPhase4Benchmark"] if phase4 else ["-LabPhase3Benchmark"] if phase3 else []), f"-abslog={log}"], timeout=900, benchmark=True)
     lines = log.read_text(encoding="utf8", errors="replace")
     assert log.stat().st_mtime >= started and "LogD3D12RHI:" in lines
     assert not any(error in lines for error in ("Ensure condition failed", "Fatal error"))
@@ -60,7 +58,7 @@ def measure():
                   metric="Wall time between player ticks, fixed cameras, no audio. Pose 03 uses staged effects.",
                   target_p95_ms=16.67,
                   all_poses_at_target=all(p["fps"] >= 60 and p["p95_ms"] <= 16.67 for p in poses), poses=poses)
-    result.update(gpu_before_launch=before,gpu_after_exit=gpu_idle_sample())
+    result.update(gpu_before_launch=before,gpu_after_exit=gpu_idle_sample(),cpu_scheduling=BENCH_CPU)
     target.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
     print(result)
     if not result["all_poses_at_target"]:

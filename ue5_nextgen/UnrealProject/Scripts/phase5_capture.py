@@ -80,6 +80,8 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
     if potato: cmd.append("-LabPotato")
     if mode=="matrix": cmd.extend(["-LabRCMatrix","-NoSound"])
     if mode in ("matrix","shell"): cmd.extend(["-Lab5Shell"])
+    wave_samples=gates.wave and mode in ("matrix","shell") and not phase6
+    if wave_samples: cmd.append("-LabWaveSamples")
     if mode=="effects": cmd.extend(["-Lab5FX"])
     if phase6:
         if mode=="effects": cmd.append("-LabPourReview" if pour else "-LabOptics")
@@ -90,12 +92,13 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
     wait_for_unreal_idle()
     before=pre_benchmark_gpu() if bench else None
     start=time.time()
-    gates.run(label,cmd,900,cwd=archive if bootstrap else gates.root)
+    gates.run(label,cmd,900,cwd=archive if bootstrap else gates.root,benchmark=bench)
     duration=round(time.time()-start,2)
     assert not list(scratch.rglob("CrashContext.runtime-xml"))
     if not shipping:
         lines=log.read_text("utf8",errors="replace")
-        assert not any(x in lines for x in ("Fatal error","Ensure condition failed","Failed to compile Material")),log
+        assert not any(x in lines for x in ("Fatal error","Ensure condition failed","Failed to compile Material",
+                                            "Could not find Glyph Index 0")),log
     locations=[scratch]
     trace=next((f for base in locations for f in base.rglob("run.tsv") if f.stat().st_mtime>=start),None)
     assert trace, locations
@@ -147,11 +150,21 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
               binary=str(cmd[0]),size=[width,height],rhi=rows[0][4],tier=int(rows[0][5]),
               scale=float(rows[0][6]),gpu=rows[0][7],reagents=nreagents,contracts=ncontracts,locales=12,images=images)
     data["layout"]=[{"lang":r[1],"page":r[2],"labels":int(r[3]),"warnings":r[4:]} for r in rows if r[0]=="layout"]
+    if wave_samples:
+        strings=json.loads((root/"Content/Data/localization.json").read_text("utf-8-sig"))
+        indicators={r[1]:r[3] for r in rows if r[0]=="indicator" and r[2]=="4"}
+        assert indicators=={lang:strings[lang]["Dye4"] for lang in langs},indicators
+        copper={r[1]:list(map(float,r[2:])) for r in rows if r[0]=="copper"}
+        assert set(copper)==langs and all(c[:3]==[380,750,750] and c[3]>0 for c in copper.values()),copper
+        data.update(indicators=indicators,copper_nm_au=copper)
     if shipping:
+        if gates.wave:
+            # The archive moves from WaveCandidates to Builds after verification.
+            data["binary"]=binary.relative_to(archive.parent).as_posix()
         with binary.open("rb") as stream:
             data["binary_sha256"]=hashlib.file_digest(stream,"sha256").hexdigest()
     if bench:
-        data.update(gpu_before_launch=before,gpu_after_exit=gpu_idle_sample(),
+        data.update(gpu_before_launch=before,gpu_after_exit=gpu_idle_sample(),cpu_scheduling=gates.BENCH_CPU,
                     target_fps=60,vsync=False,audio=False,
                     metric="300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.")
         data["poses"]=[dict(name=n,frames=300,warmup=120,fps=float(f),p95_ms=float(p),max_ms=float(m))

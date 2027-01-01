@@ -46,6 +46,7 @@ void ALabChemistCharacter::ReleaseFrame()
         TEXT("UV_Vis"),TEXT("Titration")};
     static const bool Effects=FParse::Param(FCommandLine::Get(),TEXT("Lab5FX"));
     static const bool Shell=FParse::Param(FCommandLine::Get(),TEXT("Lab5Shell"));
+    static const bool WaveSamples=Shell && FParse::Param(FCommandLine::Get(),TEXT("LabWaveSamples"));
     static const TCHAR* ShellPages[]={TEXT("Loading"),TEXT("HomeHub"),TEXT("ModeSelect_4Cards"),TEXT("DailyCheckin"),
         TEXT("ShopGrid_Gold"),TEXT("Shop_Minerals"),TEXT("Shop_Detail"),TEXT("Shop_Access"),
         TEXT("Settings_GoldFrame"),TEXT("Settings_Access"),TEXT("SpecialLab"),TEXT("SpecialLab_Minerals"),TEXT("SpecialLab_Tray"),
@@ -229,6 +230,9 @@ void ALabChemistCharacter::ReleaseFrame()
             }
             Prepare(90);
             Sim->Dose(Id,TEXT("CuSO4"),10);
+            if (WaveSamples && Sample->SetIndicator(4))
+                Log(FString::Printf(TEXT("indicator\t%s\t%d\t%s"),*Lang,Sample->ActiveIndicatorId,
+                    *Loc->Text(TEXT("Dye4"))));
             Sample->Tick(.016f);
             Aim(FVector(-68,1,116),FVector(0,0,102),51);
         }
@@ -277,7 +281,7 @@ void ALabChemistCharacter::ReleaseFrame()
             if (Step==10 || Step==11)
             {
                 Prepare(Step==10 ? 92 : 50);
-                if (Step==10) Sim->Dose(Id,TEXT("KMnO4-supply"),8);
+                if (Step==10) Sim->Dose(Id,WaveSamples ? TEXT("CuSO4") : TEXT("KMnO4-supply"),8);
                 else
                 {
                     Sim->Dose(Id,TEXT("HCl-1M"),10);
@@ -295,6 +299,9 @@ void ALabChemistCharacter::ReleaseFrame()
                 FLabCurve Curve;
                 Sim->ReadCurve(Id,Step==11,Curve);
                 Log(FString::Printf(TEXT("curve\t%s\t%d\t%d"),*Lang,Step,Curve.Points.Num()));
+                if (WaveSamples && Step==10 && !Curve.Points.IsEmpty())
+                    Log(FString::Printf(TEXT("copper\t%s\t%.0f\t%.0f\t%.0f\t%.4f"),*Lang,
+                        Curve.Points[0].X,Curve.Points.Last().X,Curve.Peak,Curve.Height));
                 Menu->AnalysisTab=Step-10;
                 Menu->ShowPage(ELabPage::Desk);
             }

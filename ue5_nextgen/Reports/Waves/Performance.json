@@ -1,0 +1,141 @@
+{
+  "hardware": "Intel Core i5-12450HX / GeForce RTX 3050 Laptop 6 GB",
+  "os_power_plan": "Balanced",
+  "diagnostic": {
+    "mode": "Development -game, DX12 High 1920x1080 85%, hidden. CSV diagnostic with stat unit, stat gpu, -csvGpuStats, -csvCaptureFrames=1850. Excludes first 160 startup frames. Includes instrumentation overhead.",
+    "frames": 1690,
+    "duration_ms": {
+      "FrameTime": {
+        "median": 22.8,
+        "p95": 38.35
+      },
+      "GameThreadTime": {
+        "median": 11.38,
+        "p95": 13.43
+      },
+      "RenderThreadTime": {
+        "median": 22.81,
+        "p95": 38.05
+      },
+      "RHIThreadTime": {
+        "median": 4.55,
+        "p95": 5.43
+      },
+      "GPUTime": {
+        "median": 8.72,
+        "p95": 10.62
+      },
+      "GPU/LumenScreenProbeGather": {
+        "median": 1.74,
+        "p95": 2.14
+      },
+      "GPU/Lights": {
+        "median": 1.17,
+        "p95": 1.57
+      }
+    }
+  },
+  "comparison": "Independent, unprofiled runs at 0% prelaunch GPU use. Only the hidden benchmark child opts out of Windows execution-speed throttling for the clean measurements. Affinity, priority, graphics quality, power plan and player processes are unchanged.",
+  "default_background_scheduling": {
+    "prelaunch": {
+      "busy_percent": 0,
+      "vram_mib": 1564,
+      "temperature_c": 56
+    },
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "fps": 54.13,
+        "p95_ms": 28.17
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "fps": 55.79,
+        "p95_ms": 29.47
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "fps": 63.83,
+        "p95_ms": 21.85
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "fps": 49.74,
+        "p95_ms": 28.94
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "fps": 46.16,
+        "p95_ms": 33.11
+      }
+    ]
+  },
+  "clean_high_repeat_1": {
+    "prelaunch": {
+      "busy_percent": 0,
+      "vram_mib": 1527,
+      "temperature_c": 55
+    },
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "fps": 99.42,
+        "p95_ms": 11.24
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "fps": 84.14,
+        "p95_ms": 13.59
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "fps": 87.39,
+        "p95_ms": 13.34
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "fps": 84.56,
+        "p95_ms": 13.26
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "fps": 87.15,
+        "p95_ms": 12.95
+      }
+    ]
+  },
+  "clean_high_repeat_2": {
+    "prelaunch": {
+      "busy_percent": 0,
+      "vram_mib": 1720,
+      "temperature_c": 62
+    },
+    "poses": [
+      {
+        "name": "01_Lab_Overview",
+        "fps": 100.86,
+        "p95_ms": 11.01
+      },
+      {
+        "name": "02_Bench_Glassware_Labels",
+        "fps": 83.8,
+        "p95_ms": 13.59
+      },
+      {
+        "name": "03_Reaction_Color_Plume_Flame",
+        "fps": 86.97,
+        "p95_ms": 13.22
+      },
+      {
+        "name": "04_FPS_Hands_View",
+        "fps": 84.06,
+        "p95_ms": 13.49
+      },
+      {
+        "name": "05_HUD_And_Menu",
+        "fps": 86.84,
+        "p95_ms": 13.02
+      }
+    ]
+  }
+}

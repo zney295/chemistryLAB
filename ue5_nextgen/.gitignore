@@ -28,6 +28,7 @@ __pycache__/
 /Reports/**/*.mp4
 /Reports/**/*.webm
 /Reports/**/*.log
+/Reports/Waves/Shipping/Gates.jsonl
 /Reports/**/*.zip
 /Reports/**/*.csv
 /Reports/**/*.tsv
