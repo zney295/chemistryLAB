@@ -80,6 +80,23 @@ CASE("Crystal doses conserve moles in both orders and do not supply solvent") {
   }
 }
 
+CASE("Aquo ions acidify the dissolved salts in either dosing order") {
+  // First-hydrolysis estimates at 0.1 M, including sulfate protonation.
+  for (const auto &[key, expected] : {std::pair{"CuSO4",4.73},{"FeSO4",5.68},
+          {"CoCl2",5.35},{"NiSO4",5.93},{"AgNO3",6.48}}) {
+    CAPTURE(key);
+    const auto &r=s->catalog.at(key);
+    for (bool dryFirst : {true,false}) {
+      reset();
+      if (dryFirst) g(key,r.mass*.005);
+      ml("water",50);
+      if (!dryFirst) g(key,r.mass*.005);
+      CHECK(std::abs(snap().ph-expected)<.04);
+      CHECK(n(r.species.front().c_str())==Approx(.005));
+    }
+  }
+}
+
 CASE("Undissolved iodine and phenol remain available on dilution") {
   for (auto [key,grams] : {std::pair{"iodine",.012},{"phenol",2.0}}) {
     const auto &r=s->catalog.at(key);

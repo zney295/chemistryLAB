@@ -69,11 +69,20 @@ Balance balance(const Vessel &v, double h) {
   b.ion(kw(v.temp) / h, -1);
   for (auto &[id, n] : v.mol) {
     double c = n / v.aqueous;
-    if (id == "Li" || id == "Na" || id == "K" || id == "Ag")
+    if (id == "Li" || id == "Na" || id == "K")
       b.ion(c, 1);
-    else if (id == "Sr" || id == "Ca" || id == "Ba" || id == "Cu" ||
-             id == "Zn" || id == "Fe2" || id == "Mn" || id == "Pb" ||
-             id == "ammine" || id == "Ni" || id == "Mg" || id == "Co" ||
+    else if (id == "Cu" || id == "Fe2" || id == "Ni" || id == "Co" || id == "Ag") {
+      // First aquo-ion hydrolysis M^z + H2O <=> MOH^(z-1) + H+.
+      // MINTEQ v4 log K at 25 C, rounded for the ideal-activity solver.
+      // Split only for charge and ionic strength, preserving analytical totals.
+      const double ka = id == "Cu" ? 3.184e-8 : id == "Fe2" ? 4.009e-10 :
+                        id == "Ni" ? 1.268e-10 : id == "Co" ? 2.009e-10 : 1.007e-12;
+      const int z = id == "Ag" ? 1 : 2;
+      const double hydrolysed = c * ka / (h + ka);
+      b.ion(c - hydrolysed, z);
+      b.ion(hydrolysed, z - 1);
+    } else if (id == "Sr" || id == "Ca" || id == "Ba" || id == "Zn" ||
+             id == "Mn" || id == "Pb" || id == "ammine" || id == "Mg" ||
              id == "Cd" || id == "FeSCN" || id == "violet" || id=="FeSal")
       b.ion(c, 2);
     else if (id == "Al" || id == "Cr")
