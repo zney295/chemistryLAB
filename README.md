@@ -1,3 +1,7 @@
+﻿> [!NOTE]
+> **Legacy Unity Track (unity-mobile):** Nhánh này lưu trữ nguyên vẹn bản dự án **Unity 6 (Assets/ChemistryLab)** cũ (định hướng tham chiếu / Mobile).
+> Dự án chính hiện tại đã chuyển sang **Unreal Engine 5.9 (PC)** và lõi mô phỏng thuần C++20 (ChemSimCore) tại nhánh **[main](https://github.com/zney295/chemistryLAB/tree/main)** và **[ue5](https://github.com/zney295/chemistryLAB/tree/ue5)**.
+> Khi phát triển bản Mobile mới, tham chiếu ngược lõi ChemSimCore (C99 ABI) và tài liệu ROADMAP_AND_SPEC.md từ nhánh main / ue5.
 # Chemistry Lab 3D
 
 [![Deploy docs to GitHub Pages](https://github.com/psy-zney/chemistryLAB/actions/workflows/deploy-docs-pages.yml/badge.svg)](https://github.com/psy-zney/chemistryLAB/actions/workflows/deploy-docs-pages.yml)
