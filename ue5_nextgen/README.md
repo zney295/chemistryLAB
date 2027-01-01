@@ -15,10 +15,10 @@ Trình tạo map đọc trực tiếp năm đoạn HLSL trong [Optics59](Reports
 
 [Xem ảnh, thời gian khung hình và kiểm thử](Reports/Overnight_Phase5/index.html) · [Đọc bản tóm tắt](Reports/Overnight_Phase5/MorningReview.md) · [Kiểm tra gói](Reports/Overnight_Phase5/ShippingVerify.json)
 
-| Bản chạy | Dung lượng | Chất / hợp đồng | High DX12 | Potato DX11 | Đối chiếu |
-|---|---:|---:|---:|---:|---|
-| [Demo](Builds/Demo_Win64/Windows/ChemistryLabUE5.exe) | 634,76 MiB | 47 / 12 | 103,38 FPS | 314,11 FPS | [SHA-256](Builds/Demo_Win64/SHA256.txt) |
-| [Full](Builds/Full_Win64/Windows/ChemistryLabUE5.exe) | 636,33 MiB | 102 / 30 | 103,28 FPS | 318,99 FPS | [SHA-256](Builds/Full_Win64/SHA256.txt) |
+| Bản ngày 29/12 | Dung lượng | Chất / hợp đồng | High DX12 | Potato DX11 |
+|---|---:|---:|---:|---:|
+| Demo | 634,76 MiB | 47 / 12 | 103,38 FPS | 314,11 FPS |
+| Full | 636,33 MiB | 102 / 30 | 103,28 FPS | 318,99 FPS |
 
 Trung bình của năm góc trên RTX 3050 Laptop 6 GB. High chạy 1920 × 1080 ở 85%, Potato chạy 1280 × 720 ở 60%. Mỗi bản đạt 5/5 góc High từ 60 FPS. Đo với VSync và âm thanh tắt. Mỗi gói có 30 tệp, chỉ mục và dữ liệu .pak dùng AES, không có JSON rời.
 
@@ -28,12 +28,12 @@ Demo có chương 1–2, Giám định Tập sự và một vé thử 30 phút. 
 
 ## Lịch sử Phase 4B · Win64 Shipping RC
 
-[Đối chiếu ảnh GPU và FPS](Reports/Phase4B/index.html) · [Kết quả nghiệm thu](Reports/Phase4B/Summary.md) · [Mã SHA-256](Reports/SHA256.txt)
+[Đối chiếu ảnh GPU và FPS](Reports/Phase4B/index.html) · [Kết quả nghiệm thu](Reports/Phase4B/Summary.md)
 
 - 91 thuốc thử, 30 hợp đồng trong 5 chương, Endless Forensic Dispatch, phổ UV–Vis và đường chuẩn độ pH. Mỗi ngôn ngữ có 407 khóa.
 - Ba hệ Niagara xử lý khói theo tủ hút, bọt theo mực dung dịch, tia Na/K và lửa Bunsen bảy màu. Tay trái xoay nắp khi nhấn **Q**. Chuyển pose mất 180 ms, hoặc tức thì khi bật Giảm chuyển động.
 - Shipping đọc `Content/Data` qua UFS và `chemsim_create_from_memory`. Editor ưu tiên `ChemSimData`. Gói `.pak` không mã hóa danh mục.
-- RC ngày 28/12/2026 gồm 32 tệp, 862,8 MiB. Hai launcher [Ultra DX12](Builds/Windows-x64/Windows/Play_Ultra_DX12.cmd) và [Potato DX11](Builds/Windows-x64/Windows/Play_Potato_DX11.cmd) đã chạy và thoát sạch. Đã chụp 36/36 tổ hợp DX12 và 12 ngôn ngữ ở 720p DX11.
+- RC ngày 28/12/2026 gồm 32 tệp, 862,8 MiB. Hai launcher Ultra DX12 và Potato DX11 đã chạy và thoát sạch. Đã chụp 36/36 tổ hợp DX12 và 12 ngôn ngữ ở 720p DX11.
 - Trên RTX 3050 Laptop 6 GB, High DX12 1080p với TAAU 85% đạt 5/5 góc trên 60 FPS. Shipping trung bình 108,39 FPS, thấp nhất 100,61 FPS, góc phản ứng 108,91 FPS. [Các lượt đo và tải nền](Reports/Phase4B/Summary.md#hiệu-năng).
 
 ## Tài liệu cốt lõi
@@ -43,7 +43,7 @@ Demo có chương 1–2, Giám định Tập sự và một vé thử 30 phút. 
 - [Duyệt Phase 2](Reports/Phase2/index.html) · [Số đo High 1080p trước và sau](Reports/Phase2/Comparison.json) · [Kiểm tra vật liệu và kệ thuốc thử](Reports/Phase2/Smoke.json). Bản Development dùng TAAU ở High 85%, giữ Lumen và bóng ảo.
 - [Bảng tiến độ tương tác](Reports/progress_vi.html) · [Đối chiếu tiến độ với M1–M5](Reports/roadmap_audit_vi.md) · [Màn hình mở đầu](Reports/UI_review.html#43)
 - **Kế hoạch tầm nhìn gần/xa & Tiêu chuẩn kiểm tra đầy đủ:** [ROADMAP_AND_SPEC.md](ROADMAP_AND_SPEC.md)
-- [Kiểm thử Shipping Phase 5](Reports/Overnight_Phase5/index.html) · [Bảng kiểm phát hành các phiên bản trước](Reports/global_release_checklist.md)
+- [Bảng kiểm phát hành](Reports/global_release_checklist.md) · [Kiểm thử Shipping Phase 5](Reports/Overnight_Phase5/index.html)
 
 - [Đối chiếu giao diện cũ và mới](Reports/UI_review.html) · [Nguồn tham khảo và quyết định thiết kế](Reports/UI_design_vi.md)
 
@@ -77,7 +77,7 @@ Demo có chương 1–2, Giám định Tập sự và một vé thử 30 phút. 
 - **Quản lý phòng lab** mở Sự nghiệp và đơn đối tác. **Phòng Đặc Biệt** dùng vật tư không giới hạn, tách tiền và an toàn khỏi Sự nghiệp.
 - **Nhắm dụng cụ và nhấn H** để mở nhanh bài liên quan. Nhấn lại H hoặc Esc để trở về phòng. Có thể đổi phím trong Cài đặt. Khi đang thực hành, game ưu tiên bài ứng với bước hiện tại. Trong cửa hàng, mở ảnh lớn của thiết bị rồi chọn Hướng dẫn. Esc đưa bạn về đúng món vừa xem.
 - **Hướng dẫn** có 20 bài, chia thành **Cơ bản**, **Thiết bị**, **Trong phòng** và **Đo và quan sát**. Chọn bài bên trái hoặc dùng ← và →. Vạch sáng chỉ vị trí hiện tại trong bốn nhóm. Mỗi bài hiển thị phím đang được gán. Ở chế độ tự do, chọn **Thực hành với H₂O** để tìm chai, cầm, mở nắp, rót vào một bình, xem thành phần của bình đó rồi đặt chai xuống. Trở lại Hướng dẫn để dừng sớm.
-- **Giữ chuột phải** để nhìn gần. Lệnh chính hiện dưới tâm ngắm, các thao tác phụ nằm ở cạnh dưới. Khi đang nhắm vào bình với tay trống, **V** mở thành phần và **R** xóa mẫu bằng thao tác rửa bình.
+- **Giữ chuột phải** để nhìn gần. Khi ngắm bình với tay trống, **V** mở thành phần, **I** đổi chỉ thị và **R** rửa bình. Thanh dưới hiện tên chỉ thị theo ngôn ngữ đang dùng hoặc **Tắt**.
 - Trong phòng, dùng **Tab** hoặc **Esc** để mở menu. **Esc** quay về cấp trước. Trong ô trả lời, **Esc** bỏ tiêu điểm trước. **Tab** chuyển giữa các điều khiển khi đang mở menu. Khi cần tắm khẩn cấp, **Esc** vẫn mở được menu để chỉnh cài đặt, tiếp tục hoặc thoát game. Các thao tác trong phòng chỉ mở lại sau khi dùng vòi sen.
 - **E** cầm hoặc đặt dụng cụ, **Q** mở hoặc đóng nắp, **chuột trái** thao tác trên bình. Con lăn thay đổi lưu lượng hoặc lượng chất rắn theo nấc 0,05 g. Nhấp burette để cấp 0,05 mL, giữ để cấp liên tục theo từng giọt. Van xoay khi đang cấp. Bật **V** khi nhìn vào bình để xem thành phần. Khi không thể đặt dụng cụ, tay vẫn giữ món đó và game phát âm báo.
 - **Shift + E** nhấc cốc rỗng. Tại bồn rửa, **E** ưu tiên cốc đang cầm, sau đó đến bình gần nhất trong phạm vi 1,8 m. Bình ở bàn khác nằm ngoài phạm vi sẽ giữ nguyên mẫu.
@@ -97,7 +97,7 @@ Sự nghiệp cấp sẵn một gói cho mỗi loại KI, NaOH và NH₃. Ba hũ
 
 ## Ca làm việc ở phòng lab trên núi
 
-**Đồ bảo hộ trong Sự nghiệp.** Mở **Cửa hàng → Đồ bảo hộ** hoặc dùng **E** ở bảng trên tủ bảo hộ. Mua áo, găng, kính và ủng với giá 10 mỗi món, mặt nạ giá 150. Chọn **Đeo** từng món và kiểm tra góc phải HUD đủ **5/5** trước khi thao tác với mẫu. Bộ đầy đủ giá 190 trong số 200 tín dụng ban đầu. Hồ sơ lưu cả quyền sở hữu lẫn trạng thái đang đeo. Nếu thiếu tiền mua đồ bảo hộ, nút mua hiện khoản nợ sẽ phát sinh. Thu nhập tiếp theo sẽ trả dần khoản này. Các thiết bị khác cần đủ tiền khi mua.
+**Đồ bảo hộ trong Sự nghiệp.** Mở **Cửa hàng → Đồ bảo hộ** hoặc dùng **E** ở bảng trên tủ bảo hộ. Mua áo, găng, kính và ủng với giá 10 mỗi món, mặt nạ giá 150. Chọn **Đeo** từng món và kiểm tra góc phải HUD đủ **5/5** trước khi thao tác với mẫu. Bộ đầy đủ giá 190 trong số 200 tín dụng ban đầu. Hồ sơ lưu riêng các món đã mua và các món đang đeo (`EquippedKit`). Khi nạp lại, game chỉ đeo những món đã chọn mà người chơi còn sở hữu. Nếu thiếu tiền mua đồ bảo hộ, nút mua hiện khoản nợ sẽ phát sinh. Thu nhập tiếp theo sẽ trả dần khoản này. Các thiết bị khác cần đủ tiền khi mua.
 
 - **Máy tính** ở bàn phân tích mở bằng **E**. Chọn giờ, xem số dư, phí duy trì, phép đo gần nhất, truy cập hợp đồng, kho và nhật ký. Một vòng ngày đêm kéo dài 12 phút khi game đang chạy. Nhìn về cửa kính có tay nắm cạnh bàn phục hồi nước, nhấn **E** mở cửa trượt ra sân, rồi dùng **E** trên cánh cửa để đóng. Sân có ghế và lan can. Phạm vi đi bộ dừng ở lan can.
 - **Ngăn kéo** mở bằng **E** hoặc con lăn khi tay trống. Mở từ 60% để lấy đồ. Cầm một món vừa khay và nhấn **E** vào ngăn trống đã mở để cất. Dùng **Q** trên mặt ngăn để đóng khi còn đồ. Mở lại và nhấn **E** để lấy. Mỗi ngăn giữ một món trong phiên.
@@ -152,9 +152,9 @@ Trong trò chơi, chỉ glucose có phân biệt bột nghiền và hạt thô. 
 
 | Thư mục | Vai trò |
 |---|---|
-| `ChemSimCore/` | Lõi C++20 với 46 hàm C99 ABI, giữ 44 hàm từ 4B. Bộ thử Release /MD đạt 70/70 bài. |
-| `ArtPipeline/` | Blender 5.2, tay 43 xương, bộ bình, chậu, tấm chắn, mảnh kính, 102 nhãn 512 × 512, 78 ảnh danh mục và 20 tệp WAV. |
-| `UnrealProject/` | Unreal 5.9 và Slate. Bản đồ Full có 17 bình hoặc chậu, 35 vật dụng và 139 trạm tương tác. Mỗi ngôn ngữ có 485 khóa Full và 448 khóa Demo. |
+| `ChemSimCore/` | Lõi C++20, 50 hàm C99 ABI, chỉ bổ sung hàm. Release `/MD` đạt 87/87 bài và 15.576/15.576 phép kiểm. |
+| `ArtPipeline/` | Blender 5.2, tay 43 xương, 10 mesh LOD1, 102 nhãn 1024 × 1024, 107 ảnh danh mục và 20 tệp WAV. |
+| `UnrealProject/` | Unreal 5.9 và Slate. Bản đồ Full có 17 bình hoặc chậu, 40 vật dụng, 139 trạm tương tác và một bộ thu khí. Mỗi ngôn ngữ có 537 khóa Full và 500 khóa Demo. |
 | `Builds/Demo_Win64/` và `Builds/Full_Win64/` | Hai bản chạy độc lập. Mỗi thư mục có Windows và SHA256.txt. |
 | `Reports/` | Ảnh GPU DX11/DX12 (`VisualReview/`), kết quả kiểm thử gameplay, SHA-256 và báo cáo đóng gói. |
 
@@ -214,20 +214,45 @@ python UnrealProject/Scripts/ue5_capture_visual_review.py --phase2
 python UnrealProject/Scripts/ue5_capture_visual_review.py --phase2 --potato --720p
 python UnrealProject/Scripts/ue5_capture_visual_review.py --compact --potato --lang=de
 python UnrealProject/Scripts/ue5_capture_visual_review.py --wide --lang=ja
-python UnrealProject/Scripts/ue5_benchmark_high.py
+python UnrealProject/Scripts/ue5_benchmark_high.py --require-idle
 # Chụp nối tiếp 12 ngôn ngữ × 3 tỷ lệ và 1080p tiếng Việt, dùng lại bộ còn mới.
 python UnrealProject/Scripts/verify_ui_review.py --capture-missing
 ~~~
 
+### Kiểm tra riêng cho bản 0.2.1
+
+Nếu bản đồ đã có đủ tài nguyên, dùng `-Refresh GlassLOD` để sửa pháp tuyến của LOD1 và bổ sung LOD còn thiếu. Khi cần cập nhật ảnh chế độ, chụp `--cards`, xem bốn ảnh rồi sao chép các tệp `Scene_*.png` vừa chụp từ `Reports/VisualReview/Waves_ModeCards` vào `ArtPipeline/Exports/Catalog`. Chạy `-Refresh ModeCards` để nhập lại đúng bốn texture. Hai thao tác này giữ nguyên bản đồ.
+
+~~~powershell
+$s = 'UnrealProject/Scripts'
+$env:PYTHONIOENCODING = 'utf-8'
+$env:LAB_WAVE_RELEASE = 'candidate'
+python "$s/ue5_capture_visual_review.py" --playability --waves
+python "$s/ue5_contact_audit.py"
+python "$s/ue5_contact_audit.py" --potato
+python "$s/phase5_capture.py" shell Dev
+python "$s/ue5_benchmark_high.py" --require-idle
+~~~
+
 ### Quy trình đóng gói Phase 5
 
-Chạy lần lượt từng bản từ một thư mục dựng sạch, đóng Editor và kiểm tra C còn trên 25 GiB trước mỗi lần cook. Trong `UnrealProject/Scripts/`, `phase5_package.py Demo prepare package` tạo bản sao riêng, lọc dữ liệu bằng `prepare_demo_data.py`, cập nhật bản đồ Demo rồi gọi UAT. Dùng `Full` thay `Demo` cho bản đủ. Script dừng nếu thư mục đích đã tồn tại để bảo toàn bản nghiệm thu.
+Bản 0.2.1 dùng lại quy trình này. Từ `ue5_nextgen`, đặt biến môi trường như phần trên và `$env:LAB_BENCH_IDLE = '1'`. Chạy lần lượt, dừng nếu một lệnh báo lỗi. Đóng Editor, dùng thư mục dựng sạch, giữ C còn trên 25 GiB trước mỗi lần cook và kiểm tra GPU rảnh trước khi đo. Thư mục `Builds/WaveCandidates` chứa bản chờ kiểm tra.
 
-Sau mỗi lần đóng gói, chạy lần lượt `phase5_verify.py` và `phase5_symbols.py` với tên bản để kiểm tra AES, dữ liệu UFS, tách ký hiệu gỡ lỗi và lập SHA-256. Chạy `phase5_final_check.py` sau khi thử xong cả hai bản. Giữ riêng thư mục dựng P5D và P5F, kể cả dữ liệu khóa do UAT sinh. Chỉ chia sẻ thư mục Windows và SHA256.txt tương ứng.
+1. Trong `UnrealProject/Scripts` chạy `python phase5_package.py Demo prepare`, `python phase5_demo_tests.py` rồi `python phase5_package.py Demo package`. Trình dựng lọc dữ liệu và bản đồ Demo, chạy `RunUAT.bat BuildCookRun` rồi gọi `repair_win64_bootstrap.py`. Chạy `python phase5_verify.py Demo` và `python phase5_symbols.py Demo` để đối chiếu UFS với nguồn, tách PDB và lập SHA-256. Lặp lại với `Full`, bỏ qua bước chỉ thử Demo.
+2. Chạy `python phase5_launch.py Demo Full`. Với từng bản, chạy `python phase5_shipping.py Demo benchmark effects matrix --final` rồi `python phase5_matrix.py Demo _Final`, thay `Demo` bằng `Full` khi kiểm tra bản đủ. Duyệt ảnh trong [trang đối chiếu](Reports/Waves/index.html).
+3. Chạy `python phase5_private_check.py` và `python phase5_final_check.py`. Khi đạt, sao lưu hai bản cũ trước khi chuyển hai thư mục `Demo_Win64` và `Full_Win64` đã kiểm tra từ `Builds/WaveCandidates` sang `Builds`. Giữ riêng `P5D` và `P5F` cùng dữ liệu khóa do UAT sinh.
+4. Trở về `ue5_nextgen`, chạy các lệnh sau để thử launcher tại vị trí giao và lập danh sách SHA-256 theo đường dẫn tương đối từ `Builds`. Chỉ chia sẻ thư mục `Windows` và `SHA256.txt` của bản tương ứng.
+
+~~~powershell
+$env:LAB_WAVE_RELEASE = 'published'
+& "$s/Smoke_Win64.ps1" -Archive @('Builds/Demo_Win64/Windows','Builds/Full_Win64/Windows')
+python "$s/phase5_private_check.py"
+python "$s/phase5_final_check.py"
+~~~
 
 ### Quy trình lịch sử của Phase 4B
 
-Đóng Editor và dành trên 25 GiB trống ở C. Chạy lần lượt từ `ue5_nextgen`. Script dựng gói Win64, sửa bootstrap, kiểm tra dữ liệu UFS rồi lưu bản trước ở `Builds/Previous-*`. So sánh mã trong [SHA256.txt](Reports/SHA256.txt) với đường dẫn tương đối từ `Builds/Windows-x64/Windows`.
+Các lệnh bên dưới dành cho bản RC cũ tại `Builds/Windows-x64/Windows`. Một số lệnh ghi lại báo cáo dùng chung. Dùng quy trình Demo và Full ở trên cho bản hiện hành.
 
 ~~~powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File UnrealProject/Scripts/Build_Phase4B.ps1

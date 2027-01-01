@@ -8,7 +8,19 @@
 
 ## 1. Tầm Nhìn & Lộ Trình Phát Triển (Gần → Xa)
 
-### Phase 5 · Hai bản Win64 Shipping · 29/12/2026
+### Wave 1–5 · Bản PC 0.2.1 · 01/01/2027
+
+- **Mô phỏng.** ChemSimCore giữ ABI C99 chỉ bổ sung với 50 hàm và 22 trường trong `ChemVesselVisualSnapshot`. Bộ thử MSVC 14.38 Release `/MD` đạt 87/87 bài, 15.576/15.576 phép kiểm. Chương trình C99 thoát mã 0. Bản Full có 102 chất và 30 hợp đồng. [Kiểm thử nội dung](Reports/Waves/Regression.json) · [Cửa hàng và hồ sơ](Reports/Waves/Phase3Regression.json).
+- **Chơi và giao diện.** Sảnh mở bốn thẻ có ảnh GPU mới và một nút riêng để thử nghiệm tự do. Sự nghiệp mở ở Chương 1. Thanh ngữ cảnh hiện tên chỉ thị theo ngôn ngữ. Trục UV–Vis từ 380 đến 750 nm gồm dải Cu²⁺ tại 660 nm. Nếu tín hiệu còn tăng ở mép phải, giao diện ghi `λmax ≥ 750 nm` và giá trị đo tại 750 nm. [Lưu và nạp cài đặt](Reports/Waves/SettingsRestart.json).
+- **Kính và tay.** UE từng tính lại pháp tuyến LOD1 ở vai và miệng chai. Trình nhập nay giữ pháp tuyến FBX. [Đối chiếu bảy vùng trên bàn](Reports/Waves/GlassReview.json) cho thấy số điểm ảnh có cả ba kênh từ 245 trở lên giảm từ 4.448 xuống 0 khi cầm chai và từ 2.258 xuống 0 khi mở nắp trên DX12. Cả hai ảnh DX11 cũng đạt 0. Sáu tư thế mỗi API có khoảng cách tại các điểm cầm từ 0,627 đến 0,732 mm. [DX12](Reports/Waves/ContactDX12.json) · [DX11](Reports/Waves/ContactDX11.json).
+- **Chi phí mỗi khung hình.** Mỗi bình dùng `chemsim_clone` từ mô phỏng mẫu. Bảng màu hàng trong kho được đọc một lần. Bình rỗng ổn định bỏ qua các lần ghi tham số vật liệu. Bình thuốc thử cập nhật mức dung dịch và ánh sáng khi giá trị thay đổi. Tụ quang chỉ xuất hiện trên mặt đỡ hợp lệ. Đã tắt CommonUI, NiagaraFluids, ray tracing phần cứng và biên dịch skin cache. [Smoke bản đồ](Reports/ue5_smoke_report.json) xác nhận 10 mesh có LOD1, trong đó 7 loại đang dùng trên 37 thành phần. Ba mesh dự phòng có cặp kính và chất lỏng Fab tương ứng trong cảnh.
+- **Hiệu năng.** Hai lần đo [High DX12](Reports/benchmark_high.json) với tải GPU ban đầu 0% đều đạt 5/5 góc. [Đo riêng luồng dựng hình và GPU](Reports/Waves/Performance.json) xác định Windows giảm tốc tiến trình đo ẩn trên CPU lai. Chỉ tiến trình đo được miễn giảm tốc. Giữ nguyên mức ưu tiên, các nhân CPU được phép dùng, cấu hình nguồn và chất lượng đồ họa.
+
+### Các mốc giữa Phase 5 và Wave 1
+
+[Phase 6.2](Reports/Phase6_2_Playability/Summary.md) cập nhật điều khiển, dòng chất lỏng và dụng cụ Fab. [Phase 6.3](Reports/Phase6_3_PourVFX/Summary.md) bổ sung tia rót bốn lớp và chế độ giảm chuyển động. [Phase 7 DX12](Reports/Phase7_RealismKit/dx12.json) và [DX11](Reports/Phase7_RealismKit/dx11.json) ghi lại sự lắng cặn, phễu, đèn cồn, kẹp ống nghiệm, thu khí, nồng độ CuSO₄ và sự phân tán NO₂. Các đợt hoàn thiện tiếp theo kiểm tra [mặt thoáng trong chai](Reports/Polish31/stock-profile.json) và [giao diện Slate](Reports/PolishQA/slate.json). Những báo cáo này phản ánh thời điểm thử từng tính năng.
+
+### Lịch sử Phase 5 · Hai bản Win64 Shipping · 29/12/2026
 
 [Nghiệm thu trên GPU](Reports/Overnight_Phase5/index.html) · [Tóm tắt và giới hạn](Reports/Overnight_Phase5/MorningReview.md) · [Kiểm tra SHA-256](Reports/Overnight_Phase5/Delivery.json)
 
@@ -39,7 +51,7 @@
 
 ### Lịch sử M1–M3 sau mốc v0.2
 
-Số liệu ở mục 1.1 và bảng dưới ghi lại các giai đoạn trước Phase 4B. [Báo cáo Phase 5](Reports/Overnight_Phase5/index.html) trình bày kết quả mới nhất.
+Số liệu ở mục 1.1 và bảng dưới ghi lại các giai đoạn trước Phase 4B. Xem phần đầu mục 1 để biết kết quả của bản 0.2.1.
 
 | Phạm vi | Đã triển khai trong mã nguồn | Còn cần kiểm chứng hoặc mở rộng |
 |---|---|---|
@@ -56,8 +68,8 @@ Số liệu ở mục 1.1 và bảng dưới ghi lại các giai đoạn trướ
 | **M1 — Core Game Shell & UX Polish** | Biến bản Vertical Slice thành game hoàn chỉnh có vòng đời chơi rõ ràng | Loading Screen async + PSO pre-warm; Main Menu / Lobby 3D; sửa nốt lỗi nhỏ HUD (`·` thay `?`); onboarding hướng dẫn 3 phút đầu; âm thanh UI + biến thiên SFX. |
 | **M2 — Economy, Shop, Achievements & Journal** | Hoàn thiện động lực chơi dài hạn cho chế độ Career | Hệ thống tiền tệ `Lab Credits`; Cửa hàng hóa chất & nâng cấp thiết bị (`Shop`); Sổ tay Phản ứng (`Lab Journal`); 25+ thành tựu nội bộ; chế độ phạt/an toàn sức khỏe & sơ tán. |
 | **M3 — Lab Equipment & Realism Expansion** | Mở rộng dụng cụ, máy hỗ trợ và độ chân thực hình ảnh/VFX | Thêm Cân phân tích, Bếp khuấy từ hoạt động thật, Phễu lọc + giấy lọc, Ống nghiệm + giá đỡ, Ống đong; nâng cấp Niagara khói/bọt/lửa riêng (thay hẳn template); AnimBlueprint crossfade + tay trái mở nắp. |
-| **M4 — Content Depth & Potato DX11 Optimization** | Đủ nội dung cho Early Access + chạy mượt trên laptop văn phòng | 80+ thuốc thử (bổ sung hữu cơ & điện hóa cơ bản), 30+ hợp đồng Forensic/Synthesis (5 chương), bake Lightmap tĩnh cho Potato DX11, benchmark thực tế RTX 3050 & iGPU. |
-| **M5 — Steam PC Release Prep** | Sẵn sàng phát hành thương mại toàn cầu | Tích hợp Steamworks SDK (Achievements, Cloud Save, Rich Presence); ký số OV/EV Authenticode; kiểm tra 12 ngôn ngữ không tràn chữ trên 16:9 / 16:10 / 21:9; Steam Demo & Early Access. |
+| **M4 — Nội dung và tối ưu Potato DX11** | Đã đo RTX 3050 Laptop 6 GB | Full đạt 102 chất và 30 hợp đồng trong 5 chương. Đã mở rộng nhận diện Intel Arc tích hợp, Adreno và GeForce MX. Còn đo trên máy iGPU thật. |
+| **M5 — Phát hành Steam PC** | Cần đầu vào của chủ dự án | Steam AppID và tích hợp Steamworks, URL Store và Forum cho `[Lab.PublicLinks]`, chứng chỉ Authenticode OV/EV và xác nhận iGPU trước khi công bố Early Access. |
 
 ### 1.3 Tầm nhìn xa — Mở rộng Toàn cầu & Đa nền tảng (6–18 tháng+)
 
@@ -93,7 +105,9 @@ Số liệu ở mục 1.1 và bảng dưới ghi lại các giai đoạn trướ
 +-----------------------------------------------------------------------+
 ```
 
-### 2.2 Vòng lặp chơi cốt lõi & 3 Chế độ chơi
+### 2.2 Ba vòng lặp chơi cốt lõi
+
+Sảnh có bốn thẻ Quản lý phòng lab, Phòng Đặc Biệt, Giám định vô tận và Huấn luyện. Nút Thử nghiệm tự do nằm dưới các thẻ. Giám định và tổng hợp là hai nhóm nhiệm vụ trong Sự nghiệp.
 
 1. **Chaos Sandbox (Phòng thí nghiệm tự do):**
    - Mở khóa toàn bộ hóa chất và dụng cụ, không giới hạn tiền tệ, cho phép thử các phản ứng nổi bật (`Na`/`K` + nước, mưa vàng `PbI₂`, phun bọt `H₂O₂ + KI`, lạnh sâu `NH₄NO₃`, thử lửa 7 ion, gương bạc Tollens, khí nâu `NO₂`).
@@ -140,8 +154,8 @@ Mọi hạng mục dưới đây đều gắn với **mục tiêu đo kiểm c�
 | Hạng mục | Yêu cầu kỹ thuật | Mục tiêu kiểm tra (Acceptance Criteria) | Trạng thái |
 |---|---|---|---|
 | **Cân bằng phơi sáng & Tương phản** | Exposure chuẩn điện ảnh, không cháy trắng mặt bàn/tủ hút, không đen kịt trần nhà hay tay áo blouse trắng & găng xanh nitrile. | Duyệt 6 ảnh D3D12 `1920×1080`: độ sáng trung bình `85–135/255`, nhìn rõ vân gạch, mặt bàn epoxy `#1A1E21`, áo trắng, găng xanh, màn hình sắc ký. | Đạt (DX12) |
-| **4 Tier đồ họa & Potato Mod** | `Ultra DX12 Lumen` (100%), `High` (85%), `Balanced` (67%), `Potato DX11` (60%, tắt Lumen/VSM, dùng SSR/Baked) + slider `r.ScreenPercentage 50–100%`. | Đổi tier trực tiếp trong Menu không crash; lưu bền vào `LabUserProfile.json`. | Đạt |
-| **Bake Lightmap cho Potato DX11** | Đèn chính hỗ trợ `Stationary` + Lightmap bake sạch để khi chạy `-dx11` (`r.DynamicGlobalIlluminationMethod=0`) góc khuất vẫn có ánh sáng gián tiếp đẹp. | Chụp so sánh cặp ảnh `DX12 Ultra` vs `DX11 Potato`: phòng DX11 không tối xám bệt; đạt `≥ 60 FPS` (1080p High RTX 3050) và `≥ 30–45 FPS` (720p Potato iGPU). | Cần làm (M4) |
+| **4 mức đồ họa** | `Ultra DX12 Lumen` (100%), `High` (85%), `Balanced` (67%), `Potato DX11` (60%, tắt Lumen/VSM, dùng SkyLight và kính Unlit). Thanh `r.ScreenPercentage` cho phép chỉnh từ 50 đến 100%. | Đổi mức trong menu và lưu vào `LabUserProfile.json`. | Đạt |
+| **Ánh sáng Potato DX11** | Giữ chu kỳ ngày đêm. SkyLight bù sáng khi tắt Lumen (`r.DynamicGlobalIlluminationMethod=0`). Đèn khu vực bồn rửa giữ vòi, mép bồn và tủ dễ nhận ra lúc chiều tối. | Đã đối chiếu [High 1080p](Reports/Waves/dx12.json) và [Potato 720p](Reports/Waves/dx11.json). Mục tiêu trên iGPU thật là 30–45 FPS ở 720p. | Đạt trên RTX 3050. Chưa chứng nhận iGPU. |
 
 ### 3.4 Vật Lý & Lõi Hóa Học (`ChemSimCore`)
 
@@ -219,7 +233,7 @@ Xem [giao diện theo từng màn hình](Reports/UI_review.html) và [nguồn th
 - **Mục tiêu kiểm tra:** Đạt điều kiện thành tựu bật toast đúng 1 lần duy nhất, không lặp lại sau khi reload save; Sổ tay lưu đúng công thức đã làm và hiển thị sạch trên cả 12 ngôn ngữ.
 
 ### 4.6 Lưu Trữ, Âm Thanh, Ngôn Ngữ & Khả Năng Tiếp Cận
-- **Lưu trữ:** 1 file hồ sơ thống nhất `Saved/LabUserProfile.json` (tương thích ngược bằng schema version) lưu tiến trình Career, `Credits`, kho đã mở khóa, thành tựu, Sổ tay, cài đặt đồ họa, âm lượng 4 kênh (`Master`, `SFX`, `Ambience`, `UI`), ngôn ngữ và phím tắt tùy chỉnh.
+- **Lưu trữ.** Hồ sơ phiên bản 5 đọc được các phiên bản 1–5. Full dùng `Saved/LabUserProfile.json`, Demo dùng `Saved/Demo/LabUserProfile.json`. Tiến trình gồm Sự nghiệp, số dư, kho, thành tựu và Sổ tay. `EquippedKit` lưu riêng đồ bảo hộ đang đeo và được đối chiếu với kho khi nạp lại. Hồ sơ còn lưu đồ họa, âm lượng bốn kênh (`Master`, `SFX`, `Ambience`, `UI`), ngôn ngữ và phím tùy chỉnh.
 - **Đa ngôn ngữ (12 ngôn ngữ):** `en`, `vi`, `zh-Hans`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `pl`, `tr` — 100% chuỗi UI đi qua `ULabLocalizationSubsystem` + `Content/Data/localization.json`, kiểm tra tự động cùng số lượng khóa và không có ký tự `?` lỗi mã hóa.
 - **Tương thích bàn phím & màn hình:** Key Rebinding đầy đủ (hỗ trợ AZERTY/QWERTZ); UI không đè chữ ở `16:9` (1920×1080), `16:10` (1920×1200 / Steam Deck 1280×800), và `21:9` (2560×1080).
 

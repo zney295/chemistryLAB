@@ -4,6 +4,10 @@ from phase5_run import root, core, project, editor, engine, scripts, game, repor
 from prepare_demo_data import export, PUBLIC
 from phase5_run import archive_for
 
+# Content/Data is excluded from the bulk copy to keep Full catalogs out of Demo.
+# LabFont selects these faces only if both fonts and their license ship together.
+SHARED_DATA=('Lucide-LICENSE.txt','BeVietnamPro-OFL.txt','BeVietnamPro-Regular.ttf','BeVietnamPro-Bold.ttf')
+
 class Edition:
     def __init__(self,name):
         assert name in ('Demo','Full')
@@ -34,7 +38,8 @@ class Edition:
             shutil.copytree(project/d,self.lab/d,dirs_exist_ok=True,ignore=ignore)
         shutil.copy2(project/self.up.name,self.up)
         self.data.mkdir(exist_ok=True)
-        shutil.copy2(project/'Content/Data/Lucide-LICENSE.txt',self.data)
+        for name in SHARED_DATA:
+            shutil.copy2(project/'Content/Data'/name,self.data)
         if self.demo: export(self.data)
         else:
             for f in (project/'Content/Data').glob('*.json'):

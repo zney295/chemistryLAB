@@ -1,0 +1,300 @@
+[
+  {
+    "build": "Shipping",
+    "mode": "shell",
+    "seconds": 24.21,
+    "exit": 0,
+    "edition": "Full",
+    "binary": "Windows/ChemistryLabUE5.exe",
+    "size": [
+      1920,
+      1080
+    ],
+    "rhi": "D3D12",
+    "tier": 2,
+    "scale": 85.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 102,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Loading.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/HomeHub.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/ModeSelect_4Cards.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/DailyCheckin.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/ShopGrid_Gold.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Shop_Minerals.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Shop_Detail.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Shop_Access.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Settings_GoldFrame.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Settings_Access.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/SpecialLab.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/SpecialLab_Minerals.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/SpecialLab_Tray.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Career.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Endless.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Sandbox_HUD.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/UV_Vis.png",
+      "VisualReview/Waves_Phase5C_Full_dx12_1920x1080_vi_Launcher/Titration.png"
+    ],
+    "layout": [
+      {
+        "lang": "vi",
+        "page": "Loading",
+        "labels": 2,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "HomeHub",
+        "labels": 20,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "ModeSelect_4Cards",
+        "labels": 20,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "DailyCheckin",
+        "labels": 28,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "ShopGrid_Gold",
+        "labels": 52,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Shop_Minerals",
+        "labels": 52,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Shop_Detail",
+        "labels": 66,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Shop_Access",
+        "labels": 28,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Settings_GoldFrame",
+        "labels": 28,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Settings_Access",
+        "labels": 30,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "SpecialLab",
+        "labels": 8,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "SpecialLab_Minerals",
+        "labels": 37,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Career",
+        "labels": 63,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Endless",
+        "labels": 29,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "UV_Vis",
+        "labels": 20,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Titration",
+        "labels": 19,
+        "warnings": []
+      }
+    ],
+    "indicators": {
+      "vi": "Chỉ thị vạn năng"
+    },
+    "copper_nm_au": {
+      "vi": [
+        380.0,
+        750.0,
+        750.0,
+        0.776
+      ]
+    },
+    "binary_sha256": "daa3395552948102cc669465329764b86af060b17e9deb51fdab0c97a1eab479"
+  },
+  {
+    "build": "Shipping",
+    "mode": "shell",
+    "seconds": 14.5,
+    "exit": 0,
+    "edition": "Full",
+    "binary": "Windows/ChemistryLabUE5.exe",
+    "size": [
+      1280,
+      720
+    ],
+    "rhi": "D3D11",
+    "tier": 0,
+    "scale": 60.0,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "reagents": 102,
+    "contracts": 30,
+    "locales": 12,
+    "images": [
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Loading.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/HomeHub.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/ModeSelect_4Cards.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/DailyCheckin.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/ShopGrid_Gold.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Shop_Minerals.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Shop_Detail.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Shop_Access.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Settings_GoldFrame.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Settings_Access.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/SpecialLab.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/SpecialLab_Minerals.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/SpecialLab_Tray.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Career.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Endless.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Sandbox_HUD.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/UV_Vis.png",
+      "VisualReview/Waves_Phase5C_Full_dx11_1280x720_vi_Launcher/Titration.png"
+    ],
+    "layout": [
+      {
+        "lang": "vi",
+        "page": "Loading",
+        "labels": 2,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "HomeHub",
+        "labels": 20,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "ModeSelect_4Cards",
+        "labels": 20,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "DailyCheckin",
+        "labels": 28,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "ShopGrid_Gold",
+        "labels": 52,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Shop_Minerals",
+        "labels": 52,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Shop_Detail",
+        "labels": 66,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Shop_Access",
+        "labels": 28,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Settings_GoldFrame",
+        "labels": 28,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Settings_Access",
+        "labels": 30,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "SpecialLab",
+        "labels": 8,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "SpecialLab_Minerals",
+        "labels": 37,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Career",
+        "labels": 58,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Endless",
+        "labels": 29,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "UV_Vis",
+        "labels": 20,
+        "warnings": []
+      },
+      {
+        "lang": "vi",
+        "page": "Titration",
+        "labels": 19,
+        "warnings": []
+      }
+    ],
+    "indicators": {
+      "vi": "Chỉ thị vạn năng"
+    },
+    "copper_nm_au": {
+      "vi": [
+        380.0,
+        750.0,
+        750.0,
+        0.776
+      ]
+    },
+    "binary_sha256": "daa3395552948102cc669465329764b86af060b17e9deb51fdab0c97a1eab479"
+  }
+]

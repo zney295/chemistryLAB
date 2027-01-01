@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemistry Lab 3D · Duyệt ảnh GPU</title>
+<style>
+:root{font:16px/1.5 "Segoe UI",sans-serif;background:#10191e;color:#edf5f8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:2000px;padding:clamp(16px,3vw,50px)}
+header,.tools,footer,.controls,.label{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+header,.label{justify-content:space-between}
+p,h1{margin:0}
+h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.025em}
+small,figcaption,p{color:#b7c9d3}
+header small{letter-spacing:.07em;color:#88e3d2;font-weight:600}
+a{color:#93e5d7;text-underline-offset:.2em}
+a:hover{color:white}
+.tools{margin:20px 0;padding-block:16px;border-block:1px solid #32454c}
+[hidden]{display:none!important}
+select,button{font:inherit;color:inherit;background:#1b2a33;border:1px solid #46616e;border-radius:6px;padding:7px 11px;min-height:41px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#93e5d7}
+:focus-visible{outline:3px solid #f5c96f;outline-offset:3px}
+label{display:grid;font-size:.87rem;gap:5px;min-width:0}
+label select{font-size:1rem}
+#advance{margin-left:auto;align-self:flex-end}
+#detail{display:flex;align-items:center;font-size:1rem;align-self:flex-end;min-height:41px;cursor:pointer}
+#detail input{accent-color:#88e3d2;width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:18px}
+figure{margin:0}
+.frame{overflow:hidden;border-radius:6px}
+.closeup img{transform-origin:53% 22%;transform:scale(2)}
+.label{margin:0 0 9px;font-size:.94rem;gap:5px}
+.label b{color:#f8fbfc;font-weight:600}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#17242b;object-fit:contain;color:#ddd;border-radius:6px}
+#note{color:#e4eef0;max-width:90ch;border-left:3px solid #77ddc7;padding-left:14px}
+footer{font-size:.9rem;margin-top:24px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#advance{margin-left:0}.tools{align-items:end}}
+</style>
+<header>
+  <div><small>CHEMISTRY LAB 3D · UE 5.9 · 0.2.1</small><h1>Duyệt ảnh GPU</h1></div>
+  <p>01/01/2027 · RTX 3050 Laptop 6 GB</p>
+</header>
+<main>
+  <div class="tools">
+    <label>Bộ ảnh<select id="group">
+      <option value="before">DX12 trước và sau</option>
+      <option value="dev">High DX12 và Potato DX11</option>
+      <option value="ship">Shipping Demo và Full</option>
+      <option value="dx12_1920x1080">Đo FPS · Shipping High DX12</option>
+      <option value="dx11_1280x720">Đo FPS · Shipping Potato DX11</option>
+    </select></label>
+    <label>Góc nhìn<select id="pose"></select></label>
+    <label id="detail"><input id="zoom" type="checkbox" checked> Xem gần kệ chai</label>
+    <div id="matrix" class="controls" hidden>
+      <label>Ngôn ngữ<select id="lang"></select></label>
+      <label>Độ phân giải<select id="size"></select></label>
+    </div>
+    <button id="advance" type="button">Ảnh tiếp theo →</button>
+  </div>
+  <div class="grid">
+    <figure>
+      <figcaption class="label"><b></b><a target="_blank" rel="noopener">Mở ảnh gốc ↗</a></figcaption>
+      <div class="frame"><img alt=""></div>
+    </figure>
+    <figure>
+      <figcaption class="label"><b></b><a target="_blank" rel="noopener">Mở ảnh gốc ↗</a></figcaption>
+      <div class="frame"><img alt=""></div>
+    </figure>
+  </div>
+  <p id="note" aria-live="polite"></p>
+</main>
+<footer>
+  <a href="GlassReview.json">Vùng phản sáng</a>
+  <a href="../benchmark_high.json">FPS và P95</a>
+  <a href="Performance.json">Thời gian CPU và GPU</a>
+  <a href="Startup.json">Khởi tạo bình</a>
+  <a href="Shipping/Delivery.json">Kiểm tra hai bản</a>
+  <a href="../shipping_smoke.json">Khởi chạy Win64</a>
+  <a href="../SHA256.txt">SHA-256</a>
+</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const group = byId("group"), pose = byId("pose"), lang = byId("lang"), size = byId("size");
+const panels = document.querySelectorAll("figure");
+const play = {
+  "01_Room_Day_Lighting":"Phòng ban ngày", "02_Room_Evening_Sink":"Bồn rửa buổi tối",
+  "03_FPS_Hands_Idle":"Tay ở tư thế nghỉ", "04_FPS_Hold_Bottle":"Cầm chai", "13_ToggleCap":"Mở nắp",
+  "05_FPS_Hold_Bunsen":"Cầm đèn Bunsen", "06_Pour_Stream_Liquid":"Rót dung dịch",
+  "07_Focus_Outline_Drawer_And_Sink":"Ngăn kéo và bồn rửa", "08_Focus_Outline_Flask_CloseUp":"Ngắm bình",
+  "10_Drawer":"Mở ngăn kéo",
+  "11_Powder":"Hũ bột", "12_ReducedMotion":"Giảm chuyển động"
+};
+const bench = {
+  "01_Lab_Overview":"Toàn cảnh", "02_Bench_Glassware_Labels":"Dụng cụ thủy tinh",
+  "03_Reaction_Color_Plume_Flame":"Phản ứng", "04_FPS_Hands_View":"Bàn tay",
+  "05_HUD_And_Menu":"HUD và menu"
+};
+const hands = {
+  "06_BeakerGrip":"Cầm cốc", "12_CapContact":"Chạm nắp", "14_CapLift":"Nhấc nắp",
+  "15_WideCap":"Nắp hũ", "16_AmberCap":"Nút chai nâu"
+};
+const shell = {
+  HomeHub:"Sảnh", ModeSelect_4Cards:"Bốn thẻ chế độ", Career:"Sự nghiệp", Sandbox_HUD:"Chỉ thị trên HUD",
+  UV_Vis:"Phổ Cu²⁺", Titration:"Chuẩn độ", Loading:"Tải phòng", DailyCheckin:"Điểm danh",
+  ShopGrid_Gold:"Cửa hàng", Shop_Minerals:"Khoáng chất", Shop_Detail:"Chi tiết mặt hàng",
+  Shop_Access:"Vé", Settings_GoldFrame:"Âm thanh", Settings_Access:"Trợ năng", SpecialLab:"Phòng Đặc Biệt",
+  SpecialLab_Minerals:"Tủ hóa chất", SpecialLab_Tray:"Khay mẫu", Endless:"Giám định"
+};
+const before = {"04_FPS_Hold_Bottle":4448, "13_ToggleCap":2258};
+const modes = {
+  dx12_1920x1080:"DX12 · 1920 × 1080", dx11_1280x720:"DX11 · 1280 × 720",
+  dx12_1920x1200:"DX12 · 1920 × 1200", dx12_2560x1080:"DX12 · 2560 × 1080"
+};
+function options(el, data) {
+  el.replaceChildren(...Object.entries(data).map(([key,title]) => new Option(title,key)));
+}
+options(lang, Object.fromEntries("vi en zh-Hans ja ko de fr es pt-BR ru pl tr".split(" ").map(code=>[code,code])));
+options(size,modes);
+function panel(index,title,dir) {
+  const figure=panels[index], image=figure.querySelector("img");
+  const url="../VisualReview/Waves_"+dir+"/"+pose.value+".png";
+  figure.querySelector("b").textContent=title;
+  figure.querySelector("a").href=url;
+  image.alt=title+" · "+pose.selectedOptions[0].text;
+  image.style.aspectRatio=group.value==="ship"?size.value.split("_")[1].replace("x","/"):"16/9";
+  image.onerror=()=>{image.alt="Cần ảnh GPU cục bộ tại "+url};
+  image.src=url;
+}
+function show() {
+  const id=pose.value;
+  byId("detail").hidden=group.value!=="before";
+  document.querySelector(".grid").classList.toggle("closeup",group.value==="before" && byId("zoom").checked);
+  let note="Mở ảnh gốc để xem chữ và độ sắc nét ở độ phân giải thực.";
+  if (group.value==="before") {
+    panel(0,"Trước · 1920 × 1080","BeforePolish_dx12_1920x1080_vi");
+    panel(1,"Sau · 1920 × 1080","Playability_dx12_1920x1080_vi");
+    note="Giữ pháp tuyến gốc của LOD1. Trong bảy vùng trên bàn, số điểm ảnh có cả ba kênh RGB từ 245 trở lên giảm từ "+before[id].toLocaleString("vi-VN")+" xuống 0.";
+  } else if (group.value==="dev") {
+    for (const [i,key] of ["dx12_1920x1080","dx11_1280x720"].entries()) {
+      const dir=id in hands ? "Hands_"+key.slice(0,4).toUpperCase() : (id in shell ? "Phase5A_" : "Playability_")+key+"_vi";
+      panel(i,(i?"Potato ":"High ")+modes[key],dir);
+    }
+  } else if(group.value in modes) {
+    for (const [i,name] of ["Demo","Full"].entries()) {
+      panel(i,name+" · "+modes[group.value],"Phase5C_"+name+"_benchmark_"+group.value+"_vi_Final");
+    }
+    note="Mỗi góc chạy 120 khung hình khởi động và 300 khung hình đo. Ảnh được chụp sau khoảng đo.";
+  } else {
+    for (const [i,name] of ["Demo","Full"].entries()) {
+      panel(i,name+" · "+lang.value+" · "+modes[size.value],"Phase5C_"+name+"_matrix_"+size.value+"_Final/"+lang.value);
+    }
+  }
+  if(id==="UV_Vis") note="Cu²⁺ có dải tham chiếu tại 660 nm. Tín hiệu tiếp tục tăng tới giới hạn 750 nm của phép quét. A(750) = 0,776 AU.";
+  if(id==="Sandbox_HUD") note="Thanh ngữ cảnh dưới cùng hiển thị tên chỉ thị vạn năng theo ngôn ngữ của trò chơi.";
+  byId("note").textContent=note;
+}
+function reload() {
+  const last=pose.value;
+  byId("matrix").hidden=group.value!=="ship";
+  const choices=group.value==="before" ? Object.fromEntries(Object.keys(before).map(k=>[k,play[k]]))
+    : group.value==="ship" ? shell : group.value in modes ? bench : {...play,...hands,...shell};
+  options(pose,choices);
+  if(last in choices) pose.value=last;
+  show();
+}
+group.onchange=reload;
+pose.onchange=lang.onchange=size.onchange=byId("zoom").onchange=show;
+byId("advance").onclick=()=>{pose.selectedIndex=(pose.selectedIndex+1)%pose.length;show()};
+reload();
+</script>
+</html>

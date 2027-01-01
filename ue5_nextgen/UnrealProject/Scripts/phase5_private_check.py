@@ -3,7 +3,7 @@ import base64
 import json
 from pathlib import Path
 import subprocess
-from phase5_run import root, reports, save
+from phase5_run import root, reports, save, archive_for
 
 def inspect():
     patterns=set()
@@ -30,7 +30,7 @@ def inspect():
     candidates={root/Path(s.decode()) for s in files.split(b'\0') if s}
     candidates.update(reports.rglob('*'))
     for edition in ('Demo','Full'):
-        candidates.update((root/'Builds'/(edition+'_Win64')).rglob('*'))
+        candidates.update(archive_for(edition).rglob('*'))
     count=0
     for file in candidates:
         if not file.is_file() or file.suffix.lower() not in {
@@ -44,7 +44,7 @@ def inspect():
     assert count>100
     result=dict(status='passed',editions=2,key_bits=256,distinct=True,excluded_paths=len(ignored),
                 temporary_ini_remaining=0,tracked_build_files=0,text_files_checked=count,
-                scope='Git-visible project text, overnight reports and shipping text files. Excludes compiled binaries and private UAT build trees.')
+                scope='Git-visible project text, release reports and shipping text files. Excludes compiled binaries and private UAT build trees.')
     save(reports/'PrivateCheck.json',result)
     print('Checked',count,'text files. No edition key found in the checked text.')
 

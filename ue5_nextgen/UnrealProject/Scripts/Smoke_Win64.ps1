@@ -1,16 +1,21 @@
-param([Parameter(Mandatory=$true)][string]$Archive)
+param([Parameter(Mandatory=$true)][string[]]$Archive)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path -LiteralPath $Archive).Path
-$binary = Join-Path $root 'ChemistryLabUE5\Binaries\Win64\ChemistryLabUE5-Win64-Shipping.exe'
-$launcher = Join-Path $root 'ChemistryLabUE5.exe'
-$testUserDir = Join-Path (Split-Path -Parent $PSScriptRoot) ("Saved/Automation/Shipping-{0}" -f [guid]::NewGuid())
-$null = New-Item -ItemType Directory -Path $testUserDir -Force
-$results = foreach ($tier in @('Potato','Ultra')) {
-    if (Get-Process -Name 'ChemistryLabUE5-Win64-Shipping' -ErrorAction SilentlyContinue) { throw 'Game is already running' }
+function Test-LabShippingLaunch([string]$root, [string]$tier) {
+    if (Get-Process -Name 'UnrealEditor*','ChemistryLabUE5*','AutomationTool','UnrealBuildTool' -ErrorAction SilentlyContinue) {
+        throw 'An Unreal session is already running'
+    }
+    $binary = Join-Path $root 'ChemistryLabUE5\Binaries\Win64\ChemistryLabUE5-Win64-Shipping.exe'
+    $launcher = Join-Path $root 'ChemistryLabUE5.exe'
+    $edition = (Split-Path -Leaf (Split-Path -Parent $root)) -replace '_Win64$',''
+    $testUserDir = Join-Path (Split-Path -Parent $PSScriptRoot) ("Saved/Automation/Shipping-{0}" -f [guid]::NewGuid())
+    $null = New-Item -ItemType Directory -Path $testUserDir
     $dx = if ($tier -eq 'Ultra') { '-dx12' } else { '-dx11' }
+    $width, $height = if ($tier -eq 'Ultra') { 1920,1080 } else { 1280,720 }
+    Write-Host "Launching $edition $tier $dx"
     $start = Get-Date
     $userDirArgument = '-UserDir="{0}"' -f $testUserDir
-    $launch = Start-Process -FilePath $launcher -ArgumentList @($dx,"-Lab$tier",'-windowed','-ResX=1280','-ResY=800','-NoSound','-unattended',$userDirArgument) -WorkingDirectory $root -WindowStyle Hidden -PassThru
+    $options = @($dx,"-Lab$tier",'-windowed','-ForceRes',"-ResX=$width","-ResY=$height",'-NoSound','-unattended',$userDirArgument)
+    $launch = Start-Process -FilePath $launcher -ArgumentList $options -WorkingDirectory $root -WindowStyle Hidden -PassThru
     $game = $null
     do {
         Start-Sleep -Milliseconds 500
@@ -26,6 +31,7 @@ $results = foreach ($tier in @('Potato','Ultra')) {
         if ($game.HasExited) { throw "$tier exited early" }
     } while (!$game.MainWindowHandle -and ((Get-Date)-$start).TotalSeconds -lt 90)
     if (!$game.MainWindowHandle) { throw "$tier window missing" }
+    $windowSeconds = [math]::Round(((Get-Date)-$start).TotalSeconds,2)
     Start-Sleep -Seconds 16
     $game.Refresh()
     $ready = !$game.HasExited -and $game.Responding
@@ -37,7 +43,28 @@ $results = foreach ($tier in @('Potato','Ultra')) {
     if (!$ready -or $gameExit -ne 0 -or $bootstrapExit -ne 0) {
         throw "Smoke failed for $tier (responsive=$ready, game exit=$gameExit, bootstrap exit=$bootstrapExit)"
     }
-    [pscustomobject]@{tier=$tier;api=$dx;pid=$game.Id;seconds=$elapsed;responsive=$ready;exit=$gameExit;bootstrapExit=$bootstrapExit}
+    if (Get-ChildItem -LiteralPath $testUserDir -Filter 'CrashContext.runtime-xml' -File -Recurse) {
+        throw "$edition $tier generated a crash report"
+    }
+    [pscustomobject]@{
+        edition=$edition
+        tier=$tier
+        api=$dx
+        requestedSize=@($width,$height)
+        windowSeconds=$windowSeconds
+        seconds=$elapsed
+        responsive=$ready
+        exit=$gameExit
+        bootstrapExit=$bootstrapExit
+        binary_sha256=(Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash.ToLowerInvariant()
+        bootstrap_sha256=(Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash.ToLowerInvariant()
+    }
+}
+$results = foreach ($entry in $Archive) {
+    $path = (Resolve-Path -LiteralPath $entry).Path
+    foreach ($tier in 'Potato','Ultra') {
+        Test-LabShippingLaunch $path $tier
+    }
 }
 $result = $results | ConvertTo-Json
 $result | Set-Content -LiteralPath (Join-Path $PSScriptRoot '..\..\Reports\shipping_smoke.json') -Encoding UTF8

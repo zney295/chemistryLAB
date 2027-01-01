@@ -1,5 +1,5 @@
 ﻿"""Show flagged Slate allocations in context, retaining a link to each original frame."""
-from phase5_run import reports,save
+from phase5_run import reports,root,save
 from PIL import Image,ImageDraw
 import sys,json,math
 from pathlib import Path
@@ -19,7 +19,7 @@ def flagged(edition):
         draw=ImageDraw.Draw(grid)
         for i,e in enumerate(rows):
             x,y=i%2*550,i//2*345
-            with Image.open(reports.parent/e['source']) as im:
+            with Image.open(root/'Reports'/e['source']) as im:
                 w,h=im.size
                 box={'ModeSelect_4Cards':(.07,.45,.93,.85),'Shop_Detail':(.60,.22,.91,.88),'Career':(.45,.18,.91,.92),
                      'Settings_Access':(.36,.16,.9,.8),'Endless':(.23,.2,.9,.83)}.get(e['page'],(0,0,1,1))

@@ -29,6 +29,10 @@ __pycache__/
 /Reports/**/*.webm
 /Reports/**/*.log
 /Reports/Waves/Shipping/Gates.jsonl
+# Intermediate captures are indexed by the per-edition Launchers and Delivery reports.
+/Reports/Waves/Shipping/Phase5C_*_Launcher.json
+/Reports/Waves/Shipping/Phase5C_*_matrix_*.json
+/Reports/Waves/Shipping/*Matrix.json
 /Reports/**/*.zip
 /Reports/**/*.csv
 /Reports/**/*.tsv

@@ -1,8 +1,69 @@
 ﻿"""Independent, read-only verification of the two delivery trees after timed runs."""
 from phase5_run import root, reports, game, snapshot, sha, save, project, core, archive_for, wave
-from phase5_matrix import read
+from phase5_matrix import read, collect
 from pathlib import Path
-import json,sys
+import json
+
+def verify_wave(name,release,base,proof):
+    # A successful cook alone cannot establish whether it used the refreshed assets.
+    art=Path('Content/Art')
+    sources=sorted((root/'ArtPipeline/Exports/GlassLOD1').glob('*.fbx'))
+    assets=[art/'Glassware'/('SM_LabGlasswareAndTools_UE5_'+p.stem+'.uasset') for p in sources]
+    assets.extend(art/'Catalog'/('Scene_'+card+'.uasset') for card in ('Career','Endless','Special','Training'))
+    assert len(sources)==10
+    for path in [*assets,Path('Config/DefaultGame.ini'),Path('Config/DefaultEngine.ini'),Path(game+'.uproject')]:
+        assert sha(project/path)==sha(base/path),path
+    # Three fallback meshes have fitted Fab replacements in the current map.
+    # Require the actual runtime set in UFS, independent of the source copy.
+    smoke=json.loads((root/'Reports/ue5_smoke_report.json').read_text('utf-8-sig'))
+    assert smoke['status']=='passed'
+    live={mesh for mesh,count in smoke['glass_lod_components'].items() if count}
+    manifest=(release/'Windows/Manifest_UFSFiles_Win64.txt').read_text('utf-8-sig')
+    cooked={line.split('\t')[0] for line in manifest.splitlines()}
+    required={f'{game}/{p.as_posix()}' for p in assets if p.stem in live or p.stem.startswith('Scene_')}
+    assert len(required)==len(live)+4 and required<=cooked,required-cooked
+    assert sha(core/'lib/Win64/ChemSimCore.lib')==sha(base.parent/'ChemSimCore/lib/Win64/ChemSimCore.lib')
+    for path in (project/'Source').rglob('*'):
+        if path.is_file(): assert sha(path)==sha(base/path.relative_to(project)),path
+    launcher=sha(release/'Windows'/(game+'.exe'))
+    runs=read(name+'Launchers')
+    assert len(runs)==2 and {r['rhi'] for r in runs}=={'D3D11','D3D12'}
+    assert all(r['exit']==0 and r['binary_sha256']==launcher and
+               r['contracts']==proof['contracts'] and r['reagents']==proof['reagents'] for r in runs)
+    for renderer,tier,scale in [('dx12_1920x1080',2,85),('dx11_1280x720',0,60)]:
+        perf=read('Phase5C_'+name+'_benchmark_'+renderer+'_vi_Final')
+        assert perf['binary_sha256']==proof['binary_sha256'] and perf['all_poses_at_target']
+        assert perf['gpu_before_launch']['busy_percent']==0 and perf['tier']==tier and perf['scale']==scale
+        assert len(perf['poses'])==5 and all(p['frames']==300 and p['warmup']==120 and
+               p['fps']>=60 and p['p95_ms']<=16.67 for p in perf['poses'])
+        runs.append(perf)
+    for run in runs:
+        assert sha(release/run['binary'])==run['binary_sha256']
+        assert all((root/'Reports'/image).is_file() for image in run['images'])
+    cells=collect(name,'_Final')
+    assert len(cells)==48 and all(not cell['flags'] for cell in cells)
+    if wave=='published':
+        launches=json.loads((root/'Reports/shipping_smoke.json').read_text('utf-8-sig'))
+        timed=[r for r in launches if r['edition']==name]
+        assert len(timed)==2 and {(r['tier'],r['api']) for r in timed}=={('Ultra','-dx12'),('Potato','-dx11')}
+        assert all(r['responsive'] and r['seconds']>=16 and r['exit']==r['bootstrapExit']==0 and
+                   r['binary_sha256']==proof['binary_sha256'] and r['bootstrap_sha256']==launcher for r in timed)
+    return dict(glass_meshes=len(sources),live_meshes_in_ufs=len(live),mode_cards=4,layout_cells=len(cells),layout_warnings=0,
+                frames=sum(len(cell['images']) for cell in cells),labels=sum(cell['slate_labels'] for cell in cells))
+
+def combined_manifest():
+    # Preserve each archive's manifest. The combined file resolves from Builds/.
+    lines=[]
+    for name in ('Demo','Full'):
+        release=archive_for(name)
+        assert release.parent==root/'Builds'
+        for line in (release/'SHA256.txt').read_text('utf8').splitlines():
+            digest,path=line.split('  ',1)
+            lines.append(f'{digest}  {release.name}/{path}\n')
+    path=root/'Reports/SHA256.txt'
+    path.write_bytes(''.join(lines).encode('utf8'))
+    return dict(files=len(lines),sha256=sha(path),relative_to='Builds')
+
 def verify(name):
     release=archive_for(name)
     public=release/'Windows'
@@ -36,22 +97,13 @@ def verify(name):
     assert all(x in (public/'Play_Potato_DX11.cmd').read_text() for x in ['-dx11','-LabPotato'])
     assert all(x in (public/'Play_Ultra_DX12.cmd').read_text() for x in ['-dx12','-LabUltra'])
     assert 'Success - 0 error(s), 0 warning(s)' in (reports/(name+'UAT.log')).read_text('utf8',errors='replace')
-    if wave:
-        runs=read(name+'Launchers')
-        assert len(runs)==2 and {r['rhi'] for r in runs}=={'D3D11','D3D12'}
-        assert all(r['exit']==0 and r['binary_sha256']==sha(public/(game+'.exe')) and
-                   r['contracts']==proof['contracts'] and r['reagents']==proof['reagents'] for r in runs)
-        perf=read('Phase5C_'+name+'_benchmark_dx12_1920x1080_vi_Final')
-        assert perf['binary_sha256']==proof['binary_sha256'] and perf['all_poses_at_target']
-        assert perf['gpu_before_launch']['busy_percent']==0 and perf['tier']==2 and perf['scale']==85
-        assert len(perf['poses'])==5 and all(p['fps']>=60 and p['p95_ms']<=16.67 for p in perf['poses'])
-        for p in (*runs,perf):
-            assert all((root/'Reports'/image).is_file() for image in p['images'])
-    print(name,'released',len(files),'files',round(proof['bytes']/1048576,2),'MiB')
+    review=verify_wave(name,release,base,proof) if wave else {}
+    print(name,'verified',len(files),'files',round(proof['bytes']/1048576,2),'MiB')
     return dict(files=len(files),sha256=sha(manifest),pak_sha256=sha(pak),bytes=proof['bytes'],
-                loose_json=0,debug_symbols=0,keys_per_locale=len(localization['en']),status='passed')
+                loose_json=0,debug_symbols=0,keys_per_locale=len(localization['en']),status='passed',**review)
 if __name__=='__main__':
     snapshot()
     result={name:verify(name) for name in ['Demo','Full']}
     result['profile_hashes_unchanged']=True
+    if wave=='published': result['manifest']=combined_manifest()
     save(reports/'Delivery.json',result)

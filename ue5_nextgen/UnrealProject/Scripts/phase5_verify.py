@@ -1,7 +1,7 @@
 ﻿"""Check the UFS payload using the build owner's UnrealPak key file and hashes."""
 from pathlib import Path
-from phase5_package import Edition
-from phase5_run import root, core, reports, engine, sha, save, game, run, snapshot
+from phase5_package import Edition, SHARED_DATA
+from phase5_run import root, core, project, reports, engine, sha, save, game, run, snapshot
 import sys,json,re,tempfile
 
 def check_encryption(name,result,listing):
@@ -48,6 +48,8 @@ def verify(name):
             copy,=Path(scratch).rglob(f.name)
             assert sha(f)==sha(copy),f.name
             datafiles[f.name]=sha(copy)
+        for filename in SHARED_DATA:
+            assert datafiles[filename]==sha(project/'Content/Data'/filename),filename
         def payload(key):
             return json.loads(next(Path(scratch).rglob(key+'.json')).read_text('utf-8-sig'))
         r,c,l=map(payload,('reagents','contracts','localization'))
