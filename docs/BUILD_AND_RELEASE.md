@@ -1,0 +1,156 @@
+# Quy trình Build, Kiểm thử QA & Đóng gói Shipping (Windows)
+
+Tài liệu này mô tả đầy đủ quy trình kỹ thuật để dựng từ mã nguồn, tái tạo tài sản 3D/âm thanh, kiểm thử 6 cổng chất lượng và đóng gói hai bản **Win64 Shipping** (`Demo_Win64` & `Full_Win64`) trên Windows.
+
+---
+
+## 1. Yêu cầu môi trường
+
+- **OS:** Windows 10/11 64-bit, ổ `C:` còn trống **> 25 GB** trước mỗi lần cook/đóng gói.
+- **Unreal Engine:** `5.9` (mặc định `C:\Users\admin\Epic Games\UE_5.9`).
+- **Trình biên dịch C++:** Visual Studio với **MSVC 14.38**, Windows SDK, CMake `3.20+`, Ninja.
+- **Python:** `3.11+` kèm `Pillow` và `psutil` (luôn đặt `$env:PYTHONIOENCODING = 'utf-8'` khi chạy kiểm tra trên Windows).
+- **Blender:** `5.2` (chỉ cần khi dựng lại FBX/nhãn/ảnh danh mục trong `ArtPipeline/`).
+- **Cấu hình UBT bắt buộc** tại `%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml` để tránh lỗi ICE `UbaDetours.dll` và giữ RAM an toàn:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration xmlns="https://www.unrealengine.com/BuildConfiguration">
+  <BuildConfiguration>
+    <bAllowUBALocalExecutor>false</bAllowUBALocalExecutor>
+    <MaxParallelActions>4</MaxParallelActions>
+  </BuildConfiguration>
+</Configuration>
+```
+
+> **Quy tắc chạy tiến trình:** Không chạy đồng thời nhiều tiến trình `Build.bat`, `UnrealEditor-Cmd.exe` hoặc `RunUAT.bat`. Luôn đóng `UnrealEditor.exe` trước khi biên dịch hoặc đóng gói.
+
+---
+
+## 2. Dựng lõi `ChemSimCore` (MSVC 14.38 Release `/MD`)
+
+Chạy trong `cmd.exe` từ **thư mục gốc repo**:
+
+```bat
+cd ChemSimCore
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.38
+cmake -S . -B build/msvc_win64 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL
+cmake --build build/msvc_win64 -j 4
+ctest --test-dir build/msvc_win64 --output-on-failure
+if not exist lib\Win64 mkdir lib\Win64
+copy /Y build\msvc_win64\ChemSimCore.lib lib\Win64\ChemSimCore.lib
+```
+
+- Không dùng `/MDd` để bảo đảm cả `Development` và `Shipping` đều link sạch.
+- Khi sửa `ChemSimCore/data/reagents.json` hoặc `contracts.json`, đồng bộ nguyên vẹn byte-for-byte sang `UnrealProject/ChemSimData/`.
+
+---
+
+## 3. Biên dịch UE 5.9 Editor
+
+Chạy trong PowerShell từ **thư mục gốc repo**:
+
+```powershell
+& "$HOME/Epic Games/UE_5.9/Engine/Build/BatchFiles/Build.bat" ChemistryLabUE5Editor Win64 Development -Project="$PWD/UnrealProject/ChemistryLabUE5.uproject" -WaitMutex -FromMsBuild
+```
+
+---
+
+## 4. Tái tạo tài sản Art & Audio (chỉ khi sửa nguồn)
+
+Nguồn môi trường dùng chung (`ModernLabKit.fbx` và 16 texture PBR/màn hình) nằm trực tiếp trong `ArtPipeline/External/ModernLab/` — không cần dự án Unity.
+
+```powershell
+# Tái tạo cảnh, tranh treo tường, âm thanh và kiểm tra đủ nguồn
+& "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python-exit-code 1 --python ArtPipeline/build_alpine_lab.py
+python ArtPipeline/alpine_prints.py
+python ArtPipeline/generate_lab_audio.py
+python UnrealProject/Scripts/ue5_build_playable_lab.py --check-sources
+
+# Tái tạo ảnh danh mục cửa hàng & biểu tượng UI (tùy chọn)
+& "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python-exit-code 1 --python ArtPipeline/render_catalog.py
+npm.cmd install --prefix UnrealProject/Saved/UIAssets --ignore-scripts lucide-static@1.96.0 @resvg/resvg-js@2.6.2
+node ArtPipeline/render_ui_icons.cjs
+```
+
+---
+
+## 5. Sáu cổng kiểm chứng chất lượng (QA Gates)
+
+Chạy tuần tự từ **thư mục gốc repo** (đóng Editor trước khi chạy):
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+
+# Cổng 1: Lõi ChemSimCore (đã chạy qua ctest hoặc trực tiếp chemsim_tests.exe & chemsim_abi.exe)
+# Cổng 2: Kiểm tra Art & Media
+& "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python-exit-code 1 --python ArtPipeline/verify_ue5_assets.py
+python ArtPipeline/verify_media.py
+
+# Cổng 3: Scaffold, ABI, Localization & Font tiếng Việt
+python UnrealProject/validate_ue5_scaffold.py
+powershell -NoProfile -ExecutionPolicy Bypass -File UnrealProject/Scripts/Verify_FontCoverage.ps1
+
+# Cổng 4: Nhập tài sản, dựng map & kiểm thử Gameplay / Smoke
+powershell -NoProfile -ExecutionPolicy Bypass -File UnrealProject/Scripts/Run_UE5_ImportAndBuildMap.ps1
+python UnrealProject/Scripts/ue5_check_gameplay.py
+
+# Cổng 5: Chụp ảnh GPU thực tế (DX12 1080p + Potato DX11 720p) & Benchmark sạch
+python UnrealProject/Scripts/ue5_capture_visual_review.py --playability --waves
+python UnrealProject/Scripts/ue5_contact_audit.py
+python UnrealProject/Scripts/ue5_benchmark_high.py --require-idle
+```
+
+> **Nguyên tắc nghiệm thu hình ảnh:** Không kết luận hoàn thành thay đổi giao diện, ánh sáng, vật liệu kính hay hoạt ảnh tay chỉ từ kiểm tra tĩnh — luôn mở và soi trực tiếp ảnh PNG vừa chụp trong `Reports/VisualReview/`.
+
+---
+
+## 6. Đóng gói Win64 Shipping (`Demo_Win64` & `Full_Win64`)
+
+Đóng Editor, bảo đảm ổ `C:` trống `> 25 GB` và GPU rảnh trước khi đo:
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+$env:LAB_WAVE_RELEASE = 'candidate'
+$env:LAB_BENCH_IDLE = '1'
+```
+
+1. **Đóng gói và kiểm tra từng phiên bản** (chạy trong `UnrealProject/Scripts`):
+   - **Demo:**
+     ```powershell
+     python phase5_package.py Demo prepare
+     python phase5_demo_tests.py
+     python phase5_package.py Demo package
+     python phase5_verify.py Demo
+     python phase5_symbols.py Demo
+     ```
+   - **Full:**
+     ```powershell
+     python phase5_package.py Full prepare
+     python phase5_package.py Full package
+     python phase5_verify.py Full
+     python phase5_symbols.py Full
+     ```
+2. **Chạy kiểm thử launcher, benchmark và ma trận ảnh Shipping:**
+   ```powershell
+   python phase5_launch.py Demo Full
+   python phase5_shipping.py Demo benchmark effects matrix --final
+   python phase5_matrix.py Demo _Final
+   python phase5_shipping.py Full benchmark effects matrix --final
+   python phase5_matrix.py Full _Final
+   python phase5_private_check.py
+   python phase5_final_check.py
+   ```
+3. **Phát hành sang `Builds/` & kiểm tra Smoke cuối** (từ thư mục gốc repo):
+   - Chuyển `Builds/WaveCandidates/Demo_Win64` và `Full_Win64` sang `Builds/Demo_Win64` và `Builds/Full_Win64`.
+   - Cập nhật `Reports/SHA256.txt` (không commit tệp `.pak`/`.exe`, `Crypto.json`, hay thư mục PDB riêng).
+   ```powershell
+   $env:LAB_WAVE_RELEASE = 'published'
+   & "UnrealProject/Scripts/Smoke_Win64.ps1" -Archive @('Builds/Demo_Win64/Windows','Builds/Full_Win64/Windows')
+   ```
+
+---
+
+## 7. Kết nối Editor tùy chọn (`ConnectUE.cmd`)
+
+Khi cần điều khiển Unreal Editor tại máy qua cầu nối cục bộ (cổng MCP 8059), đóng các phiên Unreal khác rồi chạy `UnrealProject\ConnectUE.cmd` (kiểm tra trạng thái bằng `UnrealProject\ConnectUE.cmd --status`). Dự án mở và chạy độc lập bình thường ngay cả khi không cài đặt ConnectUE.

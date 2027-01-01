@@ -1,6 +1,21 @@
-# ChemSimCore v2
+# ChemSimCore
 
-Build from this directory with CMake 3.20+, Ninja and a C++20 toolchain.
+Engine-agnostic C++20 chemistry simulation core behind an additive-only **C99 ABI** (`include/chemsim/chemsim_c_api.h`, **50 exported functions**, **22-field** `ChemVesselVisualSnapshot`, **87/87 tests & 15,576 assertions PASS**).
+
+## Build
+
+### Windows (MSVC 14.38 Release `/MD` — required for UE 5.9)
+
+```bat
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.38
+cmake -S . -B build/msvc_win64 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL
+cmake --build build/msvc_win64 -j 4
+ctest --test-dir build/msvc_win64 --output-on-failure
+if not exist lib\Win64 mkdir lib\Win64
+copy /Y build\msvc_win64\ChemSimCore.lib lib\Win64\ChemSimCore.lib
+```
+
+### Portable CMake / Clang build
 
 ```powershell
 cmake -S . -B build/pc -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release
@@ -8,7 +23,7 @@ cmake --build build/pc
 ctest --test-dir build/pc --output-on-failure
 ```
 
-Use include/chemsim/chemsim_c_api.h from C99 or C++. On Windows stage ChemSimCore.dll and both data/reagents.json and data/contracts.json. Pass the absolute UTF-8 path of the directory containing reagents.json to chemsim_create. Link the import library matching your toolchain or load the C symbols dynamically. Use the static archive only with a compatible C++ runtime. Build with BUILD_TESTING=OFF for library-only cross-compilation.
+Use `include/chemsim/chemsim_c_api.h` from C99 or C++. On Windows stage `ChemSimCore.dll` (or link `lib/Win64/ChemSimCore.lib` with `/MD`) alongside `data/reagents.json` and `data/contracts.json` (synced byte-for-byte to `../UnrealProject/ChemSimData/`). Pass the absolute UTF-8 path of the directory containing `reagents.json` to `chemsim_create`, or use `chemsim_create_from_memory` for packaged UFS builds. Build with `-DBUILD_TESTING=OFF` for library-only cross-compilation.
 
 ## Calling convention
 

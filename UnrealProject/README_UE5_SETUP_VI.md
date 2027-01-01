@@ -1,6 +1,13 @@
 # Chemistry Lab • Unreal Engine 5.9
 
-Dự án hiện chạy bản đồ L_ChemistryLab với Slate, 12 ngôn ngữ và ChemSimCore. Xem [hướng dẫn chạy, điều khiển và kiểm tra hiện tại](../README.md) cùng [roadmap](../ROADMAP_AND_SPEC.md). Potato.cmd khởi chạy bản Editor ở chế độ game DX11. Để chơi độc lập, dùng tệp Play_Potato_DX11.cmd hoặc Play_Ultra_DX12.cmd trong Builds/Windows-x64/Windows.
+Dự án chạy bản đồ `L_ChemistryLab` với Slate Vector UI, 12 ngôn ngữ và lõi `ChemSimCore` (C++20 / C99 ABI).
+
+- **Tổng quan & Quick Start:** [../README.md](../README.md)
+- **Hướng dẫn chơi chi tiết:** [../docs/GAMEPLAY_GUIDE.md](../docs/GAMEPLAY_GUIDE.md)
+- **Quy trình Build, QA & Đóng gói Shipping:** [../docs/BUILD_AND_RELEASE.md](../docs/BUILD_AND_RELEASE.md)
+- **Lộ trình & Tiêu chuẩn nghiệm thu:** [../ROADMAP_AND_SPEC.md](../ROADMAP_AND_SPEC.md)
+
+`Potato.cmd` khởi chạy bản Editor ở chế độ game DX11. Để chơi bản đóng gói độc lập, chạy `Play_Ultra_DX12.cmd` hoặc `Play_Potato_DX11.cmd` trong `../Builds/Demo_Win64/Windows` hoặc `../Builds/Full_Win64/Windows`.
 
 <details>
 <summary>Ghi chú dựng khung UE 5.5 trước đây, chỉ để tham khảo</summary>
