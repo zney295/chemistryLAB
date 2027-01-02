@@ -1,5 +1,6 @@
 #pragma once
 #include "solvers/thermal_phase.hpp"
+#include "solvers/equilibrium_solver.hpp"
 #include <cmath>
 #include <cstring>
 #include <stdexcept>
@@ -24,6 +25,10 @@ template <typename F> int mutate(ChemLabSim *sim, int id, F action) try {
     if (next.thermal_load>=85.) next.fracture|=CHEM_THERMAL_BREAK;
   }
   boil(next);
+  if (!fitsLiquid(next) || !equilibrate(next).converged) return 0;
+  for (auto key:next.mol.ids())
+    if (!std::isfinite(next.get(key)) || next.get(key)<-1e-12) return 0;
+  next.mol.compact();
   original = std::move(next);
   return 1;
 } catch (...) {

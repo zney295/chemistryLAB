@@ -27,6 +27,9 @@ double gasCapacityMl(const Vessel& v);
 double totalGas(const GasAmounts& amounts);
 size_t dominantGas(const GasAmounts& amounts);
 int gasHazards(const GasAmounts& amounts);
+double henryTransfer(const Species&,double kelvin,double liquid_l,double head_l,
+                     double dissolved_mol,double gas_mol,double seconds,double stir=0);
+void exchangeGases(Vessel&,double seconds,double stir=0);
 void drawGas(Vessel& source,Vessel& receiver,int method,double dt);
 ChemGasTrapState trapState(const Vessel& source,const Vessel& receiver);
 } // namespace chem

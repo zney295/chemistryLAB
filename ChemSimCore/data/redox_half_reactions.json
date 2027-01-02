@@ -1,4 +1,1072 @@
 [
-  {"id": "Cu", "terms": {"Cu": -1, "CuMetal": 1}, "electrons": 2, "E0_298": 0.34},
-  {"id": "Zn", "terms": {"Zn": -1, "ZnMetal": 1}, "electrons": 2, "E0_298": -0.763}
+  {
+    "id": "K",
+    "oxidant": "K",
+    "reductant": "KMetal",
+    "terms": {
+      "K": -1,
+      "KMetal": 1
+    },
+    "electrons": 1,
+    "E0_298": -2.931,
+    "dE0_dT": -0.001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "surface_speed": 0.114,
+    "partners": [
+      "water"
+    ],
+    "reduction": false
+  },
+  {
+    "id": "Na",
+    "oxidant": "Na",
+    "reductant": "NaMetal",
+    "terms": {
+      "Na": -1,
+      "NaMetal": 1
+    },
+    "electrons": 1,
+    "E0_298": -2.714,
+    "dE0_dT": -0.00072,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "surface_speed": 0.085,
+    "partners": [
+      "water"
+    ],
+    "reduction": false
+  },
+  {
+    "id": "Ca",
+    "oxidant": "Ca",
+    "reductant": "CaMetal",
+    "terms": {
+      "Ca": -1,
+      "CaMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -2.868,
+    "dE0_dT": -0.00062,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Mg",
+    "oxidant": "Mg",
+    "reductant": "MgMetal",
+    "terms": {
+      "Mg": -1,
+      "MgMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -2.372,
+    "dE0_dT": -0.0005,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Al",
+    "oxidant": "Al",
+    "reductant": "AlMetal",
+    "terms": {
+      "Al": -1,
+      "AlMetal": 1
+    },
+    "electrons": 3,
+    "E0_298": -1.662,
+    "dE0_dT": -0.00055,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "modifiers": [
+      {
+        "action": "passivate",
+        "max_temp": 60,
+        "min_molar": {
+          "H": 6,
+          "NO3": 6
+        },
+        "max_molar": {
+          "Cl": 0.001
+        }
+      },
+      {
+        "action": "passivate",
+        "max_temp": 60,
+        "min_molar": {
+          "H": 16,
+          "SO4": 8
+        },
+        "max_molar": {
+          "Cl": 0.001
+        }
+      }
+    ]
+  },
+  {
+    "id": "Mn",
+    "oxidant": "Mn",
+    "reductant": "MnMetal",
+    "terms": {
+      "Mn": -1,
+      "MnMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -1.185,
+    "dE0_dT": -0.0005,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Zn",
+    "oxidant": "Zn",
+    "reductant": "ZnMetal",
+    "terms": {
+      "Zn": -1,
+      "ZnMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.763,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Cr",
+    "oxidant": "Cr",
+    "reductant": "CrMetal",
+    "terms": {
+      "Cr": -1,
+      "CrMetal": 1
+    },
+    "electrons": 3,
+    "E0_298": -0.744,
+    "dE0_dT": -0.00045,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "modifiers": [
+      {
+        "action": "passivate",
+        "max_temp": 60,
+        "min_molar": {
+          "H": 6,
+          "NO3": 6
+        },
+        "max_molar": {
+          "Cl": 0.001
+        }
+      },
+      {
+        "action": "passivate",
+        "max_temp": 60,
+        "min_molar": {
+          "H": 16,
+          "SO4": 8
+        },
+        "max_molar": {
+          "Cl": 0.001
+        }
+      }
+    ]
+  },
+  {
+    "id": "Fe",
+    "oxidant": "Fe2",
+    "reductant": "FeMetal",
+    "terms": {
+      "Fe2": -1,
+      "FeMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.447,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "modifiers": [
+      {
+        "action": "passivate",
+        "max_temp": 60,
+        "min_molar": {
+          "H": 6,
+          "NO3": 6
+        },
+        "max_molar": {
+          "Cl": 0.001
+        }
+      },
+      {
+        "action": "passivate",
+        "max_temp": 60,
+        "min_molar": {
+          "H": 16,
+          "SO4": 8
+        },
+        "max_molar": {
+          "Cl": 0.001
+        }
+      }
+    ]
+  },
+  {
+    "id": "Cd",
+    "oxidant": "Cd",
+    "reductant": "CdMetal",
+    "terms": {
+      "Cd": -1,
+      "CdMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.403,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Co",
+    "oxidant": "Co",
+    "reductant": "CoMetal",
+    "terms": {
+      "Co": -1,
+      "CoMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.28,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Ni",
+    "oxidant": "Ni",
+    "reductant": "NiMetal",
+    "terms": {
+      "Ni": -1,
+      "NiMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.257,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Sn",
+    "oxidant": "Sn",
+    "reductant": "SnMetal",
+    "terms": {
+      "Sn": -1,
+      "SnMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.137,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Pb",
+    "oxidant": "Pb",
+    "reductant": "PbMetal",
+    "terms": {
+      "Pb": -1,
+      "PbMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.126,
+    "dE0_dT": -0.0001,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Cu",
+    "oxidant": "Cu",
+    "reductant": "CuMetal",
+    "terms": {
+      "Cu": -1,
+      "CuMetal": 1
+    },
+    "electrons": 2,
+    "E0_298": 0.34,
+    "dE0_dT": 1e-05,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "deposit": "coating",
+    "equations": {
+      "Fe": "Fe + Cu2+ -> Fe2+ + Cu",
+      "Zn": "Zn + Cu2+ -> Zn2+ + Cu",
+      "Mg": "Mg + Cu2+ -> Mg2+ + Cu",
+      "Al": "2Al + 3Cu2+ -> 2Al3+ + 3Cu"
+    }
+  },
+  {
+    "id": "Ag",
+    "oxidant": "Ag",
+    "reductant": "AgMetal",
+    "terms": {
+      "Ag": -1,
+      "AgMetal": 1
+    },
+    "electrons": 1,
+    "E0_298": 0.7996,
+    "dE0_dT": -0.00065,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "equations": {
+      "Cu": "Cu + 2Ag+ -> Cu2+ + 2Ag"
+    }
+  },
+  {
+    "id": "FeIII",
+    "oxidant": "Fe3",
+    "reductant": "Fe2",
+    "terms": {
+      "Fe3": -1,
+      "Fe2": 1
+    },
+    "electrons": 1,
+    "E0_298": 0.771,
+    "dE0_dT": 0.0008,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "SnIV",
+    "oxidant": "Sn4",
+    "reductant": "Sn",
+    "terms": {
+      "Sn4": -1,
+      "Sn": 1
+    },
+    "electrons": 2,
+    "E0_298": 0.151,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "H",
+    "oxidant": "H",
+    "reductant": "H2",
+    "terms": {
+      "H": -2,
+      "H2": 1
+    },
+    "electrons": 2,
+    "E0_298": 0,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.14,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "modifiers": [
+      {
+        "action": "inhibit",
+        "min_molar": {
+          "NO3": 0.01
+        }
+      },
+      {
+        "action": "inhibit",
+        "min_molar": {
+          "SO4": 8,
+          "H": 16
+        }
+      }
+    ],
+    "equations": {
+      "Zn": "Zn + 2H+ -> Zn2+ + H2",
+      "Mg": "Mg + 2H+ -> Mg2+ + H2",
+      "Al": "2Al + 6H+ -> 2Al3+ + 3H2",
+      "Fe": "Fe + 2H+ -> Fe2+ + H2"
+    },
+    "partners": [
+      "Ca",
+      "Mg",
+      "Al",
+      "Mn",
+      "Zn",
+      "Cr",
+      "Fe",
+      "Cd",
+      "Co",
+      "Ni",
+      "Sn",
+      "Pb",
+      "Cu",
+      "Ag"
+    ]
+  },
+  {
+    "id": "water",
+    "oxidant": "H2O",
+    "reductant": "H2",
+    "terms": {
+      "H2O": -2,
+      "H2": 1,
+      "OH": 2
+    },
+    "electrons": 2,
+    "E0_298": -0.828,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "partners": [
+      "K",
+      "Na",
+      "Ca"
+    ],
+    "equations": {
+      "Na": "2Na + 2H2O -> 2Na+ + 2OH- + H2",
+      "K": "2K + 2H2O -> 2K+ + 2OH- + H2"
+    }
+  },
+  {
+    "id": "Cl2",
+    "oxidant": "Cl2",
+    "reductant": "Cl",
+    "terms": {
+      "Cl2": -1,
+      "Cl": 2
+    },
+    "electrons": 2,
+    "E0_298": 1.3583,
+    "dE0_dT": -0.0006,
+    "eta_ox": 0.06,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "Br2",
+    "oxidant": "Br2",
+    "reductant": "Br",
+    "terms": {
+      "Br2": -1,
+      "Br": 2
+    },
+    "electrons": 2,
+    "E0_298": 1.087,
+    "dE0_dT": -0.0006,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800
+  },
+  {
+    "id": "I2",
+    "oxidant": "I2",
+    "reductant": "I",
+    "terms": {
+      "I2": -1,
+      "I": 2
+    },
+    "electrons": 2,
+    "E0_298": 0.5355,
+    "dE0_dT": -0.0006,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "equations": {
+      "thiosulfate": "I2 + 2S2O3(2-) -> 2I- + S4O6(2-)"
+    }
+  },
+  {
+    "id": "oxygen",
+    "oxidant": "O2",
+    "reductant": "H2O",
+    "terms": {
+      "O2": -1,
+      "H": -4,
+      "H2O": 2
+    },
+    "electrons": 4,
+    "E0_298": 1.229,
+    "dE0_dT": -0.000846,
+    "eta_ox": 0.6,
+    "eta_red": 0.6,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false,
+    "partners": [
+      "persulfate"
+    ]
+  },
+  {
+    "id": "peroxide",
+    "oxidant": "peroxide",
+    "reductant": "H2O",
+    "terms": {
+      "peroxide": -1,
+      "H": -2,
+      "H2O": 2
+    },
+    "electrons": 2,
+    "E0_298": 1.776,
+    "dE0_dT": -0.0007,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "modifiers": [
+      {
+        "action": "inhibit",
+        "partner": "O2peroxide"
+      }
+    ]
+  },
+  {
+    "id": "O2peroxide",
+    "oxidant": "O2",
+    "reductant": "peroxide",
+    "terms": {
+      "O2": -1,
+      "H": -2,
+      "peroxide": 1
+    },
+    "electrons": 2,
+    "E0_298": 0.695,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false,
+    "modifiers": [
+      {
+        "action": "select",
+        "min_molar": {
+          "H": 1e-09
+        }
+      }
+    ]
+  },
+  {
+    "id": "O2alkaline",
+    "oxidant": "O2",
+    "reductant": "peroxide",
+    "terms": {
+      "O2": -1,
+      "H2O": -2,
+      "peroxide": 1,
+      "OH": 2
+    },
+    "electrons": 2,
+    "E0_298": -0.133,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false,
+    "partners": [
+      "MnNeutral"
+    ],
+    "modifiers": [
+      {
+        "action": "select",
+        "max_molar": {
+          "H": 1e-09
+        }
+      }
+    ]
+  },
+  {
+    "id": "MnAcid",
+    "oxidant": "MnO4",
+    "reductant": "Mn",
+    "terms": {
+      "MnO4": -1,
+      "H": -8,
+      "Mn": 1,
+      "H2O": 4
+    },
+    "electrons": 5,
+    "E0_298": 1.51,
+    "dE0_dT": -0.0003,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "equations": {
+      "I2": "2MnO4- + 10I- + 16H+ -> 2Mn2+ + 5I2 + 8H2O",
+      "Cl2": "2MnO4- + 10Cl- + 16H+ -> 2Mn2+ + 5Cl2 + 8H2O",
+      "FeIII": "2MnO4- + 10Fe2+ + 16H+ -> 2Mn2+ + 10Fe3+ + 8H2O",
+      "O2peroxide": "2MnO4- + 5H2O2 + 6H+ -> 2Mn2+ + 5O2 + 8H2O",
+      "oxalic": "2MnO4- + 5H2C2O4 + 6H+ -> 2Mn2+ + 10CO2 + 8H2O"
+    }
+  },
+  {
+    "id": "MnNeutral",
+    "oxidant": "MnO4",
+    "reductant": "MnO2",
+    "terms": {
+      "MnO4": -1,
+      "H2O": -2,
+      "MnO2": 1,
+      "OH": 4
+    },
+    "electrons": 3,
+    "E0_298": 0.59,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "partners": [
+      "O2alkaline",
+      "FeIII"
+    ],
+    "modifiers": [
+      {
+        "action": "select",
+        "max_molar": {
+          "H": 1e-09
+        }
+      },
+      {
+        "action": "scale",
+        "partner": "FeIII",
+        "scale": 0.00013542
+      }
+    ],
+    "equations": {
+      "O2alkaline": "2MnO4- + 3H2O2 -> 2MnO2(s) + 3O2 + 2OH- + 2H2O",
+      "FeIII": "MnO4- + 3Fe2+ + 2H2O -> MnO2(s) + 3Fe3+ + 4OH-"
+    }
+  },
+  {
+    "id": "CrVI",
+    "oxidant": "dichromate",
+    "reductant": "Cr",
+    "terms": {
+      "dichromate": -1,
+      "H": -14,
+      "Cr": 2,
+      "H2O": 7
+    },
+    "electrons": 6,
+    "E0_298": 1.33,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "equations": {
+      "FeIII": "Cr2O7(2-) + 6Fe2+ + 14H+ -> 2Cr3+ + 6Fe3+ + 7H2O",
+      "sulfite": "Cr2O7(2-) + 3SO3(2-) + 8H+ -> 2Cr3+ + 3SO4(2-) + 4H2O"
+    }
+  },
+  {
+    "id": "nitrateNO2",
+    "oxidant": "NO3",
+    "reductant": "NO2",
+    "terms": {
+      "NO3": -1,
+      "H": -2,
+      "NO2": 1,
+      "H2O": 1
+    },
+    "electrons": 1,
+    "E0_298": 0.8,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.15,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "modifiers": [
+      {
+        "action": "select",
+        "min_molar": {
+          "NO3": 6,
+          "H": 6
+        }
+      }
+    ],
+    "equations": {
+      "Cu": "Cu + 2NO3- + 4H+ -> Cu2+ + 2NO2 + 2H2O"
+    }
+  },
+  {
+    "id": "nitrateNO",
+    "oxidant": "NO3",
+    "reductant": "NO",
+    "terms": {
+      "NO3": -1,
+      "H": -4,
+      "NO": 1,
+      "H2O": 2
+    },
+    "electrons": 3,
+    "E0_298": 0.957,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.15,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "modifiers": [
+      {
+        "action": "inhibit",
+        "min_molar": {
+          "NO3": 6,
+          "H": 6
+        }
+      }
+    ],
+    "equations": {
+      "Cu": "3Cu + 2NO3- + 8H+ -> 3Cu2+ + 2NO + 4H2O"
+    }
+  },
+  {
+    "id": "sulfate",
+    "oxidant": "SO4",
+    "reductant": "SO2",
+    "terms": {
+      "SO4": -1,
+      "H": -4,
+      "SO2": 1,
+      "H2O": 2
+    },
+    "electrons": 2,
+    "E0_298": 0.17,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "modifiers": [
+      {
+        "action": "select",
+        "min_molar": {
+          "SO4": 8
+        }
+      },
+      {
+        "action": "select",
+        "partner": "Cu",
+        "min_temp": 80
+      },
+      {
+        "action": "inhibit",
+        "max_temp": 60,
+        "max_molar": {
+          "Cl": 0.001
+        }
+      }
+    ],
+    "equations": {
+      "Cu": "Cu + SO4(2-) + 4H+ -> Cu2+ + SO2 + 2H2O"
+    }
+  },
+  {
+    "id": "sulfite",
+    "oxidant": "SO4",
+    "reductant": "sulfite",
+    "terms": {
+      "SO4": -1,
+      "H": -2,
+      "sulfite": 1,
+      "H2O": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.93,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false
+  },
+  {
+    "id": "ClO",
+    "oxidant": "ClO",
+    "reductant": "Cl",
+    "terms": {
+      "ClO": -1,
+      "H": -2,
+      "Cl": 1,
+      "H2O": 1
+    },
+    "electrons": 2,
+    "E0_298": 1.482,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "equations": {
+      "Cl2": "ClO- + Cl- + 2H+ -> Cl2 + H2O"
+    }
+  },
+  {
+    "id": "ClObase",
+    "oxidant": "ClO",
+    "reductant": "Cl",
+    "terms": {
+      "ClO": -1,
+      "H2O": -1,
+      "Cl": 1,
+      "OH": 2
+    },
+    "electrons": 2,
+    "E0_298": 0.89,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "modifiers": [
+      {
+        "action": "select",
+        "max_molar": {
+          "H": 1e-09
+        }
+      }
+    ],
+    "equations": {
+      "I2": "ClO- + 2I- + H2O -> I2 + Cl- + 2OH-"
+    }
+  },
+  {
+    "id": "nitrite",
+    "oxidant": "nitrite",
+    "reductant": "NO",
+    "terms": {
+      "nitrite": -1,
+      "H": -2,
+      "NO": 1,
+      "H2O": 1
+    },
+    "electrons": 1,
+    "E0_298": 1.0,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false,
+    "equations": {
+      "NO2nitrite": "2NO2- + 2H+ -> NO + NO2 + H2O"
+    }
+  },
+  {
+    "id": "NO2nitrite",
+    "oxidant": "NO2",
+    "reductant": "nitrite",
+    "terms": {
+      "NO2": -1,
+      "nitrite": 1
+    },
+    "electrons": 1,
+    "E0_298": 0.867,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false
+  },
+  {
+    "id": "thiosulfate",
+    "oxidant": "tetrathionate",
+    "reductant": "thio",
+    "terms": {
+      "tetrathionate": -1,
+      "thio": 2
+    },
+    "electrons": 2,
+    "E0_298": 0.08,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false
+  },
+  {
+    "id": "oxalic",
+    "oxidant": "CO2",
+    "reductant": "oxalic",
+    "terms": {
+      "CO2": -2,
+      "H": -2,
+      "oxalic": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.49,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false
+  },
+  {
+    "id": "oxalate",
+    "oxidant": "CO2",
+    "reductant": "oxalate",
+    "terms": {
+      "CO2": -2,
+      "oxalate": 1
+    },
+    "electrons": 2,
+    "E0_298": -0.49,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "reduction": false
+  },
+  {
+    "id": "ferricyanide",
+    "oxidant": "ferricyanide",
+    "reductant": "ferrocyanide",
+    "terms": {
+      "ferricyanide": -1,
+      "ferrocyanide": 1
+    },
+    "electrons": 1,
+    "E0_298": 0.356,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "modifiers": [
+      {
+        "action": "inhibit",
+        "partner": "FeIII"
+      }
+    ]
+  },
+  {
+    "id": "iodate",
+    "oxidant": "iodate",
+    "reductant": "I",
+    "terms": {
+      "iodate": -1,
+      "H": -6,
+      "I": 1,
+      "H2O": 3
+    },
+    "electrons": 6,
+    "E0_298": 1.085,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false
+  },
+  {
+    "id": "persulfate",
+    "oxidant": "persulfate",
+    "reductant": "SO4",
+    "terms": {
+      "persulfate": -1,
+      "SO4": 2
+    },
+    "electrons": 2,
+    "E0_298": 2.01,
+    "dE0_dT": 0,
+    "eta_ox": 0.02,
+    "eta_red": 0.02,
+    "Ea": 18000,
+    "log10_A": 6.2,
+    "diffusion": 4800,
+    "oxidation": false
+  }
 ]

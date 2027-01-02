@@ -82,6 +82,7 @@ int32_t chemsim_vessel_tick_controlled(ChemLabSim *s, int32_t id, double dt,
          mutate(s, id, [&](Vessel &v) {
            const double retention = exp(-dt * (hood ? 4 : 1));
            const double gas_retention = v.sealed ? 1. : retention;
+           exchangeGases(v,dt,stir);
            v.h2_rate=0;
            v.thermal_load*=exp(-dt*1.8);
            v.surface_h2*=gas_retention;
@@ -90,6 +91,7 @@ int32_t chemsim_vessel_tick_controlled(ChemLabSim *s, int32_t id, double dt,
            v.foam *= retention;
            v.gas *= gas_retention;
            for (double &amount : v.headspace) amount *= gas_retention;
+           for (double &amount : v.untrapped_gas) amount *= gas_retention;
            v.mist *= retention;
            if (v.mist < 1e-6) v.mist = 0;
            if (v.gas < 1e-10) {

@@ -26,10 +26,39 @@ struct Contract {
   double target_distillate_ml = 0;
 };
 struct ReactionRecord {
-  std::string id;
+  std::string id, equation;
   std::vector<Component> terms;
+  double heat = 0;
+};
+struct EquilibriumRule : ReactionRecord {
+  SpeciesId product = no_species;
+  std::string polymorph_group;
+  double ksp = 0, log_beta = 0, dlnK_dT = 0, max_temp_c = 1e9;
+  bool pooled = false, needs_base = false;
+  // Optional conditional constant for a prepared concentrated reagent.
+  double alkaline_log_beta = 0, endpoint_molar = 0;
+};
+struct KineticModifier {
+  enum class Action { inhibit, passivate, select, scale };
+  Action action{};
+  std::string partner;
+  double min_temp = -273.15, max_temp = 1e9, scale = 1;
+  std::vector<std::pair<SpeciesId, double>> min_molar, max_molar;
+};
+struct RedoxCouple : ReactionRecord {
   int electrons = 0;
-  double ksp = 0, E0_298 = 0, heat = 0;
+  double E0_298 = 0, dE0_dT = 0, eta_ox = 0, eta_red = 0;
+  double Ea = 0, log10_A = 0, diffusion = 0;
+  double surface_speed = 0;
+  bool oxidation = true, reduction = true, on_contact = true;
+  std::vector<std::string> partners;
+  SpeciesId oxidant = no_species, reductant = no_species, deposit = no_species;
+  std::vector<KineticModifier> modifiers;
+  std::map<std::string,std::string,std::less<>> equations;
+};
+struct RedoxPair : ReactionRecord {
+  size_t acceptor = 0, donor = 0;
+  int electrons = 0;
 };
 struct ChemCatalog {
   SpeciesRegistry species;
@@ -37,7 +66,10 @@ struct ChemCatalog {
   std::string supplies;
   std::map<std::string, Contract, std::less<>> contracts;
   std::map<std::string, Reagent, std::less<>> reagents;
-  std::vector<ReactionRecord> equilibria, redox, reactions;
+  std::vector<EquilibriumRule> equilibria;
+  std::vector<RedoxCouple> redox;
+  std::vector<RedoxPair> pairs;
+  std::vector<ReactionRecord> reactions;
 };
 namespace chem {
 std::shared_ptr<const ChemCatalog> catalogFromMemory(const char* reagents, const char* contracts);

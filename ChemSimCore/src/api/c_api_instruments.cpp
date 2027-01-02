@@ -1,5 +1,6 @@
 #include "api/api_support.hpp"
 #include "solvers/acid_base.hpp"
+#include "solvers/equilibrium_solver.hpp"
 #include "optics/spectroscopy.hpp"
 #include <json.hpp>
 
@@ -167,6 +168,16 @@ int32_t chemsim_vessel_get_composition_json_utf8(const ChemLabSim *s,
   for (const auto &[key, n] : v.dry)
     j["species"].push_back({{"id", key}, {"moles", n}, {"dry", true}, {"grams", n*s->catalog.at(key).mass},
                             {"formula", s->catalog.at(key).formula + "(s)"}});
+  if (freshSpeciation(v) && v.equilibrium.complexes) {
+    // These concentrations are a subdivision of the analytical pools.
+    // They must not be added to the mole totals a second time.
+    auto& spec=j["speciation_molar"];
+    const auto& cache=v.equilibrium;
+    for (int i=0;i<cache.complexes;++i)
+      spec[v.mol.registry()[cache.secondary[i]].name]=cache.molarity[i];
+    for (int i=0;i<cache.count;++i)
+      spec[v.mol.registry()[cache.ids[i]].name]=speciatedMolarity(v,cache.ids[i]);
+  }
   return writeText(j.dump(), buf, size);
 } catch (...) {
   return 1;

@@ -1,5 +1,6 @@
 #include "solvers/thermal_phase.hpp"
 #include "solvers/chemistry.hpp"
+#include "solvers/gas_system.hpp"
 #include <cmath>
 #include <stdexcept>
 
@@ -10,8 +11,18 @@ double organicVolume(const Vessel& v) {
 }
 
 void dissolve(Vessel &v, const Reagent &r, double x, bool dry) {
-  for (auto key : r.ids)
+  for (auto key : r.ids) {
     v.mol[key] += x;
+    const auto& sp=v.mol.registry()[key];
+    if (sp.phase==Phase::gas) {
+      for (size_t i=0;i<size(gases);++i) if (sp.name==gases[i].product) {
+        v.headspace[i]+=x;
+        v.gas+=x;
+        v.hazard|=gases[i].hazards;
+        v.plume=gases[i].rgb;
+      }
+    }
+  }
   if (r.formula == "NH4Cl" || r.formula == "NH4NO3") {
     v.mol["boundN"] += x;
     if (dry) {

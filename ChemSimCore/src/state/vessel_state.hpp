@@ -3,6 +3,18 @@
 #include "state/species_amounts.hpp"
 
 using GasAmounts = std::array<double, 6>;
+// Speciation is a view of the analytical ledger, never additional matter.
+struct EquilibriumState {
+  static constexpr int max_basis = 24, max_solids = 24, max_complexes = 32;
+  uint64_t revision = 0;
+  int count = 0, complexes = 0;
+  std::array<SpeciesId,max_basis> ids{};
+  std::array<double,max_basis> y{};
+  std::array<SpeciesId,max_complexes> secondary{};
+  std::array<double,max_complexes> molarity{};
+  double volume = 0, temperature = 25, strength = 0, h = 1e-7;
+  bool nonideal = false;
+};
 struct GasTrap {
   GasAmounts moles{};
   size_t last_inlet = moles.size();
@@ -18,6 +30,7 @@ struct Vessel {
   bool uv_light = false;
   enum class Activity { ideal, debye_huckel };
   Activity activity = Activity::ideal;
+  EquilibriumState equilibrium;
   std::vector<SpeciesId> passivation;
   const ChemCatalog& data() const { return mol.data(); }
   double get(std::string_view name) const { return mol.get(name); }
@@ -25,6 +38,7 @@ struct Vessel {
   double aqueous = 0, temp = 25, capacity = 12, dilution = 0, gas = 0;
   // mol retains cumulative gas yields for assays. Only headspace can flow.
   GasAmounts headspace{};
+  std::array<double,3> dissolved_gas{}, untrapped_gas{};
   GasTrap trap;
   bool sealed = false;
   int outlet_ticks = 0;

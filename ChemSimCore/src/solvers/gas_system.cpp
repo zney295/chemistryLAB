@@ -1,8 +1,61 @@
 #include "solvers/gas_system.hpp"
+#include "solvers/equilibrium_solver.hpp"
+#include <cmath>
 #include <numeric>
 
 using namespace std;
 namespace chem {
+double henryTransfer(const Species& sp,double kelvin,double liquid_l,double head_l,
+                     double dissolved,double gas,double seconds,double stir) {
+  if (!(seconds>0 && liquid_l>0 && head_l>0 && sp.henry_cp>0)) return 0;
+  // Sander (2023) H_s^cp in mol m^-3 Pa^-1. The dimensionless partition
+  // ratio C_l/C_g = H_s^cp RT follows from the ideal gas equation.
+  const double T=clamp(kelvin,150.,800.);
+  const double H=sp.henry_cp*exp(clamp(sp.henry_temp*(1/T-1/298.15),-30.,30.));
+  const double partition=H*8.314462618*T;
+  const double ratio=partition*liquid_l/head_l;
+  const double kL=.12*(1+3*stir), kG=60.*(1+stir);
+  const double kLa=1./(1./kL+partition/kG);
+  const double equilibrium=(dissolved-ratio*gas)/(1+ratio);
+  return clamp(equilibrium*(-expm1(-kLa*(1+ratio)*seconds)),
+               min(0.,equilibrium),max(0.,equilibrium));
+}
+void exchangeGases(Vessel& v,double seconds,double stir) {
+  if (!(seconds>0 && v.aqueous>0)) return;
+  const auto& reg=v.mol.registry();
+  const double head=max(.001,gasCapacityMl(v)*.001-v.aqueous);
+  // Preserve cumulative yields in mol. Dissolved and headspace fractions
+  // are partitions of those yields, not new molecules in the assay.
+  constexpr string_view names[]={"CO2","SO2","H2S"};
+  for (size_t i=0;i<size(names);++i) {
+    auto& gas=i==0?v.headspace[3]:v.untrapped_gas[i];
+    auto& dissolved=v.dissolved_gas[i];
+    if (!(gas>0 || dissolved>0)) continue;
+    const double dn=henryTransfer(reg[reg.require(names[i])],v.temp+273.15,v.aqueous,
+                                   head,dissolved,gas,seconds,stir);
+    gas=max(0.,gas+dn);
+    dissolved=max(0.,dissolved-dn);
+    v.gas=max(0.,v.gas+dn);
+    if (i && gas>1e-10) v.hazard|=CHEM_TOXIC;
+  }
+  auto& head_n=v.headspace[1];
+  if (head_n>0 || (v.get("N")>0 && (v.temp>40 || v.get("OH")>1e-8 || v.sealed || stir>0))) {
+    const auto n=reg.require("N"), gas=reg.require("NH3gas");
+    const double free=min(max(0.,v.get(n)-v.get("boundN")),speciatedMolarity(v,n)*v.aqueous);
+    const double dn=henryTransfer(reg[gas],v.temp+273.15,v.aqueous,head,free,head_n,seconds,stir);
+    if (abs(dn)<1e-15) return;
+    v.mol[n]-=dn;
+    v.mol[gas]+=dn;
+    head_n+=dn;
+    v.gas=max(0.,v.gas+dn);
+    v.temp-=23000*dn/v.capacity;
+    if (dn>0) {
+      v.hazard|=CHEM_TOXIC;
+      v.record("NH3(aq) -> NH3(g)");
+      if (v.plume==RGB{}) v.plume={1,1,1};
+    }
+  }
+}
 double gasCapacityMl(const Vessel &v) {
   return v.liquid_limit > 0 ? v.liquid_limit * 1000. : 250.;
 }

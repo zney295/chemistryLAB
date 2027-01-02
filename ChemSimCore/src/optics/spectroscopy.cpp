@@ -2,6 +2,7 @@
 #include "solvers/thermal_phase.hpp"
 #include "solvers/gas_system.hpp"
 #include "solvers/acid_base.hpp"
+#include "solvers/equilibrium_solver.hpp"
 #include "catalog/minerals.hpp"
 #include <cmath>
 
@@ -51,7 +52,7 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
   if (v.aqueous) {
     double h = hydrogen(v);
     s.ph = -log10(h);
-    s.ionic_strength_molar = balance(v, h).strength;
+    s.ionic_strength_molar = freshSpeciation(v)?v.equilibrium.strength:balance(v,h).strength;
     auto absorb = [&](const char *id, RGB eps) {
       for (int i = 0; i < 3; i++)
         s.absorbance_rgb[i] += static_cast<float>(eps[i] * n(id) / v.aqueous);

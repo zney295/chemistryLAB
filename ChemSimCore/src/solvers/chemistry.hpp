@@ -15,12 +15,9 @@ struct Chemistry {
   double &n(const char *id) { return v.mol[id]; }
   double react(const char* eq,std::initializer_list<Term> terms,double heat=0,double limit=1e30);
   void emit(double x,int flags,RGB rgb=white);
-  void precipitate(const Mineral& m);
   void run(double dt);
-  void amphoteric();
-  void redox();
-  void analytical(double dt);
-  void phosphate(const char* metal,const char* solid,int ratio,double ksp);
+  void analytical();
+  void partitionIodine(double previous,double extracted);
   void organic(double dt);
 };
 } // namespace chem

@@ -1,6 +1,7 @@
 #include "catalog/catalog_loader.hpp"
 #include "api/api_support.hpp"
 #include "career/contracts.hpp"
+#include "solvers/redox_engine.hpp"
 #include "catalog_defaults.hpp"
 #include <cctype>
 #include <filesystem>
@@ -67,26 +68,114 @@ void loadSpecies(ChemCatalog& catalog, const Path* dir) {
     s.henry_temp = row.value("henry_temp",0.);
     s.hydrolysis = row.value("hydrolysis",0.);
     s.pKa = row.value("pKa",vector<double>{});
+    s.protons = row.value("protons",0);
     if (!valid(s.mass) || !valid(s.density) || !valid(s.henry_cp) || !valid(s.hydrolysis) ||
-        s.pKa.size()>8 || any_of(s.pKa.begin(),s.pKa.end(),[](double p){return abs(p)>80;}))
+        s.pKa.size()>8 || s.protons<0 || size_t(s.protons)>s.pKa.size() ||
+        any_of(s.pKa.begin(),s.pKa.end(),[](double p){return abs(p)>80;}))
       throw invalid_argument("species properties");
+    for (size_t i=0;i<s.pKa.size();++i)
+      s.log_protonation[i+1]=s.log_protonation[i]+log(10.)*s.pKa[s.pKa.size()-1-i];
     if (auto o=catalog.optics.find(s.name); o!=catalog.optics.end()) s.optics=o->second;
+    // Prepared v3 standards can be dosed by ID without adding a new bottle
+    // or changing the Full / Demo cabinet enumeration.
+    if (row.contains("feed")) {
+      const double fraction=row.value("fraction",0.);
+      const string key=row.at("feed");
+      if (s.mass<=0 || s.density<=0 || fraction<0 || fraction>1 || key.empty() ||
+          !catalog.reagents.emplace(key,Reagent{s.formula,s.mass,s.density,fraction,{s.name}}).second)
+        throw invalid_argument("invalid prepared standard");
+      catalog.reagents.try_emplace(s.formula,catalog.reagents.at(key));
+    }
     catalog.species.append(std::move(s),row.value("aliases",vector<string>{}));
   }
 }
-void loadReactions(const SpeciesRegistry& registry, const Json& rows, vector<ReactionRecord>& dest) {
+void loadRedox(const SpeciesRegistry& registry,const Json& row,RedoxCouple& rule) {
+  rule.electrons=row.at("electrons");
+  rule.E0_298=row.at("E0_298");
+  rule.dE0_dT=row.at("dE0_dT");
+  rule.eta_ox=row.at("eta_ox");
+  rule.eta_red=row.at("eta_red");
+  rule.Ea=row.at("Ea");
+  rule.log10_A=row.at("log10_A");
+  rule.diffusion=row.at("diffusion");
+  rule.surface_speed=row.value("surface_speed",0.);
+  rule.oxidation=row.value("oxidation",true);
+  rule.reduction=row.value("reduction",true);
+  rule.on_contact=row.value("on_contact",true);
+  rule.oxidant=registry.require(row.at("oxidant").get<string>());
+  rule.reductant=registry.require(row.at("reductant").get<string>());
+  if (row.contains("deposit")) rule.deposit=registry.require(row.at("deposit").get<string>());
+  if (row.contains("equations")) row.at("equations").get_to(rule.equations);
+  rule.partners=row.value("partners",vector<string>{});
+  if (rule.electrons<1 || rule.electrons>24 || abs(rule.E0_298)>10 ||
+      abs(rule.dE0_dT)>.1 || !valid(rule.Ea) || abs(rule.log10_A)>40 ||
+      !valid(rule.eta_ox) || !valid(rule.eta_red) || !valid(rule.diffusion) ||
+      !valid(rule.surface_speed) || rule.diffusion==0)
+    throw invalid_argument("bad half reaction "+rule.id);
+  if (!row.contains("modifiers")) return;
+  for (const auto& item:row.at("modifiers")) {
+    using Action=KineticModifier::Action;
+    static const map<string,Action> names{{"inhibit",Action::inhibit},{"select",Action::select},
+                                          {"passivate",Action::passivate},{"scale",Action::scale}};
+    KineticModifier m;
+    m.action=names.at(item.at("action"));
+    m.partner=item.value("partner","");
+    m.min_temp=item.value("min_temp",-273.15);
+    m.max_temp=item.value("max_temp",1e9);
+    m.scale=item.value("scale",1.);
+    if (!valid(m.scale) || m.min_temp>m.max_temp) throw invalid_argument("redox modifier");
+    auto bounds=[&](const char* field,auto& dest) {
+      if (!item.contains(field)) return;
+      for (const auto& [name,value]:item.at(field).items()) {
+        if (!valid(value)) throw invalid_argument("redox activity bound");
+        dest.emplace_back(registry.require(name),value.get<double>());
+      }
+    };
+    bounds("min_molar",m.min_molar);
+    bounds("max_molar",m.max_molar);
+    rule.modifiers.push_back(std::move(m));
+  }
+}
+
+template<class Rule>
+void loadReactions(const SpeciesRegistry& registry, const Json& rows, vector<Rule>& dest) {
   for (const auto& row : rows) {
-    ReactionRecord rule;
+    Rule rule;
     rule.id = row.at("id");
+    rule.equation = row.value("equation",string{});
+    set<SpeciesId> unique;
     for (const auto& [key,val] : row.at("terms").items()) {
-      if (!val.is_number_integer()) throw invalid_argument("nonintegral coefficient");
-      rule.terms.push_back({registry.require(key),val.get<int>()});
+      const auto id=registry.require(key);
+      if (!val.is_number_integer() || !unique.insert(id).second ||
+          val.get<double>() < -10000 || val.get<double>() > 10000)
+        throw invalid_argument("invalid stoichiometry");
+      rule.terms.push_back({id,val.get<int>()});
     }
-    rule.electrons = row.value("electrons",0);
-    rule.ksp = row.value("ksp",0.);
-    rule.E0_298 = row.value("E0_298",0.);
     rule.heat = row.value("heat",0.);
-    registry.validate(rule.id,rule.terms,rule.electrons);
+    int electrons=0;
+    if constexpr (is_same_v<Rule,RedoxCouple>) {
+      loadRedox(registry,row,rule);
+      electrons=rule.electrons;
+    } else if constexpr (is_same_v<Rule,EquilibriumRule>) {
+      rule.product=registry.require(rule.id);
+      rule.ksp=row.value("ksp",0.);
+      rule.log_beta=row.value("log_beta",0.);
+      rule.alkaline_log_beta=row.value("alkaline_log_beta",0.);
+      rule.endpoint_molar=row.value("endpoint_molar",0.);
+      rule.polymorph_group=row.value("polymorph_group","");
+      rule.pooled=row.value("pooled",false);
+      rule.needs_base=row.value("needs_base",false);
+      rule.dlnK_dT=row.value("dlnK_dT",0.);
+      rule.max_temp_c=row.value("max_temp_c",1e9);
+      if ((rule.ksp>0)==row.contains("log_beta") || !valid(rule.ksp) ||
+          abs(rule.log_beta)>100 || abs(rule.dlnK_dT)>1 || !valid(rule.endpoint_molar) ||
+          abs(rule.alkaline_log_beta)>100 || rule.terms.size()!=3 || !unique.contains(rule.product) ||
+          (rule.ksp>0)!=(registry[rule.product].phase==Phase::solid))
+        throw invalid_argument("invalid equilibrium "+rule.id);
+      for (auto [id,k]:rule.terms)
+        if (id==rule.product ? k!=1 : (k>=0 || k < -32)) throw invalid_argument("equilibrium terms");
+    }
+    registry.validate(rule.id,rule.terms,electrons);
     dest.push_back(std::move(rule));
   }
 }
@@ -228,6 +317,7 @@ shared_ptr<const ChemCatalog> build(Json data, const Json& contracts, const Path
   for (auto& [_,reagent] : catalog->reagents) validateReagent(catalog->species,reagent);
   loadReactions(catalog->species,table(dir,"equilibria.json",defaults::equilibria),catalog->equilibria);
   loadReactions(catalog->species,table(dir,"redox_half_reactions.json",defaults::redox_half_reactions),catalog->redox);
+  compileRedoxPairs(*catalog);
   loadReactions(catalog->species,table(dir,"reactions_unified.json",defaults::reactions_unified),catalog->reactions);
   loadContracts(*catalog,ChemLabSim(catalog),contracts);
   return catalog;

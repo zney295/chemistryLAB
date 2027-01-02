@@ -28,7 +28,9 @@ struct Species {
   double dHf_298 = 0; // kJ/mol
   double henry_cp = 0, henry_temp = 0; // mol/(m^3 Pa), K
   double hydrolysis = 0;
+  int protons = 0; // H already present in the analytical formula relative to the base
   std::vector<double> pKa;
+  std::array<double,9> log_protonation{}; // cumulative ln(beta), indexed by added H
   OpticalSpecies optics;
 };
 struct Component {

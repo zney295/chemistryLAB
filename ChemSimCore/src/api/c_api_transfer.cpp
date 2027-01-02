@@ -15,16 +15,10 @@ static int32_t transferLiquid(ChemLabSim *source, int32_t from, ChemLabSim *rece
   if (pipette && !a.dry.empty()) return 0;
   const double fraction = abs(ml-a.aqueous*1000.) <= 1e-9 ? 1. : min(1., ml*.001 / a.aqueous);
   // Only species explicitly modelled as dissolved pass through the filter.
-  static constexpr string_view dissolved[] = {
-      "H2O","Ag","K","Li","Na","Al","Fe3","Fe2","Mn","Ca","Ba","Sr","Pb",
-      "Cu","Zn","H","OH","Cl","I","Br","NO3","MnO4","SO4","N","Ac","P",
-      "C","S","ammine","zincate","aluminate","EtOH","glucose","aldehyde",
-      "peroxide","gluconate","boundN","boundAc","I2","FeSCN","SCN","ferrocyanide","DMG","Ni","Co","CoCl4","Cr",
-      "dichromate","thio","tetrathionate","ClO","Mg","Cd","nitrite","sulfite","oxalic","citric",
-      "salicylic","phenol","violet","FeSal","sucrose","fructose","acetone","methanol","isopropanol",
-      "bicarb","citEq","salEq","oxEq"};
   for (auto [key,n] : a.mol) {
-    if (find(begin(dissolved), end(dissolved), key) == end(dissolved)) continue;
+    const auto phase=a.mol.registry()[a.mol.registry().require(key)].phase;
+    if (phase!=Phase::aqueous && phase!=Phase::marker) continue;
+    if (key=="airO2Used" || key=="mouthNO2" || key=="starchI" || key=="starch") continue;
     double moved = n * fraction;
     b.mol[key] += moved;
     a.mol.at(key) -= moved;

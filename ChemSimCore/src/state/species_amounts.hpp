@@ -10,15 +10,24 @@ class SpeciesAmounts {
   std::shared_ptr<const ChemCatalog> catalog;
   std::vector<double> values;
   std::vector<SpeciesId> active;
+  uint64_t revision = 0;
 public:
   explicit SpeciesAmounts(std::shared_ptr<const ChemCatalog> data)
       : catalog(std::move(data)), values(catalog->species.size()) {}
   const ChemCatalog& data() const { return *catalog; }
   const SpeciesRegistry& registry() const { return catalog->species; }
   std::span<const SpeciesId> ids() const { return active; }
+  uint64_t version() const { return revision; }
+  void compact() {
+    // Keep the solvent slot of an anhydrous liquid. Evaporation and
+    // hydration address that slot even when it is initially empty.
+    const auto water=registry().require("H2O");
+    std::erase_if(active,[&](auto id){return id!=water && values[id]==0;});
+  }
   double get(SpeciesId id) const { return id==no_species ? 0 : values.at(id); }
   double get(std::string_view name) const { return get(registry().find(name)); }
   double& operator[](SpeciesId id) {
+    ++revision;
     auto& value = values.at(id);
     if (value==0) {
       auto less = [&](SpeciesId a, SpeciesId b){return registry()[a].name < registry()[b].name;};
@@ -28,7 +37,10 @@ public:
     return value;
   }
   double& operator[](std::string_view name) { return (*this)[registry().require(name)]; }
-  double& at(std::string_view name) { return values.at(registry().require(name)); }
+  double& at(std::string_view name) {
+    ++revision;
+    return values.at(registry().require(name));
+  }
   struct Iterator {
     using iterator_category = std::forward_iterator_tag;
     using difference_type = std::ptrdiff_t;

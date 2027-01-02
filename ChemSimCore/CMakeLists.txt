@@ -37,6 +37,8 @@ set(CHEMSIM_SOURCES
   src/solvers/acid_base.cpp
   src/solvers/analytical.cpp
   src/solvers/chemistry.cpp
+  src/solvers/equilibrium_solver.cpp
+  src/solvers/redox_engine.cpp
   src/solvers/gas_system.cpp
   src/solvers/thermal_phase.cpp
 )
@@ -53,7 +55,7 @@ foreach(target IN ITEMS ChemSimCore ChemSimCoreShared)
 endforeach()
 include(CTest)
 if(BUILD_TESTING)
- add_executable(chemsim_tests tests/tests.cpp)
+ add_executable(chemsim_tests tests/tests.cpp tests/inorganic.cpp)
  target_include_directories(chemsim_tests SYSTEM PRIVATE third_party src)
  target_link_libraries(chemsim_tests PRIVATE ChemSimCore)
  add_test(NAME chemistry COMMAND chemsim_tests)
