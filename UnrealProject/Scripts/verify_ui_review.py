@@ -384,9 +384,11 @@ def check():
     assert profile["task_rows_passed"]
     assert profile["lesson_paging_passed"] and profile["shop_grid_passed"] and profile["shop_purchases_passed"]
     traces = smoke["support_traces_cm"]
-    assert traces.keys() == smoke["bench_contact_cm"].keys() and len(traces) == 48
+    assert smoke["bench_reagents"] == 0 and smoke["reagent_shelf"] == {"SupplyCabinet": 8}
+    assert smoke["cabinet"] == {"powder": 81, "alkali": 2, "amber": 3, "clear": 16}
+    assert traces.keys() == smoke["bench_contact_cm"].keys() and len(traces) == 41
     feet = [g for row in traces.values() for g in row["gaps"][1:]]
-    assert len(feet) == 192 and all(g is not None and abs(g) < .05 for g in feet)
+    assert len(feet) == 4 * len(traces) and all(g is not None and abs(g) < .05 for g in feet)
     # The central ray can pass through the aperture in the distiller ring.
     openings = [row["label"] for row in traces.values()
                 if row["gaps"][0] is None or abs(row["gaps"][0]) >= .05]
@@ -395,7 +397,7 @@ def check():
                          "max_abs_side_gap_cm": max(map(abs, feet)), "center_openings": openings}
     assert set(smoke["language_keys"]) == set(languages)
     assert smoke["language_keys"] == {lang: len(rows) for lang, rows in languages.items()}
-    assert smoke["Art/Catalog"] == 57 and len(smoke["language_keys"]) == 12
+    assert smoke["Art/Catalog"] == 107 and len(smoke["language_keys"]) == 12
     output["status"] = "passed"
     (reports / "ui_review_checks.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf8")
     print("PASS", sum(s["frames"] for s in output["captures"].values()), "frames,",

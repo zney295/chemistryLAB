@@ -148,17 +148,15 @@ void ALabChemistCharacter::ContactFrame()
         }
         else
         {
-            const FString Key=ReviewShot==4 ? TEXT("glucose") : ReviewShot==5 ? TEXT("silver-nitrate") : TEXT("water");
-            for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
-                if (It->HasCap() && It->Chemical==Key && !It->ActorHasTag(TEXT("CabinetTray")))
+            const FString Key=ReviewShot==4 ? TEXT("glucose") : ReviewShot==5 ? TEXT("hydrogen-peroxide") : TEXT("water");
+            if (auto* Stock=StageSupply(Key))
+            {
+                for (const FVector& Offset : {FVector(-36,0,24),FVector(0,0,36),FVector(0,35,14)})
                 {
-                    for (const FVector& Offset : {FVector(-36,0,24),FVector(0,0,36),FVector(0,35,14)})
-                    {
-                        Aim(It->Body->Bounds.Origin,Offset,65);
-                        if (Trace()==*It) { Grab(); break; }
-                    }
-                    if (Held) break;
+                    Aim(Stock->Body->Bounds.Origin,Offset,65);
+                    if (Trace()==Stock) { Grab(); break; }
                 }
+            }
             if (!Held || Held->Chemical!=Key) { Fail(TEXT("bottle")); return; }
         }
     }

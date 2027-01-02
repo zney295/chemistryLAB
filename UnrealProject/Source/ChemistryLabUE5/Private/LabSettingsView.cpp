@@ -320,7 +320,7 @@ void SLabMenuOverlay::Controls()
     const std::initializer_list<const TCHAR*> LabActions={
         TEXT("Grab"),TEXT("Uncap"),TEXT("Inspect"),TEXT("Reset"),TEXT("Indicator"),TEXT("Hood")};
     Group(Right,TEXT("LabActions"),LabActions);
-    Group(Left,TEXT("SystemKeys"),{TEXT("Tutorial")});
+    Group(Left,TEXT("SystemKeys"),{TEXT("Tutorial"),TEXT("SupplyCabinet")});
     Left->AddSlot().AutoHeight().Padding(0,8)[SNew(SHorizontalBox)
         +SHorizontalBox::Slot()[LabText(Tr(TEXT("Menu")),13)]
         +SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(116)[LabText(TEXT("Tab / Esc"),13,TextSecondary)]]];

@@ -66,7 +66,7 @@ void SLabMenuOverlay::ShowContextLesson()
         const int32 Steps[]={1,1,2,3,1};
         Id=Steps[FMath::Clamp(Chemist->PracticeStep,0,4)];
     }
-    if (Chemist->PracticeStep==5 && Sim->GuidedLesson>=0) Id=Sim->GuidedLesson;
+    if ((Chemist->PracticeStep==5 || Sim->GuidedLesson==0) && Sim->GuidedLesson>=0) Id=Sim->GuidedLesson;
     bQuickGuide=true;
     ShowLesson(Id);
 }
@@ -75,7 +75,7 @@ FString SLabMenuOverlay::LessonTitle(int32 Id) const
 {
     const TCHAR* Titles[] = {TEXT("Movement"),TEXT("Grab"),TEXT("Flow"),TEXT("Inspect"),TEXT("Hood"),
         TEXT("AnalyticalScale"),TEXT("Hotplate"),TEXT("TransferPipette"),TEXT("FilterStand"),TEXT("Mortar"),
-        TEXT("Distiller"),TEXT("Burette NaOH"),TEXT("Drawer"),TEXT("ContractDesk"),TEXT("Career"),
+        TEXT("Distiller"),TEXT("BuretteTool"),TEXT("Drawer"),TEXT("ContractDesk"),TEXT("Career"),
         TEXT("TestTube"),TEXT("Digital pH Probe"),TEXT("Colorimeter"),TEXT("Thermometer"),TEXT("Bunsen Burner")};
     static_assert(UE_ARRAY_COUNT(Titles)==LessonCount);
     return Tr(Titles[Id]);
@@ -149,7 +149,7 @@ void SLabMenuOverlay::Tutorial()
             Action(TEXT("Tutorial"));
             break;
         case 1:
-            Action(TEXT("Grab")); Action(TEXT("Uncap"));
+            Action(TEXT("SupplyCabinet")); Action(TEXT("Grab")); Action(TEXT("Uncap"));
             Instruction(Key(TEXT("Grab")),Tr(TEXT("Drop"))); break;
         case 2:
             Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("Use"))); Instruction(Tr(TEXT("Wheel")),Tr(TEXT("Flow")));
@@ -184,7 +184,8 @@ void SLabMenuOverlay::Tutorial()
             Instruction(Tr(TEXT("Wheel")),Tr(TEXT("Target"))+TEXT("   ·   5–100\u00A0mL   ·   ±5\u00A0mL"));
             Instruction(Key(TEXT("Grab")),Tr(TEXT("RunDistill"))+TEXT("   /   ")+Tr(TEXT("StopDistill"))); break;
         case 11:
-            Instruction(Key(TEXT("Grab")),Tr(TEXT("Burette NaOH")));
+            Instruction(Key(TEXT("Grab")),Tr(TEXT("BuretteTool")));
+            Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("Source"))+TEXT("   →   ")+Tr(TEXT("Receiver")));
             Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("Pour"))+TEXT("   ·   0.05\u00A0mL"));
             Instruction(Tr(TEXT("Wheel")),Tr(TEXT("Flow"))); break;
         case 12:
@@ -217,7 +218,7 @@ void SLabMenuOverlay::Tutorial()
             Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("Thermometer"))+TEXT("    ·    °C"));
             Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("Stir"))); break;
         case 19:
-            Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("SampleTongs"))+TEXT("   ·   Cu"));
+            Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("LoadTongs")));
             Instruction(Tr(TEXT("MouseLeft")),Tr(TEXT("Bunsen Burner"))+TEXT("    ·    ")+Tr(TEXT("Heat")));
             Instruction(Key(TEXT("Grab")),Tr(TEXT("EmergencyShower"))); break;
     }

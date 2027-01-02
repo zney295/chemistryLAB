@@ -227,20 +227,6 @@ void SLabMenuOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
         {
             if (FVector::DistSquared(It->GetActorLocation(),FVector(0,0,95))>4) continue;
             DisplayFlask=*It;
-            // Preserve the silhouette of the open flask in this camera alone.
-            // Do not move the bottle or disturb collision, stock or pre-existing hidden actors.
-            if (auto* PC=Cast<APlayerController>(Chemist->GetController()))
-            {
-                for (TActorIterator<ALabDirectToolActor> Tool(Chemist->GetWorld()); Tool; ++Tool)
-                {
-                    const FVector Offset=Tool->GetActorLocation()-DisplayFlask->GetActorLocation();
-                    if (Tool->Kind!=ELabToolKind::ReagentBottle || Offset.X<=0 || Offset.X>55 ||
-                        FMath::Abs(Offset.Y)>5 || FMath::Abs(Offset.Z)>20 || PC->HiddenActors.Contains(*Tool)) continue;
-                    PC->HiddenActors.Add(*Tool);
-                    BackgroundBottle=*Tool;
-                    break;
-                }
-            }
 #if WITH_EDITOR
             // Capture runs unpaused for screenshot callbacks. Match the paused title world.
             if (FParse::Param(FCommandLine::Get(),TEXT("LabVisualReview"))) DisplayFlask->SetActorTickEnabled(false);
@@ -279,10 +265,6 @@ void SLabMenuOverlay::ClosePreview()
         DisplayFlask->Precipitate->SetVisibility(Original.PrecipitateHeightM>1.e-5);
         DisplayFlask->Optics->Push(Original,nullptr,Graphics->ActiveTier<=ELabGraphicsTier::Balanced_BakedSSR,DisplayFlask->CapacityMl);
     }
-    if (BackgroundBottle.IsValid() && Chemist.IsValid())
-        if (auto* PC=Cast<APlayerController>(Chemist->GetController()))
-            PC->HiddenActors.Remove(BackgroundBottle.Get());
-    BackgroundBottle.Reset();
     DisplayFlask.Reset();
     if (Sim.IsValid()) Sim->CloseTitleSample();
 }

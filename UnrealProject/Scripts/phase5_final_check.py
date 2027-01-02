@@ -17,11 +17,33 @@ def verify_wave(name,release,base,proof):
     # Require the actual runtime set in UFS, independent of the source copy.
     smoke=json.loads((root/'Reports/ue5_smoke_report.json').read_text('utf-8-sig'))
     assert smoke['status']=='passed'
+    assert smoke["built_reflection_captures"]==1 and smoke["bench_reagents"]==0
+    assert smoke["cabinet"]=={"clear":16,"amber":3,"powder":81,"alkali":2}
     live={mesh for mesh,count in smoke['glass_lod_components'].items() if count}
     manifest=(release/'Windows/Manifest_UFSFiles_Win64.txt').read_text('utf-8-sig')
     cooked={line.split('\t')[0] for line in manifest.splitlines()}
     required={f'{game}/{p.as_posix()}' for p in assets if p.stem in live or p.stem.startswith('Scene_')}
     assert len(required)==len(live)+4 and required<=cooked,required-cooked
+    # Compare the real cook input to the authoring assets. The Demo level
+    # intentionally differs because its cabinet has a shorter list of labels.
+    cabinet=json.loads((base/'Content/Data/reagents.json').read_text('utf-8-sig'))
+    containers={key:0 for key in ("clear","amber","powder","alkali")}
+    inputs=[Path("Content/Art/Alpine/AlpineLab_SM_Pullout.uasset"),
+            Path("Content/Maps/L_ChemistryLab_BuiltData.uasset")]
+    level=Path("Content/Maps/L_ChemistryLab.umap")
+    assert f"{game}/{level.as_posix()}" in cooked
+    if name=="Full": inputs.append(level)
+    for row in cabinet:
+        kind=row["container"]
+        containers[kind]+=1
+        assert (row["phase"]=="solid")== (kind in ("powder","alkali")) == (row["mass_fraction"]==0)
+        assert "supplied_phase" not in row and "stock_molar" not in row
+        inputs.extend([art/"Labels"/("T_Label_"+row["id"]+".uasset"),
+                       Path("Content/Materials/Labels")/("M_Label_"+row["id"]+".uasset")])
+    assert all(containers.values()) and sum(containers.values())==proof['labels']
+    for path in inputs:
+        assert sha(project/path)==sha(base/path),path
+        assert f"{game}/{path.as_posix()}" in cooked,path
     assert sha(core/'lib/Win64/ChemSimCore.lib')==sha(base.parent/'ChemSimCore/lib/Win64/ChemSimCore.lib')
     for path in (project/'Source').rglob('*'):
         if path.is_file(): assert sha(path)==sha(base/path.relative_to(project)),path
@@ -48,7 +70,7 @@ def verify_wave(name,release,base,proof):
         assert len(timed)==2 and {(r['tier'],r['api']) for r in timed}=={('Ultra','-dx12'),('Potato','-dx11')}
         assert all(r['responsive'] and r['seconds']>=16 and r['exit']==r['bootstrapExit']==0 and
                    r['binary_sha256']==proof['binary_sha256'] and r['bootstrap_sha256']==launcher for r in timed)
-    return dict(glass_meshes=len(sources),live_meshes_in_ufs=len(live),mode_cards=4,layout_cells=len(cells),layout_warnings=0,
+    return dict(cabinet=containers,bench_reagents=0,built_reflections=1,glass_meshes=len(sources),live_meshes_in_ufs=len(live),mode_cards=4,layout_cells=len(cells),layout_warnings=0,
                 frames=sum(len(cell['images']) for cell in cells),labels=sum(cell['slate_labels'] for cell in cells))
 
 def combined_manifest():

@@ -249,6 +249,10 @@ bool ULabSimSubsystem::AddReagent(int32 Id, FString Formula, double Grams)
 bool ULabSimSubsystem::Dose(int32 Id, FString Formula, double Ml)
 {
 #if LAB_NATIVE
+    // Bare IDs and formula aliases in Unreal always refer to physical stock.
+    // The compatibility ABI also accepts explicit prepared 1 M standards.
+    if (!Formula.EndsWith(TEXT("-1M")) && !Formula.EndsWith(TEXT("-supply")))
+        Formula+=TEXT("-supply");
     if (auto* S = Vessels.FindRef(Id))
         return chemsim_vessel_dose_volume_ml(S, 0, TCHAR_TO_UTF8(*Formula), Ml) != 0;
 #endif

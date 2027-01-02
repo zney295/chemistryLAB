@@ -404,7 +404,10 @@ void SLabMenuOverlay::ShowDetail()
     if (Item.Group==0 || Item.Group==5)
     {
         FString Pack=FString::Printf(TEXT("%s   ·   +%.0f\u00A0%s"),*Item.Formula,Item.Pack,*Item.Unit);
+        if (Item.Key==TEXT("organic-kit")) Pack+=TEXT(" + 5 g");
         if (Item.Stock>=0) Pack+=FString::Printf(TEXT("   ·   %s %.2f\u00A0%s"),*Tr(TEXT("Stock")),Item.Stock,*Item.Unit);
+        if (Item.Stock>=0 && Item.Key==TEXT("organic-kit"))
+            Pack+=FString::Printf(TEXT(" + %.3g g"),Sim->Available(TEXT("phenol")));
         Add(LabText(Pack,13,AccentCyan,true));
     }
     auto Description=LabText(Item.Info,13,TextSecondary,false,false);

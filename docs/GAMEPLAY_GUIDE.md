@@ -26,10 +26,14 @@ Ngoài ra có nút **Thử nghiệm tự do (Sandbox)** mở sẵn toàn bộ th
 
 ## 2. Thao tác cơ bản trong phòng
 
-- **Cầm & mở nắp:** `E` để cầm/đặt dụng cụ; `Q` để mở hoặc đóng nắp chai/hũ. Nếu vị trí đặt không hợp lệ, tay vẫn giữ món đồ và phát âm báo.
-- **Rót & cấp chất:** Nhắm vào bình rồi nhấn/giữ **Chuột trái**. Cuộn **Con lăn** để chỉnh lưu lượng (`mL/s`) hoặc lượng chất rắn (`0,05 g`). Trên burette, nhấp để cấp `0,05 mL`, giữ để nhỏ giọt liên tục (van tự xoay).
+1. Nhấn `C` hoặc nhấn `E` vào khay bên tủ hóa chất. Tìm `H2O` hoặc `CuSO4`. Chọn một chất để lấy vào tay. Khi đang cầm chai hoặc hũ, chọn chất khác để đổi. Khi cầm dụng cụ, tủ đặt hóa chất trên khay.
+2. Nhấn `Q` để mở nắp. Nhắm vào bình trên bàn rồi dùng chuột trái. Giữ để rót chất lỏng, nhấp một lần cho mỗi phần chất rắn. Cuộn để thay đổi lưu lượng hoặc khối lượng theo bước 0,05 g. Có thể dùng cân để chọn tới 0,001 g.
+3. Để xem CuSO₄ hòa tan trong game, cấp H₂O và một phần CuSO₄ (s) vào cùng bình theo thứ tự bất kỳ. Theo dõi màu và nhấn `V` để xem thành phần. Lượng chất rắn chưa tan có thể còn ở đáy.
+4. Đặt chai bằng `E` khi ngắm vào chỗ trống đủ rộng trên bàn. Nhấn `E` vào khay tủ để trả chai đang cầm. Trong tủ, chọn **Trả vào tủ** hoặc **Trả tất cả**. Tủ tự đóng nắp và giải phóng khe. Việc trả chai không hoàn lại lượng đã cấp.
+
 - **Cốc & Bồn rửa:** Nhấn `Shift + E` để nhấc cốc rỗng. Tại bồn rửa, `E` ưu tiên rửa cốc đang cầm, sau đó đến bình gần nhất trong phạm vi `1,8 m`.
-- **Quan sát nhanh:** Giữ **Chuột phải** để nhìn gần. Khi tay trống và ngắm vào bình: `V` xem thành phần (`mmol`), `I` đổi chỉ thị pH (hiển thị đúng tên chỉ thị trên thanh dưới), `R` rửa bình.
+- Khi cầm dụng cụ và ngắm vào bình, hoặc khi xem thành phần bằng `V`, máy tự thu góc nhìn về 62°. Giữ chuột phải để nhìn gần hơn ở 50°. Rời mục tiêu để trở về góc nhìn đã chọn. Chế độ giảm chuyển động đổi góc nhìn tức thì và giữ nguyên vị trí mắt.
+- Bài **Di chuyển** đặt sẵn H₂O. Đi đến bàn giữa, nhắm vào nhãn H₂O và giữ chuột phải đến khi hoàn thành. Bài rót yêu cầu cầm đúng chai, mở nắp, rót thành công, nhấn `V` trên đúng bình và đặt chai xuống chỗ trống.
 - **Hướng dẫn nhanh:** Nhắm vào bất kỳ dụng cụ nào rồi nhấn `H` để mở thẳng bài hướng dẫn tương ứng.
 - **Menu & Khẩn cấp:** Nhấn `Tab` hoặc `Esc` để mở/đóng menu. Kể cả khi đang yêu cầu tắm vòi sen khẩn cấp, `Esc` vẫn mở được menu để chỉnh cài đặt hoặc thoát game.
 
@@ -40,11 +44,14 @@ Ngoài ra có nút **Thử nghiệm tự do (Sandbox)** mở sẵn toàn bộ th
 - **Điểm danh 7 ngày:** Nhận tín dụng và vật tư mỗi ngày; ngày 3 và ngày 7 tặng thêm vé Phòng Đặc Biệt. Tiền thưởng ưu tiên trừ nợ trước nếu đang ghi nợ.
 - **Đồ bảo hộ trong Sự nghiệp (5/5 món):** Mở **Cửa hàng → Đồ bảo hộ** hoặc nhấn `E` tại tủ bảo hộ. Mua áo, găng, kính, ủng (`10` tín dụng/món) và mặt nạ lọc khí (`150` tín dụng; tổng `190/200` vốn ban đầu), sau đó chọn **Đeo** từng món để đạt `5/5` trên góc phải HUD trước khi thao tác mẫu. Nếu thiếu tiền mua đồ bảo hộ, hệ thống cho phép ghi nợ và trừ dần vào thu nhập sau.
 - **Cửa hàng (7 mục):** Tách rõ hóa chất/khoáng chất, thiết bị, đồ bảo hộ và vé mở khóa. Dải xanh lá báo đã sở hữu, dải xanh lam ghi giá; nhấp thẻ để xem công dụng, tồn kho hoặc chỉnh số lượng mua.
-- **Tủ hóa chất:** Có 5 khe khay (2 chai trong, 2 hũ bột, 1 chai hổ phách) để gọi ra từ 83 hóa chất trong kho. Khi đổi hóa chất, nắp tự đóng về vị trí chuẩn.
+- Tủ chứa đủ 102 hóa chất trong bản Full, gồm 81 hũ bột hoặc tinh thể, hai hũ kim loại kiềm, 16 chai trong và ba chai hổ phách. Khay có tám khe tương ứng với ba hũ bột, một hũ kim loại kiềm, hai chai trong và hai chai hổ phách. Vạch màu đánh dấu những chất đã lấy. Khi hết chỗ, hãy trả chai lọ trước khi chọn thêm.
+- Trong Sự nghiệp, NaOH, bộ oxi hóa khử và bộ tạo phức được tính bằng gam. Bộ hữu cơ có hai phần riêng, 5 g chất rắn và 150 mL dung môi. Hồ sơ cũ giữ nguyên tỉ lệ vật tư còn lại trong gói.
 
 ---
 
 ## 4. Dụng cụ và trạm thí nghiệm
+
+Buret và pipet chia độ được cấp từ một bình nguồn. Cầm dụng cụ, nhấp vào bình dung dịch đã chuẩn bị, rồi nhấp vào bình nhận khác. Một nhấp buret chuyển 0,05 mL. Giữ để nhỏ liên tục. Lượng đã chuyển được trừ khỏi bình nguồn. Nhấn `Q` để bỏ chọn nguồn. Với hóa chất lỏng, có thể cầm chai đã mở và nhấn `E` lên dụng cụ để nối trực tiếp. Muốn gắp Cu, mở hũ Cu, đặt lên bàn rồi dùng kẹp nhấp vào hũ và bình nhận.
 
 | Trạm / Dụng cụ | Cách dùng trong game |
 |---|---|

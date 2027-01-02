@@ -2,6 +2,8 @@
 #include "LabScalabilitySubsystem.h"
 #include "LabVesselActor.h"
 #include "Engine/StaticMesh.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "NiagaraComponent.h"
 #include "NiagaraSystem.h"
@@ -121,7 +123,12 @@ void ALabDirectToolActor::UpdateStream(ALabVesselActor* Target,float Dt,bool Qui
     const bool Fast=GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>()->NeedsSkyFill();
     auto* Mat=Fast ? StreamFastMaterial.Get() : StreamMaterial.Get();
     if (StreamMesh->GetMaterial(0)!=Mat) StreamMesh->SetMaterial(0,Mat);
-    Mat->SetVectorParameterValue(TEXT("StreamTint"),StreamTint);
+    // Light reflected from fresh crystal faces keeps dark grains readable
+    // against the slate. Keep the catalog tint for the actual surface impact.
+    // Temporal upscaling blends rapidly moving, isolated crystal faces into
+    // the background. Keep enough covered pixels to retain their highlights.
+    const FLinearColor Grain=FMath::Lerp(StreamTint,FLinearColor::White,.16f)*(Fast ? 1.f : 1.7f);
+    Mat->SetVectorParameterValue(TEXT("StreamTint"),bPowderStream ? Grain : StreamTint);
     Mat->SetScalarParameterValue(TEXT("Powder"),bPowderStream ? 1.f : 0.f);
     Mat->SetScalarParameterValue(TEXT("Motion"),Quiet ? 0.f : 1.f);
     const int32 Layer=Receiver->Fluid->TranslucencySortPriority+2;
@@ -166,6 +173,19 @@ void ALabDirectToolActor::UpdateStream(ALabVesselActor* Target,float Dt,bool Qui
     const double Head=FMath::Min(1.f,StreamAge/HeadTime);
     const double Tail=FMath::Clamp(TailAge/TailTime,0.f,1.f);
     const float Power=FMath::Clamp(JetFlow/6.f,.28f,1.f);
+    // Bound subpixel breakup at 576p without making close-up streams thicker.
+    double PixelCm=0.;
+    if (auto* PC=GetWorld()->GetFirstPlayerController(); PC && PC->PlayerCameraManager)
+    {
+        int32 X=0,Y=0;
+        PC->GetViewportSize(X,Y);
+        const auto* Eye=PC->PlayerCameraManager.Get();
+        // Visibility is decided at the actual raster size, before upscaling.
+        const auto* Graphics=GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
+        const double Scale=FMath::Clamp(Graphics->ResolutionPercent*.01,.5,1.);
+        if (X>0) PixelCm=FMath::Min(.27,2.*FVector::Dist(JetSource,Eye->GetCameraLocation())*
+            FMath::Tan(FMath::DegreesToRadians(Eye->GetFOVAngle()*.5))/(X*Scale));
+    }
     const bool Tube=!bDropStream && !bPowderStream;
     bool Hit=Tube && Head>=1 && PreviousTailAge<TailTime;
     JetPositions.Reset();
@@ -220,7 +240,7 @@ void ALabDirectToolActor::UpdateStream(ALabVesselActor* Target,float Dt,bool Qui
             const double Speed=.4+1.2*T;
             const double Wave=Quiet ? 0 : FMath::SmoothStep(.08,.22,T)*
                 (.087*FMath::Sin(Length*2.1-Clock*28.)+.049*FMath::Sin(Length*3.7-Clock*39.+1.4));
-            double R=R0*FMath::Pow(.4/Speed,.45)*(1.+Wave);
+            double R=FMath::Max(PixelCm*1.06,R0*FMath::Pow(.4/Speed,.45))*(1.+Wave);
             if ((I==0 && Tail>0) || (I==Rings-1 && Head<1)) R*=.13;
             Ring(I,12,Last,AxisAt(T),R,Length,0.);
         }
@@ -256,7 +276,7 @@ void ALabDirectToolActor::UpdateStream(ALabVesselActor* Target,float Dt,bool Qui
     else if (!Tube)
     {
         const float Flight=bPowderStream ? .19f : float(DripTime);
-        const float Interval=bPowderStream ? Flight/15.f : FMath::Clamp(.063f/JetFlow,.049f,.31f);
+        const float Interval=bPowderStream ? Flight/32.f : FMath::Clamp(.063f/JetFlow,.049f,.31f);
         const int32 Last=FMath::FloorToInt((StreamAge-FMath::Max(0.f,TailAge))/Interval);
         const int32 First=FMath::Max(0,FMath::FloorToInt((PreviousAge-Flight)/Interval)+1);
         for (int32 I=First;I<=Last;++I)
@@ -268,8 +288,10 @@ void ALabDirectToolActor::UpdateStream(ALabVesselActor* Target,float Dt,bool Qui
             const double T=FMath::Max(0.,Age-Hold)/(Flight-Hold);
             const double Growth=Hold>0. ? FMath::SmoothStep(0.,Hold,Age) : 1.;
             if (T>=1.) { Hit=true; continue; }
-            const double Spread=bPowderStream ? .075+.21*T : 0.;
-            Bead(T,bPowderStream ? .105+.031*FMath::Cos(I*5.1) : .079+.058*Growth,
+            const double Spread=bPowderStream ? .11+.25*T : 0.;
+            const double R=bPowderStream ? FMath::Max(Fast ? .14 : .215,PixelCm*(Fast ? 1.18 : 1.6))*(1.+.16*FMath::Cos(I*5.1)) :
+                FMath::Max(.079+.058*Growth,PixelCm*.96);
+            Bead(T,R,
                 Spread*FVector(FMath::Sin(I*12.7),FMath::Cos(I*9.3),0) +
                 FVector::DownVector*(Hold>0. ? .145*Growth*(1.-T) : 0.),bPowderStream);
         }

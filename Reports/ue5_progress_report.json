@@ -102,8 +102,8 @@
       },
       "Pb2+ + 2I- -> PbI2(s)": {
         "count": 1,
-        "temperature": 24.99812128176479,
-        "ph": 7.000030794348333,
+        "temperature": 24.9981285687762,
+        "ph": 7.000030674904942,
         "bLiquid": true,
         "liquid": {
           "r": 1,
@@ -183,7 +183,7 @@
       },
       "Ca2+ + CO3(2-) -> CaCO3(s)": {
         "count": 2,
-        "temperature": 24.998789970195794,
+        "temperature": 24.998783306312276,
         "ph": 7,
         "bLiquid": false,
         "liquid": {
@@ -204,14 +204,14 @@
           "b": 0,
           "a": 1
         },
-        "heightMm": 0.07399149984121323,
+        "heightMm": 0.07395748794078827,
         "bubbleHz": 0,
         "plumeOpacity": 0
       },
       "H2O(l) -> H2O(g) -> H2O(l)": {
         "count": 1,
-        "temperature": 24.99926314874209,
-        "ph": 7.000012077822779,
+        "temperature": 24.99926089332659,
+        "ph": 7.000012114791628,
         "bLiquid": true,
         "liquid": {
           "r": 1,
@@ -256,8 +256,9 @@
     "stock": {
       "potassium-iodide": 20,
       "glucose": 1.849,
-      "sodium-hydroxide": 99.9
+      "sodium-hydroxide": 3.6
     },
+    "stockRevision": 1,
     "bRespirator": true,
     "bAnalyticalScale": true,
     "bTransferPipette": true,

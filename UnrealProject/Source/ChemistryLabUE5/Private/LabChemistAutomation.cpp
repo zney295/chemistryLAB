@@ -95,6 +95,24 @@ bool ALabChemistCharacter::BeginAutomation()
         FPlatformMisc::RequestExit(false);
         return true;
     }
+    if (!GIsEditor && FParse::Param(FCommandLine::Get(),TEXT("LabWorkReview")) &&
+        FParse::Param(FCommandLine::Get(),TEXT("LabVisualReview")))
+    {
+        auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+        Lab->ProtectReviewProfile();
+        Lab->Profile=FLabProfile{};
+        Lab->Mode=ELabMode::ChaosSandbox;
+        Lab->SolarHour=10.;
+        auto* Graphics=GetGameInstance()->GetSubsystem<ULabScalabilitySubsystem>();
+        Graphics->ApplyTier(FParse::Param(FCommandLine::Get(),TEXT("LabPotato")) ?
+            ELabGraphicsTier::PotatoDX11_iGPU : ELabGraphicsTier::High_Lumen);
+        FString Lang=TEXT("vi");
+        FParse::Value(FCommandLine::Get(),TEXT("ReviewLanguage="),Lang);
+        GetGameInstance()->GetSubsystem<ULabLocalizationSubsystem>()->Select(Lang);
+        UE_LOG(LogTemp,Display,TEXT("LAB_WORK_TIER %d scale=%.1f"),int32(Graphics->ActiveTier),Graphics->ResolutionPercent);
+        bWorkReview=true;
+        return true;
+    }
     const bool Realism=FParse::Param(FCommandLine::Get(),TEXT("LabRealismReview"));
     bReviewActive=!GIsEditor && (Realism || FParse::Param(FCommandLine::Get(),TEXT("LabVisualReview")));
     if (bReviewActive)
@@ -173,15 +191,18 @@ bool ALabChemistCharacter::Phase3Test(bool Restart)
         return true;
     }
 
-    // Exercise both historical schemas through the real JSON converter, preserving
-    // their migrated snapshots for field-by-field comparison outside the engine.
-    for (int32 Version=1;Version<=4;++Version)
+    // Version 5 saves made before the cabinet change also lack stockRevision.
+    // Reload every migrated profile to catch a second mL-to-g conversion.
+    for (int32 Version=1;Version<=5;++Version)
     {
         const FString Source=FPaths::ChangeExtension(Path,FString::Printf(TEXT("v%d"),Version));
         const FString Result=FPaths::ChangeExtension(Path,FString::Printf(TEXT("migrated%d"),Version));
         P3_VERIFY(IFileManager::Get().Copy(*Path,*Source)==COPY_OK && Sim->LoadProfile());
         P3_VERIFY(P.SchemaVersion==5 && P.Credits==860 && P.bHotplate && P.Achievements.Contains(TEXT("Mirror")));
         P3_VERIFY(P.Journal.Num()==1 && P.Observations.IsEmpty() && Binding(TEXT("Reset"))==EKeys::T);
+        P3_VERIFY(P.StockRevision==1 && Sim->SaveProfile() && Sim->LoadProfile());
+        P3_VERIFY(P.Stock.FindRef(TEXT("sodium-hydroxide"))==2. && P.Stock.FindRef(TEXT("redox-kit"))==1.25);
+        P3_VERIFY(P.Stock.FindRef(TEXT("complex-kit"))==3.75 && P.Stock.FindRef(TEXT("organic-solids"))==2.5);
         P3_VERIFY(Sim->SaveProfile() && IFileManager::Get().Copy(*Result,*Path)==COPY_OK);
     }
     UE_LOG(LogTemp,Display,TEXT("LAB_P3_LEGACY_PASS"));
@@ -289,7 +310,7 @@ bool ALabChemistCharacter::Phase3Test(bool Restart)
     const int32 Aliquot=Sim->CreateVessel(100.);
     P3_VERIFY(Sim->IsUnidentified(Sim->ContractVessel) && Sim->GetCompositionJson(Sim->ContractVessel).IsEmpty());
     P3_VERIFY(Sim->Filter(Sim->ContractVessel,Aliquot,1.) && Sim->IsUnidentified(Aliquot));
-    P3_VERIFY(Sim->Dose(Aliquot,TEXT("NaOH"),1) && Sim->Step(Aliquot,.05,Visual));
+    P3_VERIFY(Sim->AddReagent(Aliquot,TEXT("NaOH"),.04) && Sim->Step(Aliquot,.05,Visual));
     P3_VERIFY(Sim->Equation(Aliquot).IsEmpty() && Sim->GetCompositionJson(Aliquot).IsEmpty() && P.Journal.Num()==1);
     P3_VERIFY(Sim->Reset(Aliquot) && !Sim->IsUnidentified(Aliquot));
     Sim->ReleaseVessel(Aliquot);
@@ -418,11 +439,9 @@ bool ALabChemistCharacter::PracticeTest()
     for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
     {
         Tools.Add(It->Kind,*It);
-        if (It->Chemical==TEXT("water")) Water=*It;
-        if (It->Chemical==TEXT("glucose")) Jar=*It;
     }
     for (TActorIterator<ALabStationActor> It(GetWorld());It;++It) Stations.Add(It->StationKind,*It);
-    P3_VERIFY(Cup && Tube && Receiver && Water && Jar && !Held && !Menu);
+    P3_VERIFY(Cup && Tube && Receiver && !Held && !Menu);
     for (auto Kind : {K::TransferPipette,K::FilterFunnel,K::PowderSpatula,K::TitrationBurette,
                       K::TubeBrush,K::DigitalPhProbe,K::Colorimeter,K::Thermometer,K::BunsenBurner})
         P3_VERIFY(Tools.Contains(Kind));
@@ -453,9 +472,67 @@ bool ALabChemistCharacter::PracticeTest()
         switch (I)
         {
         case 0:
+        {
+            Water=PracticeBottle.Get();
+            P3_VERIFY(Water && Water->Chemical==TEXT("water") && Water->GetActorLocation().X<0);
+            const auto Home=GetActorLocation();
             GetCharacterMovement()->Velocity=FVector(40,0,0);
+            UpdatePractice(nullptr,.1f);
+            P3_VERIFY(!bWalkedToBench && !Sim->bLessonVerified);
+            SetActorLocation(Home+FVector(21,0,0));
+            AimDown(Cup->Glass->Bounds.Origin);
+            Inspect(true);
+            Camera->SetFieldOfView(50);
+            for (int N=0;N<10;++N) UpdatePractice(Cup,.1f);
+            P3_VERIFY(bWalkedToBench && !bPracticeLabelAimed && !LabelHold && !Sim->bLessonVerified);
+            Inspect(false);
+            const FVector Label=PracticeLabelPoint();
+            const FVector Behind=Label-Water->GetActorRightVector()*75.+FVector(0,0,44);
+            Camera->SetWorldLocationAndRotation(Behind,(Label-Behind).Rotation());
+            Inspect(true);
+            for (int N=0;N<10;++N) UpdatePractice(nullptr,.1f);
+            P3_VERIFY(!bPracticeLabelAimed && !LabelHold && !Sim->bLessonVerified);
+            Inspect(false);
+            const FVector Eye=Label+FVector(-75,0,44);
+            Camera->SetWorldLocationAndRotation(Eye,(Label-Eye).Rotation());
+            P3_VERIFY(Trace()==Water);
+            for (int N=0;N<10;++N) UpdatePractice(nullptr,.1f);
+            P3_VERIFY(bPracticeLabelAimed && !LabelHold && !Sim->bLessonVerified);
+            Inspect(true);
+            for (int N=0;N<3;++N) UpdatePractice(nullptr,.1f);
+            P3_VERIFY(LabelHold>0 && !Sim->bLessonVerified);
+            Inspect(false);
+            UpdatePractice(nullptr,.1f);
+            P3_VERIFY(!LabelHold && PracticeStep==0);
+            // Putting the bottle away cannot complete the lesson. Recall it
+            // through the other clear slot and place it back on the bench.
+            ReturnSupplies(true);
+            UpdatePractice(nullptr,.1f);
+            P3_VERIFY(!PracticeBottle.IsValid() && !bPracticeLabelAimed && PracticeStep==0);
+            P3_VERIFY(StageSupply(TEXT("hydrochloric-acid"))==Water);
+            P3_VERIFY(FetchSupply(TEXT("water")) && Held!=Water && PracticeBottle.Get()==Held);
+            Water=Held.Get();
+            AimDown(FVector(-29,12,95));
+            P3_VERIFY(CanPlaceHeld());
+            Grab();
+            P3_VERIFY(!Held && Water==PracticeBottle.Get());
+            const FVector Reissued=PracticeLabelPoint();
+            const FVector Front=(Reissued-Water->GetActorLocation()).GetSafeNormal2D();
+            const FVector NextEye=Reissued+Front*75.+FVector(0,0,44);
+            Camera->SetWorldLocationAndRotation(NextEye,(Reissued-NextEye).Rotation());
+            P3_VERIFY(Trace()==Water);
+            Inspect(true);
+            for (int N=0;N<5;++N) UpdatePractice(nullptr,.1f);
+            Inspect(false);
+            Camera->SetFieldOfView(P.FieldOfView);
+            SetActorLocation(Home);
+            P3_VERIFY(PracticeStep==INDEX_NONE && (P.FinishedLessons&1));
+            UE_LOG(LogTemp,Display,TEXT("LAB_MOVE_PASS displacement, label, interrupted hold, cabinet return, sustained RMB"));
             break;
+        }
         case 1: case 2: case 3:
+            Water=PracticeBottle.Get();
+            P3_VERIFY(Water);
             AimDown(Water->Body->Bounds.Origin);
             Grab();
             UpdatePractice(nullptr);
@@ -491,6 +568,8 @@ bool ALabChemistCharacter::PracticeTest()
             break;
         }
         case 9:
+            Jar=PracticeBottle.Get();
+            P3_VERIFY(Jar && Jar->Chemical==TEXT("glucose"));
             Camera->SetWorldLocationAndRotation(Tools[K::PowderSpatula]->Body->Bounds.Origin+FVector(0,-55,46),
                 FVector(0,55,-46).Rotation());
             Grab();
@@ -508,7 +587,11 @@ bool ALabChemistCharacter::PracticeTest()
             P3_VERIFY(!Held);
             break;
         case 10: Stations[S::Distiller]->AdjustSetpoint(1); break;
-        case 11: Tools[K::TitrationBurette]->Use(Cup,0,true); break;
+        case 11:
+            Tools[K::TitrationBurette]->Use(Cup,0,true);
+            P3_VERIFY(!Sim->bLessonVerified && Tools[K::TitrationBurette]->FilterSource.Get()==Cup);
+            Tools[K::TitrationBurette]->Use(Receiver,0,true);
+            break;
         case 12: P3_VERIFY(Stations[S::Drawer]->Interact(this)); break;
         case 13:
             P3_VERIFY(Stations[S::ContractDesk]->Interact(this) && MenuOpen());
@@ -559,10 +642,13 @@ bool ALabChemistCharacter::BenchTest()
     ALabDirectToolActor* Jar = nullptr;
     for (TActorIterator<ALabDirectToolActor> It(GetWorld()); It; ++It)
     {
-        if (It->Chemical == TEXT("water")) Water = *It;
+        LAB_BENCH_VERIFY(It->Chemical.IsEmpty());
+        if (!It->SlotType.IsEmpty())
+            LAB_BENCH_VERIFY(It->IsHidden() && !It->GetActorEnableCollision() && !It->Body->IsVisible());
         if (It->Kind == ELabToolKind::TitrationBurette) Burette = *It;
-        if (It->Chemical == TEXT("glucose")) Jar = *It;
     }
+    Water=StageSupply(TEXT("water"));
+    Jar=StageSupply(TEXT("glucose"));
     LAB_BENCH_VERIFY(Water && Burette && Vessel && Jar && Jar->IsJar());
     LAB_BENCH_VERIFY(GetCharacterMovement()->MaxWalkSpeed==195.f && !Arms->CastShadow);
     LAB_BENCH_VERIFY(!Water->StreamTarget.IsValid() && !Jar->StreamTarget.IsValid());
@@ -609,6 +695,7 @@ bool ALabChemistCharacter::BenchTest()
     LAB_BENCH_VERIFY(!Water->StreamMesh->IsVisible());
     LAB_BENCH_VERIFY(Sim->Step(Id,.01,Snapshot) && Snapshot.LiquidVolumeLitres>0);
     LAB_BENCH_VERIFY(!Water->bCapDetached && Vessel->ResetVessel());
+    Jar->Grams=1.;
     Jar->Use(Vessel,.01f,true);
     LAB_BENCH_VERIFY(Sim->Available(Jar->Chemical)==5);
     Jar->ToggleCap();
@@ -624,6 +711,15 @@ bool ALabChemistCharacter::BenchTest()
     LAB_BENCH_VERIFY(Burette->Stopcock->GetStaticMesh() && Burette->ValveAngle == 0);
     Sim->Profile.bReducedMotion = true;
     Burette->Flow = 1.f;
+    auto* Source=NearestVessel(FVector(-14,34,95));
+    LAB_BENCH_VERIFY(Source && Source!=Vessel && Source->ResetVessel());
+    const auto Base=FString(TEXT("sodium-hydroxide"));
+    LAB_BENCH_VERIFY(!Sim->Dispense(Source->VesselId,Base,.4,false));
+    LAB_BENCH_VERIFY(Sim->Dispense(Source->VesselId,Base,.4,true) &&
+        Sim->Dispense(Source->VesselId,TEXT("water"),10.,false) && Sim->SaveProfile());
+    Source->Tick(.01f);
+    Burette->Use(Source,0,true);
+    LAB_BENCH_VERIFY(Burette->FilterSource.Get()==Source && Burette->ValveAngle==0);
     Burette->Use(Vessel,0,true);
     LAB_BENCH_VERIFY(Burette->ValveAngle == 90.f && Burette->StreamTarget.Get()==Vessel);
     Burette->Use(Vessel,.035f,false);
@@ -633,7 +729,8 @@ bool ALabChemistCharacter::BenchTest()
     LAB_BENCH_VERIFY(Burette->ValveAngle == 0);
     Sim->Profile.bReducedMotion = false;
     LAB_BENCH_VERIFY(Sim->Step(Id,.01,Snapshot) && FMath::IsNearlyEqual(Snapshot.LiquidVolumeLitres,.0001,1.e-9));
-    LAB_BENCH_VERIFY(Sim->LoadProfile() && FMath::IsNearlyEqual(Sim->Available(Burette->Chemical),99.90,1.e-7));
+    LAB_BENCH_VERIFY(Sim->LoadProfile() && FMath::IsNearlyEqual(Sim->Available(Base),3.6,1.e-7));
+    LAB_BENCH_VERIFY(Sim->Step(Source->VesselId,.01,Snapshot) && FMath::IsNearlyEqual(Snapshot.LiquidVolumeLitres,.0099,1.e-9));
     LAB_BENCH_VERIFY(Vessel->ResetVessel());
     // A bench-mounted burette has an owner, but no attachment to the hand.
     // Exercise feedback through that owner and the full reset path.
@@ -647,7 +744,7 @@ bool ALabChemistCharacter::BenchTest()
     PracticeVessel.Reset();
     PracticeStep=1;
     Burette->Use(Vessel,0,true);
-    LAB_BENCH_VERIFY(PracticeStep==2 && PracticeVessel.Get()==Vessel);
+    LAB_BENCH_VERIFY(PracticeStep==1 && !PracticeVessel.IsValid());
     PracticeStep=INDEX_NONE;
     PracticeVessel.Reset();
     Burette->StopUse();
@@ -660,6 +757,7 @@ bool ALabChemistCharacter::BenchTest()
     Banner.Reset();
     BannerTime=0;
     Burette->ResetTool();
+    LAB_BENCH_VERIFY(Source->ResetVessel() && !Burette->FilterSource.IsValid() && Burette->Chemical.IsEmpty());
     LAB_BENCH_VERIFY(!Burette->GetOwner() && Burette->ValveAngle==0 && Burette->GetActorTransform().Equals(InitialPose,.001));
     const FVector Foot=Burette->BuretteBase->Bounds.Origin;
     LAB_BENCH_VERIFY(Burette->Footprint->GetComponentLocation().Equals(FVector(Foot.X,Foot.Y,InitialPose.GetLocation().Z+.035),.01));
@@ -669,7 +767,8 @@ bool ALabChemistCharacter::BenchTest()
     LAB_BENCH_VERIFY(Hood && Hood->bUnderHood && !Vessel->bUnderHood && Sim->bHoodOn);
     // Exercise the same gas event on both sides of the hood boundary.
     auto GasTest = [Sim,&Snapshot](int32 Sample) {
-        return Sim->Dose(Sample,TEXT("ammonia"),1) && Sim->Dose(Sample,TEXT("NaOH"),1) &&
+        return Sim->Dose(Sample,TEXT("ammonia"),1) && Sim->Dose(Sample,TEXT("water"),1) &&
+            Sim->AddReagent(Sample,TEXT("NaOH"),.04) &&
             Sim->Step(Sample,.03,Snapshot) && (Snapshot.HazardFlags & 1);
     };
     LAB_BENCH_VERIFY(GasTest(Hood->VesselId) && Sim->Profile.Health == 100);
@@ -817,6 +916,8 @@ bool ALabChemistCharacter::BenchTest()
     UE_LOG(LogTemp,Display,TEXT("LAB_SHOP_BUY_PASS preview, device, stock, PPE, persistence, duplicate lock"));
     ToggleMenu();
     LAB_BENCH_VERIFY(StartPractice(1));
+    Water=PracticeBottle.Get();
+    LAB_BENCH_VERIFY(Water);
     const auto WaterHome=Water->GetActorTransform();
     const auto AimDown = [this](FVector Point) {
         Camera->SetWorldLocationAndRotation(Point+FVector(0,0,55),FRotator(-90,0,0));
@@ -846,7 +947,9 @@ bool ALabChemistCharacter::BenchTest()
     UpdatePractice(nullptr);
     LAB_BENCH_VERIFY(Held==Water && PracticeStep==1);
     AimDown(Vessel->Glass->Bounds.Origin);
-    LAB_BENCH_VERIFY(Trace()==Vessel);
+    LAB_BENCH_VERIFY(Trace()==Vessel && !CanPlaceHeld());
+    Grab();
+    LAB_BENCH_VERIFY(Held==Water && Banner!=GetGameInstance()->GetSubsystem<ULabLocalizationSubsystem>()->Text(TEXT("Unavailable")));
     Dose(true);
     Held->Use(Vessel,.25f,true);
     Dose(false);
@@ -884,6 +987,7 @@ bool ALabChemistCharacter::BenchTest()
     Sim->Profile.bReducedMotion=false;
     const FVector Spot(-48,45,95);
     AimDown(Spot);
+    LAB_BENCH_VERIFY(CanPlaceHeld());
     Grab();
     UpdatePractice(nullptr);
     LAB_BENCH_VERIFY(!Held && PracticeStep==INDEX_NONE);
@@ -998,9 +1102,7 @@ bool ALabChemistCharacter::InstrumentTest()
     LAB_INSTRUMENT_VERIFY(Sim->LoadProfile() && !Scale->IsLocked() && !Plate->IsLocked());
     LAB_INSTRUMENT_VERIFY(FMath::IsNearlyEqual(Scale->ReadingGrams(),Boat->EmptyMassGrams,1.e-8));
     LAB_INSTRUMENT_VERIFY(Scale->Interact(this) && FMath::IsNearlyZero(Scale->ReadingGrams()));
-    ALabDirectToolActor* Jar = nullptr;
-    for (TActorIterator<ALabDirectToolActor> It(GetWorld()); It; ++It)
-        if (It->Chemical == TEXT("glucose")) { Jar = *It; break; }
+    auto* Jar=StageSupply(TEXT("glucose"));
     LAB_INSTRUMENT_VERIFY(Jar && Jar->HasCap() && !Jar->bCapDetached);
     const auto AimAt = [this](const UStaticMeshComponent* Part,const FVector& Offset)
     {
@@ -1033,6 +1135,8 @@ bool ALabChemistCharacter::InstrumentTest()
     Grab();
     LAB_INSTRUMENT_VERIFY(!Held);
     Jar->ResetTool();
+    Jar=StageSupply(TEXT("glucose"));
+    LAB_INSTRUMENT_VERIFY(Jar);
     AimAt(Boat->Body,FVector(-17,0,18));
     LAB_INSTRUMENT_VERIFY(Trace() == Boat);
     Grab();
@@ -1113,7 +1217,8 @@ bool ALabChemistCharacter::InstrumentTest()
     LAB_INSTRUMENT_VERIFY(Thermometer->Reading==Cup->Visual.TemperatureC);
     Rod->Use(Cup,.05f,true);
     LAB_INSTRUMENT_VERIFY(Cup->ManualStirTime>0);
-    LAB_INSTRUMENT_VERIFY(Sim->Dose(Cup->VesselId,TEXT("CuSO4"),1));
+    LAB_INSTRUMENT_VERIFY(!Sim->Dose(Cup->VesselId,TEXT("CuSO4"),1));
+    LAB_INSTRUMENT_VERIFY(Sim->AddReagent(Cup->VesselId,TEXT("CuSO4"),.16));
     Cup->Tick(.25f);
     Meter->Use(Cup,.05f,true);
     LAB_INSTRUMENT_VERIFY(Cup->ManualStirTime==0 && Sim->LastReading.R>0);
@@ -1345,7 +1450,7 @@ void ALabChemistCharacter::Phase3Frame()
     auto* Sim=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
     auto* PC=CastChecked<APlayerController>(GetController());
     const FVector EyePoint(-131,-65,157);
-    const FVector Target=ReviewShot==94 ? FVector(18,-59.5,102) : FVector(0,0,104);
+    const FVector Target=FVector(0,0,104);
     Camera->SetWorldLocationAndRotation(EyePoint,(Target-EyePoint).Rotation());
     Camera->SetFieldOfView(80.f);
     Focus=Trace();
@@ -1442,7 +1547,7 @@ void ALabChemistCharacter::Phase3Frame()
         case 94:
             Ok=StartPractice(1);
             ToggleMenu();
-            Grab();
+            if (PracticeBottle.IsValid()) PickUpTool(PracticeBottle.Get());
             Ok &= Held && Held->Chemical==TEXT("water");
             break;
         case 95:
@@ -1533,8 +1638,8 @@ void ALabChemistCharacter::ReviewFrame()
             if (It->Kind==ELabToolKind::AlcoholLamp) Lamp=*It;
             if (It->Kind==ELabToolKind::GasStopper) Stopper=*It;
             if (It->Kind==ELabToolKind::FilterFunnel) Funnel=*It;
-            if (It->Kind==ELabToolKind::ReagentBottle && It->Chemical==TEXT("copper-sulfate")) Bottle=*It;
         }
+        Bottle=StageSupply(TEXT("water"));
         auto Fail=[&]()
         {
             UE_LOG(LogTemp,Error,TEXT("LAB_REALISM %s ok=0 frame=%d"),Shots[ReviewShot],ReviewFrames);
@@ -1567,8 +1672,8 @@ void ALabChemistCharacter::ReviewFrame()
             bool Ready=true;
             if (ReviewShot==0)
             {
-                Ready=Flask->ResetVessel() && Lab->Dose(Id,TEXT("water"),114.) && Lab->Dose(Id,TEXT("lead-nitrate"),10.) &&
-                    Lab->Dose(Id,TEXT("potassium-iodide"),20.);
+                Ready=Flask->ResetVessel() && Lab->Dose(Id,TEXT("water"),144.) &&
+                    Lab->AddReagent(Id,TEXT("lead-nitrate"),3.312) && Lab->AddReagent(Id,TEXT("potassium-iodide"),3.32);
             }
             else if (ReviewShot==1)
             {
@@ -1586,7 +1691,8 @@ void ALabChemistCharacter::ReviewFrame()
                 if (!Lamp->bCapDetached) Lamp->ToggleCap();
                 Clamp->Footprint->SetVisibility(false);
                 Ready=Ready && Lamp->CapClear() && Tube->ResetVessel() &&
-                    Lab->Dose(Tube->VesselId,TEXT("copper-sulfate"),7.) && Clamp->ClampTube(Tube);
+                    Lab->Dose(Tube->VesselId,TEXT("water"),7.) &&
+                    Lab->AddReagent(Tube->VesselId,TEXT("copper-sulfate"),1.11727) && Clamp->ClampTube(Tube);
                 if (Ready)
                 {
                     const FVector Jaw=Clamp->Body->GetSocketTransform(TEXT("tube"),RTS_Component).GetLocation();
@@ -1616,10 +1722,9 @@ void ALabChemistCharacter::ReviewFrame()
                 Stopper->ResetTool();
                 Trap->DisconnectSource();
                 // Identical 120 mL total fill in the central flask: 0.05 M, 0.25 M, 1.00 M CuSO4.
-                const double StockMl=ReviewShot==5 ? 6. : ReviewShot==6 ? 30. : 120.;
-                const double WaterMl=120.-StockMl;
-                Ready=Flask->ResetVessel() && Lab->Dose(Id,TEXT("copper-sulfate"),StockMl) &&
-                    (WaterMl<=0. || Lab->Dose(Id,TEXT("water"),WaterMl));
+                const double CopperG=ReviewShot==5 ? .95766 : ReviewShot==6 ? 4.7883 : 19.1532;
+                Ready=Flask->ResetVessel() && Lab->Dose(Id,TEXT("water"),120.) &&
+                    Lab->AddReagent(Id,TEXT("copper-sulfate"),CopperG);
             }
             else if (ReviewShot==8)
             {
@@ -1876,14 +1981,17 @@ void ALabChemistCharacter::ReviewFrame()
             {
                 Flask->ResetVessel();
                 const int32 Id=Flask->VesselId;
-                if (ReviewShot==0) Lab->Dose(Id,TEXT("copper-sulfate"),94.);
+                if (ReviewShot==0 || ReviewShot==2)
+                {
+                    Lab->Dose(Id,TEXT("water"),ReviewShot==0 ? 94. : 10.);
+                    Lab->AddReagent(Id,TEXT("copper-sulfate"),ReviewShot==0 ? 15.00334 : 1.5961);
+                }
                 if (ReviewShot==1)
                 {
-                    Lab->Dose(Id,TEXT("water"),84.);
-                    Lab->Dose(Id,TEXT("silver-nitrate"),12.);
-                    Lab->Dose(Id,TEXT("potassium-iodide"),13.);
+                    Lab->Dose(Id,TEXT("water"),109.);
+                    Lab->AddReagent(Id,TEXT("silver-nitrate"),2.03844);
+                    Lab->AddReagent(Id,TEXT("potassium-iodide"),2.158);
                 }
-                if (ReviewShot==2) Lab->Dose(Id,TEXT("copper-sulfate"),10.);
                 if (ReviewShot==3) Lab->Dose(Id,TEXT("water"),70.);
                 for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
                     if (It->Kind==ELabToolKind::BunsenBurner)
@@ -1893,11 +2001,12 @@ void ALabChemistCharacter::ReviewFrame()
                     }
             }
             Arms->SetVisibility((!Cards && ReviewShot>=2 && ReviewShot<=5) || Pour || CapTest);
+            const FString StockId=Powder ? TEXT("copper-sulfate") : TEXT("water");
+            if (ReviewShot==3 || Pour || CapTest) StageSupply(StockId);
             if (ReviewShot==3 || ReviewShot==4 || Pour || CapTest)
                 for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
                 {
-                    const FString Key=Powder ? TEXT("glucose") : (ReviewShot==8 || CapTest) ? TEXT("water") : TEXT("copper-sulfate");
-                    if (ReviewShot==4 ? It->Kind!=ELabToolKind::BunsenBurner : It->Chemical!=Key) continue;
+                    if (ReviewShot==4 ? It->Kind!=ELabToolKind::BunsenBurner : It->Chemical!=StockId || It->SlotType.IsEmpty()) continue;
                     Held=*It;
                     PickupTransform=Held->GetActorTransform();
                     PickupCollision=Held->Body->GetCollisionEnabled();
@@ -2017,7 +2126,7 @@ void ALabChemistCharacter::ReviewFrame()
             const int32 TestId = Sim->CreateVessel();
             FLabVisual Snapshot;
             Sim->StartContractOnVessel(TestId,TEXT("golden-rain"));
-            Sim->Dose(TestId,TEXT("KI"),20);
+            Sim->AddReagent(TestId,TEXT("KI"),3.32);
             Sim->Step(TestId,.01,Snapshot);
             Sim->ReleaseVessel(TestId);
             Menu->ShowPage(ELabPage::Journal);
@@ -2153,8 +2262,9 @@ void ALabChemistCharacter::ReviewFrame()
         }
         if (ReviewShot == 3)
         {
+            StageSupply(TEXT("water"));
             for (TActorIterator<ALabDirectToolActor> It(GetWorld()); It; ++It)
-                if (It->Chemical == TEXT("copper-sulfate"))
+                if (!It->SlotType.IsEmpty() && It->Chemical == TEXT("water"))
                 {
                     Held = *It;
                     PickupTransform = Held->GetActorTransform();
@@ -2178,9 +2288,15 @@ void ALabChemistCharacter::ReviewFrame()
     Camera->SetFieldOfView(Fov[Pose]);
     if (ReviewShot == 11)
     {
-        const FVector From(-13,-108,123);
-        Camera->SetWorldLocationAndRotation(From,(FVector(38,-93,106)-From).Rotation());
-        Camera->SetFieldOfView(54.f);
+        if (!ReviewFrames)
+        {
+            ReturnSupplies(true);
+            for (const auto* Key : {TEXT("water"),TEXT("copper-sulfate"),TEXT("hydrogen-peroxide"),
+                TEXT("sodium-hydroxide"),TEXT("sodium")}) StageSupply(Key);
+        }
+        const FVector From(161,35,121);
+        Camera->SetWorldLocationAndRotation(From,(FVector(223,35,106)-From).Rotation());
+        Camera->SetFieldOfView(65.f);
         Arms->SetVisibility(false);
     }
     else if (ReviewShot == 12)
@@ -2204,6 +2320,19 @@ void ALabChemistCharacter::ReviewFrame()
                 const FVector From = Center + Front * 28.f + FVector(0,0,4);
                 Camera->SetWorldLocationAndRotation(From,(Center-From).Rotation());
                 Camera->SetFieldOfView(26.f);
+                if (ReviewShot == 14 && ReviewFrames == 0)
+                {
+                    // The stand starts empty. Connect a real source before the
+                    // next shot opens the stopcock for its first finite drop.
+                    auto* Source=NearestVessel(FVector(-14,34,95));
+                    auto* Receiver=NearestVessel(FVector(0,0,95));
+                    if (Source && Receiver && Source!=Receiver && Source->ResetVessel() && Receiver->ResetVessel() &&
+                        Source->Sim->Dose(Source->VesselId,TEXT("water"),10.))
+                    {
+                        Source->Tick(.01f);
+                        It->Use(Source,0,true);
+                    }
+                }
                 if (ReviewShot == 15 && ReviewFrames == 0)
                     It->Use(NearestVessel(FVector(0,0,95)),0,true);
                 if (ReviewFrames == 35)
@@ -2390,7 +2519,7 @@ void ALabChemistCharacter::ReviewFrame()
             {
                 ToggleMenu();
                 bInLobby=false;
-                PracticeStep=0;
+                StartPractice(0);
                 Lab->Notices.Reset();
             }
             if (ReviewShot==47)
@@ -2418,8 +2547,9 @@ void ALabChemistCharacter::ReviewFrame()
             }
             CastChecked<APlayerController>(GetController())->SetPause(false);
         }
-        const FVector EyePoint(-131,-65,157);
-        Camera->SetWorldLocationAndRotation(EyePoint,(FVector(18,-59.5,102)-EyePoint).Rotation());
+        const FVector EyePoint(-131,0,157);
+        const FVector Target=PracticeBottle.IsValid() ? PracticeLabelPoint() : FVector(0,0,104);
+        Camera->SetWorldLocationAndRotation(EyePoint,(Target-EyePoint).Rotation());
         Camera->SetFieldOfView(66.f);
         Focus=Trace();
     }
@@ -2500,16 +2630,16 @@ void ALabChemistCharacter::ReviewFrame()
             Lab->Worn=Lab->Profile.ProtectiveKit & 1;
             RestartLab();
             bComposition=false;
-            PracticeStep=0;
+            StartPractice(1);
             Lab->Notices.Reset();
             NearestVessel(FVector(0,0,95))->ResetVessel();
         }
         // Walk up to the work instead of reaching from the wide overview.
-        const FVector CameraEye=ReviewShot<=51 ? FVector(-131,-65,157) : FVector(-52,-18,142);
+        const FVector CameraEye=ReviewShot<=51 ? FVector(-131,0,157) : FVector(-52,-18,142);
         // Inspect the actual receiving vessel for a whole frame sequence before
         // looking down at the resting spot. The inspector deliberately uses Trace().
-        const FVector AimAt=ReviewShot==51 ? FVector(18,-59.5,102) :
-                            ReviewShot==55 ? FVector(-42,-43,95) : FVector(0,0,104);
+        const FVector AimAt=ReviewShot==51 && !Held ? PracticeLabelPoint() :
+                            ReviewShot==55 ? FVector(-29,12,95) : FVector(0,0,104);
         Camera->SetWorldLocationAndRotation(CameraEye,(AimAt-CameraEye).Rotation());
         Camera->SetFieldOfView(ReviewShot==50 ? 84.f : 74.f);
         if (!ReviewFrames)

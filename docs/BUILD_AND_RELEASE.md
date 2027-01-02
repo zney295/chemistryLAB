@@ -42,7 +42,7 @@ copy /Y build\msvc_win64\ChemSimCore.lib lib\Win64\ChemSimCore.lib
 ```
 
 - Không dùng `/MDd` để bảo đảm cả `Development` và `Shipping` đều link sạch.
-- Khi sửa `ChemSimCore/data/reagents.json` hoặc `contracts.json`, đồng bộ nguyên vẹn byte-for-byte sang `UnrealProject/ChemSimData/`.
+- Khi sửa `ChemSimCore/data/reagents.json` hoặc `contracts.json`, chép nguyên byte sang cả `UnrealProject/ChemSimData/` và `UnrealProject/Content/Data/`. Khi đổi trạng thái hoặc bao bì, chạy `python ArtPipeline/generate_bottle_labels.py` trước khi nhập tài sản.
 
 ---
 
@@ -93,13 +93,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File UnrealProject/Scripts/Verify
 
 # Cổng 4: Nhập tài sản, dựng map & kiểm thử Gameplay / Smoke
 powershell -NoProfile -ExecutionPolicy Bypass -File UnrealProject/Scripts/Run_UE5_ImportAndBuildMap.ps1
+python UnrealProject/Scripts/ue5_verify_pie.py
 python UnrealProject/Scripts/ue5_check_gameplay.py
+python UnrealProject/Scripts/ue5_check_phase3.py --waves
+python UnrealProject/Scripts/ue5_check_phase4a.py --waves
 
 # Cổng 5: Chụp ảnh GPU thực tế (DX12 1080p + Potato DX11 720p) & Benchmark sạch
+python UnrealProject/Scripts/ue5_capture_visual_review.py --cabinet --compact --lang=en
+python UnrealProject/Scripts/ue5_capture_visual_review.py --cabinet --potato --dx12 --lang=vi
 python UnrealProject/Scripts/ue5_capture_visual_review.py --playability --waves
 python UnrealProject/Scripts/ue5_contact_audit.py
 python UnrealProject/Scripts/ue5_benchmark_high.py --require-idle
 ```
+
+Khi chỉ điều chỉnh bố cục, có thể thêm `-ReuseMaterials` để dùng lại 193 vật liệu đã tạo. Chạy lại lệnh đầy đủ nếu có sửa đồ thị vật liệu. Trình nhập kiểm tra dữ liệu phản chiếu sau khi kết xuất, còn `ue5_verify_pie.py` mở lại bản đồ và kiểm tra lần nữa trong PIE. Cả hai đều yêu cầu một khối phản chiếu đã dựng và không còn khối nào chờ dựng.
+
+Các ảnh `Reports/VisualReview/Cabinet_*` dùng camera chơi thật, gồm cả ảnh ngắm nhãn, rót, nhìn cận cảnh, quay nhanh, ngăn kéo và tinh thể trước và sau khi thêm H₂O. Xem số đo góc nhìn và độ dịch camera trong `Reports/Cabinet/`.
 
 > **Nguyên tắc nghiệm thu hình ảnh:** Không kết luận hoàn thành thay đổi giao diện, ánh sáng, vật liệu kính hay hoạt ảnh tay chỉ từ kiểm tra tĩnh — luôn mở và soi trực tiếp ảnh PNG vừa chụp trong `Reports/VisualReview/`.
 

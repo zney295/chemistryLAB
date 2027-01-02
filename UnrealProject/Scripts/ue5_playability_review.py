@@ -19,19 +19,18 @@ editor = Path.home() / "Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe
 
 
 def check_bottle_highlights(image):
-    # Fixed 16:9 Hold Bottle / Toggle Cap camera. Whole-frame luminance can
-    # hide a blown-out neck against the windows, so check each group locally.
-    regions = {"front": (619,429,678,487), "riser": (990,304,1040,357),
-               "right": (1121,430,1175,486), "tray": (1175,248,1203,283),
-               "Na": (828,454,905,506), "K": (1354,467,1431,511),
-               "clear": (540,332,937,364)}
+    # In both 16:9 poses the GL45 is in the right hand and the receiving
+    # flask is centred. Exclude the intentionally white paper label.
+    regions = {"neck": (709,336,804,380), "shoulder_left": (690,384,728,478),
+               "shoulder_right": (781,384,825,478), "base": (691,571,821,610),
+               "flask": (613,323,669,405)}
     counts = {}
     for key, box in regions.items():
-        area = image.crop(tuple(round(x*image.width/1920) for x in box)).convert("RGB")
+        area = image.crop(tuple(round(x*image.width/1280) for x in box)).convert("RGB")
         r, g, b = area.split()
         white = ImageChops.darker(ImageChops.darker(r, g), b)
         counts[key] = sum(white.histogram()[245:])
-        # Permit thin highlights, reject broad white cores even on a single jar.
+        # Permit thin highlights, reject broad white cores even on one shoulder.
         if counts[key] > .01*area.width*area.height:
             raise ValueError(f"Bench highlight {key}: {counts[key]} near-white pixels in {area.size}")
     return counts

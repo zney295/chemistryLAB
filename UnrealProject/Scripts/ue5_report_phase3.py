@@ -179,7 +179,7 @@ def gallery():
 
 def catalog():
     vi = load("../../UnrealProject/Content/Data/localization.json")["vi"]
-    labels = {"Burette":vi["Burette NaOH"], "Burner":vi["Bunsen Burner"], "Flask":"Bình tam giác",
+    labels = {"Burette":vi["BuretteTool"], "Burner":vi["Bunsen Burner"], "Flask":"Bình tam giác",
               "Rack":vi["TestTube"], "Terminal":vi["ContractDesk"], "water":"H₂O", "PhProbe":vi["Digital pH Probe"]}
     items, cards = {}, []
     for path in sorted((ROOT / "ArtPipeline/Exports/Catalog").glob("Product_*.png")):

@@ -64,7 +64,7 @@ void ALabDirectToolActor::BeginPlay()
 {
     Super::BeginPlay();
     StartingPose = GetActorTransform();
-    InitialCollision = Body->GetCollisionEnabled();
+    InitialCollision = SlotType.IsEmpty() ? Body->GetCollisionEnabled() : ECollisionEnabled::QueryAndPhysics;
     if (Kind==ELabToolKind::GasStopper && Body->GetStaticMesh())
     {
         for (int32 I=0; I<Body->GetNumMaterials(); ++I)
@@ -143,6 +143,7 @@ void ALabDirectToolActor::BeginPlay()
         LabAudio::Init(Continuous,TEXT("/Game/Audio/SFX_PourLiquid.SFX_PourLiquid"));
     if (Kind == ELabToolKind::BunsenBurner || Kind==ELabToolKind::AlcoholLamp)
         LabAudio::Init(Continuous,TEXT("/Game/Audio/SFX_BunsenFlame.SFX_BunsenFlame"));
+    if (!SlotType.IsEmpty()) ResetTool();
 }
 
 bool ALabDirectToolActor::HasCap() const { return IsValid(Cap) && Cap->GetStaticMesh(); }
@@ -151,7 +152,7 @@ void ALabDirectToolActor::DetachCap() { ToggleCap(); }
 
 void ALabDirectToolActor::SetSample(const FString& Reagent, const FString& Label, double AmountGrams)
 {
-    if (Kind!=ELabToolKind::WeighingBoat && Kind!=ELabToolKind::PowderSpatula) return;
+    if (Kind!=ELabToolKind::WeighingBoat && Kind!=ELabToolKind::PowderSpatula && Kind!=ELabToolKind::MetalTongs) return;
     bMilled=false;
     Chemical = Reagent;
     SampleLabel = Label;
@@ -165,7 +166,13 @@ void ALabDirectToolActor::ClearSample() { SetSample({}, {}, 0); }
 
 bool ALabDirectToolActor::Scoop(ALabDirectToolActor* Jar, ALabChemistCharacter* User)
 {
-    if (Kind!=ELabToolKind::PowderSpatula || !User || Grams>0) return false;
+    const bool Tongs=Kind==ELabToolKind::MetalTongs;
+    if ((!Tongs && Kind!=ELabToolKind::PowderSpatula) || !User || Grams>0) return false;
+    if (Tongs && (!Jar || Jar->Chemical!=TEXT("copper")))
+    {
+        User->Status(TEXT("LoadTongs"));
+        return false;
+    }
     if (!Jar || Jar->Kind!=ELabToolKind::PowderJar || !Jar->HasCap() || !Jar->CapClear())
     {
         User->Status(TEXT("OpenPowderJarNeeded"));
@@ -173,7 +180,7 @@ bool ALabDirectToolActor::Scoop(ALabDirectToolActor* Jar, ALabChemistCharacter* 
     }
     auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
     const double Stock=Lab->Available(Jar->Chemical);
-    const double Amount=FMath::RoundToInt(Flow*20.)*.05;
+    const double Amount=Tongs ? Jar->Grams : FMath::RoundToInt(Flow*20.)*.05;
     if (Stock>=0 && Stock+1.e-6<Amount) { User->Status(TEXT("Insufficient")); return false; }
     if (!Lab->ProtectedAction()) return false;
     SetSample(Jar->Chemical,Jar->DisplayLabel,Amount);
@@ -638,6 +645,13 @@ void ALabDirectToolActor::ShowFlame(FLinearColor RGB,float Intensity)
     }
 }
 
+bool ALabDirectToolActor::CanSelectSource(const ALabVesselActor* Vessel)
+{
+    return IsValid(Vessel) && Vessel->Sim && !Vessel->bBroken && !Vessel->MountedStopper.IsValid() &&
+        Vessel->Visual.LiquidVolumeLitres>0 && Vessel->Visual.SolidVolumeLitres<=0 &&
+        Vessel->Visual.PrecipitateHeightM<=0 && !Vessel->Sim->IsUnidentified(Vessel->VesselId);
+}
+
 void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
 {
     auto* Holder=Cast<ALabChemistCharacter>(Kind==ELabToolKind::TitrationBurette ? GetOwner() : GetAttachParentActor());
@@ -811,7 +825,7 @@ void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
             Clink();
             if (auto* User = Cast<ALabChemistCharacter>(GetAttachParentActor()))
             {
-                User->Status(FString::Printf(TEXT("+ %.2f g  ·  %s"),Grams,*DisplayLabel));
+                User->Status(FString::Printf(TEXT("+ %.3f g  ·  %s"),Grams,*DisplayLabel));
                 User->TriggerFeelEvent(uint8(ELabFeelTier::Small),false);
             }
         }
@@ -847,9 +861,10 @@ void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
                 Clink();
                 if (Holder)
                 {
-                    Holder->Status(FString::Printf(TEXT("+ %.2f g  ·  %s"),Grams,*DisplayLabel));
+                    Holder->Status(FString::Printf(TEXT("+ %.3f g  ·  %s"),Grams,*SampleLabel));
                     Holder->TriggerFeelEvent(uint8(ELabFeelTier::Small),false);
                 }
+                ClearSample();
             }
             else if (Holder)
             {
@@ -876,6 +891,26 @@ void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
         }
         break;
     default:
+        const bool Instrument=Kind==ELabToolKind::TitrationBurette || Kind==ELabToolKind::GraduatedPipette;
+        const bool FromVessel=Instrument && Chemical.IsEmpty();
+        if (FromVessel && !FilterSource.IsValid())
+        {
+            // Select a prepared sample. Each subsequent aliquot is transferred
+            // atomically by ChemSimCore and cannot exceed the remaining volume.
+            if (First && CanSelectSource(Vessel))
+            {
+                FilterSource=Vessel;
+                const auto A=Vessel->Visual.AbsorbanceRGB;
+                StockTint=FLinearColor(FMath::Exp(-A.R),FMath::Exp(-A.G),FMath::Exp(-A.B));
+                UsePulse=1.f;
+                Clink();
+                if (Holder) Holder->Status(TEXT("SourceReady"));
+            }
+            else if (First && Holder) Holder->Status(TEXT("ChooseSource"));
+            break;
+        }
+        if (FromVessel && (FilterSource.Get()==Vessel || FilterSource->bBroken ||
+            FilterSource->MountedStopper.IsValid() || Sim->IsUnidentified(FilterSource->VesselId))) break;
         // Accumulate whole burette drops. Holding the button cannot leave a
         // fractional drop that makes the endpoint unreachable by single clicks.
         double Amount = Flow*Dt;
@@ -892,8 +927,8 @@ void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
             if (Amount <= 0) break;
             PendingMl = FMath::Max(0.,PendingMl-Amount);
         }
-        if (Sim->Dispense(Id,Chemical,Amount,false,false,
-            Kind==ELabToolKind::TitrationBurette || Kind==ELabToolKind::GraduatedPipette,!SlotType.IsEmpty()))
+        if (FromVessel ? Sim->Filter(FilterSource->VesselId,Id,Amount,true) :
+            Sim->Dispense(Id,Chemical,Amount,false,false,Instrument))
         {
             if (Amount>0)
             {
@@ -938,17 +973,20 @@ bool ALabDirectToolActor::Restock(const FString& Key,const FString& Label)
 {
     auto* Material=CabinetLabels.FindRef(Key).Get();
     const int32 Index=Body->GetMaterialIndex(TEXT("PaperLabel_UV"));
-    if (!Material || Index==INDEX_NONE || GetAttachParentActor() || !HasCap()) return false;
+    if (!Material || Index==INDEX_NONE || GetAttachParentActor() || !HasCap() || !Chemical.IsEmpty()) return false;
     ResetTool();
-    LastRestockTime=FPlatformTime::Seconds();
     Chemical=Key;
     DisplayLabel=Label;
     Body->SetMaterial(Index,Material);
-    if (StockMat)
-    {
-        StockTint=GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->GetStockTint(Key);
-        StockMat->SetVectorParameterValue(TEXT("StockRGB"),StockTint);
-    }
+    StockTint=GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->GetStockTint(Key);
+    if (StockMat) StockMat->SetVectorParameterValue(TEXT("StockRGB"),StockTint);
+    Body->SetVisibility(true);
+    Footprint->SetVisibility(true);
+    Cap->SetVisibility(true);
+    StockLiquid->SetVisibility(StockMat!=nullptr);
+    SetActorHiddenInGame(false);
+    SetActorEnableCollision(true);
+    SetActorTickEnabled(true);
     return true;
 }
 
@@ -1010,7 +1048,23 @@ void ALabDirectToolActor::ResetTool()
         Cap->SetRelativeTransform(ClosedCap);
         Cap->SetVisibility(true);
     }
-    if (Kind==ELabToolKind::WeighingBoat || Kind==ELabToolKind::PowderSpatula) ClearSample();
+    if (Kind==ELabToolKind::WeighingBoat || Kind==ELabToolKind::PowderSpatula || Kind==ELabToolKind::MetalTongs)
+        ClearSample();
+    if (Kind==ELabToolKind::TitrationBurette || Kind==ELabToolKind::GraduatedPipette)
+    {
+        Chemical.Reset();
+        SampleLabel.Reset();
+        StockTint=FLinearColor::White;
+    }
+    if (!SlotType.IsEmpty())
+    {
+        Chemical.Reset();
+        DisplayLabel.Reset();
+        SetActorEnableCollision(false);
+        SetActorHiddenInGame(true);
+        Body->SetVisibility(false,true);
+        SetActorTickEnabled(false);
+    }
     Grams = InitialGrams;
     Flow = InitialFlow;
     StirPhase = UsePulse = 0.f;

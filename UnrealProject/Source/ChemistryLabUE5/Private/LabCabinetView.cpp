@@ -16,8 +16,8 @@ void SLabMenuOverlay::Cabinet()
 {
     auto Tabs=SNew(SHorizontalBox);
     Body->AddSlot().AutoHeight().Padding(0,0,0,12)[Tabs];
-    const TCHAR* Categories[]={TEXT("All"),TEXT("ClearBottle"),TEXT("AmberBottle"),TEXT("PowderJar"),TEXT("Minerals")};
-    for (int32 I=0;I<5;++I)
+    const TCHAR* Categories[]={TEXT("All"),TEXT("ClearBottle"),TEXT("AmberBottle"),TEXT("PowderJar"),TEXT("Minerals"),TEXT("AlkaliJar")};
+    for (int32 I=0;I<UE_ARRAY_COUNT(Categories);++I)
     {
         const bool Active=CabinetType==I;
         const float RelativeWidth=I==0 ? .7f : I==4 ? 1.25f : 1.f;
@@ -28,7 +28,22 @@ void SLabMenuOverlay::Cabinet()
                 .StretchDirection(EStretchDirection::DownOnly).HAlign(HAlign_Center)
                 [LabText(Tr(Categories[I]),13,Active ? OnAccent : TextSecondary,Active,false)]]]];
     }
-    Label(Tr(TEXT("TrayHelp")));
+    auto Actions=SNew(SHorizontalBox);
+    Body->AddSlot().AutoHeight().Padding(2,0,2,2)[Actions];
+    Actions->AddSlot().FillWidth(1).VAlign(VAlign_Center).Padding(0,0,8,0)
+        [LabText(Tr(TEXT("TrayHelp")),13,TextSecondary)];
+    const auto* Held=Chemist->GetHeldTool();
+    if (Held && !Held->SlotType.IsEmpty())
+        Actions->AddSlot().AutoWidth().Padding(0,0,6,0)[Button(Tr(TEXT("ReturnStock")),[this]{
+            Chemist->ReturnSupplies(false);
+            CabinetNotice=Tr(TEXT("ReturnedStock"));
+            Refresh();
+        })];
+    Actions->AddSlot().AutoWidth()[Button(Tr(TEXT("ReturnAll")),[this]{
+        Chemist->ReturnSupplies(true);
+        CabinetNotice=Tr(TEXT("ReturnedStock"));
+        Refresh();
+    })];
     if (!CabinetNotice.IsEmpty()) Label(CabinetNotice);
     Body->AddSlot().AutoHeight().Padding(0,8,0,14)[SearchField(TEXT("KSCN   ·   FeCl₃   ·   C₆H₁₄"),CabinetQuery,
         [this](FString Value){CabinetQuery=Value; FillCabinet();})];
@@ -46,7 +61,7 @@ void SLabMenuOverlay::FillCabinet()
     TArray<ALabDirectToolActor*> Slots;
     for (TActorIterator<ALabDirectToolActor> It(Chemist->GetWorld());It;++It)
         if (!It->SlotType.IsEmpty()) Slots.Add(*It);
-    const TCHAR* Types[]={TEXT(""),TEXT("clear"),TEXT("amber"),TEXT("powder")};
+    const TCHAR* Types[]={TEXT(""),TEXT("clear"),TEXT("amber"),TEXT("powder"),TEXT(""),TEXT("alkali")};
     const FString Key=SearchKey(CabinetQuery);
     int32 Count=0;
     for (const auto& Value : CatalogRows)
@@ -55,29 +70,14 @@ void SLabMenuOverlay::FillCabinet()
         const FString Id=Row->GetStringField(TEXT("id"));
         const FString Type=Row->GetStringField(TEXT("container"));
         if (CabinetType==4 ? !Sim->IsNatural(Id) : (CabinetType && Type!=Types[CabinetType])) continue;
-        bool Supported=false,Loaded=false;
-        TWeakObjectPtr<ALabDirectToolActor> Slot;
-        for (auto* Candidate : Slots)
-        {
-            if (Candidate->SlotType!=Type || !Candidate->CabinetLabels.Contains(Id)) continue;
-            Supported=true;
-            Loaded |= Candidate->Chemical==Id;
-            if (Candidate->GetAttachParentActor()) continue;
-            if (!Slot.IsValid() || Candidate->Chemical==Id || Candidate->LastRestockTime<Slot->LastRestockTime)
-                Slot=Candidate;
-            if (Candidate->Chemical==Id) break;
-        }
-        if (!Supported) continue;
-        FString LabelText=Row->GetStringField(TEXT("formula"));
-        for (auto& Ch : LabelText) if (Ch>='0' && Ch<='9') Ch=TCHAR(0x2080+Ch-'0');
+        const bool Loaded=Slots.ContainsByPredicate([&](const auto* S){return S->Chemical==Id;});
+        FString LabelText=Sim->SupplyLabel(Id);
         if (Sim->IsNatural(Id)) LabelText=Loc->Text(TEXT("Supply.")+Id)+TEXT("  ·  ")+LabelText;
         if (Id==TEXT("fructose")) LabelText+=TEXT("  ·  ")+Tr(TEXT("Fructose"));
-        const double Molar=Row->GetNumberField(TEXT("molar"));
-        if (Molar>0) LabelText+=FString::Printf(TEXT("   %.3g\u00A0M"),Molar);
         if (!Key.IsEmpty() && !SearchKey(Id).Contains(Key) && !SearchKey(LabelText).Contains(Key)) continue;
         const bool Locked=Sim->Available(Id)==0;
         const FString Caption=LabelText+(Locked ? TEXT("   ·   ")+Tr(TEXT("Shop")) : FString());
-        auto Select=[this,Id,LabelText,Slot]{
+        auto Select=[this,Id,LabelText]{
             if (Sim->Available(Id)==0)
             {
                 const FString Pack=ULabSimSubsystem::StockKey(Id);
@@ -85,9 +85,11 @@ void SLabMenuOverlay::FillCabinet()
                 ShowCategory(Sim->IsNatural(Id) ? 5 : 0,FMath::Max(0,I));
                 return;
             }
-            if (Slot.IsValid() && Slot->Restock(Id,LabelText))
+            if (Chemist->FetchSupply(Id))
             {
-                CabinetNotice=Tr(TEXT("SupplyCabinet"))+TEXT("   ·   ")+LabelText;
+                const auto* Held=Chemist->GetHeldTool();
+                CabinetNotice=Tr(Held && Held->Chemical==Id && !Held->SlotType.IsEmpty() ?
+                    TEXT("SupplyCabinet") : TEXT("OnTray"))+TEXT("   ·   ")+LabelText;
                 Chemist->Status(CabinetNotice);
                 Enter();
             }
@@ -117,7 +119,7 @@ void SLabMenuOverlay::FillCabinet()
         }
         else
         {
-            // Keep the formula and concentration readable even when the translated
+            // Keep the formula and phase readable even when the translated
             // store name is long. Only unavailable supplies open the shop.
             auto Line=SNew(SHorizontalBox);
             Line->AddSlot().AutoWidth().Padding(3,8,0,8)

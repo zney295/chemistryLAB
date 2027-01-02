@@ -3,15 +3,15 @@
   "contracts": 12,
   "minerals": 6,
   "locales": 12,
-  "keys": 500,
+  "keys": 513,
   "chapters": [
     1,
     2
   ],
   "removed_contracts": 18,
   "sha256": {
-    "contracts.json": "3df419d6c933e3ebc18482e000c66e788f16687f263e5d0872d76ce88c122913",
-    "localization.json": "24754cea760bd7f47123b33a54e12c6108fd252163dd2c545b5608b59298c270",
-    "reagents.json": "9fa3c0dccd8ef37bbd0d9399ca24f592dacfed682c75ff1605d7f73a9e355736"
+    "contracts.json": "c58ab830b6399ec511bd3ed497672be6543754cbd74400852251368d40e80f16",
+    "localization.json": "6a47cffd1d0c4f1bc3ac7b0af84cbaeac2c3d5de541fc857090bffa8f81d2477",
+    "reagents.json": "f7a5c72ad3886ec18e3607aa6d06313f284015a9b1f149f90bb8cd8461aaa8bf"
   }
 }

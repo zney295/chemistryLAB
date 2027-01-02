@@ -83,7 +83,7 @@ for p in [*headers.values(), *sources.values(), root / "Shaders/LabBeerLambertRe
     if p.suffix == ".cpp" and p.stem != module.name:
         assert includes[0] == ("LabDirectToolActor.h" if p.stem=="LabPourStream" else
                                "LabVesselActor.h" if p.stem=="LabVesselSurface" else "LabChemistCharacter.h" if p.stem in ("LabChemistAutomation","LabNeonReview","LabRCReview","LabPhase4Automation","LabChemistInput",
-                                  "LabChemistCamera","LabChemistInteraction","LabContactAudit") else "LabSimSubsystem.h" if p.stem in ("LabProfile","LabEntitlements","LabProgress","LabAnalysisSubsystem") else
+                                  "LabChemistCamera","LabChemistInteraction","LabContactAudit","LabWorkReview") else "LabSimSubsystem.h" if p.stem in ("LabProfile","LabEntitlements","LabProgress","LabAnalysisSubsystem","LabReflectionBuild") else
                                "LabMenuOverlay.h" if p.stem in ("LabTitleScreen","LabModeSelectView","LabSettingsView","LabShopView",
                                                                  "LabCareerView","LabAnalysisView","LabDispatchView","LabCabinetView","LabJournalView","LabTutorialView") else p.stem + ".h"), p
 for audit in ("LabNeonReview.cpp","LabContactAudit.cpp"):
@@ -305,7 +305,8 @@ template<class K,class V> struct TPair {};
 struct FVector2f {};
 using uint64=uint64_t;
 using uint32=uint32_t;
-template<class T> struct TSet {};
+class UWorld;
+template<class T> struct TSet { bool Contains(const T&) const; };
 using int32 = int32_t;
 using uint8 = uint8_t;
 using TCHAR = char;
@@ -315,6 +316,8 @@ struct FString {
     const char* operator*() const;
     FString operator/(const char*) const;
     FString TrimStartAndEnd() const;
+    FString& operator+=(const char*);
+    bool EndsWith(const char*) const;
     bool Equals(FString, ESearchCase) const;
     bool IsEmpty() const;
     void Empty(); bool operator==(const FString&) const; bool operator!=(const FString&) const;
@@ -367,13 +370,16 @@ interaction_keys = {"CapOpened", "CapClosed", "BuretteDose", "ScoopAction", "Spo
                     "DrawerPull", "DrawerPush", "InspectShow", "InspectHide", "IndicatorChange",
                     "FreeDrop", "LiftEmpty", "GlassImpact", "RestoreGlass", "SelectAction", "SampleTongs"}
 interaction_keys.update({"GasVented","LevelBadge","XpBadge","Dye0",*(f"Tip{i}" for i in range(1,9))})
-assert len(translations["en"]) == 537 and (realism_keys | interaction_keys) <= translations["en"].keys()
+interaction_keys.update({"AlkaliJar", "ReturnStock", "ReturnAll", "ReturnedStock", "TrayHelp", "TrayBusy",
+                         "OnTray", "AimLabel", "ApproachBench", "SourceReady", "ChooseSource",
+                         "ClearWorktop", "ClearSource", "AimVessel"})
+assert len(translations["en"]) == 550 and (realism_keys | interaction_keys) <= translations["en"].keys()
 for lang, table in translations.items():
     assert len({table[f"Tip{i}"] for i in range(1,9)})==8 and table["Dye0"]!=table["Off"], lang
     assert table.keys() == translations["en"].keys() and table, lang
     assert all(not set("?□�").intersection(table[key]) for key in realism_keys | interaction_keys), lang
     assert all(part.strip() for part in table["GasStopperSealed"].partition(" · ")), lang
-    assert {f"Lesson{i}" for i in range(15)} | {f"Goal{i}" for i in range(5)} <= table.keys(), lang
+    assert {f"Lesson{i}" for i in range(20)} | {f"Goal{i}" for i in range(5)} <= table.keys(), lang
     assert all(isinstance(v,str) and v.strip() for v in table.values()), lang
 ui = "\n".join(read(p) for p in sources.values())
 keys = set(re.findall(r'(?:Tr|Status)\(TEXT\("([^"]+)"\)', ui))

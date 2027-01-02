@@ -32,7 +32,7 @@
   - **Phòng Đặc Biệt & Thử nghiệm Tự do:** mở sẵn thiết bị, dùng khoáng chất tự nhiên / vật tư không giới hạn, cùng **20 bài huấn luyện** tương tác.
   - **An toàn & Hậu quả:** cảnh báo `Toxic`, `Flammable`, `Oxidizer`, `Hot`, `Corrosive`, hỗ trợ chế độ **Lớp học** (tắt phạt) và **Khắc nghiệt (Hardcore)**.
 - **Giao diện, Đa ngôn ngữ & Hiệu năng:**
-  - Giao diện **Slate FreeType Vector** (Be Vietnam Pro + fallback đa chữ viết), hỗ trợ **12 ngôn ngữ** (`en`, `vi`, `zh-Hans`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `pl`, `tr`) × **537 khóa** (Full) / **500 khóa** (Demo), giữ nguyên ký hiệu hóa học phổ quát (`H₂O`, `Cu²⁺`, `⇌`, `→`).
+  - Giao diện **Slate FreeType Vector** (Be Vietnam Pro + fallback đa chữ viết), hỗ trợ **12 ngôn ngữ** (`en`, `vi`, `zh-Hans`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `pl`, `tr`) × **550 khóa** (Full) / **513 khóa** (Demo), giữ nguyên ký hiệu hóa học phổ quát (`H₂O`, `Cu²⁺`, `⇌`, `→`).
   - **4 mức đồ họa** từ **Ultra DX12 Lumen** xuống **Potato DX11** (`r.DynamicGlobalIlluminationMethod=0`, tùy chỉnh `r.ScreenPercentage`) và chế độ **Giảm chuyển động (Reduced Motion)**.
 
 ---
@@ -41,8 +41,8 @@
 
 | Hạng mục | Kết quả kiểm chứng | Nguồn |
 |---|---|---|
-| **Lõi `ChemSimCore` (MSVC 14.38 Release `/MD`)** | **87/87** test cases · **15,576** assertions PASS · C99 ABI PASS | `ChemSimCore/tests/` |
-| **Scaffold, ABI & Bản địa hóa** | **50** hàm ABI · **12** ngôn ngữ × **537** khóa (0 thiếu/lỗi) · Font Việt PASS | `UnrealProject/validate_ue5_scaffold.py` |
+| **Lõi `ChemSimCore` (MSVC 14.38 Release `/MD`)** | **91/91** test cases · **15,759** assertions PASS · C99 ABI PASS | `ChemSimCore/tests/` |
+| **Scaffold, ABI & Bản địa hóa** | **50** hàm ABI · **12** ngôn ngữ × **550** khóa (0 thiếu/lỗi) · Font Việt PASS | `UnrealProject/validate_ue5_scaffold.py` |
 | **Hiệu năng DX12 1080p High (RTX 3050 Laptop 6 GB)** | **5/5 góc ≥ 84 FPS** (`84,14–99,42 FPS`, P95 `11,24–13,59 ms ≤ 16,67 ms`) | [Reports/benchmark_high.json](Reports/benchmark_high.json) |
 | **Đóng gói Win64 Shipping (`Demo` & `Full`)** | Mã hóa `.pak` AES + UFS (`0` JSON rời), launcher DX12/DX11 PASS, `0` cảnh báo bố cục | [Reports/SHA256.txt](Reports/SHA256.txt) |
 
@@ -92,16 +92,23 @@ Sau đó mở `UnrealProject/ChemistryLabUE5.uproject` bằng Unreal Engine 5.9.
 
 ---
 
+## Bàn thí nghiệm và tủ hóa chất
+
+Bàn chính chỉ bày bình và dụng cụ. Nhấn `C` để mở tủ hoặc nhấn `E` vào khay cạnh tủ. Tìm theo công thức, chẳng hạn `CuSO4`. Tủ đưa hũ vào tay trống hoặc đổi chai đang cầm. Khi tay đang cầm dụng cụ, lấy hóa chất ở khay bên. Có thể trả một chai hoặc thu lại toàn bộ chai lọ từ giao diện tủ.
+
+Bản Full có 81 hũ chất rắn, hai hũ Na và K, 16 chai trong và ba chai hổ phách. CuSO₄, NaOH, FeCl₃, KMnO₄, I₂ và C₆H₅OH mang nhãn `(s)` và được định lượng theo gam. Trong mô phỏng, thêm nước vào bình trước hoặc sau chất rắn để theo dõi quá trình hòa tan. Buret, pipet chia độ và kẹp gắp mẫu đều bắt đầu trống.
+
 ## Điều khiển cốt lõi
 
 | Phím / Thao tác | Chức năng |
 |---|---|
 | `W A S D` + Chuột | Di chuyển và quan sát trong phòng thí nghiệm |
+| `C` | Mở tủ hóa chất, lấy, đổi hoặc trả chai lọ |
 | `E` | Cầm / đặt dụng cụ, mở ngăn kéo, cửa sân, máy tính, bật/tắt thiết bị |
 | `Shift + E` | Nhấc cốc rỗng |
 | `Q` | Mở / đóng nắp chai, bỏ mẫu đang cầm trên thìa/khay, đóng ngăn kéo |
 | `Chuột trái` | Rót / cấp chất / đo mẫu / giữ để nhỏ giọt liên tục trên burette hoặc khuấy |
-| `Chuột phải` | Giữ để nhìn gần (`Chuột phải + Cuộn` để chỉnh 0,001 g trên cân) |
+| `Chuột phải` | Giữ để nhìn gần ở 50°. Máy tự chuyển về 62° khi thao tác với bình (`Chuột phải + Cuộn` để chỉnh 0,001 g trên cân) |
 | `Con lăn` | Chỉnh lưu lượng (`mL/s`) hoặc khối lượng bột (`0,05 g`) |
 | `V` / `I` / `R` | Xem thành phần bình / đổi chỉ thị màu / rửa bình (khi tay trống) |
 | `H` | Mở nhanh bài hướng dẫn ứng với dụng cụ đang ngắm |

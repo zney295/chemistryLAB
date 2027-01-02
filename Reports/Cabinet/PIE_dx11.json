@@ -1,0 +1,8 @@
+{
+  "rhi": "dx11",
+  "frames": 90,
+  "worlds": [
+    "L_ChemistryLab built=1 unbuilt=0",
+    "L_ChemistryLab built=1 unbuilt=0"
+  ]
+}

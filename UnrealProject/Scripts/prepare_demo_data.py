@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from phase5_run import project, root, reports, save, sha
 
-# Includes the fixed bench, tutorial stocks and all single-ion dispatch standards.
+# Cabinet entries for the tutorial, chapter 1–2 contracts and novice dispatches.
 PUBLIC=frozenset("""
 water copper-sulfate sodium-hydroxide ammonia hydrochloric-acid acetic-acid silver-nitrate
 nitric-acid sodium potassium lead-nitrate potassium-iodide hydrogen-peroxide ammonium-nitrate

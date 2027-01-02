@@ -24,7 +24,6 @@ public:
     ALabDirectToolActor();
     UPROPERTY(EditAnywhere) TMap<FString,TObjectPtr<class UMaterialInterface>> CabinetLabels;
     UPROPERTY(EditAnywhere) FString SlotType;
-    double LastRestockTime=0.;
     bool Restock(const FString& Key,const FString& Label);
     UPROPERTY(VisibleAnywhere) TObjectPtr<class UNiagaraComponent> FlameVfx;
     UPROPERTY() TObjectPtr<class UAudioComponent> Continuous;
@@ -134,6 +133,7 @@ public:
     void ClearSample();
     bool bMilled = false;
     bool Scoop(ALabDirectToolActor* Jar,class ALabChemistCharacter* User);
+    static bool CanSelectSource(const ALabVesselActor* Vessel);
     void Use(class ALabVesselActor* Vessel, float Dt, bool First);
 private:
     TWeakObjectPtr<class ALabVesselActor> LastTarget;

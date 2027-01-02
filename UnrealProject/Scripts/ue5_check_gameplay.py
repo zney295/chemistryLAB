@@ -76,7 +76,7 @@ if __name__ == "__main__":
     powder = "LAB_POWDER_PASS" in log and data.get("bMortar")
     ok = ok and powder and distillation and terrace and recovery and assay and cabinets and bench and instruments and data.get("bAnalyticalScale") and data.get("bHotplate")
     ok = ok and task_rows and purchases and grid and abs(data.get("stock",{}).get("glucose", 0) - 1.849) < 1e-8
-    ok = ok and abs(data.get("stock",{}).get("sodium-hydroxide", 0) - 99.9) < 1e-7
+    ok = ok and abs(data.get("stock",{}).get("sodium-hydroxide", 0) - 3.6) < 1e-7
     result = dict(status="passed" if ok else "failed", bench_passed=bench, tutorial_passed=tutorial, context_guide_passed=context_guide, lesson_paging_passed=paging,
                   instruments_passed=instruments, cabinets_passed=cabinets, assay_passed=assay, recovery_passed=recovery, terrace_passed=terrace, distillation_passed=distillation, powder_passed=powder, profile=data)
     result["task_rows_passed"] = task_rows

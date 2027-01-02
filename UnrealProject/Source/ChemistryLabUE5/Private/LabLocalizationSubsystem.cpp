@@ -122,7 +122,7 @@ FString ULabLocalizationSubsystem::LessonGoal(int32 Lesson) const
 {
     static const TCHAR* Goals[]={TEXT("Movement"),TEXT("Goal1"),TEXT("Goal2"),TEXT("Goal3"),TEXT("Hood"),
         TEXT("Tare"),TEXT("Heat"),TEXT("TransferPipette"),TEXT("FilterHint"),TEXT("Grind"),
-        TEXT("Distiller"),TEXT("Burette NaOH"),TEXT("Drawer"),TEXT("ContractDesk"),TEXT("ViewJob"),
+        TEXT("Distiller"),TEXT("BuretteTool"),TEXT("Drawer"),TEXT("ContractDesk"),TEXT("ViewJob"),
         TEXT("TubeBrush"),TEXT("Digital pH Probe"),TEXT("Colorimeter"),TEXT("Thermometer"),TEXT("Heat")};
     FString Goal=Text(Goals[FMath::Clamp(Lesson,0,19)]);
     if (Lesson==7) Goal+=TEXT("   ·   5\u00A0mL");

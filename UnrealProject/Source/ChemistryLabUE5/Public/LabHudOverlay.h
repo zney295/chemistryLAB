@@ -30,7 +30,6 @@ private:
     TSharedPtr<class STextBlock> Protection,Health,Credits;
     TSharedPtr<class SBox> PhTrack, PhMarker, Beacon;
     TSharedPtr<class STextBlock> ActionKey, ActionName, Objective, PracticeControl, Locator;
-    TWeakObjectPtr<class ALabDirectToolActor> WaterBottle;
     TArray<TSharedPtr<class SBorder>> Ticks, Badges;
     TArray<TSharedPtr<class STextBlock>> RiskLabels;
     FString LastRaw, Formatted;

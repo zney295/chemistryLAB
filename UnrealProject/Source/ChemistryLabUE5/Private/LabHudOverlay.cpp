@@ -277,8 +277,12 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     auto ToolName = [&](const ALabDirectToolActor* Item)
     {
         FString Name = Item->DisplayLabel.IsEmpty() ? Item->Chemical : Loc->Text(Item->DisplayLabel);
-        if (Item->Kind==ELabToolKind::MetalTongs)
-            return Tr(TEXT("SampleTongs"))+TEXT("   ·   ")+Name;
+        if (Item->Kind==ELabToolKind::MetalTongs || Item->Kind==ELabToolKind::GraduatedPipette ||
+            Item->Kind==ELabToolKind::TitrationBurette)
+        {
+            if (!Item->SampleLabel.IsEmpty()) Name+=TEXT("   ·   ")+Item->SampleLabel;
+            if (Item->FilterSource.IsValid()) Name+=TEXT("   ·   ")+Loc->Text(Item->FilterSource->VesselName);
+        }
         // The shared seal message starts with the tool name in every locale.
         if (Item->Kind==ELabToolKind::GasStopper)
         {
@@ -306,7 +310,8 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
         LivePlot->SetVisibility(Recording ? EVisibility::HitTestInvisible : EVisibility::Collapsed);
         if (Recording) LivePlot->SetContent(LabShell::TitrationInset(Curve));
     }
-    const FLinearColor Aim = Station || Vessel || Tool || Collector ? AccentPrimary : TextPrimary;
+    const bool LabelAligned=Pawn->PracticeStep==0 && Sim->GuidedLesson==0 && Pawn->bPracticeLabelAimed;
+    const FLinearColor Aim = LabelAligned ? AccentCyan : Station || Vessel || Tool || Collector ? AccentPrimary : TextPrimary;
     for (auto& Mark : Ticks) Mark->SetBorderBackgroundColor(Aim);
     const bool Practising=Pawn->PracticeStep>=0 && Pawn->PracticeStep<5;
     const bool Career = Sim->Mode != ELabMode::ChaosSandbox;
@@ -473,7 +478,7 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
         }
     }
     else if (Station && Station->StationKind == ELabStationKind::SupplyCabinet)
-        Hint = Prompt(TEXT("Grab"),TEXT("SupplyCabinet"));
+        Hint = Prompt(TEXT("Grab"),Held && !Held->SlotType.IsEmpty() ? TEXT("ReturnStock") : TEXT("SupplyCabinet"));
     else if (Station && Station->StationKind == ELabStationKind::Mortar)
     {
         Label = Tr(TEXT("Mortar"));
@@ -556,7 +561,7 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
             const FString Pack=ULabSimSubsystem::StockKey(Item->Chemical);
             const auto* Supply=ULabSimSubsystem::Supplies().FindByPredicate([&Pack](const auto& S){ return Pack==S.Chemical; });
             if (Supply)
-                Label += FString::Printf(TEXT("   ·   %s  %.2f\u00A0%s"),*Tr(TEXT("Stock")),Remaining,Supply->Unit);
+                Label += FString::Printf(TEXT("   ·   %s  %.2f\u00A0%s"),*Tr(TEXT("Stock")),Remaining,Sim->IsSolidSupply(Item->Chemical) ? TEXT("g") : Supply->Unit);
         }
         if (Held && Item->Kind == K::Thermometer)
             Label += Item->Reading != -1 ? FString::Printf(TEXT("    %.2f\u00A0°C"),Item->Reading) : TEXT("    — °C");
@@ -583,7 +588,8 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
             Label += TEXT("   ·   ") + Loc->Text(Item->SampleLabel);
         if (Held && (Item->Kind==K::ReagentBottle || Item->Kind==K::GraduatedPipette))
             Label += TEXT("    ↕ ") + Tr(TEXT("Flow")) + FString::Printf(TEXT(" %.2f\u00a0mL/s"),Item->Flow);
-        Hint = Prompt(TEXT("Grab"),Held ? TEXT("Drop") : TEXT("Grab"));
+        if (!Held) Hint=Prompt(TEXT("Grab"),TEXT("Grab"));
+        else if (Pawn->CanPlaceHeld()) Hint=Prompt(TEXT("Grab"),TEXT("Drop"));
         if (Held && Held->Kind==K::ReagentBottle && Tool && Tool->Kind==K::TitrationBurette)
             Hint=Prompt(TEXT("Grab"),TEXT("LoadBurette"));
         if (Held && Held->Kind==K::Colorimeter && Vessel)
@@ -607,8 +613,13 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     {
         const int32 Dye=FMath::Clamp(Vessel->ActiveIndicatorId,0,4);
         const FString Name=Loc->Text(FString::Printf(TEXT("Dye%d"),Dye));
-        Hint=InspectPrompt()+TEXT("  ·  ")+Prompt(TEXT("Indicator"),TEXT("IndicatorChange"))+
-            TEXT("  ")+Name+TEXT("  ·  ")+Prompt(TEXT("Reset"),TEXT("Reset"));
+        if (!Practising && !Pawn->InspectorOpen() && !Vessel->bBroken && Dye==0 &&
+            Vessel->Visual.LiquidVolumeLitres<=0 && Vessel->Visual.SolidVolumeLitres<=0)
+            Hint=Prompt(TEXT("SupplyCabinet"),TEXT("SupplyCabinet"))+TEXT("  ·  ")+InspectPrompt()+
+                TEXT("  ·  ")+Prompt(TEXT("Indicator"),TEXT("IndicatorChange"));
+        else
+            Hint=InspectPrompt()+TEXT("  ·  ")+Prompt(TEXT("Indicator"),TEXT("IndicatorChange"))+
+                TEXT("  ")+Name+TEXT("  ·  ")+Prompt(TEXT("Reset"),TEXT("Reset"));
     }
     if (Vessel && (Held || Station || Scale)) Hint += TEXT("  ·  ") + InspectPrompt();
     SpeciesScroll->SetVisibility(ShowSpecies ? EVisibility::HitTestInvisible : EVisibility::Collapsed);
@@ -651,9 +662,10 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     if (Spoon)
         Label=Tr(TEXT("Scoopula"))+FString::Printf(TEXT("  ·  %.2f\u00a0g  ·  "),Held->Grams>0 ? Held->Grams : Held->Flow)
             +(Held->Grams>0 ? Loc->Text(Held->SampleLabel) : Tr(TEXT("SpoonEmpty")));
+    const bool Measure=Valve || (Held && Held->Kind==ELabToolKind::GraduatedPipette);
+    const bool NeedsSource=Measure && Held->Chemical.IsEmpty() && !Held->FilterSource.IsValid();
     if (Valve)
-        Label=(Held->DisplayLabel==TEXT("Burette NaOH") ? ToolName(Held) : Tr(TEXT("BuretteTool"))+TEXT(" · ")+ToolName(Held))
-            +TEXT("  ·  ")+Tr(TEXT("BuretteDose"));
+        Label=ToolName(Held)+TEXT("  ·  ")+Tr(NeedsSource ? TEXT("ChooseSource") : TEXT("BuretteDose"));
     UpdateNotice(ToolCard,ToolLabel,KitInHand ? FString() : Label);
     FString Banner = Pawn->GetLastStatusBanner();
     if (Held && Sim->Available(Held->Chemical)==0)
@@ -663,9 +675,9 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     if (Sim->bSaveFailed) Banner = Tr(TEXT("SaveError"));
     else if (Banner.IsEmpty() && !Scale && Sim->Profile.Journal.IsEmpty() && Pawn->GetGameTimeSinceCreation()<180.f)
     {
-        if (!Held && !Station && !Vessel && !Tool && !Collector) Banner = Tr(TEXT("Guide")) + TEXT("    ·    ") + Tr(TEXT("ZoomHint"));
+        if (!Held && !Station && !Vessel && !Tool && !Collector && !Practising) Banner = Tr(TEXT("Guide"));
         else if (Held && Held->HasCap() && Held->bCapDetached && !Vessel && !Collector &&
-                 Held->Kind!=ELabToolKind::AlcoholLamp) Banner = Tr(TEXT("Guide"));
+                 Held->Kind!=ELabToolKind::AlcoholLamp) Banner = Tr(TEXT("AimVessel"));
     }
     // The primary action follows the trace under the reticle. Keep only
     // secondary controls in the footer, using the player's current bindings.
@@ -705,14 +717,18 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
         Main=Prompt(TEXT("Grab"),TEXT("FilterFunnel"));
         Other=InspectPrompt();
     }
-    else if (Held && Held->HasCap() && !Station && !Scale && !Collector)
+    else if (Held && !Held->SlotType.IsEmpty() && (Vessel || (!Station && !Scale && !Collector)))
     {
         const bool CanPour=Held->CapClear() && Vessel && !Vessel->bBroken && !Vessel->MountedStopper.IsValid();
-        Main = CanPour ? TEXT("[LMB] ")+Tr(Held->IsJar() ? TEXT("LoadSample") : TEXT("Pour")) :
-            Prompt(TEXT("Uncap"),Held->bCapDetached ? TEXT("CapClose") : TEXT("CapOpen"));
-        Other=Prompt(TEXT("Grab"),TEXT("Drop"));
-        if (CanPour) Other+=TEXT("   ·   ")+Prompt(TEXT("Uncap"),TEXT("CapClose"));
-        if (Vessel) Other+=TEXT("   ·   ")+InspectPrompt();
+        const bool CanLoad=Held->CapClear() && Held->Kind==ELabToolKind::ReagentBottle && Tool &&
+            (Tool->Kind==ELabToolKind::TitrationBurette || Tool->Kind==ELabToolKind::GraduatedPipette);
+        const FString Cap=Prompt(TEXT("Uncap"),Held->bCapDetached ? TEXT("CapClose") : TEXT("CapOpen"));
+        Main=CanPour ? TEXT("[LMB] ")+Tr(Held->IsJar() ? TEXT("SpoonPour") : TEXT("Pour")) :
+            CanLoad ? Prompt(TEXT("Grab"),TEXT("LoadBurette")) : Cap;
+        if (CanPour || CanLoad) Other=Cap;
+        if (Vessel) Other+=(Other.IsEmpty() ? FString() : TEXT("   ·   "))+InspectPrompt();
+        else if (Pawn->CanPlaceHeld()) Other=Prompt(TEXT("Grab"),TEXT("Drop"));
+        else if (!CanLoad) Other=Prompt(TEXT("SupplyCabinet"),TEXT("SupplyCabinet"));
     }
     else if (Focus && Hint.StartsWith(TEXT("[")))
     {
@@ -729,37 +745,54 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
     else Other=Hint;
     if (Vessel && Vessel->MountedFunnel.IsValid())
         Other=Tr(TEXT("FunnelMounted")) + (Other.IsEmpty() ? FString() : TEXT("   ·   ")+Other);
-    if ((Pawn->PracticeStep>=0 && Pawn->PracticeStep<=2 && Held && Held->Chemical!=TEXT("water")) ||
+    if ((Pawn->PracticeStep>=0 && Pawn->PracticeStep<=2 && Held &&
+         (Held->Chemical!=TEXT("water") || Sim->GuidedLesson==0)) ||
         (Pawn->PracticeStep==4 && Held && !Station))
     {
-        Main=Prompt(TEXT("Grab"),TEXT("Drop"));
-        Other.Empty();
+        Main=Pawn->CanPlaceHeld() ? Prompt(TEXT("Grab"),TEXT("Drop")) : FString();
+        Other=Main.IsEmpty() ? Tr(TEXT("ClearWorktop")) : FString();
     }
     else if (Pawn->PracticeStep==3 && Vessel==Pawn->PracticeVessel.Get() && Vessel)
     {
         Main=InspectPrompt();
         Other.Empty();
     }
-    if (Pawn->PracticeStep==0 && !Held)
+    const bool MissingWater=Practising && (Pawn->PracticeStep==0 || Pawn->PracticeStep==4)
+        && (!Pawn->PracticeBottle.IsValid() || Pawn->PracticeBottle->Chemical!=TEXT("water"));
+    if (MissingWater)
     {
-        if (!Tool || Tool->Chemical!=TEXT("water")) Main.Empty();
-        Other=Tr(TEXT("ZoomHint"));
+        Main=Prompt(TEXT("SupplyCabinet"),TEXT("SupplyCabinet"));
+        Other=TEXT("H₂O");
     }
-    if ((Spoon || Valve) && !Station && !Scale && !Collector && !Practising)
+    else if (Pawn->PracticeStep==0 && !Held)
     {
-        const bool Empty=Spoon && Held->Grams<=0;
-        const bool CanScoop=Tool && Tool->Kind==ELabToolKind::PowderJar && Tool->CapClear();
-        const bool CanDose=Vessel && !Vessel->bBroken && !Vessel->MountedStopper.IsValid();
-        const bool CanUse=Empty ? CanScoop && Pawn->CanReachSample(Tool) : CanDose && (Valve || Pawn->CanReachSample(Vessel));
-        Main=CanUse ? TEXT("[LMB] ")+Tr(Valve ? TEXT("DropAction") : Empty ? TEXT("ScoopAction") : TEXT("SpoonPour"))
-                    : Prompt(TEXT("Grab"),TEXT("Drop"));
-        Other=CanUse ? Prompt(TEXT("Grab"),TEXT("Drop")) : FString();
+        if (Sim->GuidedLesson==0 || !Tool || Tool->Chemical!=TEXT("water")) Main.Empty();
+        Other=Sim->GuidedLesson==0 && !Pawn->bWalkedToBench ? FString() : Tr(TEXT("ZoomHint"));
+    }
+    const bool Tongs=Held && Held->Kind==ELabToolKind::MetalTongs;
+    if ((Spoon || Measure || Tongs) && (!Station || Vessel) && !Scale && !Collector && !Practising)
+    {
+        const bool Empty=(Spoon || Tongs) && Held->Grams<=0;
+        const bool CanScoop=Tool && Tool->Kind==ELabToolKind::PowderJar && Tool->CapClear() &&
+            (!Tongs || Tool->Chemical==TEXT("copper"));
+        const bool CanDose=Vessel && !Vessel->bBroken && !Vessel->MountedStopper.IsValid() &&
+            Held->FilterSource.Get()!=Vessel && (!NeedsSource || ALabDirectToolActor::CanSelectSource(Vessel));
+        const bool CanUse=Empty ? CanScoop && Pawn->CanReachSample(Tool) : CanDose &&
+            (Measure || Tongs || Pawn->CanReachSample(Vessel));
+        const FString Place=Valve ? Prompt(TEXT("Grab"),TEXT("ReturnTool")) :
+            Pawn->CanPlaceHeld() ? Prompt(TEXT("Grab"),TEXT("Drop")) : FString();
+        Main=CanUse ? TEXT("[LMB] ")+Tr(NeedsSource ? TEXT("Source") : Valve ? TEXT("DropAction") :
+            Empty ? TEXT("ScoopAction") : TEXT("SpoonPour")) : Place;
+        Other=CanUse ? Place : FString();
         auto AddHint=[&Other](const FString& Value)
         {
             if (!Other.IsEmpty()) Other+=TEXT("  ·  ");
             Other+=Value;
         };
-        if (Spoon && Held->Grams>0) AddHint(Prompt(TEXT("Uncap"),TEXT("ClearSample")));
+        if (Tongs && Empty && !CanScoop) AddHint(Tr(TEXT("LoadTongs")));
+        if (NeedsSource && !CanUse) AddHint(Tr(TEXT("ChooseSource")));
+        if (Measure && !NeedsSource) AddHint(Prompt(TEXT("Uncap"),TEXT("ClearSource")));
+        if ((Spoon || Tongs) && Held->Grams>0) AddHint(Prompt(TEXT("Uncap"),TEXT("ClearSample")));
         if (Vessel) AddHint(InspectPrompt());
         if (Spoon && Held->Grams<=0 && Tool && Tool->Kind==ELabToolKind::PowderJar && !Tool->CapClear() && Banner.IsEmpty())
             Banner=Tr(TEXT("OpenPowderJarNeeded"));
@@ -769,7 +802,8 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
         const bool Carrying=Pawn->CarryingBeaker();
         const bool Tube=Held && Held->ClampedTube.IsValid() && Held->ClampedTube->CanDropGlass();
         const bool EmptyCup=!Held && Vessel && Vessel->RackNumber==0 && Vessel->CanDropGlass() && Pawn->CanReachSample(Vessel);
-        const bool FreeSurface=!Vessel && !Station && !Collector && !Tool && !Scale;
+        const bool FreeSurface=!Vessel && !Station && !Collector && !Tool && !Scale &&
+            (!Held || Held->SlotType.IsEmpty() || Pawn->CanPlaceHeld());
         if (Carrying)
         {
             Main=Prompt(TEXT("Grab"),TEXT("Drop"));
@@ -782,6 +816,11 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
             Other+=TEXT("[Shift+")+KeyName+TEXT("] ")+Tr(EmptyCup ? TEXT("LiftEmpty") : TEXT("FreeDrop"));
         }
     }
+    if (Held && !Held->SlotType.IsEmpty() && !Vessel && Station &&
+        Station->StationKind!=ELabStationKind::SupplyCabinet && Station->StationKind!=ELabStationKind::Drawer &&
+        Main==Prompt(TEXT("Grab"),TEXT("Drop"))) Main.Empty();
+    if (!Held && !Practising && !Station && !Collector && !Tool && !Pawn->CarryingBeaker() &&
+        !Sim->Profile.bNeedsShower && Other.IsEmpty()) Other=Prompt(TEXT("SupplyCabinet"),TEXT("SupplyCabinet"));
     FString Action;
     if (Main.Split(TEXT("] "),&Key,&Action)) Key.RemoveFromStart(TEXT("["));
     if (Key==TEXT("LMB")) Key=Tr(TEXT("MouseLeft"));
@@ -805,11 +844,28 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
         StepControl=FString::Printf(TEXT("%d / 5"),Step+1);
         if (Key!=Control) StepControl+=FString::Printf(TEXT("    ·    [%s]"),*Control);
         Goal=Loc->Text(FString::Printf(TEXT("Goal%d"),Step));
-        if (Step==0 && !WaterBottle.IsValid())
-            for (TActorIterator<ALabDirectToolActor> It(Pawn->GetWorld()); It; ++It)
-                if (It->Chemical==TEXT("water")) { WaterBottle=*It; break; }
+        if (Sim->GuidedLesson==0)
+        {
+            const bool Walked=Pawn->bWalkedToBench;
+            StepControl=LabelAligned ? TEXT("3 / 3    ·    [")+Tr(TEXT("MouseRight"))+TEXT("]") :
+                Walked ? FString(TEXT("2 / 3")) :
+                TEXT("1 / 3    ·    [")+Pawn->Binding(TEXT("MoveForward")).GetDisplayName().ToString()+TEXT("]");
+            Goal=Tr(LabelAligned ? TEXT("ZoomHint") : Walked ? TEXT("AimLabel") : TEXT("ApproachBench"));
+            if (Held)
+            {
+                Goal=Tr(TEXT("ClearWorktop"));
+                StepControl=Pawn->Binding(TEXT("Grab")).GetDisplayName().ToString();
+            }
+        }
+        if (MissingWater)
+        {
+            StepControl=Prompt(TEXT("SupplyCabinet"),TEXT("SupplyCabinet"));
+            Goal=Tr(TEXT("Goal0"));
+        }
+        else if (Step==4 && !Held) Goal=Tr(TEXT("Goal0"));
+        const bool FindBottle=(Step==0 || Step==4) && !Held && !MissingWater;
         AActor* Target=nullptr;
-        if (Step==0 && !Held) Target=WaterBottle.Get();
+        if (FindBottle) Target=Pawn->PracticeBottle.Get();
         if (Step==2 && !Vessel) Target=Pawn->NearestVessel(FVector(0,0,95));
         if (Step==3) Target=Pawn->PracticeVessel.Get();
         if (Target && Target!=Focus)
@@ -828,7 +884,7 @@ void SLabHudOverlay::Tick(const FGeometry& Geometry,double Now,float Dt)
                     const bool Left=Controller->GetControlRotation().UnrotateVector(Point-Pawn->GetActorLocation()).Y<0;
                     Screen=FVector2D(Left ? -1 : Size.X+1,Size.Y*.5);
                 }
-                FString Destination=Step==0 ? FString(TEXT("H₂O")) : Loc->Text(CastChecked<ALabVesselActor>(Target)->VesselName);
+                FString Destination=FindBottle ? FString(TEXT("H₂O")) : Loc->Text(CastChecked<ALabVesselActor>(Target)->VesselName);
                 if (Screen.X<0) Destination=TEXT("←  ")+Destination;
                 else if (Screen.X>Size.X) Destination+=TEXT("  →");
                 UpdateLine(Locator,Destination);

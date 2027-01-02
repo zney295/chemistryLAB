@@ -29,11 +29,20 @@ public:
     int32 PracticeStep = INDEX_NONE;
     TWeakObjectPtr<class ALabVesselActor> PracticeVessel;
     double PracticeVolume = 0;
+    TWeakObjectPtr<ALabDirectToolActor> PracticeBottle;
+    FVector PracticeStart=FVector::ZeroVector;
+    float LabelHold=0.f;
+    bool bWalkedToBench=false, bPracticeLabelAimed=false, bPlacedPracticeBottle=false;
+    FVector PracticeLabelPoint() const;
     bool StartPractice(int32 Lesson);
     void OnWaterDispensed(class ALabVesselActor* Target);
     bool bFirstFrame = true;
     void ToggleMenu();
     void OpenCabinet();
+    ALabDirectToolActor* StageSupply(const FString& Key);
+    bool FetchSupply(const FString& Key);
+    void ReturnSupplies(bool bAll);
+    bool CanPlaceHeld() const;
     void OpenDesk(bool Locker);
     void OpenMicroscope();
     void ToggleHood();
@@ -66,6 +75,9 @@ public:
     void Phase4Frame();
     bool Phase4Test(bool Restart);
     bool bReviewActive=false;
+    bool bWorkReview=false;
+    double WorkStart=0;
+    void WorkReviewFrame();
     bool BenchTest();
     bool InstrumentTest();
     void ReviewFrame();
@@ -89,6 +101,7 @@ public:
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> MoveAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> LookAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> GrabAction;
+    UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> CabinetAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> UncapAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> DoseAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> FlowAction;
@@ -134,6 +147,7 @@ private:
     FTransform BeakerHome=FTransform::Identity;
     ECollisionEnabled::Type BeakerCollision=ECollisionEnabled::QueryOnly;
     void GrabWithModifier(bool Modified);
+    void PickUpTool(AActor* Surface);
     void ReturnBeaker();
     void PositionBeaker();
     bool TryDropGlass(ALabVesselActor* Vessel,const FHitResult& Hit);
@@ -147,7 +161,7 @@ private:
     float BannerTime = 0;
     void BuildInput();
     void ResetVessel();
-    void UpdatePractice(ALabVesselActor* Vessel);
+    void UpdatePractice(ALabVesselActor* Vessel,float Dt=0.f);
     void CycleTier();
     void CycleIndicator();
     FVector GripPivot = FVector::ZeroVector;
@@ -187,7 +201,9 @@ private:
     void Uncap();
     void Flow(const FInputActionValue& Value);
     void Dose(bool Active);
-    void ReleaseDose() { if (!SpoonTarget.IsValid()) Dose(false); }
+    void ReleaseDose() { if (!SpoonTarget.IsValid() && !JarTarget.IsValid()) Dose(false); }
+    TWeakObjectPtr<ALabVesselActor> JarTarget;
+    float ZoomAdvance=0.f, WorkGrace=0.f;
     void Inspect(bool Active);
     bool bInspect = false;
     double LobbyStartedAt = 0;

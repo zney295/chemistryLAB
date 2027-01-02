@@ -270,13 +270,13 @@ struct FLabArmsProxy final : FAnimInstanceProxy
                 const FTransform Hand=Component(R);
                 FTransform Sleeve=Component(L);
                 const FVector Axis=Sleeve.GetLocation()-Hand.GetLocation();
-                // As the wrist rises, lead the elbow out through the right
-                // edge instead of down through the visible part of the bench.
+                // Bend the elbow down and back on raised pours. Preserve the
+                // hand transform so the fingers retain their authored grip.
                 const bool SideGrip=!bTurningValve && !bShortPour && DrawerReach<=0.f;
-                const FVector Approach=FMath::Lerp(FVector(-.87,.60,-.83),FVector(-.83,1.,-.33),
+                const FVector Approach=FMath::Lerp(FVector(-.87,.60,-.83),FVector(-1.08,.88,-.93),
                     FMath::SmoothStep(3.,15.,RigLift));
                 const FVector Direction=bTurningValve ? FVector(-.78,1.,-.14) :
-                    bShortPour ? FVector(-.84,1.,-.46) : SideGrip ? Approach : FVector(-.63,.42,-1.);
+                    bShortPour ? FVector(-1.,.83,-.90) : SideGrip ? Approach : FVector(-.63,.42,-1.);
                 const double Weight=bTurningValve || bShortPour ? 1. : double(SideGrip ? GripWeight : DrawerReach);
                 const FVector Goal=FMath::Lerp(Axis.GetSafeNormal(),
                     ViewFrame.RotateVector(Direction.GetSafeNormal()),Weight).GetSafeNormal();

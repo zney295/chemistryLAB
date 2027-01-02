@@ -109,7 +109,7 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
             }
             else
             {
-                const bool Cabinet=Item.RemoveFromEnd(TEXT("-supply"));
+                Item.RemoveFromEnd(TEXT("-supply"));
                 const bool Powder=Kind==TEXT("powder") || Kind==TEXT("mill");
                 P4_VERIFY(Powder || Kind==TEXT("drop") || Kind==TEXT("pour"));
                 if (Powder && !Sim->HasEquipment(ELabEquipment::AnalyticalScale))
@@ -121,7 +121,7 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
                     for (int32 Drop=0;Drop<int32(Amount);++Drop)
                         P4_VERIFY(Sim->Dispense(Source,Item,.05,false,false,true));
                 }
-                else P4_VERIFY(Sim->Dispense(Source,Item,Amount,Powder,Kind==TEXT("mill"),false,Cabinet));
+                else P4_VERIFY(Sim->Dispense(Source,Item,Amount,Powder,Kind==TEXT("mill")));
             }
         }
         P4_VERIFY(Sim->Submit(Sim->ContractVessel,Answer) && P.CompletedContracts.Contains(Key));
@@ -150,15 +150,16 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
     for (auto Name : {TEXT("water"),TEXT("CuSO4"),TEXT("KMnO4"),TEXT("KSCN")})
     {
         P4_VERIFY(Sample->ResetVessel() && Sim->Dose(Id,TEXT("water"),100));
-        if (FString(Name)==TEXT("KSCN")) P4_VERIFY(Sim->Dose(Id,TEXT("FeCl3"),.1));
-        P4_VERIFY(Sim->Dose(Id,Name,.05) && Sim->ReadCurve(Id,false,Curve));
+        if (FString(Name)==TEXT("KSCN")) { P4_VERIFY(Sim->AddReagent(Id,TEXT("FeCl3"),.016)); }
+        if (FString(Name)!=TEXT("water")) { P4_VERIFY(Sim->AddReagent(Id,Name,.005)); }
+        P4_VERIFY(Sim->ReadCurve(Id,false,Curve));
         P4_VERIFY(Curve.Points.Num()==371);
         UE_LOG(LogTemp,Display,TEXT("LAB_P4_SCAN %s %.2f %.5f"),Name,Curve.Peak,Curve.Height);
     }
-    ALabDirectToolActor *Burette=nullptr,*Clear=nullptr,*Amber=nullptr,*Jar=nullptr,*Reader=nullptr;
+    ALabDirectToolActor *Burette=nullptr,*Clear=nullptr,*Amber=nullptr,*Jar=nullptr,*Alkali=nullptr,*Reader=nullptr;
     ALabStationActor* Cabinet=nullptr;
     TSet<FString> Labels;
-    int32 ClearCount=0,JarCount=0,AmberCount=0;
+    int32 ClearCount=0,JarCount=0,AmberCount=0,AlkaliCount=0;
     for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
     {
         if (It->Kind==ELabToolKind::TitrationBurette) Burette=*It;
@@ -166,14 +167,24 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
         if (It->SlotType==TEXT("clear")) { Clear=*It; ++ClearCount; }
         if (It->SlotType==TEXT("amber")) { Amber=*It; ++AmberCount; }
         if (It->SlotType==TEXT("powder")) { Jar=*It; ++JarCount; }
+        if (It->SlotType==TEXT("alkali")) { Alkali=*It; ++AlkaliCount; }
+        if (!It->SlotType.IsEmpty()) { P4_VERIFY(It->Chemical.IsEmpty() && It->IsHidden()); }
         for (const auto& Pair : It->CabinetLabels) Labels.Add(Pair.Key);
     }
     for (TActorIterator<ALabStationActor> It(GetWorld());It;++It)
         if (It->StationKind==ELabStationKind::SupplyCabinet) Cabinet=*It;
-    P4_VERIFY(Burette && Clear && Amber && Jar && Labels.Num()==83 && Cabinet);
-    P4_VERIFY(ClearCount==2 && JarCount==2 && AmberCount==1);
+    P4_VERIFY(Burette && Clear && Amber && Jar && Alkali && Labels.Num()==102 && Cabinet);
+    P4_VERIFY(ClearCount==2 && JarCount==3 && AmberCount==2 && AlkaliCount==1);
     P4_VERIFY(Sample->ResetVessel() && Sim->Dose(Id,TEXT("HCl-1M"),10) && Sim->RecordCurve(Id,true));
+    auto* Titrant=NearestVessel(FVector(-14,34,95));
+    P4_VERIFY(Titrant && Titrant!=Sample && Titrant->ResetVessel());
+    P4_VERIFY(Sim->Dispense(Titrant->VesselId,TEXT("sodium-hydroxide"),.8,true) &&
+              Sim->Dispense(Titrant->VesselId,TEXT("water"),20.,false));
+    Titrant->Tick(.01f);
+    Burette->Use(Titrant,0,true);
+    P4_VERIFY(Burette->FilterSource.Get()==Titrant && Burette->Chemical.IsEmpty());
     for (int32 Drop=0;Drop<400;++Drop) Burette->Use(Sample,.01f,true);
+    Burette->Use(Sample,.01f,true); // the source is empty, no extra drop
     Burette->StopUse();
     P4_VERIFY(Sim->ReadCurve(Id,true,Curve) && Curve.Points.Num()==401 && FMath::Abs(Curve.Endpoint-10)<.06);
     UE_LOG(LogTemp,Display,TEXT("LAB_P4_CURVE %d %.3f %.3f"),Curve.Points.Num(),Curve.Endpoint,Curve.Slope);
@@ -183,6 +194,7 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
     P4_VERIFY(Sim->Filter(TransferSource,Id,5.,true) && !Sim->Filter(TransferSource,Id,6.,true));
     P4_VERIFY(Sim->ReadCurve(Id,true,Curve) && Curve.Points.Num()==2 && Curve.Points.Last().X==5.);
     P4_VERIFY(Sim->RecordCurve(Id,false));
+    Sim->ReleaseVessel(TransferSource);
     auto Aim=[this](AActor* Actor,const UStaticMeshComponent* Part) {
         const auto Center=Part->Bounds.Origin, Extent=Part->Bounds.BoxExtent;
         for (const FVector& Offset : {FVector(-47,0,50), FVector(-31,0,12), FVector(0,-28,30)})
@@ -200,29 +212,41 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
     P4_VERIFY(Menu && Menu->CurrentPage==ELabPage::Cabinet);
     ToggleMenu();
     const double PreviousStock=Sim->Available(TEXT("potassium-thiocyanate"));
-    P4_VERIFY(PreviousStock>0 && PreviousStock<100 && Sim->BuySupply(TEXT("complex-kit")));
+    P4_VERIFY(PreviousStock>0 && PreviousStock<=5 && Sim->BuySupply(TEXT("complex-kit")));
     const double Purchased=Sim->Available(TEXT("potassium-thiocyanate"));
-    P4_VERIFY(!Sim->BuySupply(TEXT("complex-kit")) && FMath::IsNearlyEqual(Purchased,PreviousStock+100));
+    P4_VERIFY(!Sim->BuySupply(TEXT("complex-kit")) && FMath::IsNearlyEqual(Purchased,PreviousStock+5));
     int32 VerifiedLabels=0;
-    for (auto* Tool : {Clear,Amber,Jar})
+    for (auto* Tool : {Clear,Amber,Jar,Alkali})
     {
         const int32 MaterialIndex=Tool->Body->GetMaterialIndex(TEXT("PaperLabel_UV"));
         for (auto& Item:Tool->CabinetLabels)
         {
             P4_VERIFY(MaterialIndex>=0 && Tool->Restock(Item.Key,Item.Key));
             P4_VERIFY(Tool->Body->GetMaterial(MaterialIndex)==Item.Value.Get() && Tool->Chemical==Item.Key);
+            P4_VERIFY(Tool->Body->IsVisible() && Tool->GetActorEnableCollision() && !Tool->IsHidden());
+            P4_VERIFY(Tool->IsJar()==Sim->IsSolidSupply(Item.Key) && Tool->StockTint.Equals(Sim->GetStockTint(Item.Key)));
+            if (Tool->IsJar()) P4_VERIFY(!Sim->Dose(Id,Item.Key,1.));
+            Tool->ResetTool();
             ++VerifiedLabels;
         }
     }
-    P4_VERIFY(VerifiedLabels==83);
-    Clear->ToggleCap();
-    P4_VERIFY(Clear->CapClear() && Clear->Restock(TEXT("iron-iii-chloride"),TEXT("FeCl3")) &&
-        !Clear->bCapDetached && Clear->Cap->IsVisible() && !Clear->ReachWeight);
-    P4_VERIFY(Clear->Restock(TEXT("potassium-thiocyanate"),TEXT("KSCN")) && Amber->Restock(TEXT("iodine"),TEXT("I2")));
-    P4_VERIFY(Jar->Restock(TEXT("starch"),TEXT("Starch")) && !Clear->Restock(TEXT("starch"),TEXT("Starch")));
-    P4_VERIFY(Sample->ResetVessel() && Sim->Dose(Id,TEXT("FeCl3"),.1));
-    Clear->Use(Sample,1,true);
-    P4_VERIFY(Sim->Available(Clear->Chemical)==Purchased);
+    P4_VERIFY(VerifiedLabels==102 && !Clear->Restock(TEXT("iron-iii-chloride"),TEXT("FeCl3")));
+    P4_VERIFY(FetchSupply(TEXT("water")) && Held && Held->Chemical==TEXT("water"));
+    P4_VERIFY(FetchSupply(TEXT("sodium")) && Held==Alkali && !Held->bCapDetached);
+    P4_VERIFY(FetchSupply(TEXT("potassium")) && Held==Alkali && Held->Chemical==TEXT("potassium"));
+    P4_VERIFY(Aim(Cabinet,Cabinet->Body));
+    Grab();
+    P4_VERIFY(!Held && !Menu && Alkali->IsHidden());
+    Clear=StageSupply(TEXT("water"));
+    Amber=StageSupply(TEXT("hydrogen-peroxide"));
+    Jar=StageSupply(TEXT("potassium-thiocyanate"));
+    P4_VERIFY(Clear && Amber && Jar && Jar->IsJar() && Jar->DisplayLabel.Contains(TEXT("(s)")));
+    P4_VERIFY(StageSupply(TEXT("copper-sulfate")) && StageSupply(TEXT("sodium-chloride")) &&
+        !StageSupply(TEXT("iron-iii-chloride")) && Jar->Chemical==TEXT("potassium-thiocyanate"));
+    P4_VERIFY(Sample->ResetVessel() && Sim->Dispense(Id,TEXT("water"),60.,false) &&
+        Sim->AddReagent(Id,TEXT("iron-iii-chloride"),.016));
+    Jar->Use(Sample,1,true);
+    P4_VERIFY(Sim->Available(Jar->Chemical)==Purchased);
     P4_VERIFY(Aim(Clear,Clear->Body));
     Grab();
     P4_VERIFY(Held==Clear && !Clear->Restock(TEXT("iron-iii-chloride"),TEXT("FeCl3")));
@@ -248,16 +272,32 @@ bool ALabChemistCharacter::Phase4Test(bool Restart)
     Camera->SetWorldLocationAndRotation(FVector(-48,45,150),FRotator(-90,0,0));
     Grab();
     P4_VERIFY(!Held && !Clear->bCapDetached);
-    P4_VERIFY(Sim->Available(Clear->Chemical)<Purchased && Sim->ReadCurve(Id,false,Curve) && Curve.Height>0);
-    P4_VERIFY(Sim->BuySupply(TEXT("organic-kit")) && Sample->ResetVessel());
-    Amber->ToggleCap();
-    Amber->Use(Sample,1,true);
-    Amber->StopUse();
-    P4_VERIFY(Sim->ReadCurve(Id,false,Curve) && Curve.Height>0);
     Jar->ToggleCap();
+    Jar->Tick(.8f);
     Jar->Use(Sample,1,true);
     Jar->StopUse();
+    P4_VERIFY(Sim->Available(Jar->Chemical)<Purchased && Sim->ReadCurve(Id,false,Curve) && Curve.Height>0);
+    ReturnSupplies(true);
+    P4_VERIFY(Clear->IsHidden() && Jar->IsHidden() && Amber->IsHidden() && !Jar->bCapDetached);
+    P4_VERIFY(Sim->BuySupply(TEXT("organic-kit")) && Sample->ResetVessel() && Sim->Dispense(Id,TEXT("water"),100.,false));
+    const double IodineMass=Sim->Available(TEXT("iodine")),Solvent=Sim->Available(TEXT("hexane"));
+    Jar=StageSupply(TEXT("iodine"));
+    P4_VERIFY(Jar && Jar->IsJar() && IodineMass>0 && Solvent>0);
+    Jar->ToggleCap();
+    Jar->Tick(.8f);
+    Jar->Grams=.025;
+    Jar->Use(Sample,1,true);
+    Jar->StopUse();
+    P4_VERIFY(Sim->ReadCurve(Id,false,Curve) && Curve.Height>0 &&
+        Sim->Available(TEXT("iodine"))<IodineMass && Sim->Available(TEXT("hexane"))==Solvent);
+    auto* Starch=StageSupply(TEXT("starch"));
+    P4_VERIFY(Starch);
+    Starch->ToggleCap();
+    Starch->Tick(.8f);
+    Starch->Use(Sample,1,true);
+    Starch->StopUse();
     P4_VERIFY(Sim->ReadCurve(Id,false,Curve) && FMath::Abs(Curve.Peak-605)<2);
+    ReturnSupplies(true);
     UE_LOG(LogTemp,Display,TEXT("LAB_P4_CABINET_PASS materials=%d tray=E hand=E pipette=5"),VerifiedLabels);
     P4_VERIFY(Reader && Sim->BuyEquipment(ELabEquipment::Colorimeter));
     P4_VERIFY(!Sim->BuyEquipment(ELabEquipment::Colorimeter));
@@ -328,8 +368,8 @@ void ALabChemistCharacter::Phase4Frame()
         {
             Sim->CancelContract();
             Menu->bConfirmCancel=false;
-            Prepare(50);
-            Ok &= Sim->Dose(Id,TEXT("Pb(NO3)2"),5) && Sim->Dose(Id,TEXT("KI"),10);
+            Prepare(65);
+            Ok &= Sim->AddReagent(Id,TEXT("Pb(NO3)2"),1.656) && Sim->AddReagent(Id,TEXT("KI"),1.66);
             Sample->Tick(.05f);
             Menu->ShowPage(ELabPage::Journal);
             auto* Eq=Sim->Profile.Journal.FindByPredicate([](const FString& Line){return Line.Contains(TEXT("PbI2"));});
@@ -378,13 +418,13 @@ void ALabChemistCharacter::Phase4Frame()
             break;
         case 103:
             Prepare(92);
-            Ok &= Sim->Dose(Id,TEXT("KMnO4-supply"),8);
+            Ok &= Sim->AddReagent(Id,TEXT("potassium-permanganate"),.003);
             Menu->AnalysisTab=0;
             Read();
             break;
         case 104:
             Prepare(100);
-            Ok &= Sim->Dose(Id,TEXT("FeCl3"),.1) && Sim->Dose(Id,TEXT("KSCN-supply"),4);
+            Ok &= Sim->AddReagent(Id,TEXT("iron-iii-chloride"),.016) && Sim->AddReagent(Id,TEXT("potassium-thiocyanate"),.039);
             Read();
             break;
         case 105:
@@ -394,6 +434,13 @@ void ALabChemistCharacter::Phase4Frame()
             for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
                 if (It->Kind==ELabToolKind::TitrationBurette)
                 {
+                    auto* Source=NearestVessel(FVector(-14,34,95));
+                    if (!Source || Source==Sample) { Ok=false; break; }
+                    Ok &= Source->ResetVessel() && Sim->Dose(Source->VesselId,TEXT("water"),20.) &&
+                        Sim->AddReagent(Source->VesselId,TEXT("sodium-hydroxide"),.8);
+                    Source->Tick(.01f);
+                    It->ResetTool();
+                    It->Use(Source,0,true);
                     for (int32 Drop=0;Drop<400;++Drop) It->Use(Sample,.01f,true);
                     It->StopUse();
                     break;
@@ -410,24 +457,22 @@ void ALabChemistCharacter::Phase4Frame()
             break;
         case 107:
             ToggleMenu();
-            for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
-            {
-                if (It->SlotType==TEXT("clear")) Ok &= It->Restock(TEXT("cobalt-chloride"),TEXT("CoCl2"));
-                if (It->SlotType==TEXT("amber")) Ok &= It->Restock(TEXT("potassium-permanganate"),TEXT("KMnO4"));
-                if (It->SlotType==TEXT("powder")) Ok &= It->Restock(TEXT("sodium-nitrite"),TEXT("NaNO2"));
-            }
+            ReturnSupplies(true);
+            for (const auto* Key : {TEXT("water"),TEXT("copper-sulfate"),TEXT("hydrogen-peroxide"),
+                TEXT("cobalt-chloride"),TEXT("sodium"),TEXT("ammonia"),TEXT("potassium-permanganate"),TEXT("nitric-acid")})
+                Ok &= StageSupply(Key)!=nullptr;
             break;
         case 108:
             Prepare(135);
-            Ok &= Sim->Dose(Id,TEXT("FeCl3-supply"),3) && Sim->Dose(Id,TEXT("KSCN-supply"),24);
+            Ok &= Sim->AddReagent(Id,TEXT("iron-iii-chloride"),.049) && Sim->AddReagent(Id,TEXT("potassium-thiocyanate"),.233);
             break;
         case 109:
             Prepare(110);
-            Ok &= Sim->Dose(Id,TEXT("FeCl3-supply"),40) && Sim->Dose(Id,TEXT("K4[Fe(CN)6]-supply"),30);
+            Ok &= Sim->AddReagent(Id,TEXT("iron-iii-chloride"),.649) && Sim->AddReagent(Id,TEXT("potassium-ferrocyanide"),1.105);
             break;
         case 110:
-            Prepare(0);
-            Ok &= Sim->Dose(Id,TEXT("iodine"),100) && Sim->Dose(Id,TEXT("hexane"),52);
+            Prepare(100);
+            Ok &= Sim->AddReagent(Id,TEXT("iodine"),.025) && Sim->Dose(Id,TEXT("hexane"),52);
             break;
         case 111:
             Sim->SetMode(ELabMode::Synthesis);

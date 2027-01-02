@@ -7,6 +7,7 @@ public class ChemistryLabUE5 : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         CppStandard = CppStandardVersion.Cpp20;
+        if (Target.bBuildEditor) PrivateDependencyModuleNames.Add("UnrealEd");
         PublicDependencyModuleNames.AddRange(new[] {"Core","CoreUObject","Engine","ProceduralMeshComponent","InputCore","EnhancedInput","Niagara"});
         PrivateDependencyModuleNames.AddRange(new[] {"RHI","RenderCore","PhysicsCore","Slate","SlateCore","Json","JsonUtilities","MoviePlayer","ApplicationCore"});
         string root = Path.GetFullPath(Path.Combine(ModuleDirectory,"../../../ChemSimCore"));

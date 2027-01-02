@@ -8,12 +8,19 @@
 
 ## 1. Tầm Nhìn & Lộ Trình Phát Triển (Gần → Xa)
 
+### Tủ hóa chất và bàn thực hành · 01/01/2027
+
+- Bàn chính khởi động với dụng cụ và bình rỗng. Tủ giữ 102 chất trong bản Full và 47 chất trong Demo. Phím `C` có thể gán lại. Khay cạnh tủ có tám vị trí cho ba hũ bột, hai chai trong, hai chai hổ phách và một hũ ngâm dầu. Chọn để lấy hoặc đổi, trả từng chai hoặc thu tất cả. Tủ chỉ trừ kho khi cấp mẫu.
+- Danh mục Full dùng 83 chất rắn tính bằng gam, gồm 81 hũ bột hoặc tinh thể và hai hũ kim loại kiềm. Còn lại 19 chất lỏng và dung dịch. ChemSimCore hòa tan chất rắn theo lượng nước sẵn có. Buret và pipet có thể chuyển dung dịch đã pha giữa hai bình. Đường chuẩn độ lấy số liệu từ các lần chuyển thành công.
+- Khi ngắm bình để thao tác hoặc xem thành phần, góc nhìn chuyển về 62°. Giữ chuột phải để xem ở 50°. Giảm chuyển động bỏ dịch chuyển mắt. Bài Di chuyển kiểm tra khoảng đi, hướng ngắm nhãn H₂O và thời gian giữ chuột phải. Lời nhắc đặt chai dùng cùng phép kiểm tra mặt đỡ với thao tác đặt.
+- Cổng kiểm chứng gồm 89 bài thử C++ và chương trình C99, toàn bộ 30 hợp đồng Full và 12 hợp đồng Demo, dữ liệu phản chiếu sau khi mở lại bản đồ, ảnh GPU ở 1024×576, 1280×720 và 1920×1080, năm góc High DX12 và hai bản Shipping. Xem [hướng dẫn chơi](docs/GAMEPLAY_GUIDE.md).
+
 ### Wave 1–5 · Bản PC 0.2.1 · 01/01/2027
 
-- **Mô phỏng.** ChemSimCore giữ ABI C99 chỉ bổ sung với 50 hàm và 22 trường trong `ChemVesselVisualSnapshot`. Bộ thử MSVC 14.38 Release `/MD` đạt 87/87 bài, 15.576/15.576 phép kiểm. Chương trình C99 thoát mã 0. Bản Full có 102 chất và 30 hợp đồng. [Kiểm thử nội dung](Reports/Waves/Regression.json) · [Cửa hàng và hồ sơ](Reports/Waves/Phase3Regression.json).
+- **Mô phỏng.** ChemSimCore giữ ABI C99 chỉ bổ sung với 50 hàm và 22 trường trong `ChemVesselVisualSnapshot`. Bộ thử MSVC 14.38 Release `/MD` đạt 91/91 bài, 15.759/15.759 phép kiểm. Chương trình C99 thoát mã 0. Bản Full có 102 chất và 30 hợp đồng. [Kiểm thử nội dung](Reports/Waves/Regression.json) · [Cửa hàng và hồ sơ](Reports/Waves/Phase3Regression.json).
 - **Chơi và giao diện.** Sảnh mở bốn thẻ có ảnh GPU mới và một nút riêng để thử nghiệm tự do. Sự nghiệp mở ở Chương 1. Thanh ngữ cảnh hiện tên chỉ thị theo ngôn ngữ. Trục UV–Vis từ 380 đến 750 nm gồm dải Cu²⁺ tại 660 nm. Nếu tín hiệu còn tăng ở mép phải, giao diện ghi `λmax ≥ 750 nm` và giá trị đo tại 750 nm. [Lưu và nạp cài đặt](Reports/Waves/SettingsRestart.json).
 - **Kính và tay.** UE từng tính lại pháp tuyến LOD1 ở vai và miệng chai. Trình nhập nay giữ pháp tuyến FBX. [Đối chiếu bảy vùng trên bàn](Reports/Waves/GlassReview.json) cho thấy số điểm ảnh có cả ba kênh từ 245 trở lên giảm từ 4.448 xuống 0 khi cầm chai và từ 2.258 xuống 0 khi mở nắp trên DX12. Cả hai ảnh DX11 cũng đạt 0. Sáu tư thế mỗi API có khoảng cách tại các điểm cầm từ 0,627 đến 0,732 mm. [DX12](Reports/Waves/ContactDX12.json) · [DX11](Reports/Waves/ContactDX11.json).
-- **Chi phí mỗi khung hình.** Mỗi bình dùng `chemsim_clone` từ mô phỏng mẫu. Bảng màu hàng trong kho được đọc một lần. Bình rỗng ổn định bỏ qua các lần ghi tham số vật liệu. Bình thuốc thử cập nhật mức dung dịch và ánh sáng khi giá trị thay đổi. Tụ quang chỉ xuất hiện trên mặt đỡ hợp lệ. Đã tắt CommonUI, NiagaraFluids, ray tracing phần cứng và biên dịch skin cache. [Smoke bản đồ](Reports/ue5_smoke_report.json) xác nhận 10 mesh có LOD1, trong đó 7 loại đang dùng trên 37 thành phần. Ba mesh dự phòng có cặp kính và chất lỏng Fab tương ứng trong cảnh.
+- **Chi phí mỗi khung hình.** Mỗi bình dùng `chemsim_clone` từ mô phỏng mẫu. Bảng màu hàng trong kho được đọc một lần. Bình rỗng ổn định bỏ qua các lần ghi tham số vật liệu. Bình thuốc thử cập nhật mức dung dịch và ánh sáng khi giá trị thay đổi. Tụ quang chỉ xuất hiện trên mặt đỡ hợp lệ. Đã tắt CommonUI, NiagaraFluids, ray tracing phần cứng và biên dịch skin cache. [Smoke bản đồ](Reports/ue5_smoke_report.json) xác nhận 10 mesh có LOD1, trong đó 7 loại đang dùng. Ba mesh dự phòng có cặp kính và chất lỏng Fab tương ứng trong cảnh.
 - **Hiệu năng.** Hai lần đo [High DX12](Reports/benchmark_high.json) với tải GPU ban đầu 0% đều đạt 5/5 góc. [Đo riêng luồng dựng hình và GPU](Reports/Waves/Performance.json) xác định Windows giảm tốc tiến trình đo ẩn trên CPU lai. Chỉ tiến trình đo được miễn giảm tốc. Giữ nguyên mức ưu tiên, các nhân CPU được phép dùng, cấu hình nguồn và chất lượng đồ họa.
 
 ### Các mốc giữa Phase 5 và Wave 1
@@ -172,7 +179,7 @@ Mọi hạng mục dưới đây đều gắn với **mục tiêu đo kiểm c�
 | **Bình phản ứng** | Bình Erlenmeyer 250 mL (bàn chính & tủ hút) | Pha trộn, chuẩn độ, đun nóng, quan sát màu/kết tủa/khói | Chứa 0–250 mL, đọc pH/nhiệt, kết tủa nón khớp đáy | Đã có |
 | **Bình phản ứng** | Cốc Griffin Beaker 250 mL | Pha loãng, hòa tan chất rắn, phản ứng tỏa nhiệt | Có vạch chia sắc nét, tương tác đầy đủ như vessel | Đã có |
 | **Bình phản ứng** | Ống nghiệm (Test Tubes) + Giá đỡ | Thử mẫu nhỏ song song với thuốc thử, chỉ thị và đầu dò pH | Bốn ống 20 mL trên giá, từ chối nạp tràn và giữ từng mẫu riêng | Đã triển khai |
-| **Chứa hóa chất** | Chai trong GL45 / Chai hổ phách nút mài / Hũ bột / Lọ ngâm dầu kiềm | Phân biệt rõ dung dịch, chất nhạy sáng, muối rắn, kim loại kiềm | 4 kiểu chai/hũ riêng, nắp tháo rời được, nhãn 512×512 GHS | Đã có |
+| **Chứa hóa chất** | Chai trong GL45 / Chai hổ phách nút mài / Hũ bột / Lọ ngâm dầu kiềm | Phân biệt rõ dung dịch, chất nhạy sáng, muối rắn, kim loại kiềm | 4 kiểu chai/hũ riêng, nắp tháo rời được, nhãn 1024×1024 GHS | Đã có |
 | **Định lượng** | Burette 50 mL + Giá đỡ + Van xoay | Chuẩn độ nhỏ từng giọt `0.05 mL` hoặc dòng liên tục | Click `LMB` nhỏ 1 giọt, giữ `LMB` chảy đều, van xoay theo trạng thái | Đã có |
 | **Định lượng** | Pipette chia vạch 10 mL | Hút/nhỏ chính xác lượng nhỏ dung dịch & chất chỉ thị | Nằm ngang trên bàn, cầm kiểu `Pinch`, nhỏ từng giọt có âm thanh | Đã có |
 | **Thao tác** | Thìa lấy bột & Kẹp gắp kim loại | Gắp mảnh kim loại (`Cu`, `Zn`, `Na`, `K`) và xúc bột | Cân/gắp đúng khối lượng `Grams`, thả vào bình phát tiếng va kính | Đã có |

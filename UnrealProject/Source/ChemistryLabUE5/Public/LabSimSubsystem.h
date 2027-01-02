@@ -138,6 +138,7 @@ struct FLabProfile
     UPROPERTY() int32 Health = 100;
     UPROPERTY() int32 FlameMask = 0;
     UPROPERTY() TMap<FString,double> Stock;
+    UPROPERTY() int32 StockRevision = 1;
     UPROPERTY() bool bRespirator = false;
     UPROPERTY() bool bAnalyticalScale = false;
     UPROPERTY() bool bTransferPipette = false;
@@ -193,6 +194,8 @@ class CHEMISTRYLABUE5_API ULabSimSubsystem : public UGameInstanceSubsystem
     TArray<FString> ContractIds;
     TSet<FString> ForensicContracts;
     TMap<FString,FLinearColor> StockTintCache;
+    TMap<FString,FString> SupplyLabels;
+    TSet<FString> SolidSupplies;
     TMap<int32,ChemLabSim*> Vessels;
     TSharedPtr<struct FLabPracticeState> PracticeState;
     TMap<int32,bool> HoodVessels;
@@ -214,6 +217,11 @@ class CHEMISTRYLABUE5_API ULabSimSubsystem : public UGameInstanceSubsystem
     void CheckAchievements();
     void ClearTracking(int32 Id);
 public:
+#if WITH_EDITOR
+    /** Map import builds once. Map reload and PIE must find the saved capture without rebuilding. */
+    UFUNCTION(BlueprintCallable, Category="Lab|Editor")
+    static bool BuildLabReflections(UWorld* World, bool bBuild);
+#endif
     UPROPERTY(BlueprintReadWrite) double AmbientC = 22;
     UPROPERTY(BlueprintReadWrite) bool bHoodOn = false;
     FLabProfile Profile;
@@ -289,7 +297,7 @@ public:
     bool BuySupply(const FString& Chemical,int32 Packs=1);
     FString LastOrder;
     double LastOrderTime=-1;
-    bool Dispense(int32 Id,const FString& Chemical,double Amount,bool Solid,bool Milled=false,bool Instrument=false,bool Cabinet=false);
+    bool Dispense(int32 Id,const FString& Chemical,double Amount,bool Solid,bool Milled=false,bool Instrument=false);
     bool BuyRespirator();
     bool HasEquipment(ELabEquipment Equipment) const;
     bool BuyEquipment(ELabEquipment Equipment);
@@ -305,6 +313,8 @@ public:
     bool TestGasSplint(int32 TrapId,bool Glowing,int32& OutResult);
     void GasExposure(int32 TrapId,bool Active,double Dt);
     bool ConfigureShape(int32 Id,bool Narrow);
+    FString SupplyLabel(const FString& Key) const { return SupplyLabels.FindRef(Key); }
+    bool IsSolidSupply(const FString& Key) const { return SolidSupplies.Contains(Key); }
     FLinearColor GetStockTint(const FString& Key) const;
     double ExposureSeconds() const;
     void GlassIncident();

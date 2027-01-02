@@ -213,7 +213,8 @@ bool ULabSimSubsystem::BeginGuidance(int32 Lesson)
         Snapshot->Glass.Add({*It,It->Visual,It->ActiveIndicatorId});
     for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
         if (It->Kind==ELabToolKind::PowderSpatula || It->Kind==ELabToolKind::WeighingBoat ||
-            It->Kind==ELabToolKind::FilterFunnel || It->Kind==ELabToolKind::TransferPipette)
+            It->Kind==ELabToolKind::FilterFunnel || It->IsPipette() ||
+            It->Kind==ELabToolKind::MetalTongs || It->Kind==ELabToolKind::TitrationBurette)
             Snapshot->Tools.Add({*It,It->FilterSource,It->Chemical,It->SampleLabel,It->Grams,It->bMilled});
     PracticeState=MoveTemp(Snapshot);
     ResetCollectors();
@@ -271,7 +272,13 @@ void ULabSimSubsystem::EndGuidance(bool CompletedLesson)
             if (auto* Actor=Item.Actor.Get())
             {
                 Actor->FilterSource=Item.Source;
-                Actor->SetSample(Item.Chemical,Item.Label,Item.Grams);
+                if (Actor->Kind==ELabToolKind::TitrationBurette || Actor->Kind==ELabToolKind::GraduatedPipette)
+                {
+                    Actor->Chemical=Item.Chemical;
+                    Actor->SampleLabel=Item.Label;
+                    Actor->StockTint=GetStockTint(Item.Chemical);
+                }
+                else Actor->SetSample(Item.Chemical,Item.Label,Item.Grams);
                 Actor->bMilled=Item.Milled;
             }
         for (const auto& Pair : Saved.Collectors)
@@ -451,13 +458,13 @@ const TArray<ULabSimSubsystem::FSupply>& ULabSimSubsystem::Supplies()
 {
     static const TArray<FSupply> Items = {
         {TEXT("potassium-iodide"),TEXT("KI"),TEXT("g"),10,20},
-        {TEXT("sodium-hydroxide"),TEXT("NaOH"),TEXT("mL"),100,25},
+        {TEXT("sodium-hydroxide"),TEXT("NaOH"),TEXT("g"),4,25},
         {TEXT("ammonia"),TEXT("NH₃"),TEXT("mL"),25,30},
         {TEXT("lithium-chloride"),TEXT("LiCl"),TEXT("g"),5,25,false},
         {TEXT("calcium-chloride"),TEXT("CaCl₂"),TEXT("g"),5,20,false},
         {TEXT("glucose"),TEXT("C₆H₁₂O₆"),TEXT("g"),5,15,false},
-        {TEXT("redox-kit"),TEXT("Mn / Cr"),TEXT("mL"),100,35,false},
-        {TEXT("complex-kit"),TEXT("Fe / Co"),TEXT("mL"),100,40,false},
+        {TEXT("redox-kit"),TEXT("Mn / Cr"),TEXT("g"),5,35,false},
+        {TEXT("complex-kit"),TEXT("Fe / Co"),TEXT("g"),5,40,false},
         {TEXT("organic-kit"),TEXT("I₂ / C₆H₁₄"),TEXT("mL"),150,45,false},
         {TEXT("calcite"),TEXT("CaCO₃"),TEXT("g"),10,12,false},
         {TEXT("quartz"),TEXT("SiO₂"),TEXT("g"),10,14,false},
@@ -493,14 +500,16 @@ FString ULabSimSubsystem::StockKey(const FString& Chemical)
 
 double ULabSimSubsystem::Available(const FString& Id) const
 {
-    if (Mode==ELabMode::ChaosSandbox && !bSpecialRoom && IsNatural(Id)) return 0;
     const FString Chemical=StockKey(Id);
     if (Mode != ELabMode::ChaosSandbox)
         for (const auto& Item : Supplies())
             if (Chemical == Item.Chemical)
             {
-                const double* Amount = Profile.Stock.Find(Chemical);
-                return Amount ? FMath::Clamp(*Amount,0.,10000.) : (Item.bStarter ? Item.Quantity : 0.);
+                const FString Pool=Chemical==TEXT("organic-kit") && IsSolidSupply(Id) ? TEXT("organic-solids") : Chemical;
+                const double* Amount = Profile.Stock.Find(Pool);
+                if (!Amount) return Item.bStarter ? Item.Quantity : 0.;
+                // Exhausted stock and shop links use the same tolerance as dispensing.
+                return *Amount<=1.e-8 ? 0. : FMath::Min(*Amount,10000.);
             }
     return -1;
 }
@@ -521,6 +530,8 @@ bool ULabSimSubsystem::BuySupply(const FString& Chemical,int32 Packs)
         const FLabProfile Before=Profile;
         const int32 Count=Notices.Num();
         Profile.Stock.Add(Chemical,Total);
+        if (Chemical==TEXT("organic-kit"))
+            Profile.Stock.FindOrAdd(TEXT("organic-solids"))+=5.*Packs;
         ChangeCredits(-Cost,Item.Label);
         if (!SaveProfile())
         {
@@ -535,8 +546,9 @@ bool ULabSimSubsystem::BuySupply(const FString& Chemical,int32 Packs)
     return false;
 }
 
-bool ULabSimSubsystem::Dispense(int32 Id,const FString& Chemical,double Amount,bool Solid,bool Milled,bool Instrument,bool Cabinet)
+bool ULabSimSubsystem::Dispense(int32 Id,const FString& Chemical,double Amount,bool Solid,bool Milled,bool Instrument)
 {
+    if (!SupplyLabels.Contains(Chemical) || Solid!=IsSolidSupply(Chemical) || (Instrument && Solid)) return false;
     const double Old = Available(Chemical);
     if (Old >= 0)
     {
@@ -557,10 +569,15 @@ bool ULabSimSubsystem::Dispense(int32 Id,const FString& Chemical,double Amount,b
         return false;
 #endif
     }
-    else if (!(Solid ? AddReagent(Id,Chemical,Amount) : Dose(Id,Cabinet ? Chemical+TEXT("-supply") : Chemical,Amount))) return false;
+    else if (!(Solid ? AddReagent(Id,Chemical,Amount) : Dose(Id,Chemical,Amount))) return false;
     if (HasPendingContract() && IsDispatch() && UnidentifiedSamples.FindRef(Id)==ActiveContract)
         Dispatch.Used.Add(Chemical);
-    if (Old >= 0) Profile.Stock.Add(StockKey(Chemical),FMath::Max(0.,Old-Amount));
+    if (Old >= 0)
+    {
+        const FString Pack=StockKey(Chemical);
+        const FString Pool=Solid && Pack==TEXT("organic-kit") ? TEXT("organic-solids") : Pack;
+        Profile.Stock.Add(Pool,FMath::Max(0.,Old-Amount));
+    }
     return true;
 }
 
@@ -836,7 +853,7 @@ bool ULabSimSubsystem::ProgressTest()
     LAB_VERIFY(Profile.Credits == 125 && !BuyRespirator());
     LAB_VERIFY(Submit(Id,TEXT("HCl")) && Profile.Credits == 125 && Profile.SafeStreak == 1);
     SetMode(ELabMode::Synthesis);
-    LAB_VERIFY(StartContractOnVessel(Id,TEXT("golden-rain")) && Dose(Id,TEXT("KI"),20));
+    LAB_VERIFY(StartContractOnVessel(Id,TEXT("golden-rain")) && AddReagent(Id,TEXT("KI"),3.32));
     LAB_VERIFY(Step(Id,.05,Visual) && Profile.Journal.Num()==3 && Profile.Credits==135);
     LAB_VERIFY(Profile.Achievements.Contains(TEXT("Rain")));
     const int32 Notifications = Notices.Num();
@@ -888,7 +905,8 @@ bool ULabSimSubsystem::ProgressTest()
         LAB_VERIFY(TestFlame(Id,Color,Power) && Notices.Num()==Count);
     }
     LAB_VERIFY(LoadProfile() && Profile.Achievements.Contains(TEXT("Rainbow")));
-    LAB_VERIFY(Reset(Id) && Dose(Id,TEXT("silver-nitrate"),10) && AddReagent(Id,TEXT("glucose"),2));
+    LAB_VERIFY(Reset(Id) && Dose(Id,TEXT("water"),10) &&
+        AddReagent(Id,TEXT("silver-nitrate"),1.699) && AddReagent(Id,TEXT("glucose"),2));
     LAB_VERIFY(!Profile.Achievements.Contains(TEXT("Mirror")));
     LAB_VERIFY(Dose(Id,TEXT("ammonia"),5) && Step(Id,.01,Visual) && Profile.Achievements.Contains(TEXT("Mirror")));
     TrackRisks(Id,true,true);

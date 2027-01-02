@@ -101,7 +101,6 @@ private:
     FString LastPurchaseKey;
     void TitleScreen();
     TWeakObjectPtr<class ALabVesselActor> DisplayFlask;
-    TWeakObjectPtr<class AActor> BackgroundBottle;
     double LastSampleUpdate = 0.;
     double VideoFrameSeconds=0.;
     float PageFade=0;

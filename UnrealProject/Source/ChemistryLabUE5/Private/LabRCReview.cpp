@@ -127,6 +127,10 @@ void ALabChemistCharacter::ReleaseFrame()
         if (Water>0) Sim->Dose(Id,TEXT("water"),Water);
         Sim->AnalysisVessel=Id;
     };
+    auto Dissolve=[&](const TCHAR* Powder,double Grams,double Water)
+    {
+        return Sim->Dose(Id,TEXT("water"),Water) && Sim->AddReagent(Id,Powder,Grams);
+    };
     if (!RCFrames)
     {
         IFileManager::Get().MakeDirectory(*Dir,true);
@@ -164,7 +168,7 @@ void ALabChemistCharacter::ReleaseFrame()
             {
                 // Stable synthetic optical inputs for repeatability, with both emitters active.
                 Prepare(195);
-                Sim->Dose(Id,TEXT("CuSO4"),1);
+                Dissolve(TEXT("copper-sulfate"),.15961,1);
                 Sample->Tick(.016f);
                 Sample->SetActorTickEnabled(false);
                 auto* O=Sample->Optics.Get();
@@ -229,7 +233,7 @@ void ALabChemistCharacter::ReleaseFrame()
                 Probe(TEXT("empty"),Sample->Plume,TEXT("User.GasPlumeOpacity"));
             }
             Prepare(90);
-            Sim->Dose(Id,TEXT("CuSO4"),10);
+            Dissolve(TEXT("copper-sulfate"),1.5961,10);
             if (WaveSamples && Sample->SetIndicator(4))
                 Log(FString::Printf(TEXT("indicator\t%s\t%d\t%s"),*Lang,Sample->ActiveIndicatorId,
                     *Loc->Text(TEXT("Dye4"))));
@@ -258,15 +262,11 @@ void ALabChemistCharacter::ReleaseFrame()
             }
             if (Step==23)
             {
-                for (TActorIterator<ALabDirectToolActor> T(GetWorld());T;++T)
-                    if (T->SlotType==TEXT("powder"))
-                    {
-                        const bool Placed=T->Restock(TEXT("calcite"),TEXT("CaCO₃"));
-                        Log(FString::Printf(TEXT("mineral\t%d\t%s"),int32(Placed),*T->Chemical));
-                        break;
-                    }
+                auto* Mineral=StageSupply(TEXT("calcite"));
+                Log(FString::Printf(TEXT("mineral\t%d\t%s"),int32(Mineral!=nullptr),
+                    Mineral ? *Mineral->Chemical : TEXT("")));
                 Menu->Enter();
-                Aim(FVector(181,64,113),FVector(223,71,107),61);
+                Aim(FVector(158,35,121),FVector(223,35,106),61);
             }
             if (Step==22) Menu->ShowPage(ELabPage::DemoEnd);
             if (Shell && Step==4) Sim->StopSpecial();
@@ -281,7 +281,11 @@ void ALabChemistCharacter::ReleaseFrame()
             if (Step==10 || Step==11)
             {
                 Prepare(Step==10 ? 92 : 50);
-                if (Step==10) Sim->Dose(Id,WaveSamples ? TEXT("CuSO4") : TEXT("KMnO4-supply"),8);
+                if (Step==10)
+                {
+                    if (WaveSamples) Dissolve(TEXT("copper-sulfate"),1.27688,8);
+                    else Dissolve(TEXT("potassium-permanganate"),.012643,8);
+                }
                 else
                 {
                     Sim->Dose(Id,TEXT("HCl-1M"),10);
@@ -290,6 +294,18 @@ void ALabChemistCharacter::ReleaseFrame()
                     for (TActorIterator<ALabDirectToolActor> T(GetWorld());T;++T)
                         if (T->Kind==ELabToolKind::TitrationBurette)
                         {
+                            // Prepare finite base in a separate vessel before recording drops.
+                            for (TActorIterator<ALabVesselActor> Source(GetWorld());Source;++Source)
+                                if (*Source!=Sample && Source->IsContractVessel() && Source->CapacityMl>=20 &&
+                                    !Source->bUnderHood && Source->ResetVessel() &&
+                                    Sim->Dose(Source->VesselId,TEXT("water"),20) &&
+                                    Sim->AddReagent(Source->VesselId,TEXT("sodium-hydroxide"),.8))
+                                {
+                                    Source->Tick(.016f);
+                                    T->ResetTool();
+                                    T->Use(*Source,.01f,true);
+                                    break;
+                                }
                             for (int32 I=0;I<400;++I) T->Use(Sample,.01f,true);
                             T->StopUse();
                             break;
@@ -313,7 +329,7 @@ void ALabChemistCharacter::ReleaseFrame()
             ClearHighlights();
             Sim->Profile.bReducedMotion=bReducedMotion=Fx==74;
             Prepare(135);
-            if (Fx==71) Sim->Dose(Id,TEXT("CuSO4"),.65);
+            if (Fx==71) Sim->AddReagent(Id,TEXT("copper-sulfate"),.104);
             Sample->Tick(.016f);
             if (Fx==76)
             {
@@ -331,11 +347,17 @@ void ALabChemistCharacter::ReleaseFrame()
             else
             {
                 const bool Pipette=Fx==72;
+                auto* Water=StageSupply(TEXT("water"));
                 for (TActorIterator<ALabDirectToolActor> T(GetWorld());T;++T)
                     if (Pipette ? T->Kind==ELabToolKind::GraduatedPipette :
-                        T->Kind==ELabToolKind::ReagentBottle && T->Chemical==(Fx==71 ? TEXT("copper-sulfate") : TEXT("water")))
+                        *T==Water)
                     {
                         ReviewPourTool=*T;
+                        if (Pipette && Water)
+                        {
+                            T->Chemical=Water->Chemical;
+                            T->StockTint=Water->StockTint;
+                        }
                         T->Body->SetSimulatePhysics(false);
                         T->Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
                         T->Footprint->SetVisibility(false);
@@ -372,32 +394,32 @@ void ALabChemistCharacter::ReleaseFrame()
                 {
                     ClearHighlights();
                 }
-                if (Fx==60 || Fx==62 || Fx==63 || Fx==64) Sim->Dose(Id,TEXT("CuSO4"),10);
+                if (Fx==60 || Fx==62 || Fx==63 || Fx==64) Dissolve(TEXT("copper-sulfate"),1.5961,10);
                 if (Fx==50)
                     for (float Fill : {.1f,.25f,.5f,.75f,1.f})
                         Log(FString::Printf(TEXT("volume\t%.4f\t%.7f\t%.7f"),Fill,
                             ULabLiquidOpticalComponent::HeightFraction(Fill,.5f,false),
                             ULabLiquidOpticalComponent::HeightFraction(Fill,1.f,false)));
-                if (Fx==52 || Fx==57 || Fx==58 || Fx==59) Sim->Dose(Id,TEXT("CuSO4"),10);
-                if (Fx==53) Sim->Dose(Id,TEXT("KMnO4"),2);
+                if (Fx==52 || Fx==57 || Fx==58 || Fx==59) Dissolve(TEXT("copper-sulfate"),1.5961,10);
+                if (Fx==53) Dissolve(TEXT("potassium-permanganate"),.00316,2);
                 if (Fx==54)
                 {
-                    Sim->Dose(Id,TEXT("iron-iii-chloride"),1);
-                    Sim->Dose(Id,TEXT("potassium-thiocyanate"),1);
+                    Dissolve(TEXT("iron-iii-chloride"),.01622,1);
+                    Dissolve(TEXT("potassium-thiocyanate"),.004,1);
                 }
                 if (Fx==55)
                 {
-                    Sim->Dose(Id,TEXT("iodine"),25);
+                    Dissolve(TEXT("iodine"),.006345,25);
                     Sim->Dose(Id,TEXT("hexane"),65);
                     Sample->ManualStirTime=2;
                 }
                 if (Fx==56)
                 {
-                    Sim->Dose(Id,TEXT("AgNO3"),10);
+                    Dissolve(TEXT("silver-nitrate"),1.6987,10);
                     Sim->AddReagent(Id,TEXT("glucose"),2);
                     Sim->Dose(Id,TEXT("ammonia"),5);
                 }
-                if (Fx==59) Sim->Dose(Id,TEXT("NaOH"),20);
+                if (Fx==59) Dissolve(TEXT("sodium-hydroxide"),.8,20);
                 for (int32 Frame=0;Frame<60;++Frame) Sample->Tick(.05f);
                 Sample->SetActorTickEnabled(false);
                 const auto& V=Sample->Visual;
@@ -485,26 +507,24 @@ void ALabChemistCharacter::ReleaseFrame()
             }
             else if (Fx>=36 && Fx<=39)
             {
-                static const TCHAR* Clear[]={TEXT("iron-iii-chloride"),TEXT("cobalt-chloride"),
+                static const TCHAR* Salts[]={TEXT("iron-iii-chloride"),TEXT("cobalt-chloride"),
                     TEXT("nickel-sulfate"),TEXT("potassium-dichromate")};
-                static const TCHAR* Amber[]={TEXT("potassium-permanganate"),TEXT("iodine"),
-                    TEXT("potassium-permanganate"),TEXT("iodine")};
-                for (TActorIterator<ALabDirectToolActor> T(GetWorld()); T; ++T)
+                ReturnSupplies(true);
+                for (const TCHAR* Key : {Salts[Fx-36],Fx%2 ? TEXT("iodine") : TEXT("potassium-permanganate")})
                 {
-                    const TCHAR* Key=T->SlotType==TEXT("clear") ? Clear[Fx-36] : T->SlotType==TEXT("amber") ? Amber[Fx-36] : nullptr;
-                    if (!Key) continue;
-                    const bool Ready=T->Restock(Key,Key);
-                    Log(FString::Printf(TEXT("stock\t%d\t%s\t%d\t%s"),Fx,Key,int32(Ready && T->StockMat),
-                        *T->StockTint.ToFColorSRGB().ToHex()));
+                    auto* Jar=StageSupply(Key);
+                    const bool Ready=Jar && Jar->IsJar() && !Jar->IsHidden();
+                    Log(FString::Printf(TEXT("stock\t%d\t%s\t%d\t%s"),Fx,Key,int32(Ready),
+                        Ready ? *Jar->StockTint.ToFColorSRGB().ToHex() : TEXT("")));
                 }
-                Aim(FVector(190,64,111),FVector(223,64.5,107),53);
+                Aim(FVector(179,35.5,116),FVector(223,35.5,105),53);
             }
             else if (Fx==40)
                 Aim(FVector(-13,18,108),FVector(21,16,102),45);
             else
             {
                 Prepare(157);
-                if (Fx==42) Sim->Dose(Id,TEXT("sodium-hydroxide"),25);
+                if (Fx==42) Dissolve(TEXT("sodium-hydroxide"),1.,25);
                 Sample->Tick(.02f);
                 Sample->SetActorTickEnabled(false);
                 if (Fx==43) Aim(FVector(-73,2,122),FVector(0,0,102),60);
@@ -514,13 +534,11 @@ void ALabChemistCharacter::ReleaseFrame()
         else if (Fx==0)
         {
             ToggleMenu();
-            Aim(FVector(181,64,113),FVector(223,71,107),61);
-            for (TActorIterator<ALabDirectToolActor> T(GetWorld());T;++T)
-            {
-                if (T->SlotType==TEXT("clear")) T->Restock(TEXT("cobalt-chloride"),TEXT("CoCl2"));
-                if (T->SlotType==TEXT("amber")) T->Restock(TEXT("potassium-permanganate"),TEXT("KMnO4"));
-                if (T->SlotType==TEXT("powder")) T->Restock(TEXT("sodium-nitrite"),TEXT("NaNO2"));
-            }
+            Aim(FVector(158,35,121),FVector(223,35,106),61);
+            ReturnSupplies(true);
+            for (const auto* Key : {TEXT("water"),TEXT("hydrogen-peroxide"),TEXT("copper-sulfate"),
+                TEXT("sodium"),TEXT("sodium-hydroxide")}) StageSupply(Key);
+            Aim(FVector(140,51,122),FVector(223,51,106),69);
         }
         else if (Fx<=2 || (Fx>=24 && Fx<=27))
         {
@@ -548,7 +566,8 @@ void ALabChemistCharacter::ReleaseFrame()
                     }
                     else if (Fx==26)
                     {
-                        Sim->Dose(V->VesselId,TEXT("KMnO4"),5);
+                        Sim->Dose(V->VesselId,TEXT("water"),5);
+                        Sim->AddReagent(V->VesselId,TEXT("potassium-permanganate"),.008);
                         Sim->Dose(V->VesselId,TEXT("HCl-1M"),10);
                     }
                     else if (Fx==27)
@@ -606,8 +625,8 @@ void ALabChemistCharacter::ReleaseFrame()
         else if (Fx<=12 || Fx==29)
         {
             const TCHAR* Salts[]={TEXT("NaCl"),TEXT("KI"),TEXT("CuSO4"),TEXT("SrCl2"),TEXT("BaCl2"),TEXT("LiCl"),TEXT("CaCl2")};
-            Prepare(0);
-            Sim->Dose(Id,Salts[Fx==29 ? 2 : Fx-6],10);
+            Prepare(10);
+            Sim->AddReagent(Id,Salts[Fx==29 ? 2 : Fx-6],.1);
             for (TActorIterator<ALabDirectToolActor> T(GetWorld());T;++T)
                 if (T->Kind==ELabToolKind::BunsenBurner)
                 {
@@ -642,11 +661,11 @@ void ALabChemistCharacter::ReleaseFrame()
         {
             if (!Bench) Aim(FVector(-140,0,154),FVector(0,0,105),82);
             Arms->SetVisibility(true);
+            auto* Stock=Fx==20 || Fx==21 ? nullptr : StageSupply(Fx==22 ? TEXT("copper-sulfate") : TEXT("water"));
             for (TActorIterator<ALabDirectToolActor> T(GetWorld());T;++T)
                 if (Fx==20 ? T->Kind==ELabToolKind::GraduatedPipette :
                     Fx==21 ? T->Kind==ELabToolKind::TitrationBurette :
-                    Fx==22 ? T->Kind==ELabToolKind::PowderJar && T->HasCap() :
-                    T->Chemical==(Bench ? TEXT("copper-sulfate") : TEXT("water")) && T->HasCap())
+                    *T==Stock && T->HasCap())
                 {
                     Held=*T;
                     Held->Body->SetSimulatePhysics(false);

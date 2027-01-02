@@ -5,8 +5,8 @@
     "localization": {
       "status": "passed",
       "languages": 12,
-      "keys_per_language": 537,
-      "translations": 6444,
+      "keys_per_language": 550,
+      "translations": 6600,
       "missing": 0,
       "empty": 0,
       "corrupt": 0
@@ -31,9 +31,11 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "current": 5,
+      "stock_revision": 1,
       "fields_checked": 32,
       "legacy_observations": 0
     },
@@ -93,6 +95,10 @@
         "key swap",
         "pause and resume",
         "unsupported completion blocked",
+        "walk alone and wrong target rejected",
+        "interrupted zoom reset",
+        "cabinet return and reissue",
+        "sustained RMB on water label",
         "verified hood interaction",
         "restart and skip",
         "held input released",
@@ -103,7 +109,7 @@
     },
     "restart": {
       "status": "passed",
-      "unchanged_fields": 67,
+      "unchanged_fields": 68,
       "repeated_rewards": 0,
       "repeated_toasts": 0
     },

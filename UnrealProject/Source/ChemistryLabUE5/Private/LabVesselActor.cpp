@@ -265,11 +265,17 @@ void ALabVesselActor::Tick(float Dt)
     // The optical path amplifies even small turbidity values. Ease the onset
     // in square-root space so falling particles lead the suspended cloud.
     const float Blend=1.f-FMath::Exp(-1.8f*FMath::Min(Dt,.08f));
-    RenderDeposit=Visual.PrecipitateHeightM>0 ? FMath::Lerp(RenderDeposit,float(Visual.PrecipitateHeightM),Blend) : 0.f;
+    // An undissolved dose has colour and volume but no reaction height.
+    // Approximate a small conical heap (height / radius = 0.55). Unlike a
+    // submerged precipitate its height is not capped by the liquid level.
+    const bool Dry=Visual.PrecipitateHeightM<=0 && Visual.PrecipitateMorphology!=0 && Visual.SolidVolumeLitres>0;
+    const double HeapRadius=Dry ? FMath::Pow(3000.*Visual.SolidVolumeLitres/(UE_DOUBLE_PI*.55),1./3.) : 0.;
+    const float HeightM=Dry ? float(.0055*HeapRadius) : float(Visual.PrecipitateHeightM);
+    RenderDeposit=HeightM>0 ? FMath::Lerp(RenderDeposit,HeightM,Blend) : 0.f;
     RenderTurbidity=Visual.PrecipitateHeightM>0 ?
         FMath::Square(FMath::Lerp(FMath::Sqrt(FMath::Max(0.f,RenderTurbidity)),
             FMath::Sqrt(FMath::Max(0.f,Visual.Turbidity)),Blend)) : Visual.Turbidity;
-    Presented.PrecipitateHeightM=RenderDeposit;
+    Presented.PrecipitateHeightM=Dry ? 0.f : RenderDeposit;
     Presented.Turbidity=RenderTurbidity;
     // A thin opaque layer still covers the whole base on its first frame.
     // Grow its footprint from the landing point, retaining it across further doses.
@@ -303,10 +309,12 @@ void ALabVesselActor::Tick(float Dt)
     if (Precipitate->IsVisible() && Precipitate->GetStaticMesh())
     {
         FVector Scale=BaseSedimentScale;
-        const float Radius=FMath::SmoothStep(0.f,1.f,DepositAge);
+        const FBox SedLocal=Precipitate->GetStaticMesh()->GetBoundingBox();
+        const double BaseRadius=FMath::Max(.01,SedLocal.GetExtent().X*FMath::Abs(Scale.X*GetActorScale3D().X));
+        const double Spread=Dry ? FMath::Min(1.,HeapRadius/BaseRadius) : 1.;
+        const float Radius=FMath::SmoothStep(0.f,Dry ? .25f : 1.f,DepositAge)*Spread;
         Scale.X*=Radius;
         Scale.Y*=Radius;
-        const FBox SedLocal=Precipitate->GetStaticMesh()->GetBoundingBox();
         const float UnitHeight=SedLocal.GetSize().Z*FMath::Abs(GetActorScale3D().Z);
         const FVector Axis=Fluid->GetUpVector().GetSafeNormal(UE_SMALL_NUMBER,FVector::UpVector);
         const bool bTilted=TubeClamp.IsValid() && Axis.Z>.25 && Axis.Z<.9999 && Fluid->GetStaticMesh();
@@ -315,7 +323,7 @@ void ALabVesselActor::Tick(float Dt)
             const FBox Local=Fluid->GetStaticMesh()->GetBoundingBox();
             const float TrueHeight=float(Local.GetSize().Z*Fluid->GetComponentScale().GetAbs().Z);
             const float MaxCm=TrueHeight*Optics->SurfaceFraction;
-            const float DepositCm=FMath::Min(100.f*RenderDeposit,MaxCm);
+            const float DepositCm=Dry ? 100.f*RenderDeposit : FMath::Min(100.f*RenderDeposit,MaxCm);
             Precipitate->SetVisibility(DepositCm>0);
             Scale.Z=FMath::Max(.00001f,DepositCm/FMath::Max(.0001f,UnitHeight));
             Precipitate->SetRelativeScale3D(Scale);
@@ -327,7 +335,7 @@ void ALabVesselActor::Tick(float Dt)
         else
         {
             const float MaxCm=Fluid->Bounds.BoxExtent.Z*2*Optics->SurfaceFraction;
-            const float DepositCm=FMath::Min(100.f*RenderDeposit,MaxCm);
+            const float DepositCm=Dry ? 100.f*RenderDeposit : FMath::Min(100.f*RenderDeposit,MaxCm);
             Precipitate->SetVisibility(DepositCm>0);
             Scale.Z=FMath::Max(.00001f,DepositCm/FMath::Max(.0001f,UnitHeight));
             Precipitate->SetRelativeScale3D(Scale);

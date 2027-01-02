@@ -284,6 +284,12 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
     }
     if (auto* Beaker = Cast<ALabVesselActor>(Surface))
     {
+        // A vessel is a dosing target. Its rim cannot support another container.
+        if (Held && !Held->SlotType.IsEmpty())
+        {
+            Status(Held->CapClear() ? (Held->IsJar() ? TEXT("SpoonPour") : TEXT("Pour")) : TEXT("Uncap"));
+            return;
+        }
         if (Held && ((Held->Kind==ELabToolKind::FilterFunnel && !Held->FilterSource.IsValid() &&
             Beaker->HasNarrowOpening()) || Held->Kind==ELabToolKind::GasStopper))
         {
@@ -312,6 +318,12 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
         Surface = Drawer->Contents();
     if (auto* Station = Cast<ALabStationActor>(Surface))
     {
+        if (Station->StationKind==ELabStationKind::SupplyCabinet && Held && !Held->SlotType.IsEmpty())
+        {
+            ReturnSupplies(false);
+            Status(TEXT("ReturnedStock"));
+            return;
+        }
         if (Station->Store(Held,PickupTransform) || Station->DockBoat(Held))
         {
             Held->Footprint->SetVisibility(true);
@@ -330,7 +342,8 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
         }
         return;
     }
-    if (auto* Burette=Cast<ALabDirectToolActor>(Surface); Burette && Burette->Kind==ELabToolKind::TitrationBurette &&
+    if (auto* Burette=Cast<ALabDirectToolActor>(Surface); Burette &&
+        (Burette->Kind==ELabToolKind::TitrationBurette || Burette->Kind==ELabToolKind::GraduatedPipette) &&
         IsValid(Held) && Held->Kind==ELabToolKind::ReagentBottle)
     {
         if (!Held->HasCap() || !Held->CapClear()) { Status(TEXT("Uncap")); return; }
@@ -340,7 +353,8 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
         Burette->StopUse();
         Burette->Chemical=Held->Chemical;
         Burette->StockTint=Held->StockTint;
-        Burette->DisplayLabel=Held->DisplayLabel;
+        Burette->FilterSource.Reset();
+        Burette->SampleLabel=Held->DisplayLabel;
         Burette->Clink();
         TriggerFeelPulse(0.24f, 0.f, -0.22f, -1.0f, 0.7f, 0.12f);
         Status(TEXT("LoadBurette"));
@@ -365,6 +379,7 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
         Held->FilterSource.Reset();
         if (bPlaced)
         {
+            if (PracticeStep==4 && Held==PracticeBottle.Get()) bPlacedPracticeBottle=true;
             Held->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
             Held->SetActorTransform(Placement,false,nullptr,ETeleportType::TeleportPhysics);
         }
@@ -383,68 +398,152 @@ void ALabChemistCharacter::GrabWithModifier(bool Modified)
         }
         Held = nullptr;
     }
-    else
+    else PickUpTool(Surface);
+}
+
+bool ALabChemistCharacter::CanPlaceHeld() const
+{
+    if (!Held || Held->Kind==ELabToolKind::TitrationBurette) return false;
+    FHitResult Hit;
+    const auto* Surface=Trace(&Hit);
+    if (!Surface || Cast<ALabVesselActor>(Surface) || Cast<ALabDirectToolActor>(Surface) ||
+        Cast<ALabStationActor>(Surface) || Cast<ALabGasCollectorActor>(Surface)) return false;
+    FTransform Placement;
+    return ResolveLabSupport(GetWorld(),Held->Body,PickupTransform,Hit,0.f,Placement);
+}
+
+ALabDirectToolActor* ALabChemistCharacter::StageSupply(const FString& Key)
+{
+    auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+    const FString Label=Lab->SupplyLabel(Key);
+    if (Label.IsEmpty() || Lab->Available(Key)==0) return nullptr;
+    ALabDirectToolActor* Slot=nullptr;
+    for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
     {
-        PickupScale = ALabStationActor::ScaleAt(Surface);
-        if (PickupScale.IsValid() && PickupScale->IsLocked()) { Status(TEXT("EquipmentLocked")); return; }
-        Held = Cast<ALabDirectToolActor>(Surface);
-        if (!Held) return;
-        auto* Lab = GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
-        if (Lab->Mode!=ELabMode::ChaosSandbox &&
-            ((Held->Kind==ELabToolKind::Colorimeter && !Lab->Profile.bColorimeter) ||
-             (Held->Kind==ELabToolKind::TransferPipette && !Lab->Profile.bTransferPipette)))
-        {
-            Held = nullptr;
-            Status(TEXT("EquipmentLocked"));
-            return;
-        }
-        const bool OnStand=Held->Kind==ELabToolKind::TitrationBurette;
-        const FName Socket(TEXT("tool_grip_r"));
-        if (!Held->Body->GetStaticMesh() || (!OnStand && (!Held->IsHandheldTool() || !Arms->DoesSocketExist(Socket))))
-        {
-            Held=nullptr;
-            Status(TEXT("Unavailable"));
-            return;
-        }
-        PickupTransform = Held->GetActorTransform();
-        PickupCollision = Held->Body->GetCollisionEnabled();
-        if (OnStand)
-        {
-            Held->Clink();
-            Held->Reading = -1;
-            TriggerEquipFeel(Held);
-            Held->SetOwner(this);
-            Held->Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-            BuretteTarget.Reset();
-            PourAlpha=0;
-            return;
-        }
-        bPickupPhysics = Held->Body->IsSimulatingPhysics();
-        bPickupCastShadow = Held->Body->CastShadow;
-        Held->Body->SetSimulatePhysics(false);
-        if (!Held->AttachToComponent(Arms,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket))
-        {
-            Held->SetActorTransform(PickupTransform,false,nullptr,ETeleportType::TeleportPhysics);
-            Held->Body->SetSimulatePhysics(bPickupPhysics);
-            Held=nullptr;
-            Status(TEXT("Unavailable"));
-            return;
-        }
+        if (It->SlotType.IsEmpty() || !It->CabinetLabels.Contains(Key)) continue;
+        if (It->Chemical==Key) return *It;
+        if (It->Chemical.IsEmpty() && !It->GetAttachParentActor() &&
+            (!Slot || It->GetActorLocation().Y<Slot->GetActorLocation().Y)) Slot=*It;
+    }
+    return Slot && Slot->Restock(Key,Label) ? Slot : nullptr;
+}
+
+bool ALabChemistCharacter::FetchSupply(const FString& Key)
+{
+    if (CarryingBeaker()) return false;
+    auto* Slot=StageSupply(Key);
+    if (Slot && Held==Slot) return true;
+    const bool Swap=Held && !Held->SlotType.IsEmpty();
+    if (!Slot && Swap && Held->CabinetLabels.Contains(Key))
+    {
+        auto* Lab=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+        if (Lab->Available(Key)==0 || Lab->SupplyLabel(Key).IsEmpty()) return false;
+        ReturnSupplies(false);
+        Slot=StageSupply(Key);
+    }
+    if (!Slot) return false;
+    if (Swap && Held) ReturnSupplies(false);
+    // Recalling an item from a closed drawer must restore its collisions and cap.
+    if (Slot->GetAttachParentActor() || Held)
+    {
+        Slot->ResetTool();
+        Slot=StageSupply(Key);
+        if (!Slot) return false;
+    }
+    // A player can return the practice bottle and then check it out again
+    // from a different slot. Follow the chemical, never the old slot index.
+    if (Key==TEXT("water") && PracticeStep>=0 && PracticeStep<=4)
+        PracticeBottle=Slot;
+    if (Held) return true; // Hands occupied with an instrument. Use the tray.
+    PickUpTool(Slot);
+    return Held==Slot;
+}
+
+void ALabChemistCharacter::ReturnSupplies(bool bAll)
+{
+    if (PracticeStep>=0 && PracticeStep<=4 && PracticeBottle.IsValid() &&
+        (bAll || Held==PracticeBottle.Get()))
+    {
+        PracticeBottle.Reset();
+        bPracticeLabelAimed=false;
+        LabelHold=0.f;
+        if (PracticeStep<3) PracticeStep=0;
+    }
+    if (Held && !Held->SlotType.IsEmpty())
+    {
+        Dose(false);
+        if (auto* PC=Cast<APlayerController>(GetController())) PC->HiddenActors.Remove(Held.Get());
+        Held->ResetTool();
+        Held=nullptr;
+        PourAlpha=0.f;
+    }
+    if (bAll)
+        for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
+            if (!It->SlotType.IsEmpty() && !It->Chemical.IsEmpty()) It->ResetTool();
+}
+
+void ALabChemistCharacter::PickUpTool(AActor* Surface)
+{
+    if (Held || !Surface || Surface->IsHidden()) return;
+    PickupScale = ALabStationActor::ScaleAt(Surface);
+    if (PickupScale.IsValid() && PickupScale->IsLocked()) { Status(TEXT("EquipmentLocked")); return; }
+    Held = Cast<ALabDirectToolActor>(Surface);
+    if (!Held) return;
+    auto* Lab = GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+    if (Lab->Mode!=ELabMode::ChaosSandbox &&
+        ((Held->Kind==ELabToolKind::Colorimeter && !Lab->Profile.bColorimeter) ||
+         (Held->Kind==ELabToolKind::TransferPipette && !Lab->Profile.bTransferPipette)))
+    {
+        Held = nullptr;
+        Status(TEXT("EquipmentLocked"));
+        return;
+    }
+    const bool OnStand=Held->Kind==ELabToolKind::TitrationBurette;
+    const FName Socket(TEXT("tool_grip_r"));
+    if (!Held->Body->GetStaticMesh() || (!OnStand && (!Held->IsHandheldTool() || !Arms->DoesSocketExist(Socket))))
+    {
+        Held=nullptr;
+        Status(TEXT("Unavailable"));
+        return;
+    }
+    PickupTransform = Held->GetActorTransform();
+    PickupCollision = Held->Body->GetCollisionEnabled();
+    if (OnStand)
+    {
         Held->Clink();
         Held->Reading = -1;
-        Held->UsePulse = 0.f;
         TriggerEquipFeel(Held);
-        Held->NotifyPlacementSlosh(0.45f, bReducedMotion);
-        Held->Body->SetCastShadow(false);
-        Held->Footprint->SetVisibility(false);
+        Held->SetOwner(this);
         Held->Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        PourRotation = FQuat::Identity;
-        PourAlpha = 0.f;
-        GripRotation = Arms->GetSocketQuaternion(Socket).Inverse() * Camera->GetComponentQuat()
-                     * ULabHandIKSolverComponent::ToolGripRotation(Held, bReducedMotion);
-        GripPivot = Hands->GripPoint(Held);
-        Held->Body->SetRelativeLocationAndRotation(-GripRotation.RotateVector(GripPivot),GripRotation);
+        BuretteTarget.Reset();
+        PourAlpha=0;
+        return;
     }
+    bPickupPhysics = Held->Body->IsSimulatingPhysics();
+    bPickupCastShadow = Held->Body->CastShadow;
+    Held->Body->SetSimulatePhysics(false);
+    if (!Held->AttachToComponent(Arms,FAttachmentTransformRules::SnapToTargetNotIncludingScale,Socket))
+    {
+        Held->SetActorTransform(PickupTransform,false,nullptr,ETeleportType::TeleportPhysics);
+        Held->Body->SetSimulatePhysics(bPickupPhysics);
+        Held=nullptr;
+        Status(TEXT("Unavailable"));
+        return;
+    }
+    Held->Clink();
+    Held->Reading = -1;
+    Held->UsePulse = 0.f;
+    TriggerEquipFeel(Held);
+    Held->NotifyPlacementSlosh(0.45f, bReducedMotion);
+    Held->Body->SetCastShadow(false);
+    Held->Footprint->SetVisibility(false);
+    Held->Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    PourRotation = FQuat::Identity;
+    PourAlpha = 0.f;
+    GripRotation = Arms->GetSocketQuaternion(Socket).Inverse() * Camera->GetComponentQuat()
+                 * ULabHandIKSolverComponent::ToolGripRotation(Held, bReducedMotion);
+    GripPivot = Hands->GripPoint(Held);
+    Held->Body->SetRelativeLocationAndRotation(-GripRotation.RotateVector(GripPivot),GripRotation);
 }
 
 void ALabChemistCharacter::Uncap()
@@ -452,12 +551,12 @@ void ALabChemistCharacter::Uncap()
     if (CarryingBeaker()) return;
     if (GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bNeedsShower) return;
     auto* Aim=Trace();
-    if (auto* Trap=Cast<ALabGasCollectorActor>(Aim))
+    if (auto* Trap=Cast<ALabGasCollectorActor>(Aim); Trap && !Held)
     {
         Trap->CycleMethod(this);
         return;
     }
-    auto* Lamp=Held && Held->Kind==ELabToolKind::AlcoholLamp ? Held.Get() : Cast<ALabDirectToolActor>(Aim);
+    auto* Lamp=Held ? Held.Get() : Cast<ALabDirectToolActor>(Aim);
     if (Lamp && Lamp->Kind==ELabToolKind::AlcoholLamp && Lamp->HasCap())
     {
         Dose(false);
@@ -495,14 +594,23 @@ void ALabChemistCharacter::Uncap()
         }
     }
     if (auto* Drawer = Cast<ALabStationActor>(Trace());
-        Drawer && Drawer->StationKind == ELabStationKind::Drawer)
+        Drawer && (!Held || !Held->HasCap()) && Drawer->StationKind == ELabStationKind::Drawer)
     {
         if (!Held) DrawerInReach=Drawer;
         Drawer->Interact(this);
         return;
     }
     if (!IsValid(Held)) return;
-    if (Held->Kind == ELabToolKind::WeighingBoat || Held->Kind == ELabToolKind::PowderSpatula)
+    if (Held->Kind==ELabToolKind::TitrationBurette || Held->Kind==ELabToolKind::GraduatedPipette)
+    {
+        Dose(false);
+        Held->Chemical.Reset();
+        Held->SampleLabel.Reset();
+        Held->FilterSource.Reset();
+        Status(TEXT("ChooseSource"));
+    }
+    else if (Held->Kind == ELabToolKind::WeighingBoat || Held->Kind == ELabToolKind::PowderSpatula ||
+        Held->Kind==ELabToolKind::MetalTongs)
     {
         Dose(false);
         Held->ClearSample();
@@ -574,11 +682,12 @@ void ALabChemistCharacter::Flow(const FInputActionValue& Value)
 
 void ALabChemistCharacter::Dose(bool Active)
 {
-    if (Active && CarryingBeaker()) return;
+    if (Active && (CarryingBeaker() || JarTarget.IsValid())) return;
     if (!Active)
     {
         // Releasing a single click finishes its scoop. Dropping, pausing and resetting cancel it.
         SpoonTarget.Reset();
+        JarTarget.Reset();
         if (IsValid(Held)) Held->StopUse();
     }
     if (Active && GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bNeedsShower) return;
@@ -588,6 +697,12 @@ void ALabChemistCharacter::Dose(bool Active)
     AActor* Target = Trace();
     if (IsValid(Held))
     {
+        if (Held->Kind==ELabToolKind::MetalTongs && !Held->Grams)
+        {
+            Held->Scoop(Cast<ALabDirectToolActor>(Target),this);
+            bDosing=false;
+            return;
+        }
         if (Held->Kind==ELabToolKind::TestTubeClamp && !Held->ClampedTube.IsValid())
         {
             if (Held->ClampTube(Cast<ALabVesselActor>(Target))) Status(TEXT("TubeClamped"));
@@ -624,6 +739,14 @@ void ALabChemistCharacter::Dose(bool Active)
                 bDosing = false;
                 return;
             }
+        if (Held->IsJar())
+        {
+            auto* Receiver=Cast<ALabVesselActor>(Target);
+            if (Receiver && !Receiver->bBroken && !Receiver->MountedStopper.IsValid() && Held->CapClear())
+                JarTarget=Receiver;
+            else bDosing=false;
+            return;
+        }
         if (Held->Kind == ELabToolKind::TitrationBurette)
         {
             auto* Receiver=Cast<ALabVesselActor>(Target);
@@ -651,18 +774,85 @@ void ALabChemistCharacter::Dose(bool Active)
 
 bool ALabChemistCharacter::StartPractice(int32 Lesson)
 {
-    if (!GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->BeginGuidance(Lesson)) return false;
+    auto* Sim=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+    if (!Sim->BeginGuidance(Lesson)) return false;
     PracticeVessel.Reset();
-    PracticeStep=Lesson>=1 && Lesson<=3 ? 0 : 5;
-    if (PracticeStep==0) bComposition=false;
+    PracticeBottle.Reset();
+    PracticeStart=GetActorLocation();
+    LabelHold=0.f;
+    bWalkedToBench=bPracticeLabelAimed=bPlacedPracticeBottle=false;
+    PracticeStep=Lesson<=3 ? 0 : 5;
+    if (Lesson<=3 || Lesson==5 || Lesson==9 || Lesson==19)
+    {
+        const FString Key=Lesson<=3 ? TEXT("water") : Lesson==19 ? TEXT("copper") : TEXT("glucose");
+        if (Held && !Held->SlotType.IsEmpty()) ReturnSupplies(false);
+        auto* Bottle=StageSupply(Key);
+        if (!Bottle)
+        {
+            Sim->EndGuidance(false);
+            PracticeStep=INDEX_NONE;
+            Status(TEXT("TrayBusy"));
+            return false;
+        }
+        Bottle->ResetTool();
+        Bottle=StageSupply(Key);
+        if (!Bottle) { Sim->EndGuidance(false); PracticeStep=INDEX_NONE; return false; }
+        PracticeBottle=Bottle;
+        // Reuse the normal support test so practising never overlays an item
+        // the player has already put on the bench.
+        // Blender wraps the print around -Y. The FBX conversion maps this
+        // to local +Y, also used by ToolGripRotation for a forward-facing label.
+        constexpr double Front=90.;
+        FTransform Pose=Bottle->GetActorTransform();
+        bool Placed=false;
+        for (const double Y : {12.,-45.,54.,-66.,73.})
+        {
+            const FVector Spot(-29,Y,95);
+            Pose.SetRotation(FRotator(0,(FVector(-140,0,95)-Spot).Rotation().Yaw-Front,0).Quaternion());
+            FHitResult Hit;
+            FTransform Placement;
+            if (GetWorld()->LineTraceSingleByChannel(Hit,Spot+FVector(0,0,30),Spot-FVector(0,0,1),ECC_Visibility) &&
+                FMath::Abs(Hit.ImpactPoint.Z-95.)<.1 && ResolveLabSupport(GetWorld(),Bottle->Body,Pose,Hit,0,Placement))
+            {
+                Placed=Bottle->SetActorTransform(Placement,false,nullptr,ETeleportType::TeleportPhysics);
+                if (Placed) break;
+            }
+        }
+        if (!Placed && Lesson<=3)
+        {
+            Sim->EndGuidance(false);
+            PracticeStep=INDEX_NONE;
+            PracticeBottle.Reset();
+            Status(TEXT("ClearWorktop"));
+            return false;
+        }
+        bComposition=false;
+    }
+    if (Lesson==7 || Lesson==8 || Lesson==11 || Lesson>=16)
+    {
+        // Guidance owns a snapshot. A clean lab also needs a liquid source
+        // for transfers, the first burette drop, and the measuring tools.
+        if (auto* Source=NearestVessel(FVector(0,0,95)); Source &&
+            Source->Visual.LiquidVolumeLitres<=0 && Source->Visual.SolidVolumeLitres<=0)
+            Sim->Dispense(Source->VesselId,TEXT("water"),40.,false);
+    }
     return true;
+}
+
+FVector ALabChemistCharacter::PracticeLabelPoint() const
+{
+    const auto* Bottle=PracticeBottle.Get();
+    if (!Bottle) return FVector::ZeroVector;
+    // GL45 label centre in centimetres. Bounds also include the circular
+    // shoulder and can be symmetric to within the mesh import tolerance.
+    return Bottle->GetActorLocation()+Bottle->GetActorRightVector()*3.516+FVector(0,0,4.8);
 }
 
 void ALabChemistCharacter::OnWaterDispensed(ALabVesselActor* Target)
 {
     // Capture the last rendered volume only after ChemSimCore has accepted the transfer.
-    if (PracticeStep<0 || PracticeStep>2 || !Target || PracticeVessel.Get()==Target) return;
-    PracticeStep=2;
+    if (PracticeStep!=2 || !Target || PracticeVessel.Get()==Target || Held!=PracticeBottle.Get() ||
+        !Held || !Held->CapClear()) return;
     PracticeVessel=Target;
     PracticeVolume=Target->Visual.LiquidVolumeLitres;
 }
@@ -671,17 +861,33 @@ void ALabChemistCharacter::ToggleInspector()
 {
     if (GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bNeedsShower) return;
     bComposition=!bComposition;
-    if (PracticeStep==3 && bComposition)
-        UpdatePractice(Cast<ALabVesselActor>(Trace()));
+    if (PracticeStep==3 && bComposition && PracticeVessel.IsValid() && Trace()==PracticeVessel.Get())
+        PracticeStep=4;
 }
 
-void ALabChemistCharacter::UpdatePractice(ALabVesselActor* Vessel)
+void ALabChemistCharacter::UpdatePractice(ALabVesselActor* Vessel,float Dt)
 {
     if (PracticeStep<0) return;
     auto* Sim=GetGameInstance()->GetSubsystem<ULabSimSubsystem>();
+    if (Sim->GuidedLesson==0)
+    {
+        auto* Water=PracticeBottle.Get();
+        bPracticeLabelAimed=false;
+        if (!Water || Water->Chemical!=TEXT("water")) { LabelHold=0; return; }
+        const auto Point=PracticeLabelPoint();
+        const FVector Delta=Point-Camera->GetComponentLocation();
+        const bool Near=FVector::Dist2D(GetActorLocation(),Point)<165.;
+        if (Near && FVector::Dist2D(PracticeStart,GetActorLocation())>=18.) bWalkedToBench=true;
+        bPracticeLabelAimed=bWalkedToBench && Near && !Held && Trace()==Water &&
+            FVector::CrossProduct(Delta,Camera->GetForwardVector()).SizeSquared()<=FMath::Square(2.1) &&
+            FVector::DotProduct((Point-Water->GetActorLocation()).GetSafeNormal2D(),-Delta.GetSafeNormal2D())>.6;
+        LabelHold=bPracticeLabelAimed && bInspect && Camera->FieldOfView<=53.f ? LabelHold+FMath::Min(.1f,Dt) : 0.f;
+        if (LabelHold<.5f) return;
+        Sim->ConfirmLesson(0);
+        PracticeStep=5;
+    }
     if (PracticeStep==5)
     {
-        if (Sim->GuidedLesson==0 && GetVelocity().Size2D()>10) Sim->ConfirmLesson(0);
         if (Sim->GuidedLesson==INDEX_NONE) PracticeStep=INDEX_NONE;
         else if (Sim->bLessonVerified)
         {
@@ -699,16 +905,15 @@ void ALabChemistCharacter::UpdatePractice(ALabVesselActor* Vessel)
         if (PracticeStep==2 && PracticeVessel.IsValid() &&
             PracticeVessel->Visual.LiquidVolumeLitres>PracticeVolume+1.e-9)
             PracticeStep=3;
-        else if (!Held || Held->Chemical!=TEXT("water"))
+        else if (!Held || Held!=PracticeBottle.Get() || Held->Chemical!=TEXT("water"))
         {
             PracticeStep=0;
             PracticeVessel.Reset();
         }
-        else if (!Held->bCapDetached) PracticeStep=1;
+        else if (!Held->CapClear()) PracticeStep=1;
         else PracticeStep=2;
     }
-    else if (PracticeStep==3 && Vessel && Vessel==PracticeVessel.Get() && bComposition) PracticeStep=4;
-    else if (PracticeStep==4 && !Held)
+    else if (PracticeStep==4 && !Held && bPlacedPracticeBottle)
     {
         Dose(false);
         PracticeStep=INDEX_NONE;

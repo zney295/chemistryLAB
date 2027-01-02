@@ -47,8 +47,8 @@ void ALabChemistCharacter::CalcCamera(float DeltaTime,FMinimalViewInfo& View)
     }
     // Paused views cannot produce matching velocity for translucent graduations.
     // Hold the showcase camera still while TSR accumulates the title frame.
-    const FVector Target(0,-3.5,102);
-    View.Location = Target + FVector(-44,8,12);
+    const FVector Target(0,-4.6,102);
+    View.Location = Target + FVector(-47,12,19);
     View.Rotation = (Target-View.Location).Rotation();
     View.FOV = 45.f;
     View.PostProcessBlendWeight=1.f;
@@ -84,18 +84,43 @@ void ALabChemistCharacter::UpdateView(float Dt)
     }
     const float Life=FMath::Clamp(Sim->KickSeconds/.22f,0.f,1.f);
     Kick=bReducedMotion || Sim->Profile.bClassroom ? 0.f : Life*FMath::Sin((1.f-Life)*2.f*PI);
-    const float Target = bInspect ? 58.f : Sim->Profile.FieldOfView;
-    Camera->SetFieldOfView(bReducedMotion ? Target : FMath::FInterpTo(Camera->FieldOfView,Target,RealDt,8.5f));
-    Camera->SetFirstPersonFieldOfView(FMath::Min(76.f,Camera->FieldOfView));
     Camera->PostProcessSettings.bOverride_AutoExposureBias=true;
     Camera->PostProcessSettings.AutoExposureBias=(Sim->Profile.Brightness-.75f)*2.f;
-    const FVector Eye(bInspect && !bReducedMotion ? 8 : 0,0,64);
+    bool Gameplay=!Menu && !bInLobby && !bRCReview;
 #if WITH_EDITOR
-    // The scripted camera owns its position before the hand reaches the drawer.
     static const bool NeonReview=FParse::Param(FCommandLine::Get(),TEXT("LabNeonReview"));
-    if (!bReviewActive && !NeonReview)
+    Gameplay=Gameplay && !bReviewActive && !NeonReview;
 #endif
-        Camera->SetRelativeLocation(bReducedMotion ? Eye : FMath::VInterpTo(Camera->GetRelativeLocation(),Eye,RealDt,8.5f));
+    if (Gameplay)
+    {
+        const FVector Anchor(0,0,64);
+        const FVector Origin=GetActorTransform().TransformPosition(Anchor);
+        const auto* Vessel=Cast<ALabVesselActor>(Focus.Get());
+        const bool Working=(Held || bComposition) && IsValid(Vessel) && !Vessel->bBroken &&
+            !Vessel->GetAttachParentActor() && !CarryingBeaker() &&
+            FVector::DistSquared(Origin,Vessel->GetActorLocation())<=FMath::Square(240.);
+        // A momentary miss over a narrow glass rim should not pump the lens.
+        WorkGrace=Working ? .115f : FMath::Max(0.f,WorkGrace-RealDt);
+        const bool Close=WorkGrace>0.f && (Held || bComposition);
+        const float Goal=bInspect ? 50.f : Close ? 62.f : Sim->Profile.FieldOfView;
+        const float Ease=bReducedMotion ? 1.f : 1.f-FMath::Exp(-RealDt*(Close || bInspect ? 10.f : 8.f));
+        Camera->SetFieldOfView(FMath::Lerp(Camera->FieldOfView,Goal,Ease));
+        Camera->SetFirstPersonFieldOfView(FMath::Min(76.f,Camera->FieldOfView));
+
+        // Move along the reticle ray. Translating along pawn X would move a
+        // downward sightline off the glass as the camera approached it.
+        const FVector Ray=GetControlRotation().Vector();
+        ZoomAdvance=bReducedMotion ? 0.f : FMath::Lerp(ZoomAdvance,bInspect ? 13.f : Close ? 9.f : 0.f,Ease);
+        if (ZoomAdvance>.01f)
+        {
+            FHitResult Hit;
+            FCollisionQueryParams Params(NAME_None,false,this);
+            if (Held) Params.AddIgnoredActor(Held.Get());
+            if (GetWorld()->LineTraceSingleByChannel(Hit,Origin,Origin+Ray*(ZoomAdvance+12.),ECC_Visibility,Params))
+                ZoomAdvance=FMath::Max(0.f,Hit.Distance-12.f);
+        }
+        Camera->SetRelativeLocation(Anchor+GetActorQuat().UnrotateVector(Ray)*ZoomAdvance);
+    }
     const FRotator LookNow = GetControlRotation();
     const FRotator Delta = (LookNow - PreviousLook).GetNormalized();
     PreviousLook = LookNow;
@@ -116,6 +141,17 @@ void ALabChemistCharacter::UpdateView(float Dt)
         using K=ELabToolKind;
         switch (Held->Kind)
         {
+        case K::ReagentBottle:
+        case K::PowderJar:
+        case K::AlkaliJar:
+            if (Gameplay)
+            {
+                // Raise the label above the two-line HUD as the lens tightens.
+                // Move the grip, forearm and bottle together, including on 21:9.
+                const double Magnification=FMath::Clamp((76.-Camera->FieldOfView)/26.,0.,1.);
+                GoalCm=FVector(0.,2.2,6.8)*Magnification;
+            }
+            break;
         case K::GraduatedPipette: GoalCm=FVector(5.5,6.5,15.); break;
         case K::TransferPipette: GoalCm=FVector(4.2,5.3,7.2); break;
         case K::Thermometer:
@@ -203,8 +239,6 @@ void ALabChemistCharacter::UpdateFocus(float Dt)
         CarryingBeaker() || (Part && FVector::DistSquared(Part->Bounds.Origin,Camera->GetComponentLocation()) < 116.f*116.f));
     PP.bOverride_DepthOfFieldFocalDistance=CloseWork;
     PP.DepthOfFieldFocalDistance=0.f;
-    PP.bOverride_MotionBlurAmount=CloseWork || bReducedMotion;
-    PP.MotionBlurAmount=0.f;
     const double Exposure=Sim->ExposureSeconds();
     const float Strength=Exposure>0 ? FMath::Min(.88f,.34f+float(Exposure)*.06f) : 0.f;
     const float NewBlur=Menu || Sim->Profile.bClassroom || Sim->Profile.bReducedMotion ? 0.f :
@@ -238,7 +272,7 @@ void ALabChemistCharacter::UpdateGrip(float Dt,ALabVesselActor* Vessel)
     const bool Pour = bDosing && Vessel && !Vessel->bBroken && !Vessel->MountedStopper.IsValid() && (!Held->HasCap() || Held->CapClear())
         && (Held->Kind == ELabToolKind::ReagentBottle || Held->IsJar());
     const bool LiquidBottle = Held->Kind == ELabToolKind::ReagentBottle;
-    const float TiltDegrees = bReducedMotion ? 12.f : Held->IsJar() ? 28.f : 102.f;
+    const float TiltDegrees = bReducedMotion ? 12.f : Held->IsJar() ? 69.f : 102.f;
     // Roll toward the flask with a controlled, mass-appropriate wrist cadence.
     const FQuat TargetPour(FVector(.97,.24,0).GetSafeNormal(), FMath::DegreesToRadians(Pour ? TiltDegrees : 0.f));
     const float PourSpeed = Held->IsJar() ? (Pour ? -11.f : -9.5f) : (Pour ? -9.5f : -8.5f);
@@ -306,10 +340,12 @@ void ALabChemistCharacter::UpdateGrip(float Dt,ALabVesselActor* Vessel)
         }
     }
     else Held->SetActorRelativeRotation(Rotation);
-    if (Pour && LiquidBottle && Held->Body->GetStaticMesh())
+    if (Pour && Held->Body->GetStaticMesh())
     {
         const FVector Mouth=Vessel->MountedFunnel.IsValid() ? Vessel->MountedFunnel->FunnelMouth() : Vessel->MouthPosition();
-        FVector Lip=Mouth+Camera->GetRightVector()*2.0+FVector(0,0,6);
+        // Leave room for the wrist above the lip on a short viewport.
+        const double Headroom=FMath::Clamp((Camera->GetComponentLocation()-Mouth).Size()*.105,5.,9.5);
+        FVector Lip=Mouth+Camera->GetRightVector()*(LiquidBottle ? 2.8 : 2.)+FVector(0,0,Headroom);
         if (!IsFeelSuppressed() && Held->Flow > 6.f)
         {
             const float Glug = FMath::Clamp((Held->Flow - 6.f) / 36.f, 0.f, 1.f);

@@ -161,7 +161,7 @@ void ALabChemistCharacter::PolishFrame()
     {
         using K=ELabToolKind;
         ALabVesselActor *Cup=nullptr,*Tube=nullptr;
-        ALabDirectToolActor *Brush=nullptr,*Stopper=nullptr,*Clear=nullptr,*Amber=nullptr,*Tip=nullptr,*Transfer=nullptr;
+        ALabDirectToolActor *Brush=nullptr,*Stopper=nullptr,*Tip=nullptr,*Transfer=nullptr;
         for (TActorIterator<ALabVesselActor> It(GetWorld());It;++It)
         {
             if (It->RackNumber==1) Tube=*It;
@@ -173,12 +173,10 @@ void ALabChemistCharacter::PolishFrame()
         {
             if (It->Kind==K::TubeBrush) Brush=*It;
             if (It->Kind==K::GasStopper) Stopper=*It;
-            if (It->Kind==K::ReagentBottle && It->bAmberStock) Amber=*It;
-            if (It->Kind==K::ReagentBottle && It->Chemical==TEXT("copper-sulfate")) Clear=*It;
             if (It->Kind==K::GraduatedPipette) Tip=*It;
             if (It->Kind==K::TransferPipette) Transfer=*It;
         }
-        if (!Cup || !Tube || !Brush || !Stopper || !Clear || !Amber || !Tip || !Transfer)
+        if (!Cup || !Tube || !Brush || !Stopper || !Tip || !Transfer)
         { Fail(TEXT("missing actor")); return; }
         Camera->bUsePawnControlRotation=false;
         auto Aim=[&](FVector At,FVector Offset,float Fov){
@@ -279,10 +277,11 @@ void ALabChemistCharacter::PolishFrame()
         }
         else if (ReviewShot==12 || ReviewShot==13)
         {
-            auto* Bottle=ReviewShot==12 ? Clear : Amber;
+            if (Start) ReturnSupplies(true);
+            auto* Bottle=StageSupply(ReviewShot==12 ? TEXT("water") : TEXT("hydrogen-peroxide"));
+            if (!Bottle || !Bottle->StockMat) { Fail(TEXT("liquid cabinet slot")); return; }
             if (Start)
             {
-                if (ReviewShot==13) Clear->ResetTool();
                 Bottle->AttachToComponent(GetRootComponent(),FAttachmentTransformRules::KeepWorldTransform);
                 // Keep the UV shield post outside the low-fill inspection shot.
                 Bottle->SetActorLocationAndRotation(FVector(-44,10,127),FRotator(0,0,102));
@@ -300,7 +299,7 @@ void ALabChemistCharacter::PolishFrame()
             if (!Tool->BulbMat) { Fail(TEXT("elastomer material")); return; }
             if (Start)
             {
-                if (ReviewShot==14) Amber->ResetTool();
+                if (ReviewShot==14) ReturnSupplies(true);
                 if (Other) Tip->ResetTool();
                 Tool->SetActorLocationAndRotation(Cup->MouthPosition()+FVector(0,0,3),FRotator::ZeroRotator);
                 Tool->Footprint->SetVisibility(false);
@@ -360,12 +359,12 @@ void ALabChemistCharacter::NeonFrame()
     auto* Cup=NearestVessel(FVector(0,0,95));
     auto* Hood=NearestVessel(FVector(0,-420,95));
     TMap<K,ALabDirectToolActor*> Tools;
-    ALabDirectToolActor *Jar=nullptr,*Blue=nullptr;
+    auto* Jar=StageSupply(TEXT("glucose"));
+    auto* Water=StageSupply(TEXT("water"));
+    if (!Jar || !Water) { UE_LOG(LogTemp,Error,TEXT("NEON missing cabinet stock")); FPlatformMisc::RequestExit(false); return; }
     for (TActorIterator<ALabDirectToolActor> It(GetWorld());It;++It)
     {
         Tools.Add(It->Kind,*It);
-        if (It->Kind==K::PowderJar && It->Chemical==TEXT("glucose")) Jar=*It;
-        if (It->Kind==K::ReagentBottle && It->Chemical==TEXT("copper-sulfate")) Blue=*It;
     }
     Camera->bUsePawnControlRotation=false;
     auto Aim=[&](FVector At,FVector Offset,float Fov=60.f)
@@ -384,6 +383,16 @@ void ALabChemistCharacter::NeonFrame()
             if (!Held) Previous->ResetTool();
         }
         if (!Item) return;
+        // Review the jet with a connected supply. Both instruments start empty.
+        if (Item->Kind==K::GraduatedPipette || Item->Kind==K::TitrationBurette)
+        {
+            if (auto* Feed=StageSupply(TEXT("water")))
+            {
+                if (!Feed->bCapDetached) Feed->ToggleCap();
+                Item->Chemical=Feed->Chemical;
+                Item->StockTint=Feed->StockTint;
+            }
+        }
         const FVector Point=Item->Kind==K::TitrationBurette ? Item->Stopcock->GetComponentLocation() : Item->Body->Bounds.Origin;
         for (FVector Offset:{FVector(-36,0,24),FVector(0,-45,30),FVector(0,0,36),FVector(0,35,14)})
         {
@@ -507,9 +516,9 @@ void ALabChemistCharacter::NeonFrame()
             if (Elapsed>5.) { Fail(TEXT("reach timeout")); return; }
             if (ReviewShot<2)
             {
-                if (!ReviewShot && Start) Select(Blue);
+                if (!ReviewShot && Start) Select(Water);
                 Aim(Cup->Glass->Bounds.Origin,FVector(-65,-10,24),76.f);
-                if (!Blue || Held!=Blue) { Fail(TEXT("bottle pickup")); return; }
+                if (!Water || Held!=Water) { Fail(TEXT("bottle pickup")); return; }
                 if (!bGripActionStarted)
                 {
                     if (Elapsed<.75) return;
@@ -518,11 +527,11 @@ void ALabChemistCharacter::NeonFrame()
                     bGripActionStarted=true;
                     return;
                 }
-                if (!ReviewShot && (Blue->ReachWeight<.98f || Elapsed<1.05)) return;
+                if (!ReviewShot && (Water->ReachWeight<.98f || Elapsed<1.05)) return;
                 // Let the head reach the receiver and the render thread present
                 // the new procedural mesh before sampling the full pour pose.
-                if (ReviewShot && (Blue->StreamTarget.Get()!=Cup || Blue->StreamAge<.38f ||
-                    Blue->TailAge>=0.f || !Blue->StreamMesh || !Blue->StreamMesh->IsVisible() || PourAlpha<.98f)) return;
+                if (ReviewShot && (Water->StreamTarget.Get()!=Cup || Water->StreamAge<.38f ||
+                    Water->TailAge>=0.f || !Water->StreamMesh || !Water->StreamMesh->IsVisible() || PourAlpha<.98f)) return;
             }
             else
             {
@@ -546,7 +555,7 @@ void ALabChemistCharacter::NeonFrame()
             return;
         }
         const FShot& Shot=Shots[ReviewShot];
-        auto* Pick=Shot.Kind==K::ReagentBottle ? Blue : Shot.Kind==K::PowderJar ? Jar : Tools.FindRef(Shot.Kind);
+        auto* Pick=Shot.Kind==K::ReagentBottle ? Water : Shot.Kind==K::PowderJar ? Jar : Tools.FindRef(Shot.Kind);
         if (!Pick || !Pick->Body || !Pick->Body->GetStaticMesh()) { Fail(TEXT("missing tool")); return; }
         if (!ReviewFrames)
         {
@@ -692,9 +701,9 @@ void ALabChemistCharacter::NeonFrame()
             break;
         case 13:
             Lab->Profile.bReducedMotion=bReducedMotion=false;
-            ToggleInspector(); Select(Blue); Blue->Flow=4; break;
+            ToggleInspector(); Select(Water); Water->Flow=4; break;
         case 14: Uncap(); break;
-        case 17: Lab->Profile.bReducedMotion=bReducedMotion=Continuous; Blue->Flow=12; break;
+        case 17: Lab->Profile.bReducedMotion=bReducedMotion=Continuous; Water->Flow=12; break;
         case 20:
             Select(nullptr);
             Lab->bHoodOn=true;
@@ -708,9 +717,9 @@ void ALabChemistCharacter::NeonFrame()
             Lab->AddReagent(Hood->VesselId,TEXT("Cu"),.24);
             break;
         case 23: ToggleHood(); break;
-        case 24: Hood->ResetVessel(); Lab->Dose(Cup->VesselId,TEXT("water"),114.); break;
-        case 25: Lab->Dose(Cup->VesselId,TEXT("lead-nitrate"),10.); break;
-        case 26: Lab->Dose(Cup->VesselId,TEXT("potassium-iodide"),20.); break;
+        case 24: Hood->ResetVessel(); Lab->Dose(Cup->VesselId,TEXT("water"),144.); break;
+        case 25: Lab->AddReagent(Cup->VesselId,TEXT("lead-nitrate"),3.312); break;
+        case 26: Lab->AddReagent(Cup->VesselId,TEXT("potassium-iodide"),3.320); break;
         case 27: Tools[K::AlcoholLamp]->ToggleCap(); break;
         case 28:
             Cup->ResetVessel();
@@ -725,16 +734,16 @@ void ALabChemistCharacter::NeonFrame()
         case 31:
             if (auto* Plug=Cup->MountedStopper.Get()) Plug->ResetTool();
             Cup->ResetVessel();
-            Select(Blue);
-            Blue->Flow=32.f;
-            if (!Blue->bCapDetached) Uncap();
+            Select(Water);
+            Water->Flow=32.f;
+            if (!Water->bCapDetached) Uncap();
             break;
         case 32: Dose(true); break;
         case 33: Dose(false); break;
         case 34: Uncap(); break;
         case 35:
             UE_LOG(LogTemp,Display,TEXT("NEON recap closed=%d ml=%.5f"),
-                !Blue->bCapDetached,1000.*Cup->Visual.LiquidVolumeLitres);
+                !Water->bCapDetached,1000.*Cup->Visual.LiquidVolumeLitres);
             Dose(true);
             break;
         case 36:
@@ -781,7 +790,7 @@ void ALabChemistCharacter::NeonFrame()
             break;
         }
         case 45: Tools[K::BunsenBurner]->StopUse(); Select(Tools[K::PowderSpatula]); break;
-        case 46: Select(Blue); break;
+        case 46: Select(Water); break;
         case 47: Select(Tools[K::GlassRod]); break;
         case 48: Select(Tools[K::Thermometer]); break;
         case 49: Select(Tools[K::TitrationBurette]); break;

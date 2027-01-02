@@ -5,6 +5,7 @@ import math
 import random
 import re
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -21,19 +22,10 @@ FBX = {
     "RealismKit": EXPORT / "SM_LabRealismKit_UE5.fbx",
     "Environment": KIT / "ModernLabKit.fbx",
 }
-BOTTLES = {
-    "water": "H₂O", "copper-sulfate": "CuSO₄ 1M", "sodium-hydroxide": "NaOH 1M",
-    "ammonia": "NH₃ 25%", "hydrochloric-acid": "HCl 37%", "acetic-acid": "CH₃COOH",
-    "silver-nitrate": "AgNO₃", "nitric-acid": "HNO₃ 68%",
-    "sodium": "Na", "potassium": "K", "lead-nitrate": "Pb(NO₃)₂",
-    "potassium-iodide": "KI", "hydrogen-peroxide": "H₂O₂", "ammonium-nitrate": "NH₄NO₃",
-    "strontium-chloride": "SrCl₂", "barium-chloride": "BaCl₂",
-    "lithium-chloride": "LiCl", "calcium-chloride": "CaCl₂", "glucose": "C₆H₁₂O₆",
-}
 CATALOG = {r["id"]: r for r in json.loads((PROJECT / "ChemSimData/reagents.json").read_text("utf-8-sig"))}
-AMBER = {k for k,r in CATALOG.items() if r["container"]=="amber"}
-CABINET = {k:r for k,r in CATALOG.items() if k not in BOTTLES}
-TRAY = ("iron-iii-chloride","potassium-thiocyanate","potassium-permanganate","starch","sodium-carbonate")
+# Dormant, typed slots. Only the cabinet can check out a physical container.
+TRAY = ("clear", "powder", "amber", "powder", "alkali", "clear", "powder", "amber")
+TRAY_X, TRAY_Y = 223, 55
 PART_FILE = EXPORT / "SM_LabCapsAndParts_UE5.fbx"
 ANIMS = sorted((EXPORT / "Anims").glob("*.fbx"))
 POSES = {"Anim_Idle_Ready", "Anim_Grip_ReagentBottle", "Anim_Pinch_PipetteDropper",
@@ -45,8 +37,12 @@ FLASK = "SM_Flask_Erlenmeyer_250ml"
 LIQUID = "SM_Flask250_LiquidVolume"
 BODIES = ("SM_Bottle_ClearReagent_250ml", "SM_Bottle_AmberNarrow_250ml")
 CAPS = ("SM_Cap_GL45_BlueScrew", "SM_Cap_AmberGroundStopper")
-EXTRA_JARS = ("lithium-chloride", "calcium-chloride", "glucose")
-POWDERS = {*EXTRA_JARS, "lead-nitrate", "potassium-iodide", "ammonium-nitrate", "strontium-chloride", "barium-chloride"}
+SLOT_MESHES = {
+    "clear": ("ReagentBottle", BODIES[0], CAPS[0]),
+    "amber": ("ReagentBottle", BODIES[1], CAPS[1]),
+    "powder": ("PowderJar", "SM_Jar_WideMouthPowder_200g", "SM_Cap_WideRibbed"),
+    "alkali": ("AlkaliJar", "SM_Jar_AlkaliOilImmersion_150ml", "SM_Cap_OilSeal"),
+}
 LAYER = "SM_Flask250_PrecipitateLayer"
 BEAKER = "SM_Beaker_Griffin_250ml"
 TUBE = "SM_TestTube20"
@@ -71,10 +67,9 @@ REALISM_HULLS = REALISM_CM.keys() - {WATER,GAS_VOLUME}
 REALISM_POS = {"AlcoholLamp":(-21,-91,95), "TestTubeClamp":(-30,-111,95),
                "GasStopper":(-22,-14,95), "GasCollector":(0,105,95)}
 TOOLS = [
-    ("HCl pipette", "GRADUATED_PIPETTE", "SM_Tool_GraduatedPipette_10ml", dict(chemical="hydrochloric-acid")),
-    ("Cu", "METAL_TONGS", "SM_Tool_SpatulaAndTongs", dict(chemical="copper", grams=5.0)),
-    ("Burette NaOH", "TITRATION_BURETTE", "SM_Burette_Titration_50ml_Stand",
-     dict(chemical="sodium-hydroxide")),
+    ("GraduatedPipette", "GRADUATED_PIPETTE", "SM_Tool_GraduatedPipette_10ml", {}),
+    ("SampleTongs", "METAL_TONGS", "SM_Tool_SpatulaAndTongs", dict(grams=0.)),
+    ("BuretteTool", "TITRATION_BURETTE", "SM_Burette_Titration_50ml_Stand", {}),
     ("Bunsen Burner", "BUNSEN_BURNER", "SM_Appliance_BunsenBurner", dict(watts=350)),
     ("Digital pH Probe", "DIGITAL_PH_PROBE", "SM_Fab_DigitalPhProbe", {}),
 ]
@@ -94,8 +89,8 @@ def require(ok, message):
 
 def sources():
     ids = {r["id"] for r in json.loads((PROJECT / "ChemSimData/reagents.json").read_text("utf-8-sig"))}
-    needed = set(BOTTLES) | AMBER | {"copper"}
-    require(needed <= ids, f"Missing reagents {needed - ids}")
+    require(len(ids)==len(CATALOG)==102 and {"copper","water","sodium","potassium"}<=ids, "Incomplete cabinet")
+    require({r["container"] for r in CATALOG.values()} == set(SLOT_MESHES) == set(TRAY), "Missing storage type")
     require({p.stem for p in ANIMS} == POSES, "Animation source mismatch")
     require({p.stem for p in WAVS} == LOOPS | {"SFX_DropDrip", "SFX_GlassClink",
             "SFX_CapUnscrew", "SFX_PhBeep", "SFX_GlassBreak", "SFX_Blast", "SFX_Drawer",
@@ -124,7 +119,7 @@ def sources():
             pngs[p.stem] = (folder, p)
     require({"T_Nitrile_Normal_DX", "Floor_Albedo", "Floor_Normal"} <= pngs.keys(), "Missing textures")
     REPORT.update(fbx=[str(p) for p in [*FBX.values(), PART_FILE, *ANIMS]], textures=sorted(pngs),
-                  reagents=sorted(needed), hulls=hulls)
+                  reagents=sorted(ids), hulls=hulls)
     audit = json.loads((NEXT / "ArtPipeline/ue5_art_audit_report.json").read_text("utf-8-sig"))
     require(not audit["errors"], str(audit["errors"]))
     dims = audit["LabGlasswareTools_UE5.blend"]["dimensions_m"]
@@ -1777,6 +1772,9 @@ def assign(groups):
                             key = "InactiveLCD"
                 if folder == "Alpine":
                     key = next((k for k in ("Pine","Fern","Moss","Bark","Teal","Larch") if k.lower() in label),key)
+                    if "steel" in label and mesh.get_name().endswith("Pullout"):
+                        # Smooth enamel avoids subpixel brushed-metal bands on the open drawer floor.
+                        key="FabGrey"
                     if "borosilicate" in label and mesh.get_name().endswith("TerraceDoor"):
                         key="WindowPane"
                     if "graphite" in label and mesh.get_name().endswith(("Casework","ReagentRiser","SaltTray")):
@@ -1959,8 +1957,6 @@ def room(environment, alpine, vessel):
     for x in (-510,-450,-390,-330):
         drawers(x,324,-90)
     box("Work surface", (0, 0, 92.5), (144, 310, 5), "Worktop")
-    static(model("ReagentRiser"),"Reagent riser",(38,0,95),solid=True)
-    static(model("SaltTray"),"Salt tray",(38,-93,95),solid=True)
     # Keep the central aisle clear. Each front has its own 46 cm deep tray.
     def island(x,ys,yaw):
         for y in ys:
@@ -1975,7 +1971,7 @@ def room(environment, alpine, vessel):
     box("Hood collision", (0,-420,91), (400,161,8), "Worktop")
     box("Reagent storage", (255, 0, 92.5), (108, 250, 5), "Worktop")
     island(208,(-90,-30,30,90),180)
-    cabinet=control("SupplyCabinet",model("SaltTray"),(223,71,95))
+    cabinet=control("SupplyCabinet",model("SaltTray"),(TRAY_X,TRAY_Y,95))
     cabinet.set_actor_scale3d(u.Vector(1.,len(TRAY)/3.,1.))
     # Dedicated recovery / sample-preparation bench, clear of the sliding door.
     box("Recovery counter",(360,440,92.5),(301.5,60.8,5),"Worktop")
@@ -2109,7 +2105,7 @@ def lighting():
     grading = dict(auto_exposure_method=u.AutoExposureMethod.AEM_HISTOGRAM,
                    auto_exposure_min_brightness=.35,auto_exposure_max_brightness=1.25,
                    auto_exposure_bias=.16,auto_exposure_speed_up=4.,auto_exposure_speed_down=3.,
-                   bloom_intensity=.11,bloom_threshold=1.4,
+                   motion_blur_amount=0.,bloom_intensity=.11,bloom_threshold=1.4,
                    ambient_occlusion_intensity=.65,ambient_occlusion_radius=53.,
                    ambient_occlusion_radius_in_ws=True,
                    color_contrast=u.Vector4(1.,1.,1.,1.055),
@@ -2372,32 +2368,13 @@ def gas_collector():
 
 def tools(cls):
     rows = []
-    order = ["water","silver-nitrate","lead-nitrate","sodium","copper-sulfate","nitric-acid","potassium-iodide","potassium"]
-    for i,key in enumerate(order + [k for k in BOTTLES if k not in order]):
-        kind, name, cap = "ReagentBottle", BODIES[key in AMBER], CAPS[key in AMBER]
-        props = dict(chemical=key)
-        if key in POWDERS:
-            kind,name,cap = "PowderJar","SM_Jar_WideMouthPowder_200g","SM_Cap_WideRibbed"
-            props["grams"] = 1.
-        elif key in ("sodium","potassium"):
-            kind,name,cap = "AlkaliJar","SM_Jar_AlkaliOilImmersion_150ml","SM_Cap_OilSeal"
-            props["grams"] = .5
-        # Keep the tutorial water bottle, reaction vessel and instrument anchors fixed.
-        y = (i%8-3.5)*17
-        x,z = (18,95) if i<8 else (38,109)
-        # Leave clear sightlines behind the mouth of the central flask.
-        if key=="sodium": x,y=21,-13
-        if key=="copper-sulfate": x,y=21,16
-        if key in EXTRA_JARS:
-            x,y,z = 38,-106+13*EXTRA_JARS.index(key),100
-        rows.append((BOTTLES[key],kind,name,props,cap,(x,y,z)))
-    for i,key in enumerate(TRAY):
-        jar = CATALOG[key]["container"]=="powder"
-        shape = "SM_Jar_WideMouthPowder_200g" if jar else BODIES[key in AMBER]
-        cap = "SM_Cap_WideRibbed" if jar else CAPS[key in AMBER]
-        label = CATALOG[key]["formula"].translate(str.maketrans("0123456789","₀₁₂₃₄₅₆₇₈₉"))
-        y=71+13*(i-(len(TRAY)-1)/2)
-        rows.append((label,"PowderJar" if jar else "ReagentBottle",shape,dict(chemical=key),cap,(223,y,100)))
+    for i,category in enumerate(TRAY):
+        kind,shape,cap = SLOT_MESHES[category]
+        props = dict(slot_type=category)
+        if category in ("alkali","powder"):
+            props["grams"] = .05 if category=="alkali" else .1
+        y = TRAY_Y + 13*(i-(len(TRAY)-1)/2)
+        rows.append((f"Cabinet {category} {i+1}",kind,shape,props,cap,(TRAY_X,y,100)))
     for entry,pos in zip(TOOLS,[(12,-94),(-15,85),(33,112),(0,-23),(-30,-56)]):
         rows.append((*entry,None,(*pos,95)))
     rows.extend([
@@ -2412,12 +2389,9 @@ def tools(cls):
         ("FilterFunnel","FilterFunnel","SM_FilterFunnel",dict(flow=5.),None,(-440,25,95)),
         ("Colorimeter","Colorimeter","SM_Colorimeter",{},None,(-440,-22,95))])
     for label,kind,name,props,cap,pos in rows:
-        # The editor outliner uses its own system typeface. Identify storage
-        # actors by catalogue ID there; the player's label keeps all subscripts.
-        outliner = "Stock " + props["chemical"] if cap and props.get("chemical") else label
-        actor = spawn(cls,outliner,pos)
+        actor = spawn(cls,label,pos)
         field(actor,"kind",tool_kind(kind))
-        field(actor,"display_label",label)
+        field(actor,"display_label","" if "slot_type" in props else label)
         for key,value in props.items():
             field(actor,key,value)
         body = component(actor,"body")
@@ -2445,7 +2419,6 @@ def tools(cls):
             inner=component(actor,"stock_liquid")
             fit(inner,"SM_StockAmber_LiquidVolume" if name==BODIES[1] else "SM_StockClear_LiquidVolume","StockLiquid",.41)
             inner.set_collision_profile_name("NoCollision")
-            field(actor,"stock_tint",color(CATALOG[props["chemical"]].get("stock_rgb","FFFFFF")))
         if kind=="PowderSpatula":
             portion=component(actor,"sample_mesh")
             fit(portion,"SM_ScoopLoad","Ceramic",.4)
@@ -2471,17 +2444,16 @@ def tools(cls):
             field(actor,"default_cap",MESH[SNUFFER])
             fit(component(actor,"cap"),SNUFFER)
         elif cap:
-            key = props["chemical"]
-            fit(component(actor,"cap"),cap,"AmberGlass" if key in AMBER else "BlueCap",height-(2.2 if key in AMBER else 1.4))
-            index = body.get_material_index("PaperLabel_UV")
-            require(index>=0,str(body.get_material_slot_names()))
-            body.set_material(index,MATS["Label_"+key])
-            if key in TRAY:
-                category = CATALOG[key]["container"]
-                field(actor,"cabinet_labels",{k:MATS["Label_"+k] for k,r in CABINET.items()
-                                             if r["container"]==category})
-                field(actor,"slot_type",category)
-                REPORT.setdefault("cabinet",{})[category]=sum(r["container"]==category for r in CABINET.values())
+            category = props["slot_type"]
+            amber = category=="amber"
+            fit(component(actor,"cap"),cap,"AmberGlass" if amber else "BlueCap",height-(2.2 if amber else 1.4))
+            require(body.get_material_index("PaperLabel_UV")>=0,str(body.get_material_slot_names()))
+            labels = {k:MATS["Label_"+k] for k,r in CATALOG.items() if r["container"]==category}
+            field(actor,"cabinet_labels",labels)
+            REPORT.setdefault("cabinet",{})[category]=len(labels)
+            actor.set_actor_hidden_in_game(True)
+            actor.set_actor_enable_collision(False)
+            body.set_visibility(False,True)
             b = MESH[name].get_bounding_box()
             front = math.atan2(b.max.y+b.min.y,b.max.x+b.min.x)
             yaw = math.degrees(math.atan2(-pos[1],-140-pos[0])-front)
@@ -2564,13 +2536,32 @@ def build():
     groups = imports(pngs)
     audio()
     VFX = effects()
-    materials()
+    # Material graphs are independent of actor placement. An explicit layout
+    # iteration can reuse them, including the texture references updated above.
+    # A normal build still regenerates every graph from source.
+    if "-LabReuseMaterials" in u.SystemLibrary.get_command_line().split():
+        for entry in E.list_assets("/Game/Materials", recursive=True):
+            asset = entry.rsplit("/",1)[-1].split(".",1)[0]
+            if asset.startswith("M_Label_"):
+                key = asset.removeprefix("M_")
+            elif asset.startswith("M_Lab"):
+                key = asset.removeprefix("M_Lab")
+            else:
+                continue
+            MATS[key] = require(cached(entry.split(".",1)[0], u.Material), entry)
+        require(len(MATS)==193 and all("Label_"+k in MATS for k in CATALOG),
+                f"Found {len(MATS)} graphs. Run the full import before a layout-only iteration.")
+        REPORT["materials"] = sorted(MATS)
+        REPORT["reused_materials"] = len(MATS)
+    else:
+        materials()
     assign(groups)
     if (PROJECT / "Content/Maps/L_ChemistryLab.umap").exists() or E.does_asset_exist(MAP):
         require(levels.load_level(MAP), MAP)
-        for actor in A.get_all_level_actors():
-            if not isinstance(actor, u.WorldSettings) and actor.get_class().get_name() != "Brush":
-                require(A.destroy_actor(actor), "Could not clear generated level")
+        previous = [actor for actor in A.get_all_level_actors()
+                    if not isinstance(actor, u.WorldSettings) and actor.get_class().get_name() != "Brush"]
+        if previous:
+            require(A.destroy_actors(previous), "Could not clear generated level")
     else:
         require(levels.new_level(MAP), MAP)
     room(groups["Environment"],groups["Alpine"],vessel)
@@ -2595,7 +2586,6 @@ def build():
     fab_dressing = [
         ("SM_Fab_PhMeterStation", "Benchtop pH meter base", (-46, -68, 95), 0, True),
         ("SM_Fab_LabTimer", "Digital lab timer", (-48, -36, 95), 0, True),
-        ("SM_Fab_WashBottles", "Bench wash bottles", (-56, 136, 95), -28, True),
         ("SM_Fab_WaterBath", "Open water bath", (236, 442, 95), 90, True),
         ("SM_Fab_BottleCarrier", "Chemical bottle carrier", (268, 18, 95), 14, True),
         ("SM_Fab_VacuumPump", "Vacuum pressure pump", (-442, -94, 95), 0, True),
@@ -2624,9 +2614,54 @@ def build():
         placed_fab += 1
     REPORT["fab_props_placed"] = placed_fab
     REPORT["stations"] += 2
-    require(levels.save_current_level(), MAP)
-    require(u.EditorLoadingAndSavingUtils.save_dirty_packages(True, True), "Save dirty packages")
-    REPORT["status"] = "passed"
+    world = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+    require(u.LabSimSubsystem.build_lab_reflections(world, True), "Room reflection data missing")
+    return world
+
+
+def write_report():
+    report_file.parent.mkdir(exist_ok=True)
+    report_file.write_text(json.dumps(REPORT, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def check_bake_after_render(world):
+    # -ExecutePythonScript runs during a tick. The counter used by the PIE
+    # overlay still refers to the previous frame when BuildReflectionCaptures
+    # returns. Require both a populated registry and the live renderer count.
+    started = time.monotonic()
+    frames = 0
+
+    def finish(_delta):
+        nonlocal frames
+        frames += 1
+        if frames < 4:
+            return
+        try:
+            if not u.LabSimSubsystem.build_lab_reflections(world, False):
+                if frames < 120 and time.monotonic() - started < 120:
+                    return
+                raise RuntimeError("Reflection capture still unbuilt after rendering")
+        except Exception:
+            REPORT["error"] = traceback.format_exc()
+        u.unregister_slate_post_tick_callback(handle)
+        try:
+            if "error" not in REPORT:
+                levels = u.get_editor_subsystem(u.LevelEditorSubsystem)
+                require(levels.save_current_level(), MAP)
+                require(u.EditorLoadingAndSavingUtils.save_dirty_packages(True, True), "Save dirty packages")
+                REPORT.update(status="passed", reflection_captures_built=1, reflection_captures_unbuilt=0)
+        except Exception:
+            REPORT["error"] = traceback.format_exc()
+        finally:
+            u.EditorPythonScripting.set_keep_python_script_alive(False)
+            write_report()
+            if "error" in REPORT:
+                u.log_error(REPORT["error"])
+            else:
+                u.log("UE5_PLAYABLE_LAB_PASS")
+
+    handle = u.register_slate_post_tick_callback(finish)
+    u.EditorPythonScripting.set_keep_python_script_alive(True)
 
 
 if __name__ == "__main__":
@@ -2641,13 +2676,12 @@ if __name__ == "__main__":
         try:
             if scope:
                 refresh(scope.group(1).lower())
+                write_report()
+                u.log("UE5_PLAYABLE_LAB_PASS")
             else:
-                build()
+                check_bake_after_render(build())
         except Exception:
             REPORT["error"] = traceback.format_exc()
+            write_report()
             u.log_error(REPORT["error"])
             raise
-        finally:
-            report_file.parent.mkdir(exist_ok=True)
-            report_file.write_text(json.dumps(REPORT, indent=2, ensure_ascii=False), encoding="utf-8")
-        u.log("UE5_PLAYABLE_LAB_PASS")

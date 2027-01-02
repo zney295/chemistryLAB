@@ -156,7 +156,7 @@ void ULabOpticsWorld::Tick(float Dt)
     {
         if (auto* T=Cast<ALabDirectToolActor>(Entry.Get()))
         {
-            if (!T->StockMat || !T->StockLiquid->GetStaticMesh()) continue;
+            if (T->IsHidden() || !T->StockMat || !T->StockLiquid->GetStaticMesh()) continue;
             // Inventory may include reserves beyond this bottle. Sandbox supplies are unlimited.
             const double Stock=Host->Sim->Available(T->Chemical);
             const float Fraction=Stock<0 ? .88f : FMath::Clamp(float(Stock/250.),0.f,.88f);

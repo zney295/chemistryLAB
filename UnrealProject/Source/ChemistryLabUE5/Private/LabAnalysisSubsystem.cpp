@@ -42,8 +42,17 @@ void ULabSimSubsystem::CacheCatalog()
         {
             FString Id, Color;
             auto Row=Item->AsObject();
-            if (Row && Row->TryGetStringField(TEXT("id"),Id) &&
-                Row->TryGetStringField(TEXT("stock_rgb"),Color) && Color.Len()==6)
+            if (!Row || !Row->TryGetStringField(TEXT("id"),Id)) continue;
+            FString Formula=Row->GetStringField(TEXT("formula"));
+            for (TCHAR& Ch : Formula)
+                if (Ch>='0' && Ch<='9') Ch=TCHAR(0x2080+Ch-'0');
+            if (Row->GetStringField(TEXT("phase"))==TEXT("solid"))
+            {
+                SolidSupplies.Add(Id);
+                Formula+=TEXT(" (s)");
+            }
+            SupplyLabels.Add(Id,Formula);
+            if (Row->TryGetStringField(TEXT("stock_rgb"),Color) && Color.Len()==6)
                 StockTintCache.Add(Id,FLinearColor::FromSRGBColor(FColor::FromHex(Color)));
         }
 }

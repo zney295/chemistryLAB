@@ -22,11 +22,19 @@ def check_content():
     for name in ("reagents", "contracts"):
         data = (core / "data" / (name + ".json")).read_bytes()
         assert (root / "ChemSimData" / (name + ".json")).read_bytes() == data
+        assert (root / "Content/Data" / (name + ".json")).read_bytes() == data
         rows = json.loads(data)
         catalogs[name] = {row["id"]: row for row in rows}
         assert len(rows) == len(catalogs[name])
     reagents, jobs = catalogs.values()
-    assert len(reagents) >= 80 and len(jobs) == 30
+    assert len(reagents) == 102 and len(jobs) == 30
+    # Only solvent and prepared liquid references belong in the volume field.
+    by_key = {**{v["formula"]: v for v in reagents.values()}, **reagents}
+    for job in jobs.values():
+        for key, ml in job["setup_ml"].items():
+            assert ml > 0 and by_key[key.removesuffix("-1M")]["phase"] != "solid", (job["id"],key)
+        for key, grams in job.get("setup_g", {}).items():
+            assert grams > 0 and reagents[key]["phase"] == "solid", (job["id"],key)
     legacy_jobs = {"unknown-acid", "unknown-silver", "unknown-iron", "schweizer",
                    "golden-rain", "neutral-salt", "glucose-standard", "glucose-dilution",
                    "fine-glucose", "salt-standard", "brine-recovery", "chalk-filter"}
@@ -46,8 +54,8 @@ def check_content():
                 colors,bands=model
                 assert len(colors)==3 and min(colors)>=0 and bands, species
                 assert all(peak>0 and sigma>0 and epsilon>0 for peak,sigma,epsilon in bands)
-        if row.get("stock_molar"):
-            assert row["supplied_phase"]=="solution" and row["container"] in ("clear","amber")
+        assert "stock_molar" not in row and "supplied_phase" not in row
+        assert (row["phase"] == "solid") == (row["container"] in ("powder","alkali")) == (row["mass_fraction"] == 0)
         with Image.open(assets / "Labels" / f"T_Label_{key}.png") as image:
             assert image.size == (1024, 1024) and image.format == "PNG" and image.mode == "RGB", key
             image.verify()
@@ -83,7 +91,7 @@ def check_content():
         buf = ct.create_string_buffer(32768)
         assert not dll.chemsim_contract_list_json_utf8(sim,buf,len(buf))
         public = json.loads(buf.value)
-        assert len(public) == 30 and not any({"answers","setup_ml","test_product"} & j.keys() for j in public)
+        assert len(public) == 30 and not any({"answers","setup_ml","setup_g","test_product"} & j.keys() for j in public)
         for tier in range(1,4):
             assert not dll.chemsim_endless_generate(sim,ct.c_uint64(721054),tier,1,buf,len(buf))
             assert json.loads(buf.value).keys() == {"tier","budget","case","volume_ml","methods"}
@@ -129,7 +137,7 @@ def exercise():
             if "LAB_P4_" in line or "Phase4A failed" in line:
                 print(line,flush=True)
         assert "LAB_PHASE4A_PASS" in log
-        assert "LAB_P4_CABINET_PASS materials=83 tray=E hand=E pipette=5" in log
+        assert "LAB_P4_CABINET_PASS materials=102 tray=E hand=E pipette=5" in log
         assert "LAB_P4_PORTABLE_PASS" in log and "LAB_P4_LOCK_PASS" in log
         assert re.findall(r"LAB_P4_DONE ([a-z0-9-]+)", log) == expected
         assert all(f"LAB_P4_{name}_PASS" in log for name in ("CAMPAIGN","DISPATCH","CABINET"))
@@ -147,11 +155,12 @@ def exercise():
         assert profile["schemaVersion"]==5 and profile["dispatchStreak"]==3 and profile["rankXp"]==600
     assert original==digest(saved / "LabUserProfile.json")
     migrations=json.loads((out/"Phase3Regression.json").read_text("utf8"))
-    assert migrations["groups"]["migration"]["schemas"]==[1,2,3,4]
+    assert migrations["groups"]["migration"]["schemas"]==[1,2,3,4,5]
+    assert migrations["groups"]["migration"]["stock_revision"]==1
     return dict(spectra=scans, portable_uv=True, titration=dict(points=int(points),ml=float(endpoint),slope=float(slope)),
                 campaign=profile["completedContracts"], progression=True, dispatch=dict(tiers=[1,2,3],wrong=True,
                 streak=profile["dispatchStreak"],xp=profile["rankXp"],best=profile["dispatchBest"],restart=True),
-                cabinet=dict(slots=5,labels=83,capped=True,restock=True,debit=True,trace=True,pickup=True,feed=True,jar=True,pipette_ml=5),
+                cabinet=dict(slots=8,labels=102,alkali_swap=True,capped=True,restock=True,debit=True,trace=True,pickup=True,feed=True,jar=True,pipette_ml=5),
                 migration=migrations["groups"]["migration"], real_profile_unchanged=True)
 
 

@@ -21,15 +21,15 @@
     "localization": {
       "status": "passed",
       "languages": 12,
-      "keys_per_language": 537,
-      "translations": 6444,
+      "keys_per_language": 550,
+      "translations": 6600,
       "missing": 0,
       "empty": 0,
       "corrupt": 0
     },
     "tests": [
-      "[doctest] test cases:    87 |    87 passed | 0 failed | 0 skipped",
-      "[doctest] assertions: 15576 | 15576 passed | 0 failed |",
+      "[doctest] test cases:    91 |    91 passed | 0 failed | 0 skipped",
+      "[doctest] assertions: 15759 | 15759 passed | 0 failed |",
       "[doctest] Status: SUCCESS!"
     ],
     "c99": "passed",
@@ -45,22 +45,22 @@
       },
       "CuSO4": {
         "nm": 750.0,
-        "au": 0.00485
+        "au": 0.00304
       },
       "KMnO4": {
         "nm": 526.0,
-        "au": 1.08322
+        "au": 0.68578
       },
       "KSCN": {
         "nm": 480.0,
-        "au": 0.97369
+        "au": 0.99144
       }
     },
     "portable_uv": true,
     "titration": {
       "points": 401,
       "ml": 9.975,
-      "slope": 86.51
+      "slope": 87.05
     },
     "campaign": [
       "unknown-acid",
@@ -108,8 +108,9 @@
       "restart": true
     },
     "cabinet": {
-      "slots": 5,
-      "labels": 83,
+      "slots": 8,
+      "labels": 102,
+      "alkali_swap": true,
       "capped": true,
       "restock": true,
       "debit": true,
@@ -125,9 +126,11 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "current": 5,
+      "stock_revision": 1,
       "fields_checked": 32,
       "legacy_observations": 0
     },

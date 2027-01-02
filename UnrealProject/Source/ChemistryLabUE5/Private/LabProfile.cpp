@@ -136,6 +136,20 @@ bool ULabSimSubsystem::LoadProfile()
     Unique(Loaded.Achievements);
     // Keep legacy IDs intact. The achievement grid counts only registered milestones.
     for (auto& Pair : Loaded.Stock) Pair.Value = FMath::Clamp(Pair.Value,0.,10000.);
+    // Older saves stored even crystalline stock in millilitres. Preserve the
+    // fraction of a pack left, including both parts of the mixed organic kit.
+    if (!Root->HasField(TEXT("stockRevision")) || Loaded.StockRevision<1)
+    {
+        for (const auto& Item : Supplies())
+        {
+            const FString Key=Item.Chemical;
+            if (Key==TEXT("sodium-hydroxide") || Key==TEXT("redox-kit") || Key==TEXT("complex-kit"))
+                if (auto* Quantity=Loaded.Stock.Find(Key)) *Quantity*=Item.Quantity/100.;
+        }
+        if (Loaded.Stock.Contains(TEXT("organic-kit")))
+            Loaded.Stock.Add(TEXT("organic-solids"),Loaded.Stock.FindRef(TEXT("organic-kit"))/30.);
+        Loaded.StockRevision=1;
+    }
     for (auto& Pair : Loaded.BestScores) Pair.Value = FMath::Clamp(Pair.Value,0.f,100.f);
     Loaded.FieldOfView=FMath::Clamp(Loaded.FieldOfView,70.f,105.f);
     Loaded.MouseSensitivity=FMath::Clamp(Loaded.MouseSensitivity,.1f,3.f);

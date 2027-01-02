@@ -32,6 +32,7 @@ void ALabChemistCharacter::BuildInput()
     LookAction = Action(EInputActionValueType::Axis2D);
     FlowAction = Action(EInputActionValueType::Axis1D);
     GrabAction = Action();
+    CabinetAction = Action();
     UncapAction = Action();
     DoseAction = Action();
     InspectAction = Action();
@@ -54,7 +55,7 @@ const TMap<FName,FKey>& ALabChemistCharacter::Defaults()
         {TEXT("MoveLeft"),EKeys::A},{TEXT("MoveRight"),EKeys::D},
         {TEXT("Grab"),EKeys::E},{TEXT("Uncap"),EKeys::Q},{TEXT("Inspect"),EKeys::V},
         {TEXT("Reset"),EKeys::R},{TEXT("Indicator"),EKeys::I},{TEXT("Hood"),EKeys::F},
-        {TEXT("Tutorial"),EKeys::H}};
+        {TEXT("Tutorial"),EKeys::H},{TEXT("SupplyCabinet"),EKeys::C}};
     return Keys;
 }
 
@@ -62,12 +63,13 @@ FKey ALabChemistCharacter::Binding(FName Id) const
 {
     const auto& Keys = GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->CustomKeybinds;
     if (const auto* Saved = Keys.Find(Id)) return *Saved;
-    // Existing profiles can already have H assigned to a different action.
-    if (Id==TEXT("Tutorial") && Keys.FindKey(EKeys::H))
+    // Older profiles may already assign a new default to a different action.
+    const bool Cabinet=Id==TEXT("SupplyCabinet");
+    if ((Id==TEXT("Tutorial") || Cabinet) && Keys.FindKey(Defaults().FindRef(Id)))
     {
         for (const auto& Key : {EKeys::J,EKeys::K,EKeys::B,EKeys::N,EKeys::M,EKeys::O,
-                                EKeys::P,EKeys::T,EKeys::U,EKeys::Y,EKeys::G})
-            if (!Keys.FindKey(Key)) return Key;
+                                EKeys::P,EKeys::T,EKeys::U,EKeys::Y,EKeys::G,EKeys::X,EKeys::Z})
+            if (!Keys.FindKey(Key) && (!Cabinet || Key!=Binding(TEXT("Tutorial")))) return Key;
     }
     return Defaults().FindRef(Id);
 }
@@ -81,6 +83,7 @@ void ALabChemistCharacter::MapBindings()
     auto& Back = Context->MapKey(MoveAction, Binding(TEXT("MoveBack")));
     Back.Modifiers.Add(NewObject<UInputModifierNegate>(Context.Get()));
     Back.Modifiers.Add(NewObject<UInputModifierSwizzleAxis>(Context.Get()));
+    Context->MapKey(CabinetAction,Binding(TEXT("SupplyCabinet")));
     Context->MapKey(GrabAction,Binding(TEXT("Grab")));
     Context->MapKey(UncapAction,Binding(TEXT("Uncap")));
     Context->MapKey(InspectAction,Binding(TEXT("Inspect")));
@@ -150,6 +153,7 @@ void ALabChemistCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     }
     if (MoveAction) E->BindAction(MoveAction,ETriggerEvent::Triggered,this,&ALabChemistCharacter::Move);
     if (LookAction) E->BindAction(LookAction,ETriggerEvent::Triggered,this,&ALabChemistCharacter::Look);
+    E->BindAction(CabinetAction,ETriggerEvent::Started,this,&ALabChemistCharacter::OpenCabinet);
     if (GrabAction) E->BindAction(GrabAction,ETriggerEvent::Started,this,&ALabChemistCharacter::Grab);
     if (UncapAction) E->BindAction(UncapAction,ETriggerEvent::Started,this,&ALabChemistCharacter::Uncap);
     if (DoseAction)
@@ -183,6 +187,7 @@ void ALabChemistCharacter::OpenGuide()
 
 void ALabChemistCharacter::OpenCabinet()
 {
+    if (Menu || bInLobby || GetGameInstance()->GetSubsystem<ULabSimSubsystem>()->Profile.bNeedsShower) return;
     ToggleMenu();
     if (Menu) Menu->ShowPage(ELabPage::Cabinet);
 }

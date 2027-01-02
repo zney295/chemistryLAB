@@ -35,7 +35,8 @@ def legacy(version):
     return dict(mode="Synthesis", credits=860, bStarted=True, schemaVersion=version,
                 completedContracts=["unknown-silver"], bestScores={"unknown-silver": 96.5},
                 journal=["NH3(aq) -> NH3(g)"], achievements=["Mirror", "Rainbow"],
-                flameMask=127, stock={"glucose": 2.5}, bHotplate=True, protectiveKit=15,
+                flameMask=127, stock={"glucose":2.5,"sodium-hydroxide":50,"redox-kit":25,
+                "complex-kit":75,"organic-kit":75}, bHotplate=True, protectiveKit=15,
                 bRespirator=True, language="vi", fieldOfView=88, mouseSensitivity=1.25,
                 bInvertY=True, bReducedMotion=True, keys={"Reset": "T"}, graphicsTier=2,
                 resolutionScale=85, mutedChannels=8, masterVolume=0.75, uiVolume=0.5,
@@ -48,7 +49,11 @@ def check_legacy(before, after):
     for key, value in before.items():
         if key == "schemaVersion":
             continue
-        if isinstance(value, list):
+        if key == "stock":
+            assert after["stockRevision"] == 1
+            assert after[key] == {"glucose":2.5, "sodium-hydroxide":2, "redox-kit":1.25,
+                                  "complex-kit":3.75, "organic-kit":75, "organic-solids":2.5}
+        elif isinstance(value, list):
             assert set(value) <= set(after[key]), key
         else:
             assert value == after[key], (key, value, after.get(key))
@@ -75,20 +80,21 @@ def check(groups):
                 if suffix == "Write":
                     # Hood is verified separately during the pause/resume sequence.
                     assert "LAB_P5_ENTITLEMENTS_PASS" in log
+                    assert "LAB_MOVE_PASS" in log
                     groups["special"] = dict(status="passed", days=7, tickets=2, clock="1800s", checks=["rollback","duplicate day","reversed day","sample isolation","permanent unlock","store entitlement"])
                     actions = [int(n) for n in re.findall(r"LAB_P3_PRACTICE (\d+) OK", log)]
                     assert actions == [i for i in range(1, 21) if i != 5]
                 return json.loads(temp.read_text(encoding="utf-8-sig")), set(
                     re.findall(r"LAB_P3_(\w+)_PASS", log))
 
-            for version in (1, 2, 3, 4):
+            for version in (1, 2, 3, 4, 5):
                 temp.with_suffix(f".v{version}").write_text(json.dumps(legacy(version)), encoding="utf8")
             after, markers = launch("Write")
             assert "LEGACY" in markers
-            for version in (1, 2, 3, 4):
+            for version in (1, 2, 3, 4, 5):
                 migrated = temp.with_suffix(f".migrated{version}")
                 check_legacy(legacy(version), json.loads(migrated.read_text(encoding="utf-8-sig")))
-            groups["migration"] = dict(status="passed", schemas=[1, 2, 3, 4], current=5,
+            groups["migration"] = dict(status="passed", schemas=[1, 2, 3, 4, 5], current=5, stock_revision=1,
                                        fields_checked=len(legacy(2)), legacy_observations=0)
             for group, details in {
                 "shop": ["34 products", "CuSO4 / CuSO₄ normalization and real empty state",
@@ -99,7 +105,9 @@ def check(groups):
                 "journal": ["discovery snapshot", "count", "search", "favorite", "legacy unknowns"],
                 "achievements": ["59 IDs including the original 38", "progress", "unlock", "no repeat", "queue and safety"],
                 "tutorial": ["20 lessons and completion events", "E to F", "key swap", "pause and resume",
-                             "unsupported completion blocked", "verified hood interaction", "restart and skip",
+                             "unsupported completion blocked", "walk alone and wrong target rejected",
+                             "interrupted zoom reset", "cabinet return and reissue", "sustained RMB on water label",
+                             "verified hood interaction", "restart and skip",
                              "held input released", "sample restoration", "career isolation"]
             }.items():
                 assert group.upper() in markers, group

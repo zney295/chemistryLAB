@@ -49,6 +49,8 @@ ALabChemistCharacter::ALabChemistCharacter()
     Camera->SetupAttachment(RootComponent);
     Camera->SetRelativeLocation(FVector(0,0,64));
     Camera->bUsePawnControlRotation = true;
+    Camera->PostProcessSettings.bOverride_MotionBlurAmount=true;
+    Camera->PostProcessSettings.MotionBlurAmount=0.f;
     Arms = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("SK_ChemistArms_UE5"));
     Arms->SetupAttachment(Camera);
     Arms->SetRelativeLocationAndRotation(ArmsOffset, ArmsRotation);
@@ -301,6 +303,19 @@ void ALabChemistCharacter::Tick(float Dt)
 {
     ON_SCOPE_EXIT
     {
+        // The camera may be well behind the shoulder when reaching for
+        // distant glass. Extend only the coat above the elbow, leaving the
+        // wrist, cuff and lower arm at their authored lengths.
+        if (!UpperSleeves.IsEmpty())
+        {
+            auto* Right=UpperSleeves[0].Get();
+            const double Unit=Right->GetRelativeScale3D().X/.105;
+            const FVector Axis=Right->GetRelativeRotation().RotateVector(FVector::UpVector);
+            const double Reach=FVector::Dist(Arms->GetSocketLocation(TEXT("lowerarm_r")),Camera->GetComponentLocation());
+            const double Length=FMath::Clamp(Reach*1.12,23.8,270.);
+            Right->SetRelativeLocation(Axis*((Length*.5-.8)*Unit));
+            Right->SetRelativeScale3D(FVector(.105,.105,Length*.01)*Unit);
+        }
         // Also follow hidden arms on paused menu and review frames.
         for (UStaticMeshComponent* Cloth : UpperSleeves)
         {
@@ -313,6 +328,7 @@ void ALabChemistCharacter::Tick(float Dt)
 #if WITH_EDITOR
     static const bool Neon=!GIsEditor && FParse::Param(FCommandLine::Get(),TEXT("LabNeonReview"));
     if (Neon && !bFirstFrame && Menu && !StartupCover) NeonFrame();
+    if (bWorkReview) WorkReviewFrame();
 #endif
     // Move only the lobby camera while the world and its chemistry are paused.
     if (Menu && GetWorld()->IsPaused())
@@ -396,21 +412,24 @@ void ALabChemistCharacter::Tick(float Dt)
     if (PracticeStep>=0 && !Menu)
     {
         if (Sim->Mode!=ELabMode::ChaosSandbox) PracticeStep=INDEX_NONE;
-        else UpdatePractice(Vessel);
+        else UpdatePractice(Vessel,Dt);
     }
     if (Held)
     {
+        if (JarTarget.IsValid() && (JarTarget.Get()!=Vessel || !Held->CapClear())) Dose(false);
         UpdateGrip(Dt,Vessel);
         // Pointing at a sample is safe. Only explicit use checks the protective kit.
         if (bDosing)
         {
-            const bool Ready=Held->Kind!=ELabToolKind::ReagentBottle ||
-                (Held->CapClear() && PourAlpha>=.85f && PourRotation.GetAngle()>=FMath::DegreesToRadians(bReducedMotion ? 11. : 99.));
+            const bool Ready=(!JarTarget.IsValid() || PourAlpha>=.84f) &&
+                (Held->Kind!=ELabToolKind::ReagentBottle ||
+                (Held->CapClear() && PourAlpha>=.85f && PourRotation.GetAngle()>=FMath::DegreesToRadians(bReducedMotion ? 11. : 99.)));
             if (Ready)
             {
                 if (Held->Kind != ELabToolKind::TitrationBurette || HeldTime >= 0.25f)
                     Held->Use(Vessel,Dt,HeldTime == 0);
                 HeldTime += Dt;
+                if (JarTarget.IsValid() && HeldTime>=.46f) Dose(false);
             }
         }
         Held->UpdateStream(Menu ? nullptr : Vessel,Dt,bReducedMotion);
