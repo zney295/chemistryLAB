@@ -3,6 +3,7 @@
 #include "career/contracts.hpp"
 #include "solvers/redox_engine.hpp"
 #include "catalog_defaults.hpp"
+#include "organic/mol_graph.hpp"
 #include <cctype>
 #include <filesystem>
 #include <fstream>
@@ -36,6 +37,65 @@ Json table(const Path* dir, const char* file, const char* embedded) {
   return rows;
 }
 
+unsigned solventClass(const string& name) {
+  static const map<string,unsigned> classes{{"POLAR_PROTIC",polar_protic},
+    {"POLAR_APROTIC",polar_aprotic},{"NONPOLAR",nonpolar}};
+  return classes.at(name);
+}
+int hazards(const Json& row) {
+  static const map<string,int> flags{{"flammable",CHEM_FLAMMABLE},{"toxic",CHEM_TOXIC},
+    {"corrosive",CHEM_CORROSIVE},{"oxidizer",CHEM_OXIDIZER},{"hot",CHEM_HOT}};
+  int result=0;
+  for(const auto& flag:row.value("hazards",vector<string>{})) result|=flags.at(flag);
+  return result;
+}
+void loadPathway(const SpeciesRegistry& registry,const Json& row,Pathway& p) {
+  static const map<string,Stage> stages{{"dry",Stage::dry},{"hydration",Stage::hydration},
+    {"neutralization",Stage::neutralization},{"dissolution",Stage::dissolution},
+    {"decomposition",Stage::decomposition},{"peroxide",Stage::peroxide},{"organic",Stage::organic}};
+  static const map<string,int> modes{{"OPEN",open},{"REFLUX",reflux},
+    {"DISTILL_SIMPLE",distill_simple},{"DISTILL_FRAC",distill_frac}};
+  p.stage=stages.at(row.value("stage","organic"));
+  p.graph_template=row.value("template","");
+  if(row.contains("agent")) p.agent=registry.require(row.at("agent").get<string>());
+  p.immediate=row.value("immediate",false);
+  p.foam=row.value("foam",false);
+  p.priority=row.value("priority",0);
+  p.kinetics={row.value("A",1.),row.value("Ea",0.)};
+  if ((p.stage==Stage::organic)!=!p.graph_template.empty() || p.kinetics.A<=0 ||
+      p.kinetics.A>1e50 || !valid(p.kinetics.Ea) || abs(p.heat)>1e9)
+    throw invalid_argument("invalid kinetic pathway");
+  p.hazard=hazards(row);
+  auto& c=p.when;
+  auto range=[&](const char* key,Interval& iv) {
+    if(!row.contains(key))return;
+    const auto& a=row.at(key);
+    if(!a.is_array() || a.size()!=2) throw invalid_argument("condition interval");
+    iv={a[0].get<double>(),a[1].get<double>()};
+    if(iv.min>iv.max) throw invalid_argument("empty interval");
+  };
+  range("temp_c",c.temp_c);range("pressure_atm",c.pressure_atm);range("ph",c.ph);
+  for(const auto& type:row.value("solvent_classes",vector<string>{}))
+    c.solvent_classes|=solventClass(type);
+  for(const auto& name:row.value("apparatus_modes",vector<string>{}))
+    c.apparatus_modes|=1u<<modes.at(name);
+  if(row.contains("anhydrous")) c.anhydrous=row.at("anhydrous").get<bool>();
+  if(row.contains("inert_atmosphere")) c.inert_atmosphere=row.at("inert_atmosphere").get<bool>();
+  if(row.contains("uv_light")) c.uv_light=row.at("uv_light").get<bool>();
+  for(const auto& catalyst:row.value("catalysts_required",vector<string>{}))
+    c.catalysts_required.push_back(registry.require(catalyst));
+  auto values=[&](const char* key,auto& dest,bool signed_value) {
+    if(!row.contains(key)) return;
+    for(const auto& [name,item]:row.at(key).items()) {
+      const double x=item.get<double>();
+      if(!valid(signed_value?abs(x):x)) throw invalid_argument("condition value");
+      dest.emplace_back(registry.require(name),x);
+    }
+  };
+  values("min_eq",c.min_eq,false);
+  values("catalysts_optional",c.catalysts_optional,true);
+}
+
 void loadSpecies(ChemCatalog& catalog, const Path* dir) {
   static const map<string,Phase> phases{
     {"aqueous",Phase::aqueous},{"solid",Phase::solid},{"organic",Phase::organic},
@@ -45,7 +105,7 @@ void loadSpecies(ChemCatalog& catalog, const Path* dir) {
     const auto& id = item.at("id");
     auto pos = find_if(rows.begin(),rows.end(),[&](const auto& a){ return a.at("id")==id; });
     if (pos==rows.end()) throw invalid_argument("unknown organic species");
-    (*pos)["smiles"] = item.at("smiles");
+    pos->update(item);
   }
   for (const auto& row : rows) {
     Species s;
@@ -69,6 +129,30 @@ void loadSpecies(ChemCatalog& catalog, const Path* dir) {
     s.hydrolysis = row.value("hydrolysis",0.);
     s.pKa = row.value("pKa",vector<double>{});
     s.protons = row.value("protons",0);
+    if (!s.smiles.empty()) {
+      auto m=make_shared<const organic::Molecule>(organic::perceive(s.smiles));
+      if (m->charge!=s.charge || (s.charge==0 && SpeciesRegistry::elements(m->formula)!=s.atoms))
+        throw invalid_argument("graph/formula mismatch "+s.name);
+      if (!catalog.organic_ids.emplace(m->canonical,SpeciesId(catalog.species.size())).second)
+        throw invalid_argument("duplicate molecular graph");
+      if (!s.mass) s.mass=m->mass;
+      s.molecule=std::move(m);
+    }
+    s.hazards=hazards(row);
+    s.soluble_organic=row.value("soluble_organic",bool(s.molecule));
+    auto& f=s.fluid;
+    if(row.contains("solvent_class")) f.solvent_class=solventClass(row.at("solvent_class"));
+    f.bp_c=row.value("bp_c",s.molecule?s.molecule->bp_c:0.);
+    f.volatile_liquid=row.value("volatile",row.contains("bp_c"));
+    f.vaporization_j_mol=row.value("vaporization_j_mol",88*(f.bp_c+273.15));
+    if (row.contains("antoine")) {
+      row.at("antoine").get_to(f.antoine);
+      row.at("antoine_range_c").get_to(f.range_c);
+      if(f.antoine[1]<=0 || f.range_c[0]>=f.range_c[1] || f.range_c[0]+f.antoine[2]<=0)
+        throw invalid_argument("Antoine data");
+    }
+    if (f.volatile_liquid && (s.density<=0 || s.mass<=0 || f.vaporization_j_mol<=0 ||
+        f.bp_c<=-273.15 || f.bp_c>5000)) throw invalid_argument("fluid properties");
     if (!valid(s.mass) || !valid(s.density) || !valid(s.henry_cp) || !valid(s.hydrolysis) ||
         s.pKa.size()>8 || s.protons<0 || size_t(s.protons)>s.pKa.size() ||
         any_of(s.pKa.begin(),s.pKa.end(),[](double p){return abs(p)>80;}))
@@ -84,7 +168,13 @@ void loadSpecies(ChemCatalog& catalog, const Path* dir) {
       if (s.mass<=0 || s.density<=0 || fraction<0 || fraction>1 || key.empty() ||
           !catalog.reagents.emplace(key,Reagent{s.formula,s.mass,s.density,fraction,{s.name}}).second)
         throw invalid_argument("invalid prepared standard");
+      catalog.reagents.at(key).dry_hazards=s.hazards;
       catalog.reagents.try_emplace(s.formula,catalog.reagents.at(key));
+    }
+    if(s.molecule && catalog.reagents.contains(s.formula)) {
+      const auto& r=catalog.reagents.at(s.formula);
+      if(r.species.size()==1 && r.species.front()==s.name)
+        catalog.reagents.try_emplace(s.name,r);
     }
     catalog.species.append(std::move(s),row.value("aliases",vector<string>{}));
   }
@@ -144,6 +234,11 @@ void loadReactions(const SpeciesRegistry& registry, const Json& rows, vector<Rul
     rule.id = row.at("id");
     rule.equation = row.value("equation",string{});
     set<SpeciesId> unique;
+    rule.heat=row.value("heat",0.);
+    if constexpr (is_same_v<Rule,Pathway>) {
+      loadPathway(registry,row,rule);
+      if(rule.stage==Stage::organic) {dest.push_back(std::move(rule));continue;}
+    }
     for (const auto& [key,val] : row.at("terms").items()) {
       const auto id=registry.require(key);
       if (!val.is_number_integer() || !unique.insert(id).second ||
@@ -151,7 +246,6 @@ void loadReactions(const SpeciesRegistry& registry, const Json& rows, vector<Rul
         throw invalid_argument("invalid stoichiometry");
       rule.terms.push_back({id,val.get<int>()});
     }
-    rule.heat = row.value("heat",0.);
     int electrons=0;
     if constexpr (is_same_v<Rule,RedoxCouple>) {
       loadRedox(registry,row,rule);

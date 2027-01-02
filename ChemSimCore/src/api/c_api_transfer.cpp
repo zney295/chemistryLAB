@@ -1,4 +1,5 @@
 #include "api/api_support.hpp"
+#include "organic/organic_rewriter.hpp"
 #include "solvers/chemistry.hpp"
 #include "solvers/gas_system.hpp"
 
@@ -22,6 +23,11 @@ static int32_t transferLiquid(ChemLabSim *source, int32_t from, ChemLabSim *rece
     double moved = n * fraction;
     b.mol[key] += moved;
     a.mol.at(key) -= moved;
+  }
+  for(const auto& [key,p]:original.products) {
+    organic::Compound c{no_species,p.molecule,p.moles};
+    organic::addAmount(a,c,-p.moles*fraction);
+    organic::addAmount(b,organic::identify(b,p.molecule->graph),p.moles*fraction);
   }
   const double volume = a.aqueous*fraction;
   const double capacity = min(a.capacity-12.,volume*4180.);
@@ -71,7 +77,7 @@ int32_t chemsim_filter_recover(ChemLabSim *source, int32_t from,
   auto &filtrate = receiver->vessels.at(to);
   auto &residue = dish->vessels.at(plate);
   auto empty = [](const Vessel &v) {
-    return v.contract.empty() && v.aqueous == 0 && v.dry.empty() && !v.indicator &&
+    return v.contract.empty() && v.products.empty() && v.aqueous == 0 && v.dry.empty() && !v.indicator &&
            !v.gas && !v.hazard && !totalGas(v.trap.moles) &&
            none_of(v.mol.begin(),v.mol.end(),[](const auto &e){ return e.second>0; });
   };

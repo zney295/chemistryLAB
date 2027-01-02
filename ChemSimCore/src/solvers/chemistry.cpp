@@ -1,4 +1,6 @@
 #include "solvers/chemistry.hpp"
+#include "organic/organic_rewriter.hpp"
+#include "solvers/condition_kinetics.hpp"
 #include "solvers/gas_system.hpp"
 #include "solvers/acid_base.hpp"
 #include "solvers/equilibrium_solver.hpp"
@@ -38,19 +40,15 @@ void Chemistry::emit(double x, int flags, RGB rgb) {
     v.plume = rgb;
 }
 void Chemistry::run(double dt) {
-  if (v.temp >= 100 && !v.aqueous) {
-    double x = react("Cu(OH)2 -> CuO + H2O",
-                     {{"blue", -1}, {"CuO", 1}, {"H2O", 1}}, -10000);
-    if (!v.aqueous)
-      v.aqueous = x * .018015;
-  }
-  if (v.aqueous <= 0)
+  if(!v.aqueous) runSpecials(v,Stage::dry,dt);
+  if (v.aqueous <= 0) {
+    organic::reactOrganic(v,dt);
     return;
-  react("CaO + H2O -> Ca(OH)2",
-        {{"lime", -1}, {"H2O", -1}, {"portlandite", 1}}, 65200);
+  }
+  runSpecials(v,Stage::hydration,dt);
   react("Ca(OH)2 -> Ca2+ + 2OH-", {{"portlandite", -1}, {"Ca", 1}, {"OH", 2}},
         0, .021 * v.aqueous + v.get("H") / 2 - v.get("OH") / 2);
-  double neutralized = react("H+ + OH- -> H2O", {{"H", -1}, {"OH", -1}, {"H2O", 1}}, 57300);
+  double neutralized=runSpecials(v,Stage::neutralization,dt);
   react("NH3 + H+ -> NH4+", {{"H", -1}, {"boundN", 1}}, 51500,
         v.get("N") - v.get("boundN"));
   react("CH3COOH + OH- -> CH3COO- + H2O",
@@ -68,9 +66,7 @@ void Chemistry::run(double dt) {
     emit(react("Cu2(OH)2CO3 + 4CH3COOH -> 2Cu2+ + 4CH3COO- + CO2 + 3H2O",
          {{"malachite",-1},{"Cu",2},{"boundAc",4},{"CO2",1},{"H2O",3}},0,
          (v.get("Ac")-v.get("boundAc"))*.25),0);
-    react("Fe2O3 + 6H+ -> 2Fe3+ + 3H2O",
-         {{"hematite",-1},{"H",-6},{"Fe3",2},{"H2O",3}},0,
-         v.get("hematite")*(-expm1(-.14*dt)));
+    runSpecials(v,Stage::dissolution,dt);
     // Saturable adsorption. Track bound iodine separately from dissolved I2.
     react("I2(aq) -> I2(ads)",{{"I2",-1},{"adsI",1}},0,v.get("charcoal")*.025-v.get("adsI"));
   }
@@ -93,7 +89,8 @@ void Chemistry::run(double dt) {
     n("starchI")=n("Iorg")=0;
   }
   analytical();
-  organic(dt);
+  organic::reactOrganic(v,dt);
+  organic();
   if (!equilibrate(v).converged) throw runtime_error("aqueous equilibrium failed");
   runRedox(v,dt);
   partitionIodine(bound,extracted);
@@ -103,25 +100,9 @@ void Chemistry::run(double dt) {
     emit(react("SO3(2-) + 2H+ -> SO2 + H2O",
          {{"sulfite",-1},{"H",-2},{"SO2",1},{"H2O",1}}),CHEM_TOXIC);
   }
-  if (v.get("I") > 1e-9 * v.aqueous && v.get("peroxide")) {
-    double oxygen = react("2H2O2 -> 2H2O + O2 (I- catalyst)",
-                          {{"peroxide", -2}, {"H2O", 2}, {"O2", 1}}, 196000);
-    emit(oxygen, CHEM_OXIDIZER);
-    v.foam += oxygen;
-    if (oxygen > 0)
-      v.milestones |= CHEM_IODIDE_FOAM;
-  } else if (dt > 0 && (v.get("catalyst") || v.temp > 60))
-    emit(react("2H2O2 -> 2H2O + O2",
-               {{"peroxide", -2}, {"H2O", 2}, {"O2", 1}}, 196000,
-               v.get("peroxide") * (-expm1(-dt * .1)) / 2),
-         CHEM_OXIDIZER);
+  runSpecials(v,Stage::peroxide,dt);
   if (!equilibrate(v).converged) throw runtime_error("product equilibrium failed");
-  if (v.temp >= 100) {
-    double x = react("Cu(OH)2 -> CuO + H2O",
-                     {{"blue", -1}, {"CuO", 1}, {"H2O", 1}}, -10000);
-    if (!v.aqueous)
-      v.aqueous = x * .018015;
-  }
+  runSpecials(v,Stage::dry,dt);
   if (v.get("mirror") > 0)
     v.milestones |= CHEM_SILVER_MIRROR;
   if (neutralized > 0) {
@@ -131,7 +112,7 @@ void Chemistry::run(double dt) {
   }
 }
 
-void Chemistry::organic(double dt) {
+void Chemistry::organic() {
   // Idealized carbonization. Hydration dilutes the acid, limiting further
   // dehydration. The acid is not itself consumed as a stoichiometric reagent.
   if (v.get("sucrose") && v.get("H") >= 24 * v.aqueous &&
@@ -143,14 +124,6 @@ void Chemistry::organic(double dt) {
     const double hydrated = min(v.dilution, 11 * extent);
     v.temp += hydrated * 90000 / v.capacity;
     v.dilution -= hydrated;
-  }
-  if (v.get("H") > 0 && v.get("SO4") && v.temp >= 50 && dt > 0) {
-    double x =
-        react("CH3COOH + C2H5OH -> CH3COOC2H5 + H2O",
-              {{"Ac", -1}, {"EtOH", -1}, {"ester", 1}, {"H2O", 1}}, 7000,
-              min(v.get("Ac") - v.get("boundAc"), v.get("EtOH")) *
-                  (-expm1(-.05 * dt)));
-    v.aqueous -= x * .0977;
   }
   // The diamminesilver reservoir participates in the same analytical
   // silver and ligand budgets as uncomplexed Ag+.

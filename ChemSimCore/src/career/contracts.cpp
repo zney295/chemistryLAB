@@ -101,6 +101,7 @@ static std::pair<double,double> productAmounts(const auto& v, const auto& c) {
         continue;
       impurity += salt && (k == "Na" || k == "Cl") ? n - made : n;
     }
+    for (const auto& [_,p]:v.products) impurity+=p.moles;
     for (const auto &[dryId, amount] : v.dry) impurity += amount;
     return {made,impurity};
 }

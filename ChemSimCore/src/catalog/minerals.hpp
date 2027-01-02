@@ -11,6 +11,7 @@ struct Mineral {
 };
 inline constexpr RGB white{1, 1, 1}, black{.04f, .04f, .04f};
 inline constexpr Mineral minerals[] = {
+    {"DCU",203.95,white,4,224.35},
     {"quartz",22.67,{.88f,.91f,1},4,60.084},
     {"pyrite",23.9,{.77f,.58f,.16f},4,119.975},
     {"malachite",55.28,{.015f,.57f,.22f},3,221.114},

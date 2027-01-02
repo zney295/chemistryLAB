@@ -1,4 +1,5 @@
 #include "api/api_support.hpp"
+#include "organic/mol_graph.hpp"
 #include "solvers/acid_base.hpp"
 #include "solvers/equilibrium_solver.hpp"
 #include "optics/spectroscopy.hpp"
@@ -165,6 +166,9 @@ int32_t chemsim_vessel_get_composition_json_utf8(const ChemLabSim *s,
       if (key == "glucose") item["grams"] = n * s->catalog.at("glucose").mass;
       j["species"].push_back(item);
     }
+  for (const auto& [key,p]:v.products)
+    j["species"].push_back({{"id","smiles:"+key},{"smiles",key},{"moles",p.moles},
+      {"formula",p.molecule->formula},{"grams",p.moles*p.molecule->mass}});
   for (const auto &[key, n] : v.dry)
     j["species"].push_back({{"id", key}, {"moles", n}, {"dry", true}, {"grams", n*s->catalog.at(key).mass},
                             {"formula", s->catalog.at(key).formula + "(s)"}});

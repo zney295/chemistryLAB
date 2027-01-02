@@ -18,6 +18,6 @@ struct Chemistry {
   void run(double dt);
   void analytical();
   void partitionIodine(double previous,double extracted);
-  void organic(double dt);
+  void organic();
 };
 } // namespace chem

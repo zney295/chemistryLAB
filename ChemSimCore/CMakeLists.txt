@@ -34,12 +34,17 @@ set(CHEMSIM_SOURCES
   src/catalog/catalog_loader.cpp
   src/catalog/species_registry.cpp
   src/optics/spectroscopy.cpp
+  src/optics/organic_spectroscopy.cpp
+  src/organic/mol_graph.cpp
+  src/organic/organic_rewriter.cpp
   src/solvers/acid_base.cpp
   src/solvers/analytical.cpp
   src/solvers/chemistry.cpp
+  src/solvers/condition_kinetics.cpp
   src/solvers/equilibrium_solver.cpp
   src/solvers/redox_engine.cpp
   src/solvers/gas_system.cpp
+  src/solvers/separation.cpp
   src/solvers/thermal_phase.cpp
 )
 foreach(target IN ITEMS ChemSimCore ChemSimCoreShared)
@@ -55,7 +60,7 @@ foreach(target IN ITEMS ChemSimCore ChemSimCoreShared)
 endforeach()
 include(CTest)
 if(BUILD_TESTING)
- add_executable(chemsim_tests tests/tests.cpp tests/inorganic.cpp)
+ add_executable(chemsim_tests tests/tests.cpp tests/inorganic.cpp tests/organic.cpp)
  target_include_directories(chemsim_tests SYSTEM PRIVATE third_party src)
  target_link_libraries(chemsim_tests PRIVATE ChemSimCore)
  add_test(NAME chemistry COMMAND chemsim_tests)

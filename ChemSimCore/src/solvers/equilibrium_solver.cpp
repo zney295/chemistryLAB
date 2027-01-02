@@ -1,4 +1,5 @@
 #include "solvers/equilibrium_solver.hpp"
+#include "organic/mol_graph.hpp"
 #include "solvers/acid_base.hpp"
 #include <cmath>
 #include <numbers>
@@ -107,7 +108,7 @@ struct Tableau {
   const SpeciesRegistry &reg;
   const SpeciesId H, OH;
   const double L, ln_kw;
-  double g = 0, fixed_charge = 0, basic = 0;
+  double g = 0, fixed_charge = 0, fixed_strength = 0, basic = 0;
   array<Pool, 64> pools{};
   int count = 0, n = 1, ns = 0, nc = 0;
   array<Row, P> solids{};
@@ -121,6 +122,11 @@ struct Tableau {
         ln_kw(log(kw(v.temp))) {
     // Field amounts are analytical pools, including existing deposits and
     // terminal complexes. Only participating components need Newton columns.
+    for(const auto& [_,p]:v.products) {
+      const int z=p.molecule->charge;
+      fixed_charge+=z*p.moles/L;
+      fixed_strength+=.5*z*z*p.moles/L;
+    }
     basic = v.get(OH);
     for (auto id : v.mol.ids()) {
       const double mol = v.get(id);
@@ -301,7 +307,7 @@ struct Tableau {
     const double h = concentration(x[0]), oh = concentration(ln_kw - x[0] - 2 * g);
     e.residual[0] = h - oh + fixed_charge;
     e.potential = h + oh + x[0] * fixed_charge;
-    e.strength = .5 * (h + oh);
+    e.strength = fixed_strength + .5 * (h + oh);
     if (matrix)
       (*matrix)[0][0] = h + oh;
     // For nonparticipating acids we can eliminate the mass row analytically.

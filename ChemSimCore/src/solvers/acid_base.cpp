@@ -1,4 +1,5 @@
 #include "solvers/acid_base.hpp"
+#include "organic/mol_graph.hpp"
 #include "solvers/equilibrium_solver.hpp"
 #include <numbers>
 
@@ -57,6 +58,7 @@ Balance balance(const Vessel &v, double h) {
     b.charge += (z + d.mean) * c;
     b.strength += .5 * d.z2(z) * c;
   }
+  for(const auto& [_,p]:v.products) b.ion(p.moles/v.aqueous,p.molecule->charge);
   // Pooled coordination steps are already represented by their analytical
   // components above. Replace that contribution with the actual complex.
   if (freshSpeciation(v)) {

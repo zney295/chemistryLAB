@@ -1,5 +1,6 @@
 #include "solvers/thermal_phase.hpp"
 #include "solvers/chemistry.hpp"
+#include "solvers/separation.hpp"
 #include "solvers/gas_system.hpp"
 #include <cmath>
 #include <stdexcept>
@@ -7,7 +8,13 @@
 using namespace std;
 namespace chem {
 double organicVolume(const Vessel& v) {
-  return v.get("ester")*.09768 + v.get("hexane")*.086178/.659 + v.get("toluene")*.09214/.867;
+  double total=0;
+  for(auto id:v.mol.ids()) {
+    const auto& s=v.mol.registry()[id];
+    if(s.phase==Phase::organic && s.density>0)
+      total+=v.get(id)*(s.name=="ester"?.09768:.001*s.mass/s.density);
+  }
+  return total;
 }
 
 void dissolve(Vessel &v, const Reagent &r, double x, bool dry) {
@@ -48,10 +55,13 @@ bool fitsLiquid(const Vessel &v) {
 }
 
 void dissolveDry(const ChemLabSim &sim, Vessel &v, double dt, double stir) {
-  if (v.aqueous <= 0)
+  if (v.aqueous <= 0 && organicVolume(v)<=0)
     return;
   for (auto entry = v.dry.begin(); entry != v.dry.end();) {
     const auto &reagent = sim.catalog.at(entry->first);
+    if(!v.aqueous && !v.mol.registry()[reagent.ids.front()].soluble_organic) {
+      ++entry; continue;
+    }
     // A finite solubility is specified for molecular crystals. Residue remains
     // available to dissolve after dilution, extraction or consumption of solute.
     if (reagent.solubility_g_l > 0) {
@@ -116,12 +126,14 @@ void dose(const ChemLabSim &sim, Vessel &v, string id, double amount, bool volum
                key == "blue" || key == "portlandite" || key == "catalyst";
   solid |= key.ends_with("Metal") || key=="quartz" || key=="pyrite" ||
            key=="malachite" || key=="hematite" || key=="charcoal" || key=="sulfur";
-  const bool organic = key=="ester" || key=="hexane" || key=="toluene";
+  const bool organic = v.mol.registry()[r.ids.front()].phase==Phase::organic;
   if (stock && (solid || organic || key == "H2O"))
     throw invalid_argument("no stock");
   v.capacity += grams * (stock || key == "H2O" ? 4.18 : r.fraction ? 2.5 : .8);
-  if (solid || organic)
+  if (solid || organic) {
     v.mol[key] += x;
+    if (organic) dissolveDry(sim,v,0,0);
+  }
   else if (!stock && !r.fraction) {
     v.dry[id] += x;
     dissolveDry(sim, v, 0, 0);
@@ -151,6 +163,11 @@ void dose(const ChemLabSim &sim, Vessel &v, string id, double amount, bool volum
 // reactions first, then spend only excess sensible heat on vaporization.
 // A sealed sample retains its condensate. Steam is never a collectible gas.
 void boil(Vessel &v) {
+  if (v.apparatus_mode!=open && liquidVolume(v)>0) {
+    const double bp=bubblePoint(v);
+    if(v.temp>bp) {v.temp=bp;v.mist=1;}
+    return;
+  }
   const double water = v.get("H2O") * 18.015;
   if (v.temp <= 100 || v.aqueous <= 0 || water <= 0) return;
   const double grams = min(water, (v.temp - 100.) * v.capacity / 2257.);

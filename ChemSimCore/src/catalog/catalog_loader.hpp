@@ -1,5 +1,6 @@
 #pragma once
 #include "catalog/species_registry.hpp"
+#include "solvers/condition_kinetics.hpp"
 #include <memory>
 
 struct Reagent {
@@ -69,7 +70,8 @@ struct ChemCatalog {
   std::vector<EquilibriumRule> equilibria;
   std::vector<RedoxCouple> redox;
   std::vector<RedoxPair> pairs;
-  std::vector<ReactionRecord> reactions;
+  std::vector<chem::Pathway> reactions;
+  std::map<std::string,SpeciesId,std::less<>> organic_ids;
 };
 namespace chem {
 std::shared_ptr<const ChemCatalog> catalogFromMemory(const char* reagents, const char* contracts);

@@ -125,6 +125,7 @@ ChemVesselVisualSnapshot snapshot(const ChemLabSim &sim, const Vessel &v) {
       ((n("Cd")+n("Pb")+n("Co")+n("Ni")+n("CoCl4")+n("phenol")+n("methanol")+n("dichromate")+n("nitrite"))>1e-9 ? CHEM_TOXIC : 0);
   s.hazard_flags = risks | dryHazards | v.hazard | gasHazards(v.trap.moles) | (v.temp > 60 ? CHEM_HOT : 0) |
                    (s.ph < 2 || s.ph > 12 ? CHEM_CORROSIVE : 0);
+  for(auto id:v.mol.ids()) if(v.get(id)>1e-12) s.hazard_flags|=v.mol.registry()[id].hazards;
   // Condensed steam is separate from the chemical gas and trap budgets.
   // Gas-specific colors and risk tracking take priority over steam.
   if (v.mist > 0 && v.aqueous > 0 && n("H2O") > 0 && v.temp > 92 && !(s.hazard_flags & CHEM_TOXIC)) {

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <limits>
 #include <map>
+#include <memory>
 #include <span>
 #include <string>
 #include <string_view>
@@ -19,11 +20,21 @@ struct OpticalSpecies {
 };
 enum class Phase { aqueous, solid, gas, organic, marker };
 using Elements = std::map<std::string, int>;
+namespace chem::organic { struct Molecule; }
+struct Fluid {
+  unsigned solvent_class=0;
+  double bp_c=0, vaporization_j_mol=0;
+  std::array<double,3> antoine{}; // log10(P/mmHg), T in degrees Celsius
+  std::array<double,2> range_c{};
+  bool volatile_liquid=false;
+};
 struct Species {
   std::string name, formula, label, smiles;
   Phase phase = Phase::aqueous;
   Elements atoms;
   int charge = 0;
+  int hazards=0;
+  bool soluble_organic=false;
   double mass = 0, density = 0;
   double dHf_298 = 0; // kJ/mol
   double henry_cp = 0, henry_temp = 0; // mol/(m^3 Pa), K
@@ -32,6 +43,8 @@ struct Species {
   std::vector<double> pKa;
   std::array<double,9> log_protonation{}; // cumulative ln(beta), indexed by added H
   OpticalSpecies optics;
+  std::shared_ptr<const chem::organic::Molecule> molecule;
+  Fluid fluid;
 };
 struct Component {
   SpeciesId id;

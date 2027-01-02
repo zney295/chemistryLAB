@@ -21,9 +21,15 @@ struct GasTrap {
   int method = CHEM_GAS_NONE;
   bool water_absorbed = false, wrong_density = false;
 };
+struct MolecularProduct {
+  std::shared_ptr<const chem::organic::Molecule> molecule;
+  double moles=0;
+};
 struct Vessel {
   explicit Vessel(std::shared_ptr<const ChemCatalog> data) : mol(std::move(data)) {}
   SpeciesAmounts mol;
+  // Unknown products are local to a vessel. Catalog compounds always use mol.
+  std::map<std::string,MolecularProduct,std::less<>> products;
   std::map<std::string,double,std::less<>> dry;
   int apparatus_mode = 0, atmosphere = 0;
   double pressure_atm = 1.;
