@@ -1,0 +1,4 @@
+[
+  {"id": "AgCl", "terms": {"Ag": -1, "Cl": -1, "AgCl": 1}, "ksp": 1.8e-10},
+  {"id": "Ag3PO4", "terms": {"Ag": -3, "P": -1, "Ag3PO4": 1}, "ksp": 1.8e-18}
+]

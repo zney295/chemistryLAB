@@ -1,3 +1,20 @@
+#include "api/api_support.hpp"
+#include "solvers/acid_base.hpp"
+#include "optics/spectroscopy.hpp"
+#include <json.hpp>
+
+using namespace std;
+using namespace chem;
+using Json = nlohmann::json;
+void chem::recordDrop(Vessel &v,double ml) {
+    if (v.titration.empty()) return;
+    if (v.titration.size()>=8192) {
+      // Keep the baseline and the most recent half at full resolution.
+      for (size_t i=1;i<=2048;++i) v.titration[i]=v.titration[2*i];
+      v.titration.erase(v.titration.begin()+2049,v.titration.begin()+4097);
+    }
+    v.titration.push_back({v.titration.back().ml+ml,-log10(hydrogen(v))});
+}
 static constexpr int scan_start_nm = 380, scan_end_nm = 750;
 int32_t chemsim_uvvis_reference_json_utf8(const ChemLabSim *sim,char *buf,size_t size) try {
   if (!sim) return 1;
@@ -5,7 +22,7 @@ int32_t chemsim_uvvis_reference_json_utf8(const ChemLabSim *sim,char *buf,size_t
   for (auto key:{"Ni","Cr","dichromate","FeSCN","Co","MnO4","ammine","Cu"}) {
     auto entry=sim->optics.find(key);
     if (entry==sim->optics.end()) continue;
-    string line=speciesFormula(key);
+    string line=sim->registry->species[sim->registry->species.require(key)].label;
     bool first = true;
     for (const auto& band : entry->second.bands) {
       line += first ? "   " : " / ";
@@ -121,3 +138,36 @@ int32_t chemsim_titration_read(const ChemLabSim *s,int32_t id,ChemTitrationSumma
   *out=a;
   return 0;
 } catch (...) { return 1; }
+int32_t chemsim_vessel_get_composition_json_utf8(const ChemLabSim *s,
+                                                 int32_t id, char *buf,
+                                                 size_t size) try {
+  if (!s)
+    return 1;
+  const auto &v = s->vessels.at(id);
+  if (v.blind) {
+    if (buf && size) buf[0]=0;
+    return 1;
+  }
+  auto a = snapshot(*s, v);
+  Json j = {{"ph", a.ph},
+            {"temperature_c", a.temperature_c},
+            {"volume_litres", a.liquid_volume_litres},
+            {"last_equation", v.equation},
+            {"species", Json::array()}};
+  for (const auto &[key, n] : v.mol)
+    if (n > 0)
+    {
+      Json item = {{"id", key}, {"moles", n}, {"formula", v.mol.registry()[v.mol.registry().require(key)].label}};
+      if (v.aqueous > 0 && (key == "glucose" || key == "Na" || key == "Cl" ||
+          key == "K" || key == "I" || key == "Cu" || key == "Ag" || key == "ammine"))
+        item["molar"] = n / v.aqueous;
+      if (key == "glucose") item["grams"] = n * s->catalog.at("glucose").mass;
+      j["species"].push_back(item);
+    }
+  for (const auto &[key, n] : v.dry)
+    j["species"].push_back({{"id", key}, {"moles", n}, {"dry", true}, {"grams", n*s->catalog.at(key).mass},
+                            {"formula", s->catalog.at(key).formula + "(s)"}});
+  return writeText(j.dump(), buf, size);
+} catch (...) {
+  return 1;
+}

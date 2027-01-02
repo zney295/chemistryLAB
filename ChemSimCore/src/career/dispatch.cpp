@@ -1,4 +1,13 @@
-namespace {
+#include "career/contracts.hpp"
+#include "api/api_support.hpp"
+#include <set>
+#include <sstream>
+#include <json.hpp>
+
+using namespace std;
+using namespace chem;
+using Json = nlohmann::json;
+namespace chem {
 struct Standard { const char *stock,*ion; };
 constexpr Standard single[]={{"HNO3-1M","H+"},{"NaOH","OH-"},{"LiNO3","Li+"},{"KNO3","K+"},
     {"NaNO3","Na+"},{"Sr(NO3)2","Sr2+"},{"Ba(NO3)2","Ba2+"},{"Ca(NO3)2","Ca2+"},{"AgNO3","Ag+"}};

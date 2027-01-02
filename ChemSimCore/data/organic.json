@@ -1,0 +1,13 @@
+[
+  {"id": "Ac", "smiles": "CC(=O)O"},
+  {"id": "EtOH", "smiles": "CCO"},
+  {"id": "ester", "smiles": "CCOC(=O)C"},
+  {"id": "hexane", "smiles": "CCCCCC"},
+  {"id": "toluene", "smiles": "Cc1ccccc1"},
+  {"id": "acetone", "smiles": "CC(=O)C"},
+  {"id": "methanol", "smiles": "CO"},
+  {"id": "isopropanol", "smiles": "CC(O)C"},
+  {"id": "phenol", "smiles": "Oc1ccccc1"},
+  {"id": "aldehyde", "smiles": "CC=O"},
+  {"id": "salicylic", "smiles": "O=C(O)c1ccccc1O"}
+]

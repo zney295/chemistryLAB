@@ -1,8 +1,10 @@
-// Compiled in the private chemistry namespace. Volumes in litres.
-double organicVolume(const Vessel& v) {
-  return v.get("ester")*.09768 + v.get("hexane")*.086178/.659 + v.get("toluene")*.09214/.867;
-}
+#include "solvers/chemistry.hpp"
+#include "solvers/acid_base.hpp"
+#include "solvers/thermal_phase.hpp"
+#include <cmath>
 
+using namespace std;
+namespace chem {
 // P is the total dissolved phosphate pool. Only its PO4(3-) fraction
 // contributes to Ksp. Rebalance pH at each trial extent so acid can
 // redissolve a precipitate and H3PO4 is not treated as Na3PO4.
@@ -148,3 +150,4 @@ void Chemistry::analytical(double dt) {
     emit(3*react("2Al + 6H+ -> 2Al3+ + 3H2",{{"AlMetal",-2},{"H",-6},{"Al",2},{"H2",3}}),CHEM_FLAMMABLE);
   }
 }
+} // namespace chem

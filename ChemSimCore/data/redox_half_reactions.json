@@ -1,0 +1,4 @@
+[
+  {"id": "Cu", "terms": {"Cu": -1, "CuMetal": 1}, "electrons": 2, "E0_298": 0.34},
+  {"id": "Zn", "terms": {"Zn": -1, "ZnMetal": 1}, "electrons": 2, "E0_298": -0.763}
+]
