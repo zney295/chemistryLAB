@@ -4,6 +4,11 @@ Reports/SHA256.txt text eol=lf
 # Keep the authoritative catalogs and both runtime copies byte-identical on Windows.
 **/reagents.json text eol=lf
 **/contracts.json text eol=lf
+**/species.json text eol=lf
+**/equilibria.json text eol=lf
+**/redox_half_reactions.json text eol=lf
+**/reactions_unified.json text eol=lf
+**/organic.json text eol=lf
 
 # GitHub Linguist: exclude vendored headers and generated report assets from language stats
 ChemSimCore/third_party/** linguist-vendored

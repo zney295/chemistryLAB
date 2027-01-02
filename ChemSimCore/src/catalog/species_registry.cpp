@@ -86,7 +86,10 @@ void SpeciesRegistry::validate(std::string_view name, std::span<const Component>
   for (auto [id,k] : terms) {
     if (k == 0 || k < -10000 || k > 10000) throw std::invalid_argument("invalid coefficient");
     reactant |= k < 0;
-    product |= k > 0;
+    // Removing a negative proton marker is a product in the underlying
+    // component balance (e.g. HA formed by H+ and a deprotonated site).
+    const auto &sp = rows.at(id);
+    product |= k > 0 || (k < 0 && sp.phase == Phase::marker && sp.charge < 0);
     sum.add(rows.at(id), k);
   }
   if (!product || !reactant || !sum.balanced())

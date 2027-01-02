@@ -59,6 +59,8 @@ if __name__ == "__main__":
     ok = ok and "NH3(aq) -> NH3(g)" in data.get("journal", [])
     ok = ok and data.get("health") == 100 and data.get("flameMask") == 127
     ok = ok and {"Mirror","Rainbow"} <= set(data.get("achievements", []))
+    v3 = "LAB_CHEMSIM_V3_PASS" in log
+    ok = ok and v3
     paging = "LAB_LESSON_PAGING_PASS" in log
     grid = "LAB_GRID_PASS" in log
     task_rows = "LAB_TASK_ROWS_PASS" in log
@@ -79,6 +81,7 @@ if __name__ == "__main__":
     ok = ok and abs(data.get("stock",{}).get("sodium-hydroxide", 0) - 3.6) < 1e-7
     result = dict(status="passed" if ok else "failed", bench_passed=bench, tutorial_passed=tutorial, context_guide_passed=context_guide, lesson_paging_passed=paging,
                   instruments_passed=instruments, cabinets_passed=cabinets, assay_passed=assay, recovery_passed=recovery, terrace_passed=terrace, distillation_passed=distillation, powder_passed=powder, profile=data)
+    result["chemsim_v3_passed"] = v3
     result["task_rows_passed"] = task_rows
     result["sink_and_collector_passed"] = collectors
     result["shop_grid_passed"] = grid

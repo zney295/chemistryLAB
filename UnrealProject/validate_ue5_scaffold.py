@@ -99,7 +99,13 @@ consumers = functions(bridge) | functions(read(sources["LabProgress.cpp"])) | fu
 # Existing C clients can prepare an isolated assay. UE always checks career
 # eligibility with chemsim_career_start before preparing a playable sample.
 simulation_only = {"chemsim_contract_setup_vessel"}
-assert functions(abi) == consumers | simulation_only and len(consumers) == 49
+assert functions(abi) == consumers | simulation_only and len(consumers) == 56
+v3 = {"chemsim_vessel_set_conditions", "chemsim_vessel_get_conditions", "chemsim_vessel_get_ir_spectrum",
+      "chemsim_vessel_run_tlc", "chemsim_vessel_extract_lle", "chemsim_vessel_distill_step",
+      "chemsim_organic_perceive_smiles_json_utf8"}
+assert v3 <= functions(bridge) & functions(read(core / "tests/abi.c"))
+assert "LAB_CHEMSIM_V3_PASS" in read(sources["LabProgress.cpp"])
+assert "sizeof(ChemVesselVisualSnapshot)==160" in read(core / "tests/abi.c")
 assert "chemsim_endless_reveal" in consumers & functions(read(core / "tests/abi.c"))
 assert {"chemsim_vessel_set_sealed", "chemsim_gas_collect_step", "chemsim_gas_test_splint"} <= consumers
 assert not simulation_only & consumers
@@ -107,7 +113,7 @@ assert simulation_only <= functions(read(core / "tests/abi.c"))
 body = re.search(r"struct ChemVesselVisualSnapshot\s*\{([^}]+)", abi)[1]
 fields = set(re.findall(r"\b[a-z]\w*", body)) - {"double", "float", "int32_t"}
 assert fields == set(re.findall(r"\bV\.(\w+)", bridge)) and len(fields) == 22
-print("PASS ABI names, 50 functions (49 UE calls and 1 C99 setup), 22 fields")
+print("PASS ABI names, 57 functions (56 UE calls and 1 C99 setup), 22 fields, 7 v3 C99 and UE bindings")
 
 def clang(code):
     for variant in ("0","1") if "LAB_DEMO_BUILD" in code else ("0",):
@@ -334,7 +340,7 @@ struct FFileHelper { static bool LoadFileToString(FString&,const char*); };
 struct FLinearColor { static FLinearColor Black; FLinearColor(float,float,float); };
 struct UGameInstanceSubsystem { virtual void Deinitialize(); virtual void Initialize(FSubsystemCollectionBase&); };
 using Super = UGameInstanceSubsystem;
-template<class T> struct TArray { void SetNumZeroed(int); T* GetData(); int Num(); void Add(T); bool Contains(T); T* begin(); T* end(); };
+template<class T> struct TArray { void Reset(); void SetNumZeroed(int); T* GetData(); int Num(); void Add(T); bool Contains(T); T* begin(); T* end(); };
 template<class K,class V> struct TMap {
     struct Pair { K Key; V Value; };
     Pair* begin() const; Pair* end() const;
@@ -401,8 +407,12 @@ assert 'TEXT("  ?  ")' not in ui and "\ufffd" not in ui
 for lang, table in translations.items():
     assert all("\ufffd" not in text and "□" not in text and " ? " not in text for text in table.values()), lang
     assert {"Enlarge","Basics","LabTour","KitReady","RetryTask","PickUp","ZoomHint","Contracts","Target","BestScore","ForensicIntro","SynthesisIntro","ActiveTask","Health","Evacuation","Rainbow","Mirror","Stock","Insufficient","Reagents","Equipment","Cold","Rain","Foam","Sodium","Potassium","Precision","Career","Shop","Journal","Achievements","SaveError","Respirator","Guide","Safe","Menu"} <= table.keys()
-for name in ("contracts.json", "reagents.json"):
+for name in ("contracts.json", "reagents.json", "species.json", "equilibria.json",
+             "redox_half_reactions.json", "reactions_unified.json", "organic.json"):
     assert (core/"data"/name).read_bytes() == (root/"ChemSimData"/name).read_bytes() == (root/"Content/Data"/name).read_bytes(), name
+    if name in ("species.json", "reactions_unified.json"):
+        for row in json.loads(read(core/"data"/name)):
+            assert not re.search(r"[?\uFFFD\u25A1]", row.get("equation", "") + row.get("label", "")), row["id"]
 for contract in json.loads(read(core/"data/contracts.json")):
     assert contract["id"] in translations["en"], contract["id"]
 print("PASS synchronized data, Career labels and HUD separators")

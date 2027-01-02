@@ -52,6 +52,8 @@ int hazards(const Json& row) {
 void loadPathway(const SpeciesRegistry& registry,const Json& row,Pathway& p) {
   static const map<string,Stage> stages{{"dry",Stage::dry},{"hydration",Stage::hydration},
     {"neutralization",Stage::neutralization},{"dissolution",Stage::dissolution},
+    {"buffering",Stage::buffering},{"assay",Stage::assay},
+    {"dehydration",Stage::dehydration},{"silver",Stage::silver},
     {"decomposition",Stage::decomposition},{"peroxide",Stage::peroxide},{"organic",Stage::organic}};
   static const map<string,int> modes{{"OPEN",open},{"REFLUX",reflux},
     {"DISTILL_SIMPLE",distill_simple},{"DISTILL_FRAC",distill_frac}};
@@ -61,6 +63,9 @@ void loadPathway(const SpeciesRegistry& registry,const Json& row,Pathway& p) {
   p.immediate=row.value("immediate",false);
   p.foam=row.value("foam",false);
   p.priority=row.value("priority",0);
+  p.sequence=row.value("sequence",0);
+  if(p.sequence<0 || (p.stage==Stage::organic && p.sequence))
+    throw invalid_argument("invalid reaction sequence");
   p.kinetics={row.value("A",1.),row.value("Ea",0.)};
   if ((p.stage==Stage::organic)!=!p.graph_template.empty() || p.kinetics.A<=0 ||
       p.kinetics.A>1e50 || !valid(p.kinetics.Ea) || abs(p.heat)>1e9)
@@ -82,6 +87,8 @@ void loadPathway(const SpeciesRegistry& registry,const Json& row,Pathway& p) {
   if(row.contains("anhydrous")) c.anhydrous=row.at("anhydrous").get<bool>();
   if(row.contains("inert_atmosphere")) c.inert_atmosphere=row.at("inert_atmosphere").get<bool>();
   if(row.contains("uv_light")) c.uv_light=row.at("uv_light").get<bool>();
+  for(const auto& name:row.value("any_present",vector<string>{}))
+    c.any_present.push_back(registry.require(name));
   for(const auto& catalyst:row.value("catalysts_required",vector<string>{}))
     c.catalysts_required.push_back(registry.require(catalyst));
   auto values=[&](const char* key,auto& dest,bool signed_value) {
@@ -93,6 +100,25 @@ void loadPathway(const SpeciesRegistry& registry,const Json& row,Pathway& p) {
     }
   };
   values("min_eq",c.min_eq,false);
+  values("min_molar",c.min_molar,false);
+  if (row.contains("bounds")) {
+    if (!row.at("bounds").is_array() || p.stage==Stage::organic)
+      throw invalid_argument("invalid extent bounds");
+    for (const auto& item : row.at("bounds")) {
+      ExtentBound b;
+      b.molar=item.value("molar",0.);
+      b.divisor=item.value("divisor",1.);
+      if (!valid(b.molar) || !(b.divisor>=1e-9) || !valid(b.divisor) ||
+          !item.at("weights").is_object() || item.at("weights").empty())
+        throw invalid_argument("invalid extent bound");
+      for(const auto& [name,value]:item.at("weights").items()) {
+        const double weight=value.get<double>();
+        if (!valid(abs(weight))) throw invalid_argument("invalid extent weight");
+        b.weights.emplace_back(registry.require(name),weight);
+      }
+      p.bounds.push_back(std::move(b));
+    }
+  }
   values("catalysts_optional",c.catalysts_optional,true);
 }
 
@@ -413,6 +439,21 @@ shared_ptr<const ChemCatalog> build(Json data, const Json& contracts, const Path
   loadReactions(catalog->species,table(dir,"redox_half_reactions.json",defaults::redox_half_reactions),catalog->redox);
   compileRedoxPairs(*catalog);
   loadReactions(catalog->species,table(dir,"reactions_unified.json",defaults::reactions_unified),catalog->reactions);
+  // Sort only once on import. Array order in the JSON cannot change
+  // contact sequencing or precedence between analytical budgets.
+  auto& paths=catalog->reactions;
+  stable_sort(paths.begin(),paths.end(),[](const Pathway& a,const Pathway& b) {
+    return tie(a.stage,a.sequence)<tie(b.stage,b.sequence);
+  });
+  for(size_t i=0;i<paths.size();++i) {
+    const auto& p=paths[i];
+    if (i && p.stage==paths[i-1].stage && p.sequence==paths[i-1].sequence &&
+        (!p.bounds.empty() || !paths[i-1].bounds.empty()))
+      throw invalid_argument("shared analytical bound needs an explicit sequence");
+    ++catalog->offsets[size_t(p.stage)+1];
+  }
+  for(size_t i=1;i<catalog->offsets.size();++i)
+    catalog->offsets[i]+=catalog->offsets[i-1];
   loadContracts(*catalog,ChemLabSim(catalog),contracts);
   return catalog;
 }

@@ -102,13 +102,13 @@
       },
       "Pb2+ + 2I- -> PbI2(s)": {
         "count": 1,
-        "temperature": 24.9981285687762,
-        "ph": 7.000030674904942,
+        "temperature": 24.99543538108031,
+        "ph": 7.0000748201163425,
         "bLiquid": true,
         "liquid": {
           "r": 1,
-          "g": 0.9100115299224854,
-          "b": 0.5500577092170715,
+          "g": 0.9098453521728516,
+          "b": 0.549226701259613,
           "a": 1
         },
         "solid": {
@@ -123,14 +123,14 @@
           "b": 0,
           "a": 1
         },
-        "heightMm": 0.29886606335639954,
+        "heightMm": 0.2996219992637634,
         "bubbleHz": 0,
         "plumeOpacity": 0
       },
       "C6H12O6 + 2Ag+ + 3NH3 + H2O -> C6H11O7- + 2Ag + 3NH4+": {
         "count": 1,
         "temperature": 22,
-        "ph": 9.781929629527022,
+        "ph": 9.781829389296966,
         "bLiquid": true,
         "liquid": {
           "r": 1,
@@ -156,8 +156,8 @@
       },
       "NH3(aq) -> NH3(g)": {
         "count": 2,
-        "temperature": 21.985377413847978,
-        "ph": 13.798967116156042,
+        "temperature": 21.986474073096986,
+        "ph": 13.798930452777768,
         "bLiquid": true,
         "liquid": {
           "r": 1,
@@ -178,8 +178,8 @@
           "a": 1
         },
         "heightMm": 0,
-        "bubbleHz": 0.18992455303668976,
-        "plumeOpacity": 0.005924578756093979
+        "bubbleHz": 0.16889645159244537,
+        "plumeOpacity": 0.00526965968310833
       },
       "Ca2+ + CO3(2-) -> CaCO3(s)": {
         "count": 2,
@@ -204,14 +204,14 @@
           "b": 0,
           "a": 1
         },
-        "heightMm": 0.07395748794078827,
+        "heightMm": 0.07391856610774994,
         "bubbleHz": 0,
         "plumeOpacity": 0
       },
       "H2O(l) -> H2O(g) -> H2O(l)": {
         "count": 1,
         "temperature": 24.99926089332659,
-        "ph": 7.000012114791628,
+        "ph": 7.000012114776555,
         "bLiquid": true,
         "liquid": {
           "r": 1,
@@ -245,11 +245,12 @@
       "Journal:3",
       "golden-rain",
       "Purity:95%",
+      "Purity:99%",
       "Respirator",
       "Rainbow",
       "Mirror"
     ],
-    "bestPurity": 0.9887457870695722,
+    "bestPurity": 0.9962297373169515,
     "safeStreak": 0,
     "health": 100,
     "flameMask": 127,
@@ -288,6 +289,7 @@
     "mutedChannels": 0,
     "resolutionScale": 100,
     "masterVolume": 1,
+    "musicVolume": 0.6499999761581421,
     "sfxVolume": 1,
     "ambienceVolume": 0.5,
     "bReducedMotion": true,
@@ -303,6 +305,7 @@
       "Tutorial": "H"
     }
   },
+  "chemsim_v3_passed": true,
   "task_rows_passed": true,
   "sink_and_collector_passed": true,
   "shop_grid_passed": true,

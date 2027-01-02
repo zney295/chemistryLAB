@@ -1,5 +1,7 @@
 #include "chemsim/chemsim_c_api.h"
 #include <string.h>
+#include <math.h>
+#include <stdio.h>
 
 static int gas_abi(ChemLabSim *sim) {
   static const struct {
@@ -50,6 +52,119 @@ static int gas_abi(ChemLabSim *sim) {
          chemsim_gas_collect_step(sim,1,2,CHEM_GAS_UPWARD_AIR,-1,&a) != 0 &&
          chemsim_gas_test_splint(sim,2,1,NULL) != 0;
 }
+
+/* Exercise the actual exported C symbols. These checks stay active in Release. */
+#define V3_CHECK(expr) do { if (!(expr)) { \
+    fprintf(stderr,"v3 ABI failed at line %d: %s\n",__LINE__,#expr); return 0; \
+  } } while (0)
+static int v3_abi(ChemLabSim *sim) {
+  char json[32768], small[3]={'x','x','x'};
+  float ir[361];
+  int32_t mode=-1, atmosphere=-1, uv=-1, bottom=-1;
+  double pressure=-1, temp=-1, ml=-1;
+  ChemVesselVisualSnapshot before, after;
+  ChemLabSim *clone;
+  int i;
+  /* C99 compile-time guard, including all 22 frozen field offsets. */
+  typedef char snapshot_layout_check[
+    sizeof(ChemVesselVisualSnapshot)==160 &&
+    offsetof(ChemVesselVisualSnapshot,liquid_volume_litres)==0 &&
+    offsetof(ChemVesselVisualSnapshot,solid_volume_litres)==8 &&
+    offsetof(ChemVesselVisualSnapshot,temperature_c)==16 &&
+    offsetof(ChemVesselVisualSnapshot,ph)==24 &&
+    offsetof(ChemVesselVisualSnapshot,ionic_strength_molar)==32 &&
+    offsetof(ChemVesselVisualSnapshot,absorbance_rgb)==40 &&
+    offsetof(ChemVesselVisualSnapshot,scatter_tint_rgb)==52 &&
+    offsetof(ChemVesselVisualSnapshot,turbidity)==64 &&
+    offsetof(ChemVesselVisualSnapshot,viscosity_cp)==68 &&
+    offsetof(ChemVesselVisualSnapshot,refractive_index)==72 &&
+    offsetof(ChemVesselVisualSnapshot,organic_layer_fraction)==76 &&
+    offsetof(ChemVesselVisualSnapshot,organic_absorbance_rgb)==80 &&
+    offsetof(ChemVesselVisualSnapshot,precipitate_height_m)==92 &&
+    offsetof(ChemVesselVisualSnapshot,precipitate_rgb)==96 &&
+    offsetof(ChemVesselVisualSnapshot,precipitate_morphology)==108 &&
+    offsetof(ChemVesselVisualSnapshot,metal_coating_coverage)==112 &&
+    offsetof(ChemVesselVisualSnapshot,metal_coating_rgb)==116 &&
+    offsetof(ChemVesselVisualSnapshot,silver_mirror_coverage)==128 &&
+    offsetof(ChemVesselVisualSnapshot,bubble_rate_hz)==132 &&
+    offsetof(ChemVesselVisualSnapshot,gas_plume_rgb)==136 &&
+    offsetof(ChemVesselVisualSnapshot,gas_plume_opacity)==148 &&
+    offsetof(ChemVesselVisualSnapshot,hazard_flags)==152 ? 1 : -1];
+  (void)sizeof(snapshot_layout_check);
+  V3_CHECK(chemsim_vessel_reset(sim,10,25)==1);
+  V3_CHECK(chemsim_vessel_get_conditions(sim,10,&mode,&atmosphere,&pressure,&uv)==0);
+  V3_CHECK(mode==CHEM_APPARATUS_OPEN && atmosphere==CHEM_ATMOSPHERE_AIR && pressure==1 && !uv);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,CHEM_APPARATUS_REFLUX,CHEM_ATMOSPHERE_NITROGEN,.8,1)==0);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,0,0,NAN,0)==1);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,0,0,0,0)==1);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,4,0,1,0)==1);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,0,-1,1,0)==1);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,0,0,1,2)==1);
+  V3_CHECK(chemsim_vessel_get_conditions(sim,10,NULL,&atmosphere,&pressure,&uv)==1);
+  V3_CHECK(chemsim_vessel_get_conditions(sim,10,&mode,&atmosphere,&pressure,&uv)==0);
+  V3_CHECK(mode==CHEM_APPARATUS_REFLUX && atmosphere==CHEM_ATMOSPHERE_NITROGEN && pressure==.8 && uv==1);
+  V3_CHECK(chemsim_vessel_dose_volume_ml(sim,10,"ethanol",10)==1);
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,361,ir,json,sizeof json)==0);
+  V3_CHECK(strstr(json,"O-H") && strstr(json,"3350") && ir[65]<ir[0]);
+  for (i=0;i<361;++i) V3_CHECK(ir[i]>=0 && ir[i]<=100);
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,361,ir,NULL,0)==0);
+  ir[0]=-1;
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,361,ir,small,2)==1);
+  V3_CHECK(!small[0] && small[2]=='x' && ir[0]==-1);
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,1,ir,NULL,0)==1);
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,65537,ir,NULL,0)==1);
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,361,NULL,NULL,0)==1);
+  V3_CHECK(chemsim_vessel_run_tlc(sim,10,.25,CHEM_TLC_NONE,json,sizeof json)==0);
+  V3_CHECK(strstr(json,"EtOH") && strstr(json,"\"rf\"") && strstr(json,"\"kmno4_stain\":true"));
+  V3_CHECK(chemsim_vessel_run_tlc(sim,10,1.1,CHEM_TLC_ACIDIC,json,sizeof json)==1 && !json[0]);
+  V3_CHECK(chemsim_vessel_run_tlc(sim,10,NAN,CHEM_TLC_BASIC,json,sizeof json)==1);
+  V3_CHECK(chemsim_vessel_run_tlc(sim,10,.5,3,json,sizeof json)==1);
+  V3_CHECK(chemsim_organic_perceive_smiles_json_utf8("N[C@@H](C)C(=O)O",json,sizeof json)==0);
+  V3_CHECK(strstr(json,"\"descriptor\":\"S\"") && strstr(json,"C3H7NO2") &&
+           strstr(json,"canonical_smiles") && strstr(json,"logP") && strstr(json,"ir_peaks"));
+  V3_CHECK(chemsim_organic_perceive_smiles_json_utf8("Cl/C=C/Cl",json,sizeof json)==0);
+  V3_CHECK(strstr(json,"\"descriptor\":\"E\""));
+  V3_CHECK(chemsim_organic_perceive_smiles_json_utf8("OCC",json,sizeof json)==0);
+  V3_CHECK(strstr(json,"\"bp_c\":78.37"));
+  V3_CHECK(chemsim_organic_perceive_smiles_json_utf8("C1C",json,sizeof json)==1 && !json[0]);
+  V3_CHECK(chemsim_organic_perceive_smiles_json_utf8("CCO",small,2)==1 && !small[0] && small[2]=='x');
+  V3_CHECK(chemsim_organic_perceive_smiles_json_utf8(NULL,json,sizeof json)==1);
+  V3_CHECK(chemsim_vessel_reset(sim,11,25) && chemsim_vessel_reset(sim,12,25));
+  V3_CHECK(chemsim_vessel_distill_step(sim,10,11,500,30,&temp,&ml)==0 && ml==0 && temp<78.4);
+  V3_CHECK(chemsim_vessel_set_conditions(sim,10,CHEM_APPARATUS_DISTILL_FRAC,CHEM_ATMOSPHERE_ARGON,1,0)==0);
+  V3_CHECK(chemsim_vessel_distill_step(sim,10,11,100,20,&temp,&ml)==0 && ml>0 && temp>77);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(sim,11,&after) && fabs(1000*after.liquid_volume_litres-ml)<1e-8);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(sim,10,&before));
+  V3_CHECK(chemsim_vessel_distill_step(sim,10,10,1,1,&temp,&ml)==1);
+  V3_CHECK(chemsim_vessel_distill_step(sim,10,11,1,-1,&temp,&ml)==1);
+  V3_CHECK(chemsim_vessel_distill_step(sim,10,11,NAN,1,&temp,&ml)==1);
+  V3_CHECK(chemsim_vessel_distill_step(sim,10,11,1,1,NULL,&ml)==1);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(sim,10,&after));
+  V3_CHECK(before.liquid_volume_litres==after.liquid_volume_litres && before.temperature_c==after.temperature_c);
+  V3_CHECK(chemsim_vessel_reset(sim,10,25) && chemsim_vessel_reset(sim,11,25));
+  V3_CHECK(chemsim_vessel_dose_volume_ml(sim,10,"water",10) &&
+           chemsim_vessel_dose_volume_ml(sim,10,"DCM",5) &&
+           chemsim_vessel_add_reagent(sim,10,"naphthalene",.02));
+  clone=chemsim_clone(sim);
+  V3_CHECK(clone!=NULL);
+  V3_CHECK(chemsim_vessel_extract_lle(sim,10,11,11,&bottom)==1);
+  V3_CHECK(chemsim_vessel_extract_lle(sim,10,11,42,&bottom)==1);
+  V3_CHECK(chemsim_vessel_extract_lle(sim,10,11,12,NULL)==1);
+  V3_CHECK(chemsim_vessel_configure(sim,11,1,0));
+  V3_CHECK(chemsim_vessel_extract_lle(sim,10,11,12,&bottom)==1 && bottom==-1);
+  V3_CHECK(chemsim_vessel_configure(sim,11,50,0));
+  V3_CHECK(chemsim_vessel_extract_lle(sim,10,11,12,&bottom)==0 && bottom==1);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(sim,10,&after) && after.liquid_volume_litres<1e-12);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(sim,11,&after) && fabs(after.liquid_volume_litres-.005)<1e-9);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(sim,12,&after) && fabs(after.liquid_volume_litres-.01)<1e-9);
+  V3_CHECK(chemsim_vessel_get_visual_snapshot(clone,10,&before) && fabs(before.liquid_volume_litres-.015)<1e-9);
+  chemsim_destroy(clone);
+  V3_CHECK(chemsim_endless_generate(sim,42,1,10,json,sizeof json)==0);
+  V3_CHECK(chemsim_vessel_run_tlc(sim,10,.5,0,json,sizeof json)==1 && !json[0]);
+  V3_CHECK(chemsim_vessel_get_ir_spectrum(sim,10,361,ir,json,sizeof json)==1 && !json[0]);
+  return 1;
+}
+#undef V3_CHECK
 
 int main(void) {
   ChemLabSim *sim = chemsim_create("data");
@@ -145,6 +260,7 @@ int main(void) {
        chemsim_vessel_get_surface_state(sim,1,&surface) &&
        surface.sodium_moles>0 && (surface.flags&CHEM_SURFACE_BUBBLES);
   ok = ok && gas_abi(sim);
+  ok = ok && v3_abi(sim);
   ok = ok && chemsim_vessel_reset(sim,1,25) &&
        !chemsim_vessel_dose_volume_ml(sim,1,"copper-sulfate-supply",1) &&
        chemsim_vessel_add_reagent(sim,1,"copper-sulfate",.15961) &&

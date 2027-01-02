@@ -196,7 +196,7 @@
   {"id": "LiAlH4", "formula": "LiAlH4", "charge": 0, "mass": 37.95, "feed": "LiAlH4", "density": 0.917, "fraction": 0, "soluble_organic": true, "hazards": ["flammable", "corrosive"]},
   {"id": "Boc2O", "formula": "C10H18O5", "charge": 0, "mass": 218.25, "feed": "Boc2O", "density": 0.95, "fraction": 0},
   {"id": "TBSCl", "formula": "C6H15ClSi", "charge": 0, "mass": 150.72, "feed": "TBSCl", "density": 0.87, "fraction": 0},
-  {"id": "TBAF", "formula": "C16H38FNO", "charge": 0, "mass": 279.48, "feed": "TBAF", "density": 0.95, "fraction": 0, "label": "TBAF ? H2O", "soluble_organic": true},
+  {"id": "TBAF", "formula": "C16H38FNO", "charge": 0, "mass": 279.48, "feed": "TBAF", "density": 0.95, "fraction": 0, "label": "TBAF · H2O", "soluble_organic": true},
   {"id": "TBAOH", "formula": "C16H37NO", "charge": 0},
   {"id": "DCC", "formula": "C13H22N2", "charge": 0, "mass": 206.33, "feed": "DCC", "density": 1.325, "fraction": 0},
   {"id": "DCU", "formula": "C13H24N2O", "charge": 0, "mass": 224.35, "phase": "solid"},

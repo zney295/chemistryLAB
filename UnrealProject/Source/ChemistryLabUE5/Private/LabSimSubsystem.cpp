@@ -3,6 +3,7 @@
 #include <cmath>
 #if LAB_NATIVE
 #include <chemsim/chemsim_c_api.h>
+#include <chemsim/vessel_batch.hpp>
 #endif
 
 bool ULabSimSubsystem::LoadTemplate()
@@ -449,6 +450,114 @@ FString ULabSimSubsystem::GetCompositionJson(int32 Id) const
     }
 #endif
     return {};
+}
+
+bool ULabSimSubsystem::SetVesselConditions(int32 Id, const FLabVesselConditions& Conditions)
+{
+#if LAB_NATIVE
+    return chemsim_vessel_set_conditions(Vessels.FindRef(Id),0,Conditions.ApparatusMode,
+        Conditions.Atmosphere,Conditions.PressureAtm,Conditions.bUVLight ? 1 : 0)==0;
+#else
+    return false;
+#endif
+}
+
+bool ULabSimSubsystem::GetVesselConditions(int32 Id, FLabVesselConditions& OutConditions) const
+{
+    OutConditions={};
+#if LAB_NATIVE
+    int32 UV=0;
+    if (chemsim_vessel_get_conditions(Vessels.FindRef(Id),0,&OutConditions.ApparatusMode,
+        &OutConditions.Atmosphere,&OutConditions.PressureAtm,&UV)) return false;
+    OutConditions.bUVLight=UV!=0;
+    return true;
+#else
+    return false;
+#endif
+}
+
+bool ULabSimSubsystem::GetIRSpectrum(int32 Id, int32 NumBins, TArray<float>& OutTransmittancePct,
+                                    FString& OutPeaksJson) const
+{
+    OutTransmittancePct.Reset();
+    OutPeaksJson.Empty();
+#if LAB_NATIVE
+    if (IsUnidentified(Id) || NumBins<2 || NumBins>65536) return false;
+    TArray<float> Samples;
+    TArray<char> Peaks;
+    Samples.SetNumZeroed(NumBins);
+    Peaks.SetNumZeroed(262144);
+    if (chemsim_vessel_get_ir_spectrum(Vessels.FindRef(Id),0,NumBins,Samples.GetData(),
+        Peaks.GetData(),Peaks.Num())) return false;
+    OutTransmittancePct=MoveTemp(Samples);
+    OutPeaksJson=UTF8_TO_TCHAR(Peaks.GetData());
+    return true;
+#else
+    return false;
+#endif
+}
+
+FString ULabSimSubsystem::RunTLC(int32 Id, double EthylAcetateFraction, int32 Modifier) const
+{
+#if LAB_NATIVE
+    if (IsUnidentified(Id)) return {};
+    TArray<char> Buffer;
+    Buffer.SetNumZeroed(262144);
+    if (!chemsim_vessel_run_tlc(Vessels.FindRef(Id),0,EthylAcetateFraction,Modifier,
+        Buffer.GetData(),Buffer.Num())) return UTF8_TO_TCHAR(Buffer.GetData());
+#endif
+    return {};
+}
+
+FString ULabSimSubsystem::PerceiveSmilesJson(const FString& Smiles) const
+{
+#if LAB_NATIVE
+    TArray<char> Buffer;
+    Buffer.SetNumZeroed(65536);
+    if (!chemsim_organic_perceive_smiles_json_utf8(TCHAR_TO_UTF8(*Smiles),Buffer.GetData(),Buffer.Num()))
+        return UTF8_TO_TCHAR(Buffer.GetData());
+#endif
+    return {};
+}
+
+bool ULabSimSubsystem::ExtractLLE(int32 FunnelId, int32 OrganicId, int32 AqueousId, bool& bOutOrganicOnBottom)
+{
+    bOutOrganicOnBottom=false;
+#if LAB_NATIVE
+    // Physical vessels own separate clones. Stage only slot 0 from each
+    // clone, leaving practice snapshots and auxiliary gas traps untouched.
+    chemsim::VesselBatch Batch{Vessels.FindRef(FunnelId),Vessels.FindRef(OrganicId),Vessels.FindRef(AqueousId)};
+    int32 Bottom=0;
+    if (chemsim_vessel_extract_lle(Batch.get(),0,1,2,&Bottom) || !Batch.commit()) return false;
+    bOutOrganicOnBottom=Bottom!=0;
+    if (IsUnidentified(FunnelId))
+    {
+        const auto Sample=UnidentifiedSamples.FindRef(FunnelId);
+        UnidentifiedSamples.Add(OrganicId,Sample);
+        UnidentifiedSamples.Add(AqueousId,Sample);
+    }
+    return true;
+#else
+    return false;
+#endif
+}
+
+bool ULabSimSubsystem::DistillStep(int32 PotId, int32 ReceiverId, double Watts, double Dt,
+                                  double& OutHeadTempC, double& OutDistilledMl)
+{
+    OutHeadTempC=OutDistilledMl=0;
+#if LAB_NATIVE
+    chemsim::VesselBatch Batch{Vessels.FindRef(PotId),Vessels.FindRef(ReceiverId)};
+    double Head=0,Volume=0;
+    if (chemsim_vessel_distill_step(Batch.get(),0,1,Watts,Dt,&Head,&Volume) || !Batch.commit()) return false;
+    OutHeadTempC=Head;
+    OutDistilledMl=Volume;
+    if (Volume>0 && IsUnidentified(PotId))
+        UnidentifiedSamples.Add(ReceiverId,UnidentifiedSamples.FindRef(PotId));
+    return true;
+#else
+    return false;
+#endif
 }
 
 FString ULabSimSubsystem::GetContractsJson() const

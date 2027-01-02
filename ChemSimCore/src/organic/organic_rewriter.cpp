@@ -609,8 +609,8 @@ public:
         c.moles = component(v, c.id).moles;
   }
   vector<Transformation> run(bool immediate) {
-    for (const auto &p : v.data().reactions) {
-      if (p.stage != Stage::organic || (immediate && !p.immediate))
+    for (const auto &p : v.data().pathways(Stage::organic)) {
+      if (immediate && !p.immediate)
         continue;
       if (p.agent != no_species && v.get(p.agent) <= 1e-16)
         continue;

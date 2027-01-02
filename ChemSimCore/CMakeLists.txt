@@ -28,6 +28,8 @@ set(CHEMSIM_SOURCES
   src/api/c_api_instruments.cpp
   src/api/c_api_transfer.cpp
   src/api/c_api_vessel.cpp
+  src/api/c_api_v3.cpp
+  src/api/vessel_batch.cpp
   src/career/contracts.cpp
   src/career/dispatch.cpp
   src/career/journal.cpp
@@ -60,7 +62,7 @@ foreach(target IN ITEMS ChemSimCore ChemSimCoreShared)
 endforeach()
 include(CTest)
 if(BUILD_TESTING)
- add_executable(chemsim_tests tests/tests.cpp tests/inorganic.cpp tests/organic.cpp)
+ add_executable(chemsim_tests tests/tests.cpp tests/inorganic.cpp tests/organic.cpp tests/v3_bridge.cpp)
  target_include_directories(chemsim_tests SYSTEM PRIVATE third_party src)
  target_link_libraries(chemsim_tests PRIVATE ChemSimCore)
  add_test(NAME chemistry COMMAND chemsim_tests)

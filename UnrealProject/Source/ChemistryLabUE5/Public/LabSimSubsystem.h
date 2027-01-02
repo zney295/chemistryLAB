@@ -7,6 +7,18 @@
 struct ChemLabSim;
 struct ChemContractGrade;
 
+// Numeric values follow ChemApparatusMode and ChemAtmosphere in the C99 API.
+USTRUCT(BlueprintType)
+struct FLabVesselConditions
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Lab|Chemistry") int32 ApparatusMode=0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Lab|Chemistry") int32 Atmosphere=0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Lab|Chemistry") double PressureAtm=1.0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Lab|Chemistry") bool bUVLight=false;
+};
+
 struct FLabGasTrapState
 {
     enum : int32 { Pop=1, Relight=2, Extinguish=3, ToxicCloud=4 };
@@ -314,6 +326,21 @@ public:
     bool TestGasSplint(int32 TrapId,bool Glowing,int32& OutResult);
     void GasExposure(int32 TrapId,bool Active,double Dt);
     bool ConfigureShape(int32 Id,bool Narrow);
+    UFUNCTION(BlueprintCallable, Category="Lab|Chemistry")
+    bool SetVesselConditions(int32 Id, const FLabVesselConditions& Conditions);
+    UFUNCTION(BlueprintPure, Category="Lab|Chemistry")
+    bool GetVesselConditions(int32 Id, FLabVesselConditions& OutConditions) const;
+    UFUNCTION(BlueprintCallable, Category="Lab|Chemistry")
+    bool GetIRSpectrum(int32 Id, int32 NumBins, TArray<float>& OutTransmittancePct, FString& OutPeaksJson) const;
+    UFUNCTION(BlueprintCallable, Category="Lab|Chemistry")
+    FString RunTLC(int32 Id, double EthylAcetateFraction, int32 Modifier) const;
+    UFUNCTION(BlueprintCallable, Category="Lab|Chemistry")
+    bool ExtractLLE(int32 FunnelId, int32 OrganicId, int32 AqueousId, bool& bOutOrganicOnBottom);
+    UFUNCTION(BlueprintCallable, Category="Lab|Chemistry")
+    bool DistillStep(int32 PotId, int32 ReceiverId, double Watts, double Dt, double& OutHeadTempC, double& OutDistilledMl);
+    UFUNCTION(BlueprintCallable, Category="Lab|Chemistry")
+    FString PerceiveSmilesJson(const FString& Smiles) const;
+
     FString SupplyLabel(const FString& Key) const { return SupplyLabels.FindRef(Key); }
     bool IsSolidSupply(const FString& Key) const { return SolidSupplies.Contains(Key); }
     FLinearColor GetStockTint(const FString& Key) const;

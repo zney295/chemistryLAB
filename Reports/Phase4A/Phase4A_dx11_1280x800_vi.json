@@ -1,0 +1,192 @@
+[
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/97_Cancel.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 609825,
+    "mean": 206.08,
+    "std": 69.09
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/98_Journal.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 581094,
+    "mean": 208.59,
+    "std": 66.35
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/99_Chapters.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 630520,
+    "mean": 204.87,
+    "std": 69.65
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/100_MultiIon.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 609169,
+    "mean": 203.48,
+    "std": 69.32
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/101_Dispatch.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 585253,
+    "mean": 202.65,
+    "std": 70.29
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/102_Submit.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 593457,
+    "mean": 206.18,
+    "std": 67.26
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/103_Grade.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 561548,
+    "mean": 203.55,
+    "std": 71.8
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/104_UV_Permanganate.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 629647,
+    "mean": 203.79,
+    "std": 70.48
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/105_UV_Complex.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 638385,
+    "mean": 203.7,
+    "std": 70.46
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/106_Titration.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 628649,
+    "mean": 203.98,
+    "std": 70.22
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/107_Cabinet.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 639826,
+    "mean": 200.44,
+    "std": 68.32
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/108_Tray.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 1520125,
+    "mean": 115.75,
+    "std": 57.81
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/109_Red.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 1392119,
+    "mean": 114.2,
+    "std": 46.2
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/110_Prussian.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 1286461,
+    "mean": 114.99,
+    "std": 47.85
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/111_Extraction.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 1311168,
+    "mean": 117.68,
+    "std": 42.54
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/112_Shop.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 590195,
+    "mean": 150.34,
+    "std": 66.01
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/113_Report.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 680118,
+    "mean": 197.33,
+    "std": 71.82
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/114_PartialGrade.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 578097,
+    "mean": 203.63,
+    "std": 71.73
+  },
+  {
+    "path": "VisualReview/Phase4A_dx11_1280x800_vi/115_LiveCurve.png",
+    "size": [
+      1280,
+      800
+    ],
+    "bytes": 1481401,
+    "mean": 127.45,
+    "std": 65.31
+  }
+]

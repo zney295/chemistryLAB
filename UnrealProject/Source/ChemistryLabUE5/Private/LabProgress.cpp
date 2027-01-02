@@ -817,6 +817,49 @@ bool ULabSimSubsystem::ProgressTest()
     const int32 Id = CreateVessel();
     const auto All=Milestones();
     LAB_VERIFY(Id != INDEX_NONE && ContractIds.Num()==30 && ForensicContracts.Num()==10 && All.Num()==59);
+#if LAB_NATIVE
+    // Exercise all seven v3 exports through real game-instance handles.
+    // Keep the profile, cabinet inventory and the existing test vessel pristine.
+    {
+        const int32 Funnel=CreateVessel(100);
+        const int32 Organic=CreateVessel(100);
+        const int32 Aqueous=CreateVessel(100);
+        LAB_VERIFY(Funnel!=INDEX_NONE && Organic!=INDEX_NONE && Aqueous!=INDEX_NONE);
+        FLabVesselConditions Settings;
+        Settings.ApparatusMode=CHEM_APPARATUS_REFLUX;
+        Settings.Atmosphere=CHEM_ATMOSPHERE_NITROGEN;
+        Settings.PressureAtm=.8;
+        Settings.bUVLight=true;
+        LAB_VERIFY(SetVesselConditions(Funnel,Settings));
+        FLabVesselConditions ReadBack;
+        LAB_VERIFY(GetVesselConditions(Funnel,ReadBack) && ReadBack.ApparatusMode==Settings.ApparatusMode &&
+            ReadBack.Atmosphere==Settings.Atmosphere && ReadBack.PressureAtm==.8 && ReadBack.bUVLight);
+        LAB_VERIFY(PerceiveSmilesJson(TEXT("N[C@@H](C)C(=O)O")).Contains(TEXT("C3H7NO2")));
+        LAB_VERIFY(Dose(Funnel,TEXT("ethanol"),12) && Dose(Funnel,TEXT("water"),4));
+        TArray<float> Spectrum;
+        FString Peaks;
+        LAB_VERIFY(GetIRSpectrum(Funnel,361,Spectrum,Peaks) && Spectrum.Num()==361 &&
+            Spectrum[65]<Spectrum[0] && Peaks.Contains(TEXT("O-H")));
+        LAB_VERIFY(RunTLC(Funnel,.3,CHEM_TLC_NONE).Contains(TEXT("EtOH")));
+        double Head=0,Volume=0;
+        LAB_VERIFY(DistillStep(Funnel,Aqueous,200,40,Head,Volume) && Volume==0 && Head>0);
+        Settings.ApparatusMode=CHEM_APPARATUS_DISTILL_FRAC;
+        LAB_VERIFY(SetVesselConditions(Funnel,Settings) && DistillStep(Funnel,Aqueous,100,10,Head,Volume));
+        LAB_VERIFY(Volume>0 && GetCompositionJson(Aqueous).Contains(TEXT("EtOH")));
+        LAB_VERIFY(Reset(Funnel) && Reset(Aqueous));
+        LAB_VERIFY(Dose(Funnel,TEXT("water"),10) && Dose(Funnel,TEXT("DCM"),5) &&
+            AddReagent(Funnel,TEXT("naphthalene"),.01));
+        bool bBottom=false;
+        LAB_VERIFY(!ExtractLLE(Funnel,Organic,Organic,bBottom));
+        LAB_VERIFY(ExtractLLE(Funnel,Organic,Aqueous,bBottom) && bBottom);
+        LAB_VERIFY(GetCompositionJson(Organic).Contains(TEXT("naphthalene")) &&
+            GetCompositionJson(Aqueous).Contains(TEXT("H2O")) && !GetCompositionJson(Funnel).Contains(TEXT("DCM")));
+        ReleaseVessel(Funnel);
+        ReleaseVessel(Organic);
+        ReleaseVessel(Aqueous);
+        UE_LOG(LogTemp,Display,TEXT("LAB_CHEMSIM_V3_PASS"));
+    }
+#endif
     // v1–v5 profile keys are stable even though the catalog now spans five chapters.
     const TArray<FString> LegacyKeys={TEXT("Rain"),TEXT("Cold"),TEXT("Foam"),TEXT("Sodium"),TEXT("Potassium"),
         TEXT("Precision"),TEXT("Mirror"),TEXT("Rainbow"),TEXT("Journal:1"),TEXT("Journal:3"),TEXT("Journal:8"),
@@ -847,7 +890,7 @@ bool ULabSimSubsystem::ProgressTest()
     LAB_VERIFY(Reset(Id) && !BuyRespirator());
     SetMode(ELabMode::Forensic);
     LAB_VERIFY(StartContractOnVessel(Id,TEXT("unknown-acid")));
-    LAB_VERIFY(IsUnidentified(Id) && GetCompositionJson(Id).IsEmpty());
+    LAB_VERIFY(IsUnidentified(Id) && GetCompositionJson(Id).IsEmpty() && RunTLC(Id,.5,0).IsEmpty());
     LAB_VERIFY(!Submit(Id,TEXT("wrong")) && Submit(Id,TEXT("HCl")));
     LAB_VERIFY(!IsUnidentified(Id) && !GetCompositionJson(Id).IsEmpty());
     LAB_VERIFY(Profile.Credits == 125 && !BuyRespirator());

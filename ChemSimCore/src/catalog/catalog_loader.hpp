@@ -71,6 +71,11 @@ struct ChemCatalog {
   std::vector<RedoxCouple> redox;
   std::vector<RedoxPair> pairs;
   std::vector<chem::Pathway> reactions;
+  std::array<size_t, size_t(chem::Stage::count) + 1> offsets{};
+  std::span<const chem::Pathway> pathways(chem::Stage stage) const {
+    const auto i = size_t(stage);
+    return std::span{reactions}.subspan(offsets[i], offsets[i + 1] - offsets[i]);
+  }
   std::map<std::string,SpeciesId,std::less<>> organic_ids;
 };
 namespace chem {

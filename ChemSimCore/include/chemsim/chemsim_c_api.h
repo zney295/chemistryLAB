@@ -271,6 +271,50 @@ CHEM_API int32_t chemsim_gas_test_splint(const ChemLabSim *sim, int32_t trap_id,
 /* After a dispatch grade is committed, reveal only the contract vessel.
    Aliquots and independent practice clones remain blind. Zero on success. */
 CHEM_API int32_t chemsim_endless_reveal(ChemLabSim *sim, int32_t vessel_id);
+
+/* ChemSimCore v3. All seven functions return 0 on success, 1 on error.
+   An initialized vessel defaults to OPEN, AIR, 1 atm, UV off. Pressure is
+   finite and in (0,100] atm. Setters reject unknown enum values. */
+typedef enum ChemApparatusMode {
+  CHEM_APPARATUS_OPEN = 0,
+  CHEM_APPARATUS_REFLUX = 1,
+  CHEM_APPARATUS_DISTILL_SIMPLE = 2,
+  CHEM_APPARATUS_DISTILL_FRAC = 3
+} ChemApparatusMode;
+typedef enum ChemAtmosphere {
+  CHEM_ATMOSPHERE_AIR = 0,
+  CHEM_ATMOSPHERE_NITROGEN = 1,
+  CHEM_ATMOSPHERE_ARGON = 2
+} ChemAtmosphere;
+typedef enum ChemTLCModifier {
+  CHEM_TLC_NONE = 0,
+  CHEM_TLC_ACIDIC = 1,
+  CHEM_TLC_BASIC = 2
+} ChemTLCModifier;
+
+CHEM_API int32_t chemsim_vessel_set_conditions(ChemLabSim *sim, int32_t vessel_id,
+    int32_t apparatus_mode, int32_t atmosphere, double pressure_atm, int32_t uv_light_on);
+CHEM_API int32_t chemsim_vessel_get_conditions(const ChemLabSim *sim, int32_t vessel_id,
+    int32_t *out_apparatus_mode, int32_t *out_atmosphere, double *out_pressure_atm, int32_t *out_uv_light_on);
+
+/* IR has 2..65536 evenly spaced floats, 4000 down to 400 cm^-1 inclusive.
+   Pass NULL,0 to omit just the peak array. JSON sizes include the NUL byte.
+   TLC eluent is the volume fraction of ethyl acetate in hexane, in [0,1].
+   Both analyses reject blind samples. JSON buffers are cleared on error. */
+CHEM_API int32_t chemsim_vessel_get_ir_spectrum(const ChemLabSim *sim, int32_t vessel_id,
+    int32_t num_bins, float *out_transmittance_pct, char *out_peaks_json_utf8, size_t json_size);
+CHEM_API int32_t chemsim_vessel_run_tlc(const ChemLabSim *sim, int32_t vessel_id,
+    double etoac_fraction, int32_t modifier, char *out_spots_json_utf8, size_t json_size);
+
+/* Use distinct initialized vessels in one simulator. Failure is atomic.
+   Reflux retains all condensate. Distillation returns this step's volume. */
+CHEM_API int32_t chemsim_vessel_extract_lle(ChemLabSim *sim, int32_t funnel_id,
+    int32_t org_receiver_id, int32_t aq_receiver_id, int32_t *out_organic_on_bottom);
+CHEM_API int32_t chemsim_vessel_distill_step(ChemLabSim *sim, int32_t pot_id, int32_t receiver_id,
+    double power_watts, double dt_seconds, double *out_head_temp_c, double *out_distilled_ml);
+
+/* Standalone, no filesystem or simulator required. Input is NUL-terminated. */
+CHEM_API int32_t chemsim_organic_perceive_smiles_json_utf8(const char *smiles, char *out_json, size_t json_size);
 #ifdef __cplusplus
 }
 #endif

@@ -37,13 +37,25 @@ bool ConditionRule::matches(const Conditions &c, const Vessel &v, double amount)
       (anhydrous && *anhydrous != c.anhydrous) ||
       (inert_atmosphere && *inert_atmosphere != c.inert_atmosphere) || (uv_light && *uv_light != c.uv_light))
     return false;
+  if (!any_present.empty() &&
+      none_of(any_present.begin(), any_present.end(), [&](SpeciesId id) { return v.get(id) > 0; }))
+    return false;
   for (auto id : catalysts_required)
     if (v.get(id) <= 1e-12)
+      return false;
+  for (auto [id, min] : min_molar)
+    if (v.aqueous <= 0 || v.get(id) < min * v.aqueous)
       return false;
   for (auto [id, min] : min_eq)
     if (v.get(id) + 1e-15 < min * amount)
       return false;
   return true;
+}
+double ExtentBound::available(const Vessel &v) const {
+  double total = molar * v.aqueous;
+  for (const auto &[id, weight] : weights)
+    total += weight * v.get(id);
+  return max(0., total / divisor);
 }
 double ConditionRule::catalystShift(const Vessel &v) const {
   double sum = 0;
@@ -107,17 +119,16 @@ double apply(Vessel &v, const Pathway &path, double extent) {
   }
   v.hazard |= path.hazard;
   v.temp += extent * path.heat / v.capacity;
-  v.record(path.equation);
+  if (!path.equation.empty())
+    v.record(path.equation);
   return extent;
 }
-} // namespace
-
-double runSpecials(Vessel &v, Stage stage, double dt) {
+double compete(Vessel &v, span<const Pathway> group, double dt) {
   vector<Proposal> paths;
   optional<Conditions> current;
   bool has_ph = false;
-  for (const auto &path : v.data().reactions) {
-    if (path.stage != stage || (!path.immediate && dt <= 0))
+  for (const auto &path : group) {
+    if (!path.immediate && dt <= 0)
       continue;
     double available = 1e30;
     SpeciesId limiting = no_species;
@@ -133,13 +144,20 @@ double runSpecials(Vessel &v, Stage stage, double dt) {
       }
     if (available <= 1e-16 || limiting == no_species)
       continue;
+    for (const auto &bound : path.bounds)
+      available = min(available, bound.available(v));
+    if (available <= 1e-16)
+      continue;
     const bool need_ph = path.when.ph.min > -1e30 || path.when.ph.max < 1e30;
     if (!current || (need_ph && !has_ph)) {
       current = conditions(v, need_ph);
       has_ph = need_ph;
     }
-    if (double k = path.rate(*current, v, available); k > 0)
+    if (double k = path.rate(*current, v, available); k > 0) {
+      if (group.size() == 1)
+        return apply(v, path, path.immediate ? available : competitiveExtent(available, k, k, dt));
       paths.push_back({&path, available, k, 0, limiting});
+    }
   }
   double reacted = 0;
   for (auto &p : paths) {
@@ -173,6 +191,20 @@ double runSpecials(Vessel &v, Stage stage, double dt) {
   }
   for (size_t i = 0; i < paths.size(); ++i)
     reacted += apply(v, *paths[i].rule, allocation[i]);
+  return reacted;
+}
+} // namespace
+
+double runSpecials(Vessel &v, Stage stage, double dt) {
+  auto paths = v.data().pathways(stage);
+  double reacted = 0;
+  while (!paths.empty()) {
+    size_t length = 1;
+    while (length < paths.size() && paths[length].sequence == paths[0].sequence)
+      ++length;
+    reacted += compete(v, paths.first(length), dt);
+    paths = paths.subspan(length);
+  }
   return reacted;
 }
 } // namespace chem
