@@ -146,19 +146,20 @@ void SLabMenuOverlay::Audio()
     Slider(Tr(TEXT("Sfx")),P.SfxVolume,[this](float V){ Sim->Profile.SfxVolume=V; },0,100,TEXT("%"),1);
     Slider(Tr(TEXT("Ambience")),P.AmbienceVolume,[this](float V){ Sim->Profile.AmbienceVolume=V; },0,100,TEXT("%"),2);
     Slider(Tr(TEXT("UiVolume")),P.UiVolume,[this](float V){ Sim->Profile.UiVolume=V; },0,100,TEXT("%"),3);
+    Slider(Tr(TEXT("Music")),P.MusicVolume,[this](float V){ Sim->Profile.MusicVolume=V; },0,100,TEXT("%"),4);
     SettingsPreview->AddSlot().AutoHeight()[LabText(Tr(TEXT("Audio")),15,TextPrimary,true)];
-    const TCHAR* Labels[]={TEXT("Master"),TEXT("Sfx"),TEXT("Ambience"),TEXT("UiVolume")};
-    for (int32 Ch=0;Ch<4;++Ch)
+    const TCHAR* Labels[]={TEXT("Master"),TEXT("Sfx"),TEXT("Ambience"),TEXT("UiVolume"),TEXT("Music")};
+    for (int32 Ch=0;Ch<5;++Ch)
     {
         auto Bars=SNew(SHorizontalBox);
-        SettingsPreview->AddSlot().AutoHeight().Padding(0,18,0,6)[LabText(Tr(Labels[Ch]),13,TextSecondary)];
+        SettingsPreview->AddSlot().AutoHeight().Padding(0,12,0,5)[LabText(Tr(Labels[Ch]),13,TextSecondary)];
         SettingsPreview->AddSlot().AutoHeight()[Bars];
         for (int32 Seg=0;Seg<20;++Seg)
             Bars->AddSlot().FillWidth(1).Padding(1,0)
-                [SNew(SBox).HeightOverride(18)[SNew(SBorder).BorderImage(&KeycapBrush)
+                [SNew(SBox).HeightOverride(16)[SNew(SBorder).BorderImage(&KeycapBrush)
                     .BorderBackgroundColor_Lambda([this,Ch,Seg]{
                         const auto& Profile=Sim->Profile;
-                        const float Gains[]={Profile.MasterVolume,Profile.SfxVolume,Profile.AmbienceVolume,Profile.UiVolume};
+                        const float Gains[]={Profile.MasterVolume,Profile.SfxVolume,Profile.AmbienceVolume,Profile.UiVolume,Profile.MusicVolume};
                         const bool Lit=!(Profile.MutedChannels & (1<<Ch)) && Gains[Ch]*20.f>Seg;
                         return FSlateColor(Lit ? AccentCyan : BorderSubtle.CopyWithNewOpacity(.35f));
                     })]];
@@ -204,7 +205,7 @@ void SLabMenuOverlay::ResetSettings()
     auto& P=Sim->Profile;
     P.bClassroom=P.bHardcore=P.bInvertY=P.bReducedMotion=Chemist->bReducedMotion=false;
     P.MasterVolume=P.SfxVolume=1;
-    P.UiVolume=.6f; P.AmbienceVolume=.5f; P.MutedChannels=0;
+    P.MusicVolume=.65f; P.UiVolume=.6f; P.AmbienceVolume=.5f; P.MutedChannels=0;
     P.MouseSensitivity=1; P.FieldOfView=90;
     P.ShakeStrength=.72f; P.bReduceFlash=false; P.Brightness=.75f;
     P.HudScale=1.f; P.SafeMargin=.05f; P.bShowCrosshair=true; P.bShowKeyHints=true;
@@ -419,9 +420,9 @@ bool SLabMenuOverlay::TestSettings(bool ReadBack)
         LAB_SETTING(Click(3) && P.bVSync);
         LAB_SETTING(Slide(0,.6f) && Slide(1,.8f));
         ShowPage(ELabPage::Audio);
-        for (int32 I=0;I<4;++I)
+        for (int32 I=0;I<5;++I)
         {
-            LAB_SETTING(Slide(I,.2f*(I+1)));
+            LAB_SETTING(Slide(I,FMath::Min(1.f,.2f*(I+1))));
             LAB_SETTING(Click(I) && (P.MutedChannels & (1<<I)));
             if (I!=1) { LAB_SETTING(Click(I) && !(P.MutedChannels & (1<<I))); }
         }
@@ -452,8 +453,8 @@ bool SLabMenuOverlay::TestSettings(bool ReadBack)
     LAB_SETTING(P.DisplayWidth==1280 && P.DisplayHeight==720 && P.DisplayMode==int32(EWindowMode::Windowed));
     LAB_SETTING(P.FpsLimit==90 && P.bVSync && P.MutedChannels==2);
     LAB_SETTING(FMath::IsNearlyEqual(P.MasterVolume,.2f) && FMath::IsNearlyEqual(P.SfxVolume,.4f));
-    LAB_SETTING(FMath::IsNearlyEqual(P.AmbienceVolume,.6f) && FMath::IsNearlyEqual(P.UiVolume,.8f));
-    LAB_SETTING(Sim->GetSfxVolume()==0 && Sim->GetMasterVolume()>0);
+    LAB_SETTING(FMath::IsNearlyEqual(P.AmbienceVolume,.6f) && FMath::IsNearlyEqual(P.UiVolume,.8f) && FMath::IsNearlyEqual(P.MusicVolume,1.f));
+    LAB_SETTING(Sim->GetSfxVolume()==0 && Sim->GetMasterVolume()>0 && Sim->GetMusicVolume()>0);
     LAB_SETTING(Settings->IsVSyncEnabled() && Settings->GetFrameRateLimit()==90);
     LAB_SETTING(Settings->GetScreenResolution()==FIntPoint(1280,720) && Settings->GetFullscreenMode()==EWindowMode::Windowed);
 #undef LAB_SETTING

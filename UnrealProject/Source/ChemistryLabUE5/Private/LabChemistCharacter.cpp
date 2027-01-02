@@ -82,6 +82,17 @@ ALabChemistCharacter::ALabChemistCharacter()
     Ambience = CreateDefaultSubobject<UAudioComponent>(TEXT("Ambience"));
     Ambience->SetupAttachment(Camera);
     Ambience->SetAutoActivate(false);
+    Ambience->bAllowSpatialization = false;
+    MusicLobby = CreateDefaultSubobject<UAudioComponent>(TEXT("MusicLobby"));
+    MusicLabCalm = CreateDefaultSubobject<UAudioComponent>(TEXT("MusicLabCalm"));
+    MusicLabTension = CreateDefaultSubobject<UAudioComponent>(TEXT("MusicLabTension"));
+    for (auto* Music : {MusicLobby.Get(), MusicLabCalm.Get(), MusicLabTension.Get()})
+    {
+        Music->SetupAttachment(Camera);
+        Music->SetAutoActivate(false);
+        Music->bIsUISound = true;
+        Music->bAllowSpatialization = false;
+    }
     Hands = CreateDefaultSubobject<ULabHandIKSolverComponent>(TEXT("Hands"));
     FeelState = MakeShared<FLabGameFeelState>();
 }
@@ -120,7 +131,10 @@ void ALabChemistCharacter::BeginPlay()
         Graphics->ApplyTier(ELabGraphicsTier(P.GraphicsTier));
         Graphics->SetResolutionPercent(P.ResolutionScale);
     }
-    LabAudio::Init(Ambience,TEXT("/Game/Audio/AMB_LabHum.AMB_LabHum"));
+    LabAudio::Init(Ambience,TEXT("/Game/Audio/AMB_LabHum.AMB_LabHum"),true);
+    LabAudio::Init(MusicLobby,TEXT("/Game/Audio/BGM_Lobby.BGM_Lobby"),true);
+    LabAudio::Init(MusicLabCalm,TEXT("/Game/Audio/BGM_LabCalm.BGM_LabCalm"),true);
+    LabAudio::Init(MusicLabTension,TEXT("/Game/Audio/BGM_LabTension.BGM_LabTension"),true);
     if (!Arms->GetSkeletalMeshAsset())
         if (auto* MeshAsset = LoadObject<USkeletalMesh>(nullptr,
             TEXT("/Game/Art/Arms/SK_ChemistArms_UE5.SK_ChemistArms_UE5")))
@@ -299,6 +313,42 @@ void ALabChemistCharacter::UpdateForeground()
     SetParts(Item,EFirstPersonPrimitiveType::FirstPerson);
 }
 
+void ALabChemistCharacter::UpdateAudioMix(bool bPausedMenu)
+{
+    auto* GI = GetGameInstance();
+    auto* Sim = GI ? GI->GetSubsystem<ULabSimSubsystem>() : nullptr;
+    if (!Sim || IsRunningCommandlet()) return;
+
+    const double Now = FPlatformTime::Seconds();
+    const float RealDt = LastAudioTime > 0. ? FMath::Clamp(float(Now - LastAudioTime), 0.f, .1f) : .016f;
+    LastAudioTime = Now;
+
+    const bool bMenuAudio = bInLobby || MenuOpen() || bPausedMenu;
+    const bool bHazard = Sim->ActiveHazards != 0;
+    const float Master = LabAudio::Curve(Sim->GetMasterVolume());
+    const float MusicBus = Master * LabAudio::Curve(Sim->GetMusicVolume());
+    const float AmbBus = Master * LabAudio::Curve(Sim->GetAmbienceVolume());
+
+    MusicLobbyBlend = LabAudio::StepSmooth(MusicLobbyBlend, bMenuAudio ? 1.f : 0.f, bMenuAudio ? 1.8f : 2.1f, RealDt);
+    const float TensionTarget = (!bMenuAudio && bHazard) ? 1.f : 0.f;
+    MusicTensionBlend = LabAudio::StepSmooth(MusicTensionBlend, TensionTarget, bHazard ? 2.6f : .45f, RealDt);
+    MusicHazardDuck = LabAudio::StepSmooth(MusicHazardDuck, bHazard ? .26f : 1.f, bHazard ? 6.0f : 1.4f, RealDt);
+
+    const float LabWeight = 1.f - MusicLobbyBlend;
+    const float LobbyGain = MusicBus * MusicHazardDuck * .52f * MusicLobbyBlend;
+    const float CalmGain = MusicBus * MusicHazardDuck * .46f * LabWeight * (1.f - .55f * MusicTensionBlend);
+    const float TensionGain = MusicBus * MusicHazardDuck * .50f * LabWeight * MusicTensionBlend;
+    const bool bLabMusicLive = MusicBus > .0005f && LabWeight > .002f;
+
+    LabAudio::Loop(MusicLobby, LobbyGain);
+    LabAudio::Loop(MusicLabCalm, bLabMusicLive ? CalmGain : 0.f, bLabMusicLive);
+    LabAudio::Loop(MusicLabTension, bLabMusicLive ? TensionGain : 0.f, bLabMusicLive);
+
+    const float AmbTarget = bInLobby ? .16f : (bPausedMenu ? .28f : (bHazard ? .24f : .82f));
+    AmbienceBlend = LabAudio::StepSmooth(AmbienceBlend, AmbTarget, bHazard ? 5.0f : 2.0f, RealDt);
+    LabAudio::Loop(Ambience, AmbBus * AmbienceBlend);
+}
+
 void ALabChemistCharacter::Tick(float Dt)
 {
     ON_SCOPE_EXIT
@@ -330,8 +380,11 @@ void ALabChemistCharacter::Tick(float Dt)
     if (Neon && !bFirstFrame && Menu && !StartupCover) NeonFrame();
     if (bWorkReview) WorkReviewFrame();
 #endif
+    // Keep adaptive music & ambient mix alive even while the lobby/pause menu pauses the world.
+    const bool bWorldPaused = Menu && GetWorld()->IsPaused();
+    UpdateAudioMix(bWorldPaused);
     // Move only the lobby camera while the world and its chemistry are paused.
-    if (Menu && GetWorld()->IsPaused())
+    if (bWorldPaused)
     {
         if (bInLobby)
             if (auto* PC = Cast<APlayerController>(GetController()))
@@ -393,7 +446,6 @@ void ALabChemistCharacter::Tick(float Dt)
         return;
     }
     if (!Menu) RouteToShower(Dt);
-    LabAudio::Loop(Ambience,Sim->GetMasterVolume()*Sim->GetAmbienceVolume()*(Sim->ActiveHazards ? .18f : .55f));
     if (!bRCReview) UpdateView(Dt);
 #if WITH_EDITOR
     if (Neon && !Menu) NeonFrame();

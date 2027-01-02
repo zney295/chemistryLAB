@@ -10,9 +10,11 @@ labels = list((exports/"Labels").glob("*.png"))
 audio = list((exports/"Audio").glob("*.wav"))
 reagents = json.loads((exports.parents[1]/"ChemSimCore/data/reagents.json").read_text("utf-8-sig"))
 assert {p.stem for p in labels} == {"T_Label_"+r["id"] for r in reagents}
-assert len(audio) == 20
+assert len(audio) == 23
 ui = {"UI_" + name for name in ("Click", "Back", "Toggle", "Purchase", "Error", "Discovery", "Achievement")}
+bgm = {"BGM_Lobby", "BGM_LabCalm", "BGM_LabTension"}
 assert {p.stem for p in audio if p.stem.startswith("UI_")} == ui
+assert {p.stem for p in audio if p.stem.startswith("BGM_")} == bgm
 for label in labels:
     with label.open("rb") as src:
         header = src.read(24)
@@ -34,9 +36,11 @@ for sound in audio:
         assert src.getnframes() > 0 and src.getsampwidth() == 2, sound
         frames = src.readframes(src.getnframes())
         assert len(frames) == src.getnframes()*2*src.getnchannels(), sound
+        if sound.stem in bgm or sound.stem == "AMB_LabHum":
+            assert src.getnchannels() == 2, sound
         if sound.stem in ui:
             samples = array("h", frames)
             assert 0 < max(map(abs, samples)) < 32767, sound
             assert src.getnframes() <= src.getframerate() // 2, sound
             assert samples[0] == samples[-1] == 0, sound
-print(f"PASS {len(labels)} PNG labels 1024x1024 and 20 PCM WAV clips 44.1 kHz (7 UI)")
+print(f"PASS {len(labels)} PNG labels 1024x1024 and 23 PCM WAV clips 44.1 kHz (3 stereo BGM, 1 stereo AMB, 12 SFX, 7 UI)")

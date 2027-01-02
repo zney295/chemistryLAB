@@ -60,6 +60,9 @@ public:
     void OpenGuide();
     UPROPERTY() TObjectPtr<UInputAction> ZoomAction;
     UPROPERTY(VisibleAnywhere) TObjectPtr<class UAudioComponent> Ambience;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<class UAudioComponent> MusicLobby;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<class UAudioComponent> MusicLabCalm;
+    UPROPERTY(VisibleAnywhere) TObjectPtr<class UAudioComponent> MusicLabTension;
     FString GetLastStatusBanner() const { return Banner; }
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> ResetVesselAction;
     UPROPERTY(EditDefaultsOnly) TObjectPtr<UInputAction> CycleTierAction;
@@ -207,6 +210,12 @@ private:
     void Inspect(bool Active);
     bool bInspect = false;
     double LobbyStartedAt = 0;
+    void UpdateAudioMix(bool bPausedMenu);
+    float MusicLobbyBlend = 1.f;
+    float MusicTensionBlend = 0.f;
+    float MusicHazardDuck = 1.f;
+    float AmbienceBlend = 0.f;
+    double LastAudioTime = 0.;
     bool bDosing = false;
     float HeldTime = 0;
 };

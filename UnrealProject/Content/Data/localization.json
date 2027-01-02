@@ -549,7 +549,8 @@
     "AimLabel": "Aim at the H₂O label and hold zoom",
     "ApproachBench": "Walk to the H₂O bottle on the centre bench",
     "ClearSource": "Disconnect source",
-    "AimVessel": "Aim at a vessel on the bench"
+    "AimVessel": "Aim at a vessel on the bench",
+    "Music": "Music"
   },
   "vi": {
     "SelectAction": "Chọn",
@@ -1101,7 +1102,8 @@
     "AimLabel": "Nhắm vào nhãn H₂O và giữ nút phóng to",
     "ApproachBench": "Đi đến chai H₂O trên bàn giữa",
     "ClearSource": "Ngắt nguồn",
-    "AimVessel": "Nhắm vào bình trên bàn"
+    "AimVessel": "Nhắm vào bình trên bàn",
+    "Music": "Nhạc nền"
   },
   "zh-Hans": {
     "SelectAction": "选择",
@@ -1653,7 +1655,8 @@
     "AimLabel": "瞄准 H₂O 标签并按住缩放键",
     "ApproachBench": "走向中央实验台上的 H₂O 瓶",
     "ClearSource": "断开液源",
-    "AimVessel": "瞄准实验台上的容器"
+    "AimVessel": "瞄准实验台上的容器",
+    "Music": "音乐"
   },
   "ja": {
     "SelectAction": "選択",
@@ -2205,7 +2208,8 @@
     "AimLabel": "H₂O のラベルに照準を合わせてズームを長押し",
     "ApproachBench": "中央の実験台の H₂O ボトルに近づく",
     "ClearSource": "供給元を解除",
-    "AimVessel": "実験台の容器に照準を合わせる"
+    "AimVessel": "実験台の容器に照準を合わせる",
+    "Music": "BGM"
   },
   "ko": {
     "SelectAction": "선택",
@@ -2757,7 +2761,8 @@
     "AimLabel": "H₂O 라벨을 조준하고 확대 키를 길게 누르세요",
     "ApproachBench": "중앙 실험대의 H₂O 병으로 걸어가세요",
     "ClearSource": "공급원 연결 해제",
-    "AimVessel": "실험대 위의 용기를 조준하세요"
+    "AimVessel": "실험대 위의 용기를 조준하세요",
+    "Music": "배경 음악"
   },
   "de": {
     "SelectAction": "Auswählen",
@@ -3309,7 +3314,8 @@
     "AimLabel": "Auf das H₂O-Etikett zielen und Zoom halten",
     "ApproachBench": "Zur H₂O-Flasche am Mitteltisch gehen",
     "ClearSource": "Quelle trennen",
-    "AimVessel": "Auf ein Gefäß am Labortisch zielen"
+    "AimVessel": "Auf ein Gefäß am Labortisch zielen",
+    "Music": "Musik"
   },
   "fr": {
     "SelectAction": "Sélectionner",
@@ -3861,7 +3867,8 @@
     "AimLabel": "Viser l’étiquette H₂O et maintenir le zoom",
     "ApproachBench": "Approcher du flacon H₂O sur la paillasse centrale",
     "ClearSource": "Déconnecter la source",
-    "AimVessel": "Visez un récipient sur la paillasse"
+    "AimVessel": "Visez un récipient sur la paillasse",
+    "Music": "Musique"
   },
   "es": {
     "SelectAction": "Seleccionar",
@@ -4413,7 +4420,8 @@
     "AimLabel": "Apunta a la etiqueta H₂O y mantén el zoom",
     "ApproachBench": "Camina hasta el frasco de H₂O de la mesa central",
     "ClearSource": "Desconectar la fuente",
-    "AimVessel": "Apunta a un recipiente en la mesa"
+    "AimVessel": "Apunta a un recipiente en la mesa",
+    "Music": "Música"
   },
   "pt-BR": {
     "SelectAction": "Selecionar",
@@ -4965,7 +4973,8 @@
     "AimLabel": "Mire no rótulo H₂O e mantenha o zoom",
     "ApproachBench": "Caminhe até o frasco de H₂O na bancada central",
     "ClearSource": "Desconectar a fonte",
-    "AimVessel": "Mire em um recipiente na bancada"
+    "AimVessel": "Mire em um recipiente na bancada",
+    "Music": "Música"
   },
   "ru": {
     "SelectAction": "Выбрать",
@@ -5517,7 +5526,8 @@
     "AimLabel": "Наведите на этикетку H₂O и удерживайте приближение",
     "ApproachBench": "Подойдите к бутылке H₂O на центральном столе",
     "ClearSource": "Отключить источник",
-    "AimVessel": "Наведите прицел на сосуд на столе"
+    "AimVessel": "Наведите прицел на сосуд на столе",
+    "Music": "Музыка"
   },
   "pl": {
     "SelectAction": "Wybierz",
@@ -6069,7 +6079,8 @@
     "AimLabel": "Wyceluj w etykietę H₂O i przytrzymaj zbliżenie",
     "ApproachBench": "Podejdź do butelki H₂O na środkowym stole",
     "ClearSource": "Odłącz źródło",
-    "AimVessel": "Wyceluj w naczynie na stole"
+    "AimVessel": "Wyceluj w naczynie na stole",
+    "Music": "Muzyka"
   },
   "tr": {
     "SelectAction": "Seç",
@@ -6621,6 +6632,7 @@
     "AimLabel": "H₂O etiketine nişan al ve yakınlaştırmayı basılı tut",
     "ApproachBench": "Orta tezgâhtaki H₂O şişesine doğru yürü",
     "ClearSource": "Kaynağı ayır",
-    "AimVessel": "Tezgâhtaki bir kaba nişan al"
+    "AimVessel": "Tezgâhtaki bir kaba nişan al",
+    "Music": "Müzik"
   }
 }

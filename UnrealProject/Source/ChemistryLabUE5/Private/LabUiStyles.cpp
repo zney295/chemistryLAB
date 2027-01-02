@@ -238,10 +238,12 @@ void ULabSimSubsystem::UiSound(ELabUiSound Sound)
     if (!UiSounds.IsValidIndex(Id) || !UiSounds[Id] || (Profile.MutedChannels & 8)) return;
     const double Now=FPlatformTime::Seconds();
     if (Now-LastUiSound<.065 && Sound==ELabUiSound::Click) return;
-    const float Gain=Profile.UiVolume*GetMasterVolume()*(ActiveHazards ? .16f : .58f);
+    const float Master=GetMasterVolume();
+    const float Ui=Profile.UiVolume;
+    const float Gain=(Master*Master)*(Ui*Ui)*(ActiveHazards ? .18f : .76f);
     if (Gain<=0) return;
     LastUiSound=Now;
-    UGameplayStatics::PlaySound2D(GetGameInstance(),UiSounds[Id],Gain,FMath::FRandRange(.98f,1.02f));
+    UGameplayStatics::PlaySound2D(GetGameInstance(),UiSounds[Id],Gain,FMath::FRandRange(.985f,1.015f));
 }
 
 void SLabMenuOverlay::PressSound() const

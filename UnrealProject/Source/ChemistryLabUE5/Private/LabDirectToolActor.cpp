@@ -684,7 +684,7 @@ void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
     auto* Sim = Vessel->Sim.Get();
     const int32 Id = Vessel->VesselId;
     Sim->AnalysisVessel=Id;
-    const float Gain = Sim->GetMasterVolume()*Sim->GetSfxVolume()*(Sim->ActiveHazards ? .38f : .78f);
+    const float Gain = LabAudio::Curve(Sim->GetMasterVolume())*LabAudio::Curve(Sim->GetSfxVolume())*(Sim->ActiveHazards ? .38f : .78f);
     const bool Start = First || LastTarget.Get()!=Vessel;
     LastTarget = Vessel;
     if (!Sim->ProtectedAction()) { StopUse(); return; }
@@ -764,7 +764,7 @@ void ALabDirectToolActor::Use(ALabVesselActor* Vessel, float Dt, bool First)
                 }
                 FilterSource.Reset();
                 Sim->ConfirmLesson(Kind==ELabToolKind::TransferPipette ? 7 : 8);
-                LabAudio::Play(this,TEXT("/Game/Audio/SFX_PourLiquid.SFX_PourLiquid"));
+                LabAudio::Play(this,TEXT("/Game/Audio/SFX_DropDrip.SFX_DropDrip"));
                 if (Holder) Holder->TriggerFeelEvent(uint8(ELabFeelTier::Small),false);
             }
             else if (auto* User = Cast<ALabChemistCharacter>(GetAttachParentActor()))

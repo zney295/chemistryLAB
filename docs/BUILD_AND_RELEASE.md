@@ -150,13 +150,19 @@ $env:LAB_BENCH_IDLE = '1'
    python phase5_private_check.py
    python phase5_final_check.py
    ```
+   - Mỗi độ phân giải dùng một hồ sơ tạm cho 12 ngôn ngữ. Riêng lượt `matrix` bật Lớp học qua trang Trợ năng của game để mẫu chuẩn độ còn lại ở lượt trước không làm mất máu khi chuyển ngôn ngữ. Mỗi lượt vẫn phải đổi được vé 1.800 giây, lấy được calcit và ghi đủ 371 điểm UV–Vis cùng 401 điểm chuẩn độ.
+   - Lượt `effects` chạy ở chế độ Thử nghiệm tự do. Khi bật hút, độ đục của luồng khí phải giảm. Bộ đếm phơi nhiễm và độ mờ màn hình phải bằng 0 cả khi thử tự do lẫn trong Lớp học. Hình phạt Sự nghiệp được kiểm tra riêng.
+   - Báo cáo giữ nguyên cảnh báo kích thước của Slate. Đoạn mô tả Phòng Đặc Biệt tiếng Việt ở 1920×1200 được đối chiếu với [ảnh đã duyệt](../Reports/Waves/Shipping/LayoutReview.json). Bước kiểm tra cuối so sánh cả mã băm của game và ảnh, nội dung cảnh báo, vị trí hai dòng chữ và lề phải. Khi ảnh hay bản game thay đổi, cần mở ảnh mới để kiểm tra lại trước khi cập nhật biên bản. Các cảnh báo khác vẫn làm kiểm tra thất bại.
 3. **Phát hành sang `Builds/` & kiểm tra Smoke cuối** (từ thư mục gốc repo):
    - Chuyển `Builds/WaveCandidates/Demo_Win64` và `Full_Win64` sang `Builds/Demo_Win64` và `Builds/Full_Win64`.
-   - Cập nhật `Reports/SHA256.txt` (không commit tệp `.pak`/`.exe`, `Crypto.json`, hay thư mục PDB riêng).
+   - Giữ `Builds/P5D` và `Builds/P5F` cho đến khi kiểm tra xong hai bản tại đường dẫn phát hành. Bước kiểm tra cuối cần đối chiếu với dữ liệu đầu vào của từng bản cook.
    ```powershell
    $env:LAB_WAVE_RELEASE = 'published'
    & "UnrealProject/Scripts/Smoke_Win64.ps1" -Archive @('Builds/Demo_Win64/Windows','Builds/Full_Win64/Windows')
+   python UnrealProject/Scripts/phase5_final_check.py
    ```
+   - Ở chế độ `published`, `phase5_final_check.py` đối chiếu mã băm của game và trình khởi chạy trong cả bốn lượt smoke. Sau đó script ghi [Delivery.json](../Reports/Waves/Shipping/Delivery.json) và [SHA256.txt](../Reports/SHA256.txt). Các đường dẫn trong bảng mã băm chung tính từ `Builds/`.
+   - Khi cả hai bản đã đạt, dọn `Builds/P5D`, `Builds/P5F` và `Builds/WaveCandidates`. Giữ bản đóng gói, khóa, ký hiệu gỡ lỗi và ảnh GPU ngoài Git.
 
 ---
 

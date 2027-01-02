@@ -157,7 +157,7 @@ bool ULabSimSubsystem::LoadProfile()
     Loaded.Brightness=FMath::Clamp(Loaded.Brightness,0.f,1.f);
     Loaded.HudScale=FMath::Clamp(Loaded.HudScale,.85f,1.25f);
     Loaded.SafeMargin=FMath::Clamp(Loaded.SafeMargin,0.f,.08f);
-    Loaded.MutedChannels &= 15;
+    Loaded.MutedChannels &= 31;
     if (Loaded.DisplayMode<0 || Loaded.DisplayMode>2 || Loaded.DisplayWidth<640 || Loaded.DisplayWidth>16384 ||
         Loaded.DisplayHeight<480 || Loaded.DisplayHeight>8640) Loaded.DisplayMode=-1;
     if (Loaded.FpsLimit!=30 && Loaded.FpsLimit!=60 && Loaded.FpsLimit!=90 && Loaded.FpsLimit!=120) Loaded.FpsLimit=0;
@@ -166,7 +166,7 @@ bool ULabSimSubsystem::LoadProfile()
     LastOrder.Reset();
     Profile.GraphicsTier = FMath::Clamp(Profile.GraphicsTier,-1,3);
     Profile.ResolutionScale = FMath::Clamp(Profile.ResolutionScale,50.f,100.f);
-    for (float* Gain : {&Profile.MasterVolume,&Profile.SfxVolume,&Profile.AmbienceVolume,&Profile.UiVolume})
+    for (float* Gain : {&Profile.MasterVolume,&Profile.MusicVolume,&Profile.SfxVolume,&Profile.AmbienceVolume,&Profile.UiVolume})
         *Gain = FMath::Clamp(*Gain,0.f,1.f);
     Mode = Profile.Mode;
     Completed = Profile.CompletedContracts.Num();

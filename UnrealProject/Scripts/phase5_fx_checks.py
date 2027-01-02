@@ -45,13 +45,18 @@ def measurements(path):
          emitter[i,'surface']['value']==1 and emitter[i,'surface']['fast']==fast for i in (30,31,32,34,35)))
     test('restrained_sparks',0<emitter[30,'spark']['value']<=1 and emitter[34,'spark']['value']<=.12 and
          emitter[35,'spark']['value']<=.12)
+    hood={int(n):dict(opacity=float(opacity),active=bool(int(active))) for n,opacity,active in group('hood')}
     test('hood',emitter[1,'hood']['value']==0 and emitter[2,'hood']['value']>.5 and
-         all(emitter[i,'hood']['active'] and emitter[i,'hood']['bound'] for i in (1,2)))
+         all(emitter[i,'hood']['active'] and emitter[i,'hood']['bound'] for i in (1,2)) and
+         len(group('hood'))==2 and set(hood)=={1,2} and all(h['active'] for h in hood.values()) and
+         0<hood[2]['opacity']<hood[1]['opacity']<=1)
     focus={int(n):dict(highlight=bool(int(aim)),seconds=float(t),blur=float(blur)) for n,aim,t,blur in group('focus')}
-    test('exposure',focus[1]['seconds']>0 and focus[1]['blur']>.1 and focus[2]['seconds']==0 and focus[2]['blur']<.01)
+    # ReleaseFrame runs the effects sequence in ChaosSandbox. TrackRisks clears
+    # the exposure timer there and in Classroom. Career tests live in LabProgress.
+    test('sandbox_no_exposure',all(focus[i]['seconds']==0 and focus[i]['blur']==0 for i in (1,2)))
     test('aim',focus[43]['highlight'])
     test('thermal_shock', group('shock')==[['1','1']])
-    test('classroom_no_blur',focus[46]['seconds']>0 and focus[46]['blur']==0)
+    test('classroom_no_blur',focus[46]['seconds']==0 and focus[46]['blur']==0)
     stocks={key:color for _,key,ok,color in group('stock') if int(ok)}
     data=json.loads((root/'Content/Data/reagents.json').read_text(encoding='utf-8-sig'))
     expected={item['id']:item.get('stock_rgb','FFFFFF') for item in data}
@@ -66,7 +71,7 @@ def measurements(path):
          any(.02<float(t)<.99 and not int(q) for _,_,q,t,_ in fade))
     failures=[k for k,v in checks.items() if not v]
     return dict(source=path.name,passed=not failures,failures=failures,checks=checks,measurements=results,
-                focus=focus,emitter={str(i)+'_'+t:x for (i,t),x in emitter.items()},stock_tints=stocks,
+                focus=focus,hood=hood,emitter={str(i)+'_'+t:x for (i,t),x in emitter.items()},stock_tints=stocks,
                 hand_reach=reach,poses=poses,transition_samples=fade)
 
 

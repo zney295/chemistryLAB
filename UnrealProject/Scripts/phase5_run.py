@@ -66,7 +66,7 @@ def benchmark_qos(proc):
     finally:
         api.CloseHandle(handle)
 
-def run(tag,cmd,timeout,cwd=root,guard=True,env=None,benchmark=False):
+def run(tag,cmd,timeout,cwd=root,guard=True,env=None,benchmark=False,on_start=None):
     if guard: check()
     start=time.monotonic()
     log=reports/(tag+'.log')
@@ -79,6 +79,7 @@ def run(tag,cmd,timeout,cwd=root,guard=True,env=None,benchmark=False):
         proc=sp.Popen(list(map(str,cmd)),cwd=cwd,stdout=fp,stderr=sp.STDOUT,startupinfo=info,env=env)
         try:
             if benchmark: benchmark_qos(proc)
+            if on_start: on_start(proc)
             code=proc.wait(timeout)
         except sp.TimeoutExpired:
             sp.run(['taskkill','/PID',str(proc.pid),'/T','/F'],timeout=30,stdout=fp,stderr=fp)

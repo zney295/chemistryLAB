@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$DX11, [switch]$ReuseMaterials, [ValidateSet('GlassLOD', 'ModeCards')][string]$Refresh)
+param([switch]$DX11, [switch]$ReuseMaterials, [ValidateSet('GlassLOD', 'ModeCards', 'Audio')][string]$Refresh)
 $ErrorActionPreference = 'Stop'
 $editor = 'C:\Users\admin\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 $root = Split-Path -Parent $PSScriptRoot

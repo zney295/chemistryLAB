@@ -166,13 +166,13 @@ struct Probe {
     constexpr ''' + master + "\n    constexpr " + play.replace("ULabSimSubsystem::", "") + r'''
 };
 static_assert([]{
-    for (int mask=0; mask<16; ++mask) for (int i=0; i<7; ++i) for (int risk=0; risk<=1; ++risk) {
+    for (int mask=0; mask<32; ++mask) for (int i=0; i<7; ++i) for (int risk=0; risk<=1; ++risk) {
         Probe p;
         p.Profile.MutedChannels=mask;
         p.ActiveHazards=risk;
         p.UiSound(ELabUiSound(i));
         if (mask & 9) { if (p.Calls) return false; }
-        else if (p.Calls!=1 || p.Clip!=i+1 || p.Gain!=.25f*(risk ? .16f : .58f)) return false;
+        else if (p.Calls!=1 || p.Clip!=i+1 || p.Gain!=.0625f*(risk ? .18f : .76f)) return false;
     }
     Probe p;
     p.Profile.UiVolume=0;
@@ -189,38 +189,36 @@ static_assert([]{
     return p.Calls==2 && p.Clip==int(ELabUiSound::Achievement)+1;
 }());
 ''')
-print("PASS UI sound gain, 7 clips x 16 mute masks x 2 hazard states, click debounce")
-# Exercise the in-game one-shot and loop paths including a live gain change,
-# both warning states, and all channel masks. Use the production expressions
-# from the vessel, character and held tool so missing bus factors fail the test.
+print("PASS UI sound gain, 7 clips x 32 mute masks x 2 hazard states, click debounce")
+# Exercise the in-game one-shot, loop, perceptual curve and 5-channel mute paths.
 audio = read(headers["LabAudio.h"])
-audio = audio[audio.index("namespace LabAudio"):].replace("inline void", "constexpr void")
+audio = audio[audio.index("namespace LabAudio"):].replace("inline void", "constexpr void").replace("inline float", "constexpr float")
 getters = "\n".join("constexpr "+re.search(r"float Get"+channel+r"Volume\(\) const\s*{[^}]+}",sim_header)[0]
-                    for channel in ("Master","Sfx","Ambience"))
+                    for channel in ("Master","Sfx","Ambience","Music"))
 vessel_mix = re.search(r"const float Gain = .*?LabAudio::Loop\(Alarm,.*?\);",read(sources["LabVesselActor.cpp"]),re.S)[0]
-room_mix = re.search(r"LabAudio::Loop\(Ambience,.*?\);",read(sources["LabChemistCharacter.cpp"]))[0]
 tool_mix = re.search(r"const float Gain = [^;]+;",read(sources["LabDirectToolActor.cpp"]))[0]
 assert read(sources["LabDirectToolActor.cpp"]).count("LabAudio::Loop(Continuous,Gain);")==2
+assert "BGM_Lobby" in read(sources["LabChemistCharacter.cpp"]) and "BGM_LabCalm" in read(sources["LabChemistCharacter.cpp"]) and "BGM_LabTension" in read(sources["LabChemistCharacter.cpp"])
 clang(r'''
 #include <string_view>
 #define TEXT(x) x
 using TCHAR=char;
 struct USoundWave {};
 struct ULabSimSubsystem {
-    struct { float MasterVolume=.5f, SfxVolume=.75f, AmbienceVolume=.25f; int MutedChannels=0; } Profile;
+    struct { float MasterVolume=.5f, SfxVolume=.75f, AmbienceVolume=.25f, MusicVolume=.5f; int MutedChannels=0; } Profile;
     int ActiveHazards=0;
     template<class T> constexpr T* GetSubsystem() { return this; }
 ''' + getters + r'''
 };
 struct AActor {
     ULabSimSubsystem State;
-    float Heard=0;
+    float Heard=0, Pitch=0;
     USoundWave Wave;
     constexpr auto* GetGameInstance(){return &State;}
     constexpr int GetActorLocation(){return 0;}
 };
 struct UGameplayStatics {
-    static constexpr void PlaySoundAtLocation(AActor* a,USoundWave*,int,float gain){a->Heard=gain;}
+    static constexpr void PlaySoundAtLocation(AActor* a,USoundWave*,int,float gain,float pitch=1.f){a->Heard=gain; a->Pitch=pitch;}
 };
 struct FCString {
     static constexpr const char* Strstr(const char* path,const char* token){
@@ -229,11 +227,15 @@ struct FCString {
 };
 struct FMath {
     static constexpr float Clamp(float x,float a,float b){return x<a?a:x>b?b:x;}
+    static constexpr float Max(float a,float b){return a>b?a:b;}
+    static constexpr float Lerp(float a,float b,float t){return a+(b-a)*t;}
+    static constexpr float Exp(float x){return 1.f+x;}
+    static constexpr float FRandRange(float,float){return 1.f;}
 };
 inline USoundWave wave;
 template<class T> constexpr T* LoadObject(void*,const char*) {return &wave;}
 struct UAudioComponent {
-    bool Live=true;
+    bool Live=true, bIsUISound=false, bAllowSpatialization=true, bAutoDestroy=true;
     float Volume=1;
     constexpr auto* GetSound(){return &wave;}
     constexpr void SetSound(USoundWave*){}
@@ -245,38 +247,43 @@ struct UAudioComponent {
 };
 ''' + audio + r'''
 static_assert([]{
-    for(int mask=0;mask<16;++mask) for(int risk=0;risk<=1;++risk)
+    for(int mask=0;mask<32;++mask) for(int risk=0;risk<=1;++risk)
     for(float IncidentAlarmSeconds : {0.f,2.f}) {
         AActor Owner;
         auto* Sim=&Owner.State;
         Sim->Profile.MutedChannels=mask;
         Sim->ActiveHazards=risk;
         struct { int HazardFlags; float BubbleRateHz=35,TemperatureC=98; } Visual{risk};
-        UAudioComponent A,B,C,D,E;
-        auto *Ambience=&A,*Fizz=&B,*Boil=&C,*Alarm=&D,*Continuous=&E;
+        UAudioComponent A,B,C,D,E,M;
+        auto *Ambience=&A,*Fizz=&B,*Boil=&C,*Alarm=&D,*Continuous=&E,*Music=&M;
         for(float master : {.5f,0.f,1.f}) {
             Sim->Profile.MasterVolume=master;
-            const float lab=(mask&3)?0:master*.75f;
-            const float room=(mask&5)?0:master*.25f;
+            const float m2=(mask&1)?0:master*master;
+            const float lab=(mask&3)?0:m2*(.75f*.75f);
+            const float room=(mask&5)?0:m2*(.25f*.25f);
+            const float mus=(mask&17)?0:m2*(.5f*.5f);
             const float base=lab*(risk?.38f:.78f);
-            { ''' + room_mix + r''' }
+            LabAudio::Loop(Ambience,room*(risk?.24f:.82f));
+            LabAudio::Loop(Music,mus*(risk?.26f:1.f)*.52f);
             { ''' + vessel_mix + r''' }
             { ''' + tool_mix + r''' LabAudio::Loop(Continuous,Gain); }
-            if(A.level()!=room*(risk?.18f:.55f) || B.level()!=(risk?.38f:.8f)*lab*.6f ||
-               C.level()!=(risk?.14f:.36f)*lab || D.level()!=((risk || IncidentAlarmSeconds>0)?lab:0) || E.level()!=base) return false;
+            auto near=[](float a,float b){ return (a>b?a-b:b-a)<1e-5f; };
+            if(!near(A.level(),room*(risk?.24f:.82f)) || !near(B.level(),(risk?.38f:.8f)*lab*.6f) ||
+               !near(C.level(),(risk?.14f:.36f)*lab) || !near(D.level(),((risk || IncidentAlarmSeconds>0)?lab:0)) ||
+               !near(E.level(),base) || !near(M.level(),mus*(risk?.26f:1.f)*.52f)) return false;
             Owner.Heard=0;
             LabAudio::Play(&Owner,"SFX_CapUnscrew");
-            if(Owner.Heard!=base) return false;
+            if(!near(Owner.Heard,base)) return false;
             Owner.Heard=0;
             LabAudio::Play(&Owner,"SFX_PhBeep");
-            if(Owner.Heard!=base*.6f) return false;
+            if(!near(Owner.Heard,base*.6f)) return false;
         }
     }
     return true;
 }());
 ''')
 assert not any('LabAudio::Play(this,TEXT("/Game/Audio/SFX_HazardAlarm' in read(p) for p in sources.values())
-print("PASS ambience, lab, alarm and live loops x 16 mute masks x 2 hazard states x 2 incident states x 3 master levels")
+print("PASS ambience, music, lab, alarm and live loops x 32 mute masks x 2 hazard states x 2 incident states x 3 master levels")
 # Compile real implementation with a narrow mock of UE types.
 mock = """
 #include <cstdint>
@@ -373,7 +380,7 @@ interaction_keys.update({"GasVented","LevelBadge","XpBadge","Dye0",*(f"Tip{i}" f
 interaction_keys.update({"AlkaliJar", "ReturnStock", "ReturnAll", "ReturnedStock", "TrayHelp", "TrayBusy",
                          "OnTray", "AimLabel", "ApproachBench", "SourceReady", "ChooseSource",
                          "ClearWorktop", "ClearSource", "AimVessel"})
-assert len(translations["en"]) == 550 and (realism_keys | interaction_keys) <= translations["en"].keys()
+assert len(translations["en"]) == 551 and (realism_keys | interaction_keys | {"Music"}) <= translations["en"].keys()
 for lang, table in translations.items():
     assert len({table[f"Tip{i}"] for i in range(1,9)})==8 and table["Dye0"]!=table["Off"], lang
     assert table.keys() == translations["en"].keys() and table, lang

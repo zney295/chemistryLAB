@@ -76,8 +76,10 @@ def run():
         check(anim.get_editor_property("skeleton") == skeleton, pose)
     sounds = list((ROOT / "Content/Audio").rglob("*.uasset"))
     for sound in sorted(sounds):
-        asset("/Game/" + sound.relative_to(ROOT / "Content").with_suffix("").as_posix(), ue.SoundWave)
-    check(len(sounds) == 20 and {p.stem for p in sounds} ==
+        wave_asset = asset("/Game/" + sound.relative_to(ROOT / "Content").with_suffix("").as_posix(), ue.SoundWave)
+        if sound.stem.startswith("BGM_") or sound.stem == "AMB_LabHum":
+            check(bool(wave_asset.get_editor_property("looping")), sound.stem + " looping")
+    check(len(sounds) == 23 and {p.stem for p in sounds} ==
           {p.stem for p in (ROOT.parent / "ArtPipeline/Exports/Audio").glob("*.wav")}, sounds)
     for name in ("LabGasPlume", "LabBubbles", "LabPourDroplets", "BunsenFlame", "LabPrecipitateFall"):
         system=asset("/Game/VFX/NS_" + name, ue.NiagaraSystem)

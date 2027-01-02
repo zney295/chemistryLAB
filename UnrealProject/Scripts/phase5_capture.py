@@ -90,9 +90,13 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
         if "Ultra" in revision: cmd.append("-LabOpticsUltra")
     from ue5_idle import wait_for_unreal_idle
     wait_for_unreal_idle()
+    matrix_input=None
+    if wave_samples and shipping and mode=="matrix":
+        from phase5_matrix_input import select_classroom
+        matrix_input=select_classroom
     before=pre_benchmark_gpu() if bench else None
     start=time.time()
-    gates.run(label,cmd,900,cwd=archive if bootstrap else gates.root,benchmark=bench)
+    gates.run(label,cmd,900,cwd=archive if bootstrap else gates.root,benchmark=bench,on_start=matrix_input)
     duration=round(time.time()-start,2)
     assert not list(scratch.rglob("CrashContext.runtime-xml"))
     if not shipping:
@@ -157,6 +161,13 @@ def run(mode,width=1920,height=1080,edition='Dev',revision='',bootstrap=False):
         copper={r[1]:list(map(float,r[2:])) for r in rows if r[0]=="copper"}
         assert set(copper)==langs and all(c[:3]==[380,750,750] and c[3]>0 for c in copper.values()),copper
         data.update(indicators=indicators,copper_nm_au=copper)
+    if matrix_input:
+        profile=json.loads((trace.parent/"ReviewProfile.json").read_text("utf-8-sig"))
+        assert profile["bClassroom"] and profile["health"]==100
+        assert not profile["bNeedsShower"] and not profile["bSafetyPenalty"]
+        curves=sorted((r[1],int(r[2]),int(r[3])) for r in rows if r[0]=="curve")
+        assert curves==sorted((lang,page,n) for lang in langs for page,n in [(10,371),(11,401)]),curves
+        data.update(classroom=profile["bClassroom"],health=profile["health"],curves=curves)
     if shipping:
         if gates.wave:
             # The archive moves from WaveCandidates to Builds after verification.

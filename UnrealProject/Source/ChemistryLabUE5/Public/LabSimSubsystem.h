@@ -168,6 +168,7 @@ struct FLabProfile
     UPROPERTY() int32 MutedChannels = 0;
     UPROPERTY() float ResolutionScale = 100;
     UPROPERTY() float MasterVolume = 1;
+    UPROPERTY() float MusicVolume = .65f;
     UPROPERTY() float SfxVolume = 1;
     UPROPERTY() float AmbienceVolume = .5f;
     UPROPERTY() bool bReducedMotion = false;
@@ -355,6 +356,7 @@ public:
     UFUNCTION(BlueprintPure) float GetMasterVolume() const { return (Profile.MutedChannels & 1) ? 0.f : Profile.MasterVolume; }
     UFUNCTION(BlueprintPure) float GetSfxVolume() const { return (Profile.MutedChannels & 2) ? 0.f : Profile.SfxVolume; }
     UFUNCTION(BlueprintPure) float GetAmbienceVolume() const { return (Profile.MutedChannels & 4) ? 0.f : Profile.AmbienceVolume; }
+    UFUNCTION(BlueprintPure) float GetMusicVolume() const { return (Profile.MutedChannels & 16) ? 0.f : Profile.MusicVolume; }
     UFUNCTION(BlueprintCallable) bool GetFlameColor(int32 Id,FLinearColor& OutRGB,float& OutIntensity) const;
     UFUNCTION(BlueprintCallable) FString GetCompositionJson(int32 Id) const;
     UFUNCTION(BlueprintCallable) FString GetContractsJson() const;

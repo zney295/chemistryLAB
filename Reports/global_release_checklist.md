@@ -2,7 +2,7 @@
 
 ## Phase 4B · Win64 Shipping RC
 
-[Báo cáo hiện hành](Phase4B/index.html) · [Phương pháp kiểm tra](Phase4B/Summary.md) · [Gói Windows](Phase4B/ShippingVerify.json) · [SHA-256 của 32 tệp](SHA256.txt)
+[Báo cáo Phase 4B](Phase4B/index.html) · [Phương pháp kiểm tra](Phase4B/Summary.md) · [Gói Windows](Phase4B/ShippingVerify.json) · [SHA-256 của 32 tệp](Phase4B/SHA256-pending.txt)
 
 Ngày 28/12/2026, bản RC 862,8 MiB đã chạy DX11 và DX12. Gói chứa 60 ảnh danh mục UI, 91 thuốc thử và 30 hợp đồng trong 5 chương. Ba JSON được trích từ pak và đối chiếu với nguồn. High DX12 1080p đạt 5/5 góc, trung bình 108,39 FPS. Đã chụp 432 ảnh ma trận DX12 và 144 ảnh Potato DX11.
 
@@ -10,7 +10,7 @@ Ngày 28/12/2026, bản RC 862,8 MiB đã chạy DX11 và DX12. Gói chứa 60 �
 
 Kiểm thử trên Windows ngày 28/12/2026. Xem [hướng dẫn chơi](../README.md) để bắt đầu ca đầu và tìm các dụng cụ.
 
-[Bảng tiến độ tương tác](progress_vi.html) · [Đối chiếu roadmap](roadmap_audit_vi.md) · [Đo High 1080p](benchmark_high.json)
+[Bảng tiến độ tương tác](progress_vi.html) · [Đối chiếu roadmap](roadmap_audit_vi.md) · [Đo High 1080p](Phase2/Historical.json)
 
 ## Lõi, tài nguyên và gameplay
 
@@ -68,16 +68,16 @@ Sáu ảnh 01–06 theo mục 3.3 đo lần lượt 132,87 · 93,88 · 99,10 · 
 
 ## Bản Windows đã kiểm tra
 
-Các số liệu dưới đây thuộc bản cũ. Tệp SHA256.txt và hai launcher tại đường dẫn phát hành hiện thuộc RC Phase 4B.
+Các số liệu dưới đây thuộc bản Windows trước Phase 4B. Xem đầu trang để biết kết quả của hai bản Shipping hiện tại.
 
 - [Ảnh cửa sổ hẹp DX11](VisualReview/Shipping/DX11/Narrow/43_Title.png) · [DX12](VisualReview/Shipping/DX12/Narrow/43_Title.png) · [Số đo](shipping_title.json). Tiếng Anh 948 × 847, cả hai giữ trọn chín chữ CHEMISTRY. Từ lúc gọi trình mở đến mẫu đầu tiên có điểm sáng trên 10/255 là 2,010 giây DX11 và 2,402 giây DX12. Mẫu đầu đo được sau 1,979 và 2,357 giây. Phần trước đó chưa quan sát được. Không thể kết luận màn hình đen kéo dài trên hay dưới 2 giây khi khởi động nguội.
 - [Kiểm tra ảnh](../UnrealProject/Scripts/verify_ui_review.py) ban đầu báo sai ảnh pipet bầu bản DX11. Tâm khay rơi giữa hai pixel. Đã giữ tọa độ phân số tới bước lấy mẫu cuối cùng và giữ nguyên ngưỡng 70%. Kết quả khớp 87,2%. Ảnh đối chứng sai thiết bị (kính hiển vi) chỉ khớp 39,7%.
-- Kiểm tra Authenticode báo NotSigned cho tệp mở game và tệp Win64 Shipping. [Đo hiệu năng](benchmark_high.json) được thực hiện hai lượt trên bản Development sau khi đổi nền, kết quả lượt sau là 42,73–57,25 FPS. Chưa đạt 60 FPS ở High trên RTX 3050 Laptop 6 GB.
+- Kiểm tra Authenticode báo NotSigned cho tệp mở game và tệp Win64 Shipping. [Đo hiệu năng](Phase2/Historical.json) được thực hiện hai lượt trên bản Development sau khi đổi nền, kết quả lượt sau là 42,73–57,25 FPS. Chưa đạt 60 FPS ở High trên RTX 3050 Laptop 6 GB.
 
 
 - [BuildCookRun](UAT_Diagonal.log) hoàn tất trên UE 5.9. Có cảnh báo phụ thuộc ToolsetRegistry của plugin Fab. BuildConfiguration.xml vẫn giới hạn bốn tác vụ và đặt bAllowUBALocalExecutor=false. UE 5.9 báo tùy chọn này đã cũ, log hiển thị UBA với các tác vụ biên dịch NoUba. UAT xuất bản Win64 vào `Builds/Windows-x64`. Lần kiểm tra đầu phát hiện thư mục con vẫn có manifest cũ. Đã đối chiếu bản mới với staging rồi đồng bộ sang thư mục `Windows` có hai nút Play. Đã cập nhật đường dẫn khởi động cho cả hai thư mục.
-- [SHA-256](SHA256.txt) xác nhận 36 tệp, gồm hai tệp Play. Kiểm tra danh sách đóng gói thấy đủ 57 tài sản giao diện. Hai danh mục mô phỏng, 12 ngôn ngữ và giấy phép Lucide khớp với nguồn.
-- [Kiểm tra khởi động](shipping_smoke.json) sử dụng hồ sơ tạm, cấu hình cửa sổ 1280 × 800, tắt âm thanh. [Potato DX11](../Builds/Windows-x64/Windows/Play_Potato_DX11.cmd) phản hồi sau 17,19 giây và [Ultra DX12](../Builds/Windows-x64/Windows/Play_Ultra_DX12.cmd) sau 17,08 giây. Cả game và trình mở đều thoát mã 0. Thời điểm kiểm tra này bao gồm khoảng chờ chủ động.
+- Bảng SHA-256 lúc đó xác nhận 36 tệp, gồm hai tệp Play. Kiểm tra danh sách đóng gói thấy đủ 57 tài sản giao diện. Hai danh mục mô phỏng, 12 ngôn ngữ và giấy phép Lucide khớp với nguồn.
+- Kiểm tra khởi động sử dụng hồ sơ tạm, cấu hình cửa sổ 1280 × 800, tắt âm thanh. Potato DX11 phản hồi sau 17,19 giây và Ultra DX12 sau 17,08 giây. Cả game và trình mở đều thoát mã 0. Thời điểm kiểm tra này bao gồm khoảng chờ chủ động.
 - [Kiểm tra cửa hàng Win64](../UnrealProject/Scripts/Review_Win64_Shop.ps1) chạy riêng với [Potato DX11](shipping_shop_DX11.json) và [Ultra DX12](shipping_shop_DX12.json). Mỗi lượt tạo hồ sơ tiếng Việt riêng, dùng bàn phím từ màn hình đầu đến cửa hàng và chụp 12 ảnh cửa sổ game ở 1280 × 720. Đã đối chiếu 18 thẻ trong từng bản và kiểm tra cối và chày đã lưu, giá 35, số dư từ 200 còn 165. Các ảnh dưới đây lấy trực tiếp từ bản đóng gói.
 
 | API | Sảnh | Ba danh mục | Mua cối và chày | Esc về lưới |

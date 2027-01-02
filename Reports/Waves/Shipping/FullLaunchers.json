@@ -2,7 +2,7 @@
   {
     "build": "Shipping",
     "mode": "shell",
-    "seconds": 24.21,
+    "seconds": 17.54,
     "exit": 0,
     "edition": "Full",
     "binary": "Windows/ChemistryLabUE5.exe",
@@ -107,7 +107,7 @@
       {
         "lang": "vi",
         "page": "SpecialLab_Minerals",
-        "labels": 37,
+        "labels": 39,
         "warnings": []
       },
       {
@@ -151,7 +151,7 @@
   {
     "build": "Shipping",
     "mode": "shell",
-    "seconds": 14.5,
+    "seconds": 12.76,
     "exit": 0,
     "edition": "Full",
     "binary": "Windows/ChemistryLabUE5.exe",
@@ -256,7 +256,7 @@
       {
         "lang": "vi",
         "page": "SpecialLab_Minerals",
-        "labels": 37,
+        "labels": 39,
         "warnings": []
       },
       {

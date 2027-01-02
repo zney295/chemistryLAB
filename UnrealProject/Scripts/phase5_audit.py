@@ -44,17 +44,19 @@ def check_audio():
     mix={}
     for file in sorted((base/"ArtPipeline/Exports/Audio").glob("*.wav")):
         with wave.open(str(file)) as stream:
-            assert stream.getsampwidth()==2 and stream.getframerate()==44100
+            assert stream.getsampwidth()==2 and stream.getframerate()==44100 and stream.getnchannels() in (1,2)
             data=array.array("h",stream.readframes(stream.getnframes()))
         key=file.stem
-        normal,ducked=(.5*.55,.5*.18) if key.startswith("AMB") else (.6*.58,.6*.16) if key.startswith("UI_") else {
+        normal,ducked=(.25*.82,.25*.24) if key.startswith("AMB") else (
+            (.4225*.52,.4225*.52*.26) if key.startswith("BGM_") else (
+            (.36*.76,.36*.18) if key.startswith("UI_") else {
             "SFX_HazardAlarm":(1,1),"SFX_Boiling":(.36,.14),"SFX_FizzBubbles":(.8*.6,.38*.6),
-            "SFX_PhBeep":(.78*.6,.38*.6)}.get(key,(.78,.38))
+            "SFX_PhBeep":(.78*.6,.38*.6)}.get(key,(.78,.38))))
         rms=math.sqrt(sum(v*v for v in data)/len(data))/32768
         def db(v): return round(20*math.log10(v),2)
         mix[key]=dict(peak_dbfs=db(max(map(abs,data))/32768),rms_dbfs=db(rms),
                       default_dbfs=db(rms*normal),hazard_dbfs=db(rms*ducked))
-    assert len(mix)==20
+    assert len(mix)==23
     assert all(v["hazard_dbfs"]<mix["SFX_HazardAlarm"]["hazard_dbfs"] for k,v in mix.items() if k!="SFX_HazardAlarm")
     write("Audio",mix)
 

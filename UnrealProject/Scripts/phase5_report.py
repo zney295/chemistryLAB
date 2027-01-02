@@ -153,10 +153,10 @@ def main():
     assert read('ue5_progress_report')['status']=='passed'
     assert all(read('SettingsRestart')[k]=='passed' for k in ('write','restart'))
     audio=read('Audio')
-    assert len(audio)==20
+    assert len(audio)==23
     alarm=audio['SFX_HazardAlarm']['hazard_dbfs']
     margin=alarm-max(v['hazard_dbfs'] for k,v in audio.items() if k!='SFX_HazardAlarm')
-    assert margin>0 and (reports/'Scaffold.log').read_text('utf8').count('16 mute masks')>=2
+    assert margin>0 and (reports/'Scaffold.log').read_text('utf8').count('32 mute masks')>=2
     demo_tests=read('DemoTests')
     assert demo_tests['scores']==[100]*12 and demo_tests['dispatch_seeds']==128
     assert len(demo_tests['peaks'])==3 and len(demo_tests['endpoints'])==2

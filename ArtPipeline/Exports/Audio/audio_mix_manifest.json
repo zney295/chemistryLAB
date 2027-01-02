@@ -1,0 +1,186 @@
+{
+  "BGM_Lobby": {
+    "channels": 2,
+    "seconds": 26.667,
+    "peak_dbfs": -3.35,
+    "rms_dbfs": -16.56,
+    "loop": true,
+    "edge_step": 0
+  },
+  "BGM_LabCalm": {
+    "channels": 2,
+    "seconds": 22.857,
+    "peak_dbfs": -4.15,
+    "rms_dbfs": -18.31,
+    "loop": true,
+    "edge_step": 0
+  },
+  "BGM_LabTension": {
+    "channels": 2,
+    "seconds": 22.857,
+    "peak_dbfs": -3.61,
+    "rms_dbfs": -17.06,
+    "loop": true,
+    "edge_step": 0
+  },
+  "AMB_LabHum": {
+    "channels": 2,
+    "seconds": 8.0,
+    "peak_dbfs": -13.15,
+    "rms_dbfs": -26.7,
+    "loop": true,
+    "edge_step": 0
+  },
+  "SFX_PourLiquid": {
+    "channels": 1,
+    "seconds": 4.0,
+    "peak_dbfs": -2.85,
+    "rms_dbfs": -16.74,
+    "loop": true,
+    "edge_step": 0
+  },
+  "SFX_FizzBubbles": {
+    "channels": 1,
+    "seconds": 3.5,
+    "peak_dbfs": -3.35,
+    "rms_dbfs": -17.22,
+    "loop": true,
+    "edge_step": 1
+  },
+  "SFX_Boiling": {
+    "channels": 1,
+    "seconds": 4.0,
+    "peak_dbfs": -3.1,
+    "rms_dbfs": -18.59,
+    "loop": true,
+    "edge_step": 0
+  },
+  "SFX_BunsenFlame": {
+    "channels": 1,
+    "seconds": 3.5,
+    "peak_dbfs": -4.73,
+    "rms_dbfs": -18.0,
+    "loop": true,
+    "edge_step": 2
+  },
+  "SFX_HazardAlarm": {
+    "channels": 1,
+    "seconds": 2.0,
+    "peak_dbfs": -2.62,
+    "rms_dbfs": -12.71,
+    "loop": true,
+    "edge_step": 0
+  },
+  "SFX_DropDrip": {
+    "channels": 1,
+    "seconds": 0.38,
+    "peak_dbfs": -2.38,
+    "rms_dbfs": -18.49,
+    "loop": false,
+    "edge_step": 0
+  },
+  "SFX_GlassClink": {
+    "channels": 1,
+    "seconds": 0.55,
+    "peak_dbfs": -2.16,
+    "rms_dbfs": -16.5,
+    "loop": false,
+    "edge_step": 0
+  },
+  "SFX_GlassBreak": {
+    "channels": 1,
+    "seconds": 1.15,
+    "peak_dbfs": -1.94,
+    "rms_dbfs": -20.59,
+    "loop": false,
+    "edge_step": 0
+  },
+  "SFX_CapUnscrew": {
+    "channels": 1,
+    "seconds": 0.48,
+    "peak_dbfs": -2.73,
+    "rms_dbfs": -16.45,
+    "loop": false,
+    "edge_step": 0
+  },
+  "SFX_PhBeep": {
+    "channels": 1,
+    "seconds": 0.28,
+    "peak_dbfs": -6.38,
+    "rms_dbfs": -14.33,
+    "loop": false,
+    "edge_step": 0
+  },
+  "SFX_Blast": {
+    "channels": 1,
+    "seconds": 1.85,
+    "peak_dbfs": -1.72,
+    "rms_dbfs": -22.38,
+    "loop": false,
+    "edge_step": 0
+  },
+  "SFX_Drawer": {
+    "channels": 1,
+    "seconds": 0.48,
+    "peak_dbfs": -7.96,
+    "rms_dbfs": -22.66,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Click": {
+    "channels": 1,
+    "seconds": 0.065,
+    "peak_dbfs": -10.46,
+    "rms_dbfs": -25.06,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Back": {
+    "channels": 1,
+    "seconds": 0.11,
+    "peak_dbfs": -10.75,
+    "rms_dbfs": -22.93,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Toggle": {
+    "channels": 1,
+    "seconds": 0.095,
+    "peak_dbfs": -10.46,
+    "rms_dbfs": -22.25,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Purchase": {
+    "channels": 1,
+    "seconds": 0.28,
+    "peak_dbfs": -9.63,
+    "rms_dbfs": -21.08,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Error": {
+    "channels": 1,
+    "seconds": 0.175,
+    "peak_dbfs": -10.17,
+    "rms_dbfs": -20.8,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Discovery": {
+    "channels": 1,
+    "seconds": 0.34,
+    "peak_dbfs": -10.46,
+    "rms_dbfs": -21.18,
+    "loop": false,
+    "edge_step": 0
+  },
+  "UI_Achievement": {
+    "channels": 1,
+    "seconds": 0.46,
+    "peak_dbfs": -9.63,
+    "rms_dbfs": -22.05,
+    "loop": false,
+    "edge_step": 0
+  }
+}

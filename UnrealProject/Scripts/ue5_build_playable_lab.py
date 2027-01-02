@@ -32,7 +32,7 @@ POSES = {"Anim_Idle_Ready", "Anim_Grip_ReagentBottle", "Anim_Pinch_PipetteDroppe
          "Anim_Turn_BuretteStopcock"}
 WAVS = sorted((EXPORT / "Audio").glob("*.wav"))
 LOOPS = {"SFX_PourLiquid", "SFX_FizzBubbles", "SFX_Boiling", "SFX_BunsenFlame",
-         "SFX_HazardAlarm", "AMB_LabHum"}
+         "SFX_HazardAlarm", "AMB_LabHum", "BGM_Lobby", "BGM_LabCalm", "BGM_LabTension"}
 FLASK = "SM_Flask_Erlenmeyer_250ml"
 LIQUID = "SM_Flask250_LiquidVolume"
 BODIES = ("SM_Bottle_ClearReagent_250ml", "SM_Bottle_AmberNarrow_250ml")
@@ -282,11 +282,11 @@ def animations(skeleton):
     require(len(found) >= 4 and set(found) == POSES, str(found))
 
 
-def audio():
+def audio(force=False):
     names = []
     for path in WAVS:
         target = "/Game/Audio/" + path.stem
-        wave = cached(target, u.SoundWave)
+        wave = None if force else current_source(target, path, u.SoundWave)
         if not wave:
             t = task("Audio", path)
             t.destination_path = "/Game/Audio"
@@ -2511,6 +2511,8 @@ def refresh(scope):
                     and header[25] == 6, str(path))
         import_textures(pngs)
         REPORT["textures"] = sorted(TEX)
+    elif scope == "audio":
+        audio(force=True)
     else:
         raise ValueError("Unknown refresh scope "+scope)
     REPORT["status"] = "passed"

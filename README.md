@@ -41,8 +41,8 @@
 
 | Hạng mục | Kết quả kiểm chứng | Nguồn |
 |---|---|---|
-| **Lõi `ChemSimCore` (MSVC 14.38 Release `/MD`)** | **91/91** test cases · **15,759** assertions PASS · C99 ABI PASS | `ChemSimCore/tests/` |
-| **Scaffold, ABI & Bản địa hóa** | **50** hàm ABI · **12** ngôn ngữ × **550** khóa (0 thiếu/lỗi) · Font Việt PASS | `UnrealProject/validate_ue5_scaffold.py` |
+| **Lõi `ChemSimCore` (MSVC 14.38 Release `/MD`)** | **92/92** test cases · **15,820** assertions PASS · C99 ABI PASS | [Bộ kiểm thử](ChemSimCore/tests/) |
+| **Scaffold, ABI & Bản địa hóa** | **50** hàm ABI · **12** ngôn ngữ × **550** khóa Full / **513** khóa Demo · Font Việt PASS | [Scaffold](UnrealProject/validate_ue5_scaffold.py) · [Demo](Reports/Waves/Shipping/DemoData.json) |
 | **Hiệu năng DX12 1080p High (RTX 3050 Laptop 6 GB)** | **5/5 góc ≥ 84 FPS** (`84,14–99,42 FPS`, P95 `11,24–13,59 ms ≤ 16,67 ms`) | [Reports/benchmark_high.json](Reports/benchmark_high.json) |
 | **Đóng gói Win64 Shipping (`Demo` & `Full`)** | Mã hóa `.pak` AES + UFS (`0` JSON rời), launcher DX12/DX11 PASS, `0` cảnh báo bố cục | [Reports/SHA256.txt](Reports/SHA256.txt) |
 

@@ -225,7 +225,7 @@ void ALabVesselActor::Tick(float Dt)
     IncidentAlarmSeconds=FMath::Max(0.f,IncidentAlarmSeconds-Dt);
     if (bBroken)
     {
-        LabAudio::Loop(Alarm,IncidentAlarmSeconds>0 ? Sim->GetMasterVolume()*Sim->GetSfxVolume() : 0.f);
+        LabAudio::Loop(Alarm,IncidentAlarmSeconds>0 ? LabAudio::Curve(Sim->GetMasterVolume())*LabAudio::Curve(Sim->GetSfxVolume()) : 0.f);
         return;
     }
     const bool bPowered = IsValid(Hotplate) && !Hotplate->IsLocked();
@@ -349,7 +349,7 @@ void ALabVesselActor::Tick(float Dt)
         SilverMat->SetScalarParameterValue(TEXT("SilverMirrorCoverage"),Visual.SilverMirrorCoverage);
     UpdateSurface(Dt,bFast);
     ManualStirTime = FMath::Max(0.f,ManualStirTime-Dt);
-    const float Gain = Sim->GetMasterVolume()*Sim->GetSfxVolume();
+    const float Gain = LabAudio::Curve(Sim->GetMasterVolume())*LabAudio::Curve(Sim->GetSfxVolume());
     LabAudio::Loop(Fizz,(Visual.HazardFlags ? .38f : .8f)*Gain*FMath::Clamp(Visual.BubbleRateHz/35.f,0.f,.6f));
     LabAudio::Loop(Boil,Visual.TemperatureC >= 92 ? (Visual.HazardFlags ? .14f : .36f)*Gain : 0.f);
     LabAudio::Loop(Alarm,Visual.HazardFlags || IncidentAlarmSeconds>0 ? Gain : 0.f);
