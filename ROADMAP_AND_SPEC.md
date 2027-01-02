@@ -8,12 +8,42 @@
 
 ## 1. Tầm Nhìn & Lộ Trình Phát Triển (Gần → Xa)
 
+### Kiểm chứng bản `62f79e6` · 02/01/2027
+
+- **ChemSimCore** đạt 92/92 bài thử C++ và 15.820/15.820 phép kiểm trên MSVC 14.38 Release `/MD`. Chương trình C99 thoát mã 0.
+- **Nội dung** có đủ 12 ngôn ngữ. [Full](Reports/Waves/Shipping/FullVerify.json) có 102 chất, 30 hợp đồng và 551 khóa mỗi ngôn ngữ. [Demo](Reports/Waves/Shipping/DemoVerify.json) có 47 chất, 12 hợp đồng và 514 khóa mỗi ngôn ngữ.
+- **Âm thanh** gồm [23 tệp WAV 44,1 kHz](ArtPipeline/Exports/Audio/). Ba bản nhạc nền stereo `BGM_Lobby`, `BGM_LabCalm` và `BGM_LabTension` chuyển theo trạng thái trò chơi. 20 tệp còn lại gồm 12 hiệu ứng, 7 âm thanh giao diện và 1 âm thanh môi trường.
+- **Phát hành Win64 Shipping.** [Demo 615,27 MiB và Full 619,64 MiB](Reports/Waves/Shipping/Delivery.json) đều có đủ [23 tài sản âm thanh](Reports/Waves/Shipping/AudioAssets.json). Cả [4 lượt chạy](Reports/shipping_smoke.json) trên Potato DX11 và Ultra DX12 đều phản hồi và thoát mã 0. Đã đối chiếu [SHA-256 của 60 tệp](Reports/SHA256.txt) từ thư mục `Builds/`.
+- **Bố cục.** Hai bản đạt 96/96 tổ hợp ngôn ngữ và độ phân giải. Mỗi bản có một cảnh báo ở Phòng Đặc Biệt tiếng Việt, 1920×1200. [Đo trực tiếp trên ảnh](Reports/Waves/Shipping/LayoutReview.json) xác nhận đoạn văn hiển thị đủ trên hai dòng. Xem [phạm vi kiểm tra và giới hạn](Reports/global_release_checklist.md).
+
+#### Hiệu năng Development · High DX12
+
+[Lượt đo trên RTX 3050 Laptop 6 GB](Reports/benchmark_high.json) đạt **5/5 góc ≥ 60 FPS và P95 ≤ 16,67 ms** ở 1920×1080, tỉ lệ dựng hình 85%. GPU ở mức 0% trước khi mở và sau khi thoát. Mỗi góc chạy 120 khung hình khởi động rồi đo 300 khung hình, tắt âm thanh và VSync. Góc 03 dùng hiệu ứng dàn sẵn.
+
+| Góc đo | FPS trung bình | P95 (ms) |
+|---|---:|---:|
+| 01 · Toàn cảnh | 107,83 | 10,45 |
+| 02 · Dụng cụ thủy tinh trên bàn | 101,52 | 11,37 |
+| 03 · Màu dung dịch, luồng khí và ngọn lửa | 110,14 | 10,45 |
+| 04 · Tay cầm chai | 92,90 | 12,08 |
+| 05 · Giao diện trong phòng lab | 94,85 | 11,97 |
+
+#### Hiệu năng Win64 Shipping
+
+Cả bốn lượt đo đều bắt đầu khi GPU ở mức 0% và đạt hai ngưỡng trên ở cả năm góc. Bảng ghi khoảng giá trị từ thấp nhất đến cao nhất. Potato chạy trên cùng RTX 3050 Laptop 6 GB. Chưa đo trên iGPU.
+
+| Bản | Đồ họa | FPS theo góc | P95 theo góc (ms) |
+|---|---|---:|---:|
+| [Demo](Reports/Waves/Shipping/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final.json) | High DX12 · 1920×1080 · 85% | 100,25–122,00 | 9,26–11,42 |
+| [Full](Reports/Waves/Shipping/Phase5C_Full_benchmark_dx12_1920x1080_vi_Final.json) | High DX12 · 1920×1080 · 85% | 100,29–121,36 | 9,44–11,10 |
+| [Demo](Reports/Waves/Shipping/Phase5C_Demo_benchmark_dx11_1280x720_vi_Final.json) | Potato DX11 · 1280×720 · 60% | 343,65–416,19 | 2,76–3,26 |
+| [Full](Reports/Waves/Shipping/Phase5C_Full_benchmark_dx11_1280x720_vi_Final.json) | Potato DX11 · 1280×720 · 60% | 340,53–418,31 | 2,67–3,52 |
+
 ### Tủ hóa chất và bàn thực hành · 02/01/2027
 
 - Bàn chính khởi động với dụng cụ và bình rỗng. Tủ giữ 102 chất trong bản Full và 47 chất trong Demo. Phím `C` có thể gán lại. Khay cạnh tủ có tám vị trí cho ba hũ bột, hai chai trong, hai chai hổ phách và một hũ ngâm dầu. Chọn để lấy hoặc đổi, trả từng chai hoặc thu tất cả. Tủ chỉ trừ kho khi cấp mẫu.
 - Danh mục Full dùng 83 chất rắn tính bằng gam, gồm 81 hũ bột hoặc tinh thể và hai hũ kim loại kiềm. Còn lại 19 chất lỏng và dung dịch. ChemSimCore hòa tan chất rắn theo lượng nước sẵn có. Buret và pipet có thể chuyển dung dịch đã pha giữa hai bình. Đường chuẩn độ lấy số liệu từ các lần chuyển thành công.
 - Khi ngắm bình để thao tác hoặc xem thành phần, góc nhìn chuyển về 62°. Giữ chuột phải để xem ở 50°. Giảm chuyển động bỏ dịch chuyển mắt. Bài Di chuyển kiểm tra khoảng đi, hướng ngắm nhãn H₂O và thời gian giữ chuột phải. Lời nhắc đặt chai dùng cùng phép kiểm tra mặt đỡ với thao tác đặt.
-- ChemSimCore đạt 92/92 bài thử C++ và 15.820/15.820 phép kiểm trên MSVC 14.38 Release `/MD`. Chương trình C99 thoát mã 0. [Full](Reports/Waves/Shipping/FullVerify.json) có 30 hợp đồng và 550 khóa mỗi ngôn ngữ. [Demo](Reports/Waves/Shipping/DemoVerify.json) có 12 hợp đồng và 513 khóa mỗi ngôn ngữ. Cả hai bản hỗ trợ đủ 12 ngôn ngữ.
 - [Kiểm tra bản đồ](Reports/ue5_smoke_report.json) ghi nhận bàn chính có 0 chai thuốc thử, tủ có 102 nhãn và [dữ liệu phản chiếu vẫn còn sau khi mở lại](Reports/Cabinet/PIE_dx11.json). [Số đo camera](Reports/Cabinet/) bao phủ 1024×576, 1280×720, 1680×720 và 1920×1080. Xem [hướng dẫn chơi](docs/GAMEPLAY_GUIDE.md).
 
 ### Wave 1–5 · Bản PC 0.2.1 · 01/01/2027
@@ -109,7 +139,7 @@ Số liệu ở mục 1.1 và bảng dưới ghi lại các giai đoạn trướ
 +-----------------------------------------------------------------------+
 |  Tầng 1: Nguồn Art & Audio (ArtPipeline/)                 |
 |  - Blender 5.2 script tái tạo 100% (FBX, UCX_, Sockets, 1K PBR)       |
-|  - Nhãn hóa chất 512×512 GHS, 10+ clip WAV 44.1 kHz                   |
+|  - 102 nhãn GHS 1024×1024, 23 tệp WAV 44,1 kHz gồm 3 bản nhạc stereo  |
 +-----------------------------------------------------------------------+
 ```
 
@@ -241,7 +271,7 @@ Xem [giao diện theo từng màn hình](Reports/UI_review.html) và [nguồn th
 - **Mục tiêu kiểm tra:** Đạt điều kiện thành tựu bật toast đúng 1 lần duy nhất, không lặp lại sau khi reload save; Sổ tay lưu đúng công thức đã làm và hiển thị sạch trên cả 12 ngôn ngữ.
 
 ### 4.6 Lưu Trữ, Âm Thanh, Ngôn Ngữ & Khả Năng Tiếp Cận
-- **Lưu trữ.** Hồ sơ phiên bản 5 đọc được các phiên bản 1–5. Full dùng `Saved/LabUserProfile.json`, Demo dùng `Saved/Demo/LabUserProfile.json`. Tiến trình gồm Sự nghiệp, số dư, kho, thành tựu và Sổ tay. `EquippedKit` lưu riêng đồ bảo hộ đang đeo và được đối chiếu với kho khi nạp lại. Hồ sơ còn lưu đồ họa, âm lượng bốn kênh (`Master`, `SFX`, `Ambience`, `UI`), ngôn ngữ và phím tùy chỉnh.
+- **Lưu trữ.** Hồ sơ phiên bản 5 đọc được các phiên bản 1–5. Full dùng `Saved/LabUserProfile.json`, Demo dùng `Saved/Demo/LabUserProfile.json`. Tiến trình gồm Sự nghiệp, số dư, kho, thành tựu và Sổ tay. `EquippedKit` lưu riêng đồ bảo hộ đang đeo và được đối chiếu với kho khi nạp lại. Hồ sơ còn lưu đồ họa, âm lượng năm kênh (`Master`, `SFX`, `Ambience`, `UI`, `Music`), ngôn ngữ và phím tùy chỉnh.
 - **Đa ngôn ngữ (12 ngôn ngữ):** `en`, `vi`, `zh-Hans`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `pl`, `tr` — 100% chuỗi UI đi qua `ULabLocalizationSubsystem` + `Content/Data/localization.json`, kiểm tra tự động cùng số lượng khóa và không có ký tự `?` lỗi mã hóa.
 - **Tương thích bàn phím & màn hình:** Key Rebinding đầy đủ (hỗ trợ AZERTY/QWERTZ); UI không đè chữ ở `16:9` (1920×1080), `16:10` (1920×1200 / Steam Deck 1280×800), và `21:9` (2560×1080).
 

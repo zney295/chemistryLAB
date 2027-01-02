@@ -1,20 +1,66 @@
 ﻿[
     {
+        "edition":  "Demo",
         "tier":  "Potato",
         "api":  "-dx11",
-        "pid":  79080,
-        "seconds":  17.17,
+        "requestedSize":  [
+                              1280,
+                              720
+                          ],
+        "windowSeconds":  1.22,
+        "seconds":  17.24,
         "responsive":  true,
         "exit":  0,
-        "bootstrapExit":  0
+        "bootstrapExit":  0,
+        "binary_sha256":  "af97d41ba6b1ad8f4f6f1b23be2c6cb6c25820b7d7407e74a6be09fe851db770",
+        "bootstrap_sha256":  "daa3395552948102cc669465329764b86af060b17e9deb51fdab0c97a1eab479"
     },
     {
+        "edition":  "Demo",
         "tier":  "Ultra",
         "api":  "-dx12",
-        "pid":  88180,
-        "seconds":  17.06,
+        "requestedSize":  [
+                              1920,
+                              1080
+                          ],
+        "windowSeconds":  1.06,
+        "seconds":  17.07,
         "responsive":  true,
         "exit":  0,
-        "bootstrapExit":  0
+        "bootstrapExit":  0,
+        "binary_sha256":  "af97d41ba6b1ad8f4f6f1b23be2c6cb6c25820b7d7407e74a6be09fe851db770",
+        "bootstrap_sha256":  "daa3395552948102cc669465329764b86af060b17e9deb51fdab0c97a1eab479"
+    },
+    {
+        "edition":  "Full",
+        "tier":  "Potato",
+        "api":  "-dx11",
+        "requestedSize":  [
+                              1280,
+                              720
+                          ],
+        "windowSeconds":  1.03,
+        "seconds":  17.04,
+        "responsive":  true,
+        "exit":  0,
+        "bootstrapExit":  0,
+        "binary_sha256":  "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92",
+        "bootstrap_sha256":  "daa3395552948102cc669465329764b86af060b17e9deb51fdab0c97a1eab479"
+    },
+    {
+        "edition":  "Full",
+        "tier":  "Ultra",
+        "api":  "-dx12",
+        "requestedSize":  [
+                              1920,
+                              1080
+                          ],
+        "windowSeconds":  1.05,
+        "seconds":  17.07,
+        "responsive":  true,
+        "exit":  0,
+        "bootstrapExit":  0,
+        "binary_sha256":  "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92",
+        "bootstrap_sha256":  "daa3395552948102cc669465329764b86af060b17e9deb51fdab0c97a1eab479"
     }
 ]

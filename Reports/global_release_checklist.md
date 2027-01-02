@@ -1,5 +1,20 @@
 # Chemistry Lab 3D · Phòng lab trên núi · UE 5.9
 
+## Win64 Shipping · Demo và Full · 02/01/2027
+
+Hai bản dùng mã nguồn `62f79e6`. Mỗi lượt cook kết thúc với 0 lỗi và 0 cảnh báo. Sau khi tách ký hiệu gỡ lỗi, cả hai gói đều có 30 tệp, không có JSON rời. Mỗi gói mã hóa chỉ mục và cả 5.302 mục trong `.pak` bằng AES với [khóa riêng](Waves/Shipping/PrivateCheck.json).
+
+| Bản | Dung lượng | Hóa chất | Hợp đồng | Khóa mỗi ngôn ngữ | Khởi chạy |
+|---|---:|---:|---:|---:|---|
+| [Demo](Waves/Shipping/DemoVerify.json) | 615,27 MiB | 47 | 12 | 514 | [DX11 và DX12 đạt](Waves/Shipping/DemoLaunchers.json) |
+| [Full](Waves/Shipping/FullVerify.json) | 619,64 MiB | 102 | 30 | 551 | [DX11 và DX12 đạt](Waves/Shipping/FullLaunchers.json) |
+
+- **Thư mục phát hành.** [Bốn lượt chạy thử](shipping_smoke.json) trên Potato DX11 và Ultra DX12 đều phản hồi sau 17,04–17,24 giây. Game và trình khởi chạy đều thoát mã 0. [Kết quả nghiệm thu](Waves/Shipping/Delivery.json) xác nhận hồ sơ người chơi không đổi. [Bảng SHA-256](SHA256.txt) khớp đủ 60 tệp, đường dẫn tính từ `Builds/`.
+- **Hiệu năng.** [Development High DX12](benchmark_high.json) đạt 92,90–110,14 FPS, P95 10,45–12,08 ms. Cả hai bản [Shipping](../ROADMAP_AND_SPEC.md#hiệu-năng-win64-shipping) đều đạt 5/5 góc trên High DX12 và Potato DX11. Đo trên RTX 3050 Laptop 6 GB với âm thanh tắt.
+- **Âm thanh.** Cả hai danh sách UFS có đủ 23 cặp `.uasset` và `.ubulk` cho 3 bản nhạc nền stereo và 20 âm thanh còn lại. Đã đối chiếu [đầu vào của từng bản cook](Waves/Shipping/AudioAssets.json) và xem ảnh trang âm thanh có năm thanh chỉnh. Chưa đánh giá bằng tai.
+- **Giao diện.** Mỗi bản chạy 12 ngôn ngữ ở bốn độ phân giải. Demo có 912 ảnh và 23.508 nhãn, Full có 864 ảnh và 24.324 nhãn. Lượt Full 1920×1200 đầu tiên thiếu dòng ghi nhận trang trợ năng tiếng Trung giản thể. Lượt chạy lại có đủ 216 ảnh và bản ghi tương ứng. Slate báo một cảnh báo ngắt dòng cho mỗi bản tại Phòng Đặc Biệt tiếng Việt ở 1920×1200. [Đối chiếu hai ảnh gốc](Waves/Shipping/LayoutReview.json) xác nhận đủ dấu, hai dòng chữ nằm trong cột và còn 2 px bên phải.
+- **Hiệu ứng.** [Demo](Waves/Shipping/Effects_Demo_Final.json) và [Full](Waves/Shipping/Effects_Full_Final.json) đều đạt 42/42 phép kiểm tự động. Ảnh `Jar_Lift` của Demo DX11 và Full DX12 chỉ thấy bàn, không thấy tay cầm hũ. Ảnh `10_Powder` trong [lượt kiểm tra tủ trước đó](Cabinet/Cabinet_dx12_1920x1080_vi.json) cho thấy thao tác rót bột.
+
 ## Phase 4B · Win64 Shipping RC
 
 [Báo cáo Phase 4B](Phase4B/index.html) · [Phương pháp kiểm tra](Phase4B/Summary.md) · [Gói Windows](Phase4B/ShippingVerify.json) · [SHA-256 của 32 tệp](Phase4B/SHA256-pending.txt)

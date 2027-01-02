@@ -1,7 +1,7 @@
 {
   "build": "Shipping",
   "mode": "effects",
-  "seconds": 48.65,
+  "seconds": 48.41,
   "exit": 0,
   "edition": "Full",
   "binary": "Windows/ChemistryLabUE5/Binaries/Win64/ChemistryLabUE5-Win64-Shipping.exe",
@@ -54,5 +54,5 @@
     "VisualReview/Waves_Phase5C_Full_effects_dx12_1920x1080_vi_Final/Jar_Lift.png"
   ],
   "layout": [],
-  "binary_sha256": "7d1ef3cde94f17c8b1aa91a4e5743ee1652de62435b5251e06417ca117646cde"
+  "binary_sha256": "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92"
 }

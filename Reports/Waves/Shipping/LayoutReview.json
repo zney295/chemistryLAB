@@ -1,5 +1,5 @@
 {
-  "source_commit": "372c05e7888dcee38cae886a3f35a5699eec105b",
+  "source_commit": "62f79e61ece5417984f51abab0fb5425272a06d8",
   "method": "Inspected the original 1920x1200 Vietnamese Special Lab frames at full size. Compared the rendered lines to SpecialInfo. Measured dark text on the light panel against the full-width ticket button in the same column. Pixel bounds are inclusive.",
   "lines": [
     "Khoáng chất dùng không giới hạn. Kho và điểm an",
@@ -10,11 +10,21 @@
   "right_margin_px": 2,
   "result": "All text and diacritics are visible on two lines. The paragraph clears the ticket count below.",
   "Demo": {
-    "binary_sha256": "f06a6c6c2983efdb51fb59919d11f32be4c359e70ffd7434fcdedaaa2ba7178d",
+    "binary_sha256": "af97d41ba6b1ad8f4f6f1b23be2c6cb6c25820b7d7407e74a6be09fe851db770",
     "reviewed_wraps": [
       {
         "image": "VisualReview/Waves_Phase5C_Demo_matrix_dx12_1920x1200_Final/vi/SpecialLab.png",
-        "sha256": "161bda6d45d50805504570a7319257771da65f80d86c3e5d60e18afda393e785",
+        "sha256": "570152e85df4c76cf7a78372f244162b6bb25e9b362cf3db0574d0f3fae8fc40",
+        "warnings": ["484x47/481x47 Khoáng chất dùng không giới hạn. Kho và điểm an toàn trong Sự nghiệp giữ nguyên."]
+      }
+    ]
+  },
+  "Full": {
+    "binary_sha256": "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92",
+    "reviewed_wraps": [
+      {
+        "image": "VisualReview/Waves_Phase5C_Full_matrix_dx12_1920x1200_Final/vi/SpecialLab.png",
+        "sha256": "2b96fe93d72a93037b27d86987e4b4002326bb4b4517bee26e1bb03d5dbff7b1",
         "warnings": ["484x47/481x47 Khoáng chất dùng không giới hạn. Kho và điểm an toàn trong Sự nghiệp giữ nguyên."]
       }
     ]

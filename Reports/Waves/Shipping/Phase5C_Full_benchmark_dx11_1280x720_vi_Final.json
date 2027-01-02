@@ -1,0 +1,87 @@
+{
+  "build": "Shipping",
+  "mode": "benchmark",
+  "seconds": 9.69,
+  "exit": 0,
+  "edition": "Full",
+  "binary": "Windows/ChemistryLabUE5/Binaries/Win64/ChemistryLabUE5-Win64-Shipping.exe",
+  "size": [
+    1280,
+    720
+  ],
+  "rhi": "D3D11",
+  "tier": 0,
+  "scale": 60.0,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "reagents": 102,
+  "contracts": 30,
+  "locales": 12,
+  "images": [
+    "VisualReview/Waves_Phase5C_Full_benchmark_dx11_1280x720_vi_Final/01_Lab_Overview.png",
+    "VisualReview/Waves_Phase5C_Full_benchmark_dx11_1280x720_vi_Final/02_Bench_Glassware_Labels.png",
+    "VisualReview/Waves_Phase5C_Full_benchmark_dx11_1280x720_vi_Final/03_Reaction_Color_Plume_Flame.png",
+    "VisualReview/Waves_Phase5C_Full_benchmark_dx11_1280x720_vi_Final/04_FPS_Hands_View.png",
+    "VisualReview/Waves_Phase5C_Full_benchmark_dx11_1280x720_vi_Final/05_HUD_And_Menu.png"
+  ],
+  "layout": [],
+  "binary_sha256": "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92",
+  "gpu_before_launch": {
+    "busy_percent": 0,
+    "vram_mib": 1353,
+    "temperature_c": 59
+  },
+  "gpu_after_exit": {
+    "busy_percent": 0,
+    "vram_mib": 1353,
+    "temperature_c": 63
+  },
+  "cpu_scheduling": "Hidden process, Windows execution-speed throttling disabled, default priority and affinity",
+  "target_fps": 60,
+  "vsync": false,
+  "audio": false,
+  "metric": "300 game-thread frame intervals per pose after 120 warmup frames. PNG capture excluded.",
+  "poses": [
+    {
+      "name": "01_Lab_Overview",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 354.41,
+      "p95_ms": 3.4,
+      "max_ms": 3.72
+    },
+    {
+      "name": "02_Bench_Glassware_Labels",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 418.31,
+      "p95_ms": 2.71,
+      "max_ms": 3.28
+    },
+    {
+      "name": "03_Reaction_Color_Plume_Flame",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 412.36,
+      "p95_ms": 2.67,
+      "max_ms": 3.19
+    },
+    {
+      "name": "04_FPS_Hands_View",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 355.55,
+      "p95_ms": 3.22,
+      "max_ms": 3.67
+    },
+    {
+      "name": "05_HUD_And_Menu",
+      "frames": 300,
+      "warmup": 120,
+      "fps": 340.53,
+      "p95_ms": 3.52,
+      "max_ms": 4.04
+    }
+  ],
+  "target_p95_ms": 16.67,
+  "all_poses_at_target": true
+}

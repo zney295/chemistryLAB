@@ -1,10 +1,10 @@
 {
   "edition": "Full",
-  "bytes": 648292677,
+  "bytes": 649736598,
   "files": 30,
-  "binary_sha256": "7d1ef3cde94f17c8b1aa91a4e5743ee1652de62435b5251e06417ca117646cde",
+  "binary_sha256": "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92",
   "pak_bytes": 48651675,
-  "sha256": "7684b285cc637d31534f6b8ec7986f0f95ec6b19440d4da6690da949c11d738f",
+  "sha256": "dc46826dea3fd117b6e0dfbb26b6442105c8c2f32396d5c701429a5dad4bff95",
   "loose_json": 0,
   "catalog_images": 107,
   "labels": 102,
@@ -17,14 +17,14 @@
     4,
     5
   ],
-  "keys": 550,
+  "keys": 551,
   "languages": 12,
   "data": {
     "BeVietnamPro-Bold.ttf": "7f738fe5c43c8872807b20e2d30d42163618de8a4daf7f48a939adac32c16847",
     "BeVietnamPro-OFL.txt": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
     "BeVietnamPro-Regular.ttf": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
     "contracts.json": "e739379bbecb8d5bea1759e5ae9ef61d1eb7c4b2ebe7a556a9e4186dd80fbeca",
-    "localization.json": "61a2bce59b9e8948db4fa97abf1c730c6fa538518f835d3908fb34f268f7910f",
+    "localization.json": "e284ef69e133a77072b9589bf9a7a4c0d0af47eb86f352880a98171f66e7c12e",
     "Lucide-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "reagents.json": "e7a5b92905ef19916a4c8908d2a142916af1166debd2d5d39a073348bb325cee"
   },

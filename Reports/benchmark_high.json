@@ -17,53 +17,53 @@
     {
       "name": "01_Lab_Overview",
       "frames": 300,
-      "fps": 100.86,
-      "p95_ms": 11.01,
-      "max_ms": 12.72,
+      "fps": 107.83,
+      "p95_ms": 10.45,
+      "max_ms": 12.52,
       "screenshot": "VisualReview/HighBenchmark/01_Lab_Overview.png"
     },
     {
       "name": "02_Bench_Glassware_Labels",
       "frames": 300,
-      "fps": 83.8,
-      "p95_ms": 13.59,
-      "max_ms": 15.63,
+      "fps": 101.52,
+      "p95_ms": 11.37,
+      "max_ms": 13.42,
       "screenshot": "VisualReview/HighBenchmark/02_Bench_Glassware_Labels.png"
     },
     {
       "name": "03_Reaction_Color_Plume_Flame",
       "frames": 300,
-      "fps": 86.97,
-      "p95_ms": 13.22,
-      "max_ms": 14.98,
+      "fps": 110.14,
+      "p95_ms": 10.45,
+      "max_ms": 12.35,
       "screenshot": "VisualReview/HighBenchmark/03_Reaction_Color_Plume_Flame.png"
     },
     {
       "name": "04_FPS_Hands_View",
       "frames": 300,
-      "fps": 84.06,
-      "p95_ms": 13.49,
-      "max_ms": 14.43,
+      "fps": 92.9,
+      "p95_ms": 12.08,
+      "max_ms": 15.4,
       "screenshot": "VisualReview/HighBenchmark/04_FPS_Hands_View.png"
     },
     {
       "name": "05_HUD_And_Menu",
       "frames": 300,
-      "fps": 86.84,
-      "p95_ms": 13.02,
-      "max_ms": 13.94,
+      "fps": 94.85,
+      "p95_ms": 11.97,
+      "max_ms": 13.09,
       "screenshot": "VisualReview/HighBenchmark/05_HUD_And_Menu.png"
     }
   ],
   "gpu_before_launch": {
     "busy_percent": 0,
-    "vram_mib": 1720,
-    "temperature_c": 62
+    "vram_mib": 1574,
+    "temperature_c": 51
   },
   "gpu_after_exit": {
-    "busy_percent": 1,
-    "vram_mib": 1720,
-    "temperature_c": 64
+    "busy_percent": 0,
+    "vram_mib": 1555,
+    "temperature_c": 61
   },
   "cpu_scheduling": "Hidden process, Windows execution-speed throttling disabled, default priority and affinity"
 }

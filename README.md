@@ -32,19 +32,23 @@
   - **Phòng Đặc Biệt & Thử nghiệm Tự do:** mở sẵn thiết bị, dùng khoáng chất tự nhiên / vật tư không giới hạn, cùng **20 bài huấn luyện** tương tác.
   - **An toàn & Hậu quả:** cảnh báo `Toxic`, `Flammable`, `Oxidizer`, `Hot`, `Corrosive`, hỗ trợ chế độ **Lớp học** (tắt phạt) và **Khắc nghiệt (Hardcore)**.
 - **Giao diện, Đa ngôn ngữ & Hiệu năng:**
-  - Giao diện **Slate FreeType Vector** (Be Vietnam Pro + fallback đa chữ viết), hỗ trợ **12 ngôn ngữ** (`en`, `vi`, `zh-Hans`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `pl`, `tr`) × **550 khóa** (Full) / **513 khóa** (Demo), giữ nguyên ký hiệu hóa học phổ quát (`H₂O`, `Cu²⁺`, `⇌`, `→`).
+  - Giao diện **Slate FreeType Vector** (Be Vietnam Pro + fallback đa chữ viết), hỗ trợ **12 ngôn ngữ** (`en`, `vi`, `zh-Hans`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `pl`, `tr`) × **551 khóa** (Full) / **514 khóa** (Demo), giữ nguyên ký hiệu hóa học phổ quát (`H₂O`, `Cu²⁺`, `⇌`, `→`).
+  - Nhạc nền chuyển giữa sảnh, phòng lab yên tĩnh và tình huống căng thẳng. Có thể chỉnh riêng âm lượng **Nhạc nền** trong phần cài đặt âm thanh.
   - **4 mức đồ họa** từ **Ultra DX12 Lumen** xuống **Potato DX11** (`r.DynamicGlobalIlluminationMethod=0`, tùy chỉnh `r.ScreenPercentage`) và chế độ **Giảm chuyển động (Reduced Motion)**.
 
 ---
 
-## Số liệu kiểm chứng mới nhất
+## Số liệu kiểm chứng · Mã nguồn `62f79e6` · 02/01/2027
 
 | Hạng mục | Kết quả kiểm chứng | Nguồn |
 |---|---|---|
 | **Lõi `ChemSimCore` (MSVC 14.38 Release `/MD`)** | **92/92** test cases · **15,820** assertions PASS · C99 ABI PASS | [Bộ kiểm thử](ChemSimCore/tests/) |
-| **Scaffold, ABI & Bản địa hóa** | **50** hàm ABI · **12** ngôn ngữ × **550** khóa Full / **513** khóa Demo · Font Việt PASS | [Scaffold](UnrealProject/validate_ue5_scaffold.py) · [Demo](Reports/Waves/Shipping/DemoData.json) |
-| **Hiệu năng DX12 1080p High (RTX 3050 Laptop 6 GB)** | **5/5 góc ≥ 84 FPS** (`84,14–99,42 FPS`, P95 `11,24–13,59 ms ≤ 16,67 ms`) | [Reports/benchmark_high.json](Reports/benchmark_high.json) |
-| **Đóng gói Win64 Shipping (`Demo` & `Full`)** | Mã hóa `.pak` AES + UFS (`0` JSON rời), launcher DX12/DX11 PASS, `0` cảnh báo bố cục | [Reports/SHA256.txt](Reports/SHA256.txt) |
+| **Scaffold, ABI & Bản địa hóa** | **50** hàm ABI · **12** ngôn ngữ × **551** khóa Full / **514** khóa Demo · Font Việt PASS | [Scaffold](UnrealProject/validate_ue5_scaffold.py) · [Full](Reports/Waves/Shipping/FullVerify.json) · [Demo](Reports/Waves/Shipping/DemoVerify.json) |
+| **Âm thanh Demo và Full** | Cả hai gói có đủ tài sản của **23 tệp WAV**, gồm **3 bản BGM stereo** và 20 âm thanh hiệu ứng, giao diện và môi trường | [Đối chiếu UFS](Reports/Waves/Shipping/AudioAssets.json) |
+| **Development · High DX12 1080p, 85% (RTX 3050 Laptop 6 GB)** | **5/5 góc đạt ≥ 60 FPS và P95 ≤ 16,67 ms** · 92,90–110,14 FPS · P95 10,45–12,08 ms · Tắt âm thanh khi đo | [Số đo từng góc](Reports/benchmark_high.json) |
+| **Shipping · High DX12 1080p, 85%** | Demo 100,25–122,00 FPS · Full 100,29–121,36 FPS · P95 cao nhất 11,42 ms trên cùng GPU | [Demo](Reports/Waves/Shipping/Phase5C_Demo_benchmark_dx12_1920x1080_vi_Final.json) · [Full](Reports/Waves/Shipping/Phase5C_Full_benchmark_dx12_1920x1080_vi_Final.json) |
+| **Win64 Shipping** | Demo 615,27 MiB · Full 619,64 MiB · Mỗi gói có 30 tệp, chỉ mục và 5.302 mục trong `.pak` được mã hóa AES, không có JSON rời | [Kiểm tra Demo](Reports/Waves/Shipping/DemoVerify.json) · [Kiểm tra Full](Reports/Waves/Shipping/FullVerify.json) |
+| **Kiểm tra tại thư mục phát hành** | Demo và Full đạt **4/4** lượt chạy Potato DX11 và Ultra DX12 · **60/60** tệp khớp SHA-256 | [Khởi chạy](Reports/shipping_smoke.json) · [Nghiệm thu](Reports/Waves/Shipping/Delivery.json) · [SHA-256](Reports/SHA256.txt) |
 
 ---
 
@@ -53,7 +57,7 @@
 | Thư mục / Tệp | Vai trò |
 |---|---|
 | [`ChemSimCore/`](ChemSimCore/) | Lõi mô phỏng hóa học thuần C++20 + C99 ABI (`include/`, `src/`, `data/`, `tests/`). |
-| [`ArtPipeline/`](ArtPipeline/) | Script Blender 5.2, tài sản FBX/LOD1, nguồn môi trường `External/ModernLab/`, 102 nhãn GHS `1024×1024`, 107 ảnh danh mục và 20 WAV SFX. |
+| [`ArtPipeline/`](ArtPipeline/) | Script Blender 5.2, tài sản FBX/LOD1, nguồn môi trường `External/ModernLab/`, 102 nhãn GHS `1024×1024`, 107 ảnh danh mục và [23 tệp WAV](ArtPipeline/Exports/Audio/) gồm 3 bản nhạc nền stereo, 12 hiệu ứng, 7 âm thanh giao diện và 1 âm thanh môi trường. |
 | [`UnrealProject/`](UnrealProject/) | Dự án Unreal Engine 5.9 (C++20, Slate UI, bản đồ `L_ChemistryLab`, script kiểm thử & đóng gói). |
 | [`docs/`](docs/) | Tài liệu hướng dẫn chơi ([GAMEPLAY_GUIDE.md](docs/GAMEPLAY_GUIDE.md)) và quy trình build/đóng gói ([BUILD_AND_RELEASE.md](docs/BUILD_AND_RELEASE.md)). |
 | [`Reports/`](Reports/) | Báo cáo benchmark, kiểm thử gameplay, kiểm tra gói Shipping và mã băm [SHA256.txt](Reports/SHA256.txt). |

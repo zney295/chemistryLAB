@@ -1,0 +1,68 @@
+{
+  "Demo": {
+    "files": 30,
+    "sha256": "c7f83c592087148e5edd0d3e1dee0d6517d37fceb86c37596ba344f3c9c65aa6",
+    "pak_sha256": "ec53afb92aba5748edb324611bee77c54b9b25e694eabe10d679032a1dbe7bae",
+    "bytes": 645157188,
+    "loose_json": 0,
+    "debug_symbols": 0,
+    "keys_per_locale": 514,
+    "status": "passed",
+    "cabinet": {
+      "clear": 5,
+      "amber": 3,
+      "powder": 37,
+      "alkali": 2
+    },
+    "bench_reagents": 0,
+    "built_reflections": 1,
+    "glass_meshes": 10,
+    "live_meshes_in_ufs": 7,
+    "mode_cards": 4,
+    "layout_cells": 48,
+    "layout_warnings": 1,
+    "reviewed_wraps": 1,
+    "matrix_classroom": true,
+    "effects_checks": 42,
+    "frames": 912,
+    "labels": 23508
+  },
+  "Full": {
+    "files": 30,
+    "sha256": "dc46826dea3fd117b6e0dfbb26b6442105c8c2f32396d5c701429a5dad4bff95",
+    "pak_sha256": "1c707dca1a169c1672981fc96565a919f3fce4c7498c493226b113b23d901b5f",
+    "bytes": 649736598,
+    "loose_json": 0,
+    "debug_symbols": 0,
+    "keys_per_locale": 551,
+    "status": "passed",
+    "cabinet": {
+      "clear": 16,
+      "amber": 3,
+      "powder": 81,
+      "alkali": 2
+    },
+    "bench_reagents": 0,
+    "built_reflections": 1,
+    "glass_meshes": 10,
+    "live_meshes_in_ufs": 7,
+    "mode_cards": 4,
+    "layout_cells": 48,
+    "layout_warnings": 1,
+    "reviewed_wraps": 1,
+    "matrix_classroom": true,
+    "effects_checks": 42,
+    "frames": 864,
+    "labels": 24324
+  },
+  "source": {
+    "commit": "62f79e61ece5417984f51abab0fb5425272a06d8",
+    "tracked_inputs": 857
+  },
+  "profile_hashes_unchanged": true,
+  "manifest": {
+    "files": 60,
+    "sha256": "d086ff505376b20830221430c26469b7b56ddde56a1ec5e129547e81ba2ff67f",
+    "relative_to": "Builds"
+  }
+}

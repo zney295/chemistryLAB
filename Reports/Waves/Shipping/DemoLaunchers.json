@@ -2,7 +2,7 @@
   {
     "build": "Shipping",
     "mode": "shell",
-    "seconds": 20.87,
+    "seconds": 18.71,
     "exit": 0,
     "edition": "Demo",
     "binary": "Windows/ChemistryLabUE5.exe",
@@ -90,7 +90,7 @@
       {
         "lang": "vi",
         "page": "Settings_GoldFrame",
-        "labels": 28,
+        "labels": 32,
         "warnings": []
       },
       {
@@ -158,7 +158,7 @@
   {
     "build": "Shipping",
     "mode": "shell",
-    "seconds": 13.79,
+    "seconds": 13.83,
     "exit": 0,
     "edition": "Demo",
     "binary": "Windows/ChemistryLabUE5.exe",
@@ -246,7 +246,7 @@
       {
         "lang": "vi",
         "page": "Settings_GoldFrame",
-        "labels": 28,
+        "labels": 32,
         "warnings": []
       },
       {

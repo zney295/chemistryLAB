@@ -1,0 +1,34 @@
+{
+  "source_commit": "62f79e61ece5417984f51abab0fb5425272a06d8",
+  "scope": "Matched WAV names to imported SoundWave assets, compared source and cook input hashes, and checked both .uasset and .ubulk paths in each Shipping UFS manifest. Playback was not assessed by ear.",
+  "wav_files": 23,
+  "sample_rate_hz": 44100,
+  "pcm_bits": 16,
+  "by_category": {
+    "AMB": 1,
+    "BGM": 3,
+    "SFX": 12,
+    "UI": 7
+  },
+  "stereo_bgm": [
+    "BGM_LabCalm",
+    "BGM_LabTension",
+    "BGM_Lobby"
+  ],
+  "editions": {
+    "Demo": {
+      "binary_sha256": "af97d41ba6b1ad8f4f6f1b23be2c6cb6c25820b7d7407e74a6be09fe851db770",
+      "ufs_manifest_sha256": "21ff1f3c9f770bbf58b87d05d7e968a6c7a8b704c65967d6f26a2ae2b03b99d9",
+      "matched_cook_inputs": 23,
+      "ufs_uassets": 23,
+      "ufs_bulk_data_files": 23
+    },
+    "Full": {
+      "binary_sha256": "ee46d0ea85013fab83b6d1b301ca46ff53e4a7968c2b148fb8da93a724936c92",
+      "ufs_manifest_sha256": "1e1285226e1cbf0c96b39f01bfb9ec372571745099c6871df5a463b21cb87877",
+      "matched_cook_inputs": 23,
+      "ufs_uassets": 23,
+      "ufs_bulk_data_files": 23
+    }
+  }
+}
